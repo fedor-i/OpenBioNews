@@ -754,6 +754,38 @@ def edition_titles(brief: dict) -> list[str]:
     return out
 
 
+def highlights(brief: dict) -> list[tuple[str, str]]:
+    """The week's standout records, for the top of the newsletter (what an email reader
+    sees first): (text, url) for the largest new Phase 3 trial, the first partnering
+    or M&A filing, the first priority-review approval and the largest stopped trial.
+    Facts only, from the week's data."""
+    secs = with_all_sections(brief)["sections"]
+
+    def items(key):
+        return [] if "error" in secs[key] else secs[key].get("items", [])
+
+    def n(it):
+        return next((f for f in it.get("facts", []) if f.endswith("participants")), "")
+
+    out = []
+    if items("new_trials"):
+        it = items("new_trials")[0]
+        out.append((f"Largest new Phase 3: {key_line(it)}" + (f", {n(it)}" if n(it) else ""), it["url"]))
+    deal = next((i for i in items("sec") if (i.get("key") or {}).get("extra") in ("M&A", "licensing")), None)
+    if deal:
+        out.append((f"Deal: {deal['title']}", deal["url"]))
+    prio = next((i for i in items("approvals") if "priority review" in i.get("facts", [])), None)
+    if prio:
+        out.append((f"Approved (priority review): {key_line(prio)}", prio["url"]))
+    if items("stopped"):
+        it = items("stopped")[0]
+        why = (it.get("note") or "").split(":", 1)[-1].strip()
+        if len(why) > 80:                              # cut at a word, not mid-word
+            why = why[:80].rsplit(" ", 1)[0].rstrip(",;") + "…"
+        out.append((f"Stopped: {key_line(it)}" + (f" ({why})" if why else ""), it["url"]))
+    return out
+
+
 def render_edition(brief: dict, per_section: int = 3) -> str:
     """The week as a LinkedIn newsletter edition: a page with the article (title,
     the week in numbers, the top records per section with links, and where to read
@@ -763,7 +795,9 @@ def render_edition(brief: dict, per_section: int = 3) -> str:
     esc = html.escape
     page_url = f"{SITE}brief/{brief['end']}.html"
     nums = "".join(f"<li>{x}</li>" for x in (stat(secs, k, html_bold=True) for k, _, _ in SECTIONS) if x)
-    art = [f"<p>The week of {esc(label)} in official records: what was registered, reported, "
+    tops = "".join(f'<li><a href="{esc(u)}">{esc(t)}</a></li>' for t, u in highlights(brief))
+    art = ([f"<h2>This week's highlights</h2><ul>{tops}</ul>"] if tops else []) + [
+           f"<p>The week of {esc(label)} in official records: what was registered, reported, "
            f"stopped, approved and recalled. Every item links to the record itself.</p>",
            f"<h2>The week in numbers</h2><ul>{nums}</ul>"]
     for key, name, what in SECTIONS:

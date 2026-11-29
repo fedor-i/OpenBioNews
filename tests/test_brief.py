@@ -325,6 +325,17 @@ def test_sec_section_keeps_biopharma_deals_and_ipos_once_each():
                            "0001234567-26-000001-index.htm")
 
 
+def test_edition_opens_with_the_weeks_highlights():
+    brief = _collect()
+    tops = [t for t, _ in wb.highlights(brief)]
+    assert tops[0].startswith("Largest new Phase 3: Novo: Semaglutide") and "9,000 participants" in tops[0]
+    assert "Deal: Acme Therapeutics Inc: signed a licensing or collaboration agreement" in tops
+    assert any(t.startswith("Approved (priority review): Nuvalent") for t in tops)
+    assert any(t.startswith("Stopped: ") and "(Futility)" in t for t in tops)
+    page = wb.render_edition(brief)
+    assert page.index("This week's highlights") < page.index("The week in numbers")
+
+
 def test_sec_titles_name_the_deal_type_once():
     hits = [_hit("0001-26-9", "a.htm", "8-K", ["2834"], ["1.01", "1.02", "2.01"])]
     item, = wb.parse_sec_hits(hits, "deal", {"0001-26-9": "M&A"})
