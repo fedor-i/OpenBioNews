@@ -39,13 +39,19 @@ FEED_NAMES = {"brief": "This week's brief", "stopped": "Stopped Phase 3 · 30 da
 
 
 def pick_slides(slides: list[dict], per_feed: int) -> list[int]:
-    """Indexes to show: each feed's overview slides first (at most two), then its
-    first record slides, up to ``per_feed`` slides per feed, feeds in site order."""
+    """Indexes to show: each feed's overview slides first (at most two when the feed
+    also has record slides), then its first record slides, up to ``per_feed`` slides
+    per feed, feeds in site order. In the brief, the SEC deals slide comes right after
+    the week's overview, since the video is often all a reader sees."""
     out = []
     for feed in dict.fromkeys(s["feed"] for s in slides):
         idx = [i for i, s in enumerate(slides) if s["feed"] == feed]
-        overview = [i for i in idx if slides[i]["kind"] != "rec"][:2]
         records = [i for i in idx if slides[i]["kind"] == "rec"]
+        overview = [i for i in idx if slides[i]["kind"] != "rec"]
+        sec = [i for i in overview if slides[i].get("sec") == "sec"]
+        overview = overview[:1] + sec + [i for i in overview[1:] if i not in sec]
+        if records:
+            overview = overview[:2]
         out += (overview + records)[:per_feed]
     return out
 
@@ -99,7 +105,7 @@ def capture(site: str, per_feed: int, out: Path) -> list[Path]:
         page.wait_for_function("(document.getElementById('carousel')._slides||[]).length > 3",
                                timeout=90_000)
         slides = page.evaluate("document.getElementById('carousel')._slides"
-                               ".map(s => ({feed: s.feed, kind: s.kind}))")
+                               ".map(s => ({feed: s.feed, kind: s.kind, sec: s.sec || ''}))")
         # The week's dates, as the brief writes them ("Nov 16–22, 2026").
         label = page.evaluate("fetch('brief/latest.json').then(r => r.json()).then(j => j.label)"
                               ".catch(() => '')") or ""
