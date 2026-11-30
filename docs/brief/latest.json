@@ -1,87 +1,99 @@
 {
- "end": "2026-11-22",
- "label": "Nov 16–22, 2026",
- "url": "2026-11-22.html",
+ "end": "2026-11-29",
+ "label": "Nov 23–29, 2026",
+ "url": "2026-11-29.html",
  "slides": [
   {
-   "text": "23 new Phase 3 trials"
+   "text": "25 new Phase 3 trials"
   },
   {
-   "text": "14 Phase 3 trials with results"
+   "text": "5 Phase 3 trials with results"
   },
   {
-   "text": "8 FDA approvals"
+   "text": "4 FDA approvals"
   },
   {
-   "text": "1 Class I recall"
-  },
-  {
-   "lead": "New Phase 3",
-   "org": "Novartis",
-   "what": "Pacibekitug",
-   "cond": "Myocardial Infarction",
-   "acr": "PINNACLE-MI"
+   "text": "0 Class I recalls"
   },
   {
    "lead": "New Phase 3",
+   "org": "AstraZeneca",
+   "what": "Laroprovstat/Rosuvastatin",
+   "cond": "Acute Myocardial Infarction",
+   "acr": "reAZURE-AMI"
+  },
+  {
+   "lead": "New Phase 3",
+   "org": "Guangdong Hengrui",
+   "what": "SHR-1209",
+   "cond": "Intracranial Atherosclerotic Stenosis"
+  },
+  {
+   "lead": "Results",
+   "org": "Merck Sharp & Dohme",
+   "what": "DOR/ISL",
+   "cond": "HIV Infection"
+  },
+  {
+   "lead": "Results",
+   "org": "Teikoku Seiyaku",
+   "what": "Esflurbiprofen Topical System",
+   "cond": "Contusions"
+  },
+  {
+   "lead": "Approved",
+   "org": "Polypid",
+   "what": "Bacfenssi",
+   "cond": "doxycycline hyclate",
+   "extra": "priority review"
+  },
+  {
+   "lead": "Approved",
+   "org": "Cogent",
+   "what": "Ekitna",
+   "cond": "bezuclastinib",
+   "extra": "priority review"
+  },
+  {
+   "lead": "Approved",
+   "org": "Ml Bio Solutions",
+   "what": "Welgemda",
+   "cond": "ribitol",
+   "extra": "priority review"
+  },
+  {
+   "lead": "Approved",
+   "org": "Genentech",
+   "what": "Wilserdly",
+   "cond": "giredestrant",
+   "extra": "priority review"
+  },
+  {
+   "lead": "Stopped",
+   "org": "Janssen",
+   "what": "ExPEC9V",
+   "cond": "Invasive Extraintestinal Pathogenic Escherichia Coli Disease (IED) Prevention"
+  },
+  {
+   "lead": "Stopped",
    "org": "Hoffmann-La Roche",
-   "what": "Fenebrutinib",
-   "cond": "Multiple Sclerosis"
+   "what": "Astegolimab",
+   "cond": "Chronic Obstructive Pulmonary Disease (COPD)",
+   "acr": "ARNASA"
   },
   {
-   "lead": "Results",
-   "org": "Bayer",
-   "what": "Asundexian",
-   "cond": "Prevention of Ischemic Stroke",
-   "acr": "OCEANIC-STROKE"
+   "lead": "SEC",
+   "org": "Vesicor Holdings",
+   "what": "Signed a merger or acquisition agreement; completed an acquisition or sale",
+   "acr": "BKHA",
+   "extra": "M&A"
   },
   {
-   "lead": "Results",
-   "org": "GlaxoSmithKline",
-   "what": "Bepirovirsen",
-   "cond": "Chronic Hepatitis B"
-  },
-  {
-   "lead": "Approved",
-   "org": "Genzyme",
-   "what": "Infilbray",
-   "cond": "venglustat",
-   "extra": "priority review"
-  },
-  {
-   "lead": "Approved",
-   "org": "Mandos",
-   "what": "Lembaz",
-   "cond": "adrabetadex",
-   "extra": "priority review"
-  },
-  {
-   "lead": "Approved",
-   "org": "Regeneron",
-   "what": "Livsayis",
-   "cond": "cemdisiran",
-   "extra": "priority review"
-  },
-  {
-   "lead": "Approved",
-   "org": "Nuvalent",
-   "what": "Nelkarmi",
-   "cond": "neladalkib",
-   "extra": "priority review"
-  },
-  {
-   "lead": "Stopped",
-   "org": "Bellus Health",
-   "what": "BLU-5937",
-   "cond": "Cough",
-   "acr": "CALM-2"
-  },
-  {
-   "lead": "Stopped",
-   "org": "Xenon",
-   "what": "Azetukalner",
-   "cond": "Major Depressive Disorder",
-   "acr": "X-NOVA2"
+   "lead": "SEC",
+   "org": "Avenzo",
+   "what": "Signed a merger or acquisition agreement; completed an acquisition or sale",
+   "acr": "AVZO",
+   "extra": "M&A"
   }
  ]
 }

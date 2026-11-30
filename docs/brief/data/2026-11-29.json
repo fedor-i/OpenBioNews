@@ -1,0 +1,1149 @@
+{
+ "start": "2026-11-23",
+ "end": "2026-11-29",
+ "generated_at": "2026-11-30T18:08:50Z",
+ "sections": {
+  "new_trials": {
+   "total": 25,
+   "items": [
+    {
+     "title": "Study to Assess the Effect of Fixed Dose Combination (FDC) Laroprovstat/Rosuvastatin on Major Adverse Cardiovascular Events in Patients Hospitalised With Acute Myocardial Infarction (reAZURE-AMI)",
+     "key": {
+      "org": "AstraZeneca",
+      "what": "Laroprovstat/Rosuvastatin",
+      "cond": "Acute Myocardial Infarction",
+      "acr": "reAZURE-AMI"
+     },
+     "url": "https://clinicaltrials.gov/study/NCT07956039",
+     "cite": "NCT07956039",
+     "facts": [
+      "AstraZeneca",
+      "10,000 participants",
+      "Acute Myocardial Infarction, Hypercholesterolaemia"
+     ],
+     "note": ""
+    },
+    {
+     "title": "Recaticimab (SHR-1209) Injection for Intracranial Atherosclerotic Symptomatic Stenosis（PICASSO）: A Phase III, Randomized, Double-Blind, Placebo-Controlled Study",
+     "key": {
+      "org": "Guangdong Hengrui",
+      "what": "SHR-1209",
+      "cond": "Intracranial Atherosclerotic Stenosis",
+      "acr": ""
+     },
+     "url": "https://clinicaltrials.gov/study/NCT07952295",
+     "cite": "NCT07952295",
+     "facts": [
+      "Guangdong Hengrui Pharmaceutical Co., Ltd",
+      "5,276 participants",
+      "Intracranial Atherosclerotic Stenosis"
+     ],
+     "note": ""
+    },
+    {
+     "title": "A Study of Amivantamab for Participants With Unresected Locally Advanced Head and Neck Cancer Following Chemoradiotherapy",
+     "key": {
+      "org": "Janssen",
+      "what": "Amivantamab",
+      "cond": "Squamous Cell Carcinoma of Head and Neck",
+      "acr": "OrigAMI-6"
+     },
+     "url": "https://clinicaltrials.gov/study/NCT07954635",
+     "cite": "NCT07954635",
+     "facts": [
+      "Janssen Research & Development, LLC",
+      "850 participants",
+      "Squamous Cell Carcinoma of Head and Neck"
+     ],
+     "note": ""
+    },
+    {
+     "title": "A Study of Botensilimab Plus Balstilimab in Colon Cancer",
+     "key": {
+      "org": "Agenus",
+      "what": "Botensilimab + Balstilimab",
+      "cond": "Colon Cancer",
+      "acr": "ROBBIN"
+     },
+     "url": "https://clinicaltrials.gov/study/NCT07958080",
+     "cite": "NCT07958080",
+     "facts": [
+      "Agenus Inc.",
+      "850 participants",
+      "Colon Cancer"
+     ],
+     "note": ""
+    },
+    {
+     "title": "Symbiotic-GU-07-A Study to Learn About the Study Medicine PF-08634404 In Combination With Enfortumab Vedotin Compared to Enfortumab Vedotin in Combination With Pembrolizumab in Adult Participants With Locally Advanced or Metastatic Urothelial Cancer.",
+     "key": {
+      "org": "Pfizer",
+      "what": "PF-08634404 + Enfortumab vedotin",
+      "cond": "Metastatic Urothelial Cancer",
+      "acr": ""
+     },
+     "url": "https://clinicaltrials.gov/study/NCT07954882",
+     "cite": "NCT07954882",
+     "facts": [
+      "Pfizer",
+      "800 participants",
+      "Metastatic Urothelial Cancer, Locally Advanced Urothelial Cancer"
+     ],
+     "note": ""
+    },
+    {
+     "title": "Randomized Phase 3 Study of Casdatifan, Nivolumab, and Ipilimumab Versus Nivolumab and Ipilimumab in Patients With Previously Untreated Advanced Clear Cell Renal Cell Carcinoma",
+     "key": {
+      "org": "Arcus",
+      "what": "Casdatifan + Nivolumab",
+      "cond": "Metastatic Clear Cell Renal Cell Carcinoma",
+      "acr": ""
+     },
+     "url": "https://clinicaltrials.gov/study/NCT07961603",
+     "cite": "NCT07961603",
+     "facts": [
+      "Arcus Biosciences, Inc.",
+      "660 participants",
+      "Metastatic Clear Cell Renal Cell Carcinoma, Advanced Clear Cell Renal Cell Carcinoma"
+     ],
+     "note": ""
+    },
+    {
+     "title": "A Trial of Bocunebart in Adults With Chronic Migraine Who Have Not Been Helped Enough by Previous Preventive Migraine Medications",
+     "key": {
+      "org": "H. Lundbeck A/S",
+      "what": "Bocunebart",
+      "cond": "Migraine",
+      "acr": ""
+     },
+     "url": "https://clinicaltrials.gov/study/NCT07960238",
+     "cite": "NCT07960238",
+     "facts": [
+      "H. Lundbeck A/S",
+      "600 participants",
+      "Migraine"
+     ],
+     "note": ""
+    },
+    {
+     "title": "A Long-term Trial of Bocunebart in Adults With Chronic Migraine Where All Participants Receive Bocunebart",
+     "key": {
+      "org": "H. Lundbeck A/S",
+      "what": "Bocunebart",
+      "cond": "Migraine",
+      "acr": ""
+     },
+     "url": "https://clinicaltrials.gov/study/NCT07963605",
+     "cite": "NCT07963605",
+     "facts": [
+      "H. Lundbeck A/S",
+      "600 participants",
+      "Migraine"
+     ],
+     "note": ""
+    },
+    {
+     "title": "A Phase 3 Study of Rezpegaldesleukin (NKTR-358) in the Treatment of Patients ≥ 12 Years of Age With Moderate-to-Severe Atopic Dermatitis Previously Treated With Biologic and/or Oral JAK Inhibitor Therapy (ZENITH AD-3)",
+     "key": {
+      "org": "Nektar",
+      "what": "Rezpegaldesleukin",
+      "cond": "Moderate-to-Severe Atopic Dermatitis",
+      "acr": ""
+     },
+     "url": "https://clinicaltrials.gov/study/NCT07954349",
+     "cite": "NCT07954349",
+     "facts": [
+      "Nektar Therapeutics",
+      "510 participants",
+      "Moderate-to-Severe Atopic Dermatitis"
+     ],
+     "note": ""
+    },
+    {
+     "title": "A Phase 3, Multicenter, Randomized, Double-blind Study of Onradivir Compared With Placebo",
+     "key": {
+      "org": "Guangdong Raynovent Biotech",
+      "what": "Onradivir",
+      "cond": "Influenza A",
+      "acr": ""
+     },
+     "url": "https://clinicaltrials.gov/study/NCT07957950",
+     "cite": "NCT07957950",
+     "facts": [
+      "Guangdong Raynovent Biotech Co., Ltd",
+      "412 participants",
+      "Influenza A"
+     ],
+     "note": ""
+    },
+    {
+     "title": "A Phase 3 Study of HSK47388 Tablets (I) to Evaluate the Efficacy and Safety in Participants With Moderate-to-Severe Plaque Psori",
+     "key": {
+      "org": "Haisco Group",
+      "what": "HSK47388",
+      "cond": "Psoriasis",
+      "acr": ""
+     },
+     "url": "https://clinicaltrials.gov/study/NCT07960264",
+     "cite": "NCT07960264",
+     "facts": [
+      "Haisco Pharmaceutical Group Co., Ltd.",
+      "390 participants",
+      "Psoriasis"
+     ],
+     "note": ""
+    },
+    {
+     "title": "A Study to Evaluate the Efficacy and Safety of Sonelokimab Compared With Placebo in Participants With Palmoplantar Pustulosis",
+     "key": {
+      "org": "MoonLake Immunotherapeutics",
+      "what": "Sonelokimab",
+      "cond": "Palmoplantar Pustulosis (PPP)",
+      "acr": ""
+     },
+     "url": "https://clinicaltrials.gov/study/NCT07951983",
+     "cite": "NCT07951983",
+     "facts": [
+      "MoonLake Immunotherapeutics AG",
+      "372 participants",
+      "Palmoplantar Pustulosis (PPP)"
+     ],
+     "note": ""
+    },
+    {
+     "title": "A Phase 3 Study to Evaluate VS-7375 in Participants With Newly Diagnosed Metastatic Pancreatic Ductal Adenocarcinoma",
+     "key": {
+      "org": "Verastem",
+      "what": "VS-7375 + Cetuximab",
+      "cond": "Pancreatic Ductal Adenocarcinoma (PDAC)",
+      "acr": "TARGET-D 301"
+     },
+     "url": "https://clinicaltrials.gov/study/NCT07963059",
+     "cite": "NCT07963059",
+     "facts": [
+      "Verastem, Inc.",
+      "354 participants",
+      "Pancreatic Ductal Adenocarcinoma (PDAC)"
+     ],
+     "note": ""
+    },
+    {
+     "title": "Phase 3 Trial to Evaluate the Efficacy and Safety of D211 or D311 in Combination Therapy With D107",
+     "key": {
+      "org": "Chong Kun Dang",
+      "what": "Sacubitril/Valsartan 100mg + S-Amlodipine 2.5mg + Sacubitril/Valsartan 100mg+S-amlodipine 2.5mg > Sacubitril/Valsartan 200mg+S-amlodipine 2.5mg",
+      "cond": "Essential Hypertension",
+      "acr": "CKD-339_P3"
+     },
+     "url": "https://clinicaltrials.gov/study/NCT07959289",
+     "cite": "NCT07959289",
+     "facts": [
+      "Chong Kun Dang Pharmaceutical",
+      "300 participants",
+      "Essential Hypertension"
+     ],
+     "note": ""
+    },
+    {
+     "title": "Renal and Hepatic Artery Denervation Using Alcohol to Manage Type 2 Diabetes Mellitus and Hypertension",
+     "key": {
+      "org": "Neurotronic",
+      "what": "Renal Denervation + Multi-organ Denervation",
+      "cond": "Hypertension Complicated With Type 2 Diabetes",
+      "acr": "TRIUMPH"
+     },
+     "url": "https://clinicaltrials.gov/study/NCT07954765",
+     "cite": "NCT07954765",
+     "facts": [
+      "Neurotronic, Inc.",
+      "300 participants",
+      "Hypertension Complicated With Type 2 Diabetes"
+     ],
+     "note": ""
+    },
+    {
+     "title": "A Multicenter, Randomized, Double-Blind, Placebo-Controlled Trial to Evaluate Efficacy and Safety of Amimestrocel Injection for Steroid-Refractory Acute Graft-versus-Host Disease (aGVHD)",
+     "key": {
+      "org": "Platinum Life Excellence Biotech",
+      "what": "Amimestrocel",
+      "cond": "Steroid-refractory Acute Graft-versus-host Disease (aGVHD)",
+      "acr": "BSSC-GVHD004"
+     },
+     "url": "https://clinicaltrials.gov/study/NCT07959601",
+     "cite": "NCT07959601",
+     "facts": [
+      "Platinum Life Excellence Biotech Co., Ltd.",
+      "298 participants",
+      "Steroid-refractory Acute Graft-versus-host Disease (aGVHD)"
+     ],
+     "note": ""
+    },
+    {
+     "title": "Phase III Trial of SK3530 in Erectile Dysfunction",
+     "key": {
+      "org": "SK Chemicals",
+      "what": "SK3530 50mg + SK3530 100mg",
+      "cond": "Erectile Dysfunction",
+      "acr": ""
+     },
+     "url": "https://clinicaltrials.gov/study/NCT07953127",
+     "cite": "NCT07953127",
+     "facts": [
+      "SK Chemicals Co., Ltd.",
+      "222 participants",
+      "Erectile Dysfunction"
+     ],
+     "note": ""
+    },
+    {
+     "title": "FWD1802 vs Physician's Choice Endocrine Therapy in ER+/HER2- Locally Advanced or Metastatic Breast Cancer With ESR1 Mutation",
+     "key": {
+      "org": "Forward",
+      "what": "FWD1802-301",
+      "cond": "Breast Cancer",
+      "acr": "FWD1802-301"
+     },
+     "url": "https://clinicaltrials.gov/study/NCT07958743",
+     "cite": "NCT07958743",
+     "facts": [
+      "Forward Pharmaceuticals Co., Ltd.",
+      "214 participants",
+      "Breast Cancer, ER-Positive Breast Cancer"
+     ],
+     "note": ""
+    },
+    {
+     "title": "An Open-label, Multicenter Trial to Evaluate the Efficacy and Safety of Emapalumab Treatment in Children and Adults With Secondary Hemophagocytic Lymphohistiocytosis or Post-Chimeric Antigen Receptor Therapy Hyperinflammation",
+     "key": {
+      "org": "Swedish Orphan Biovitrum",
+      "what": "emapalumab",
+      "cond": "Secondary Hemophagocytic Lymphohistiocytosis",
+      "acr": ""
+     },
+     "url": "https://clinicaltrials.gov/study/NCT07961343",
+     "cite": "NCT07961343",
+     "facts": [
+      "Swedish Orphan Biovitrum",
+      "160 participants",
+      "Secondary Hemophagocytic Lymphohistiocytosis, Post-Chimeric Antigen Receptor Therapy Hyperinflammation"
+     ],
+     "note": ""
+    },
+    {
+     "title": "Study of Efficacy and Safety of JYB1904 in Moderate-to-severe Seasonal Allergic Rhinitis Patients",
+     "key": {
+      "org": "Jemincare",
+      "what": "JYB1904",
+      "cond": "Seasonal Allergic Rhinitis (SAR)",
+      "acr": ""
+     },
+     "url": "https://clinicaltrials.gov/study/NCT07959328",
+     "cite": "NCT07959328",
+     "facts": [
+      "Jemincare",
+      "150 participants",
+      "Seasonal Allergic Rhinitis (SAR)"
+     ],
+     "note": ""
+    },
+    {
+     "title": "Study to Evaluate Efficacy and Safety of Bronpass Tab. in Patients With Symptoms of Chronic Obstructive Pulmonary Disease",
+     "key": {
+      "org": "Hanlim Pharm.",
+      "what": "Bronpass Tab.",
+      "cond": "Chronic Obstructive Pulmonary Disease",
+      "acr": ""
+     },
+     "url": "https://clinicaltrials.gov/study/NCT07953855",
+     "cite": "NCT07953855",
+     "facts": [
+      "Hanlim Pharm. Co., Ltd.",
+      "146 participants",
+      "Chronic Obstructive Pulmonary Disease"
+     ],
+     "note": ""
+    },
+    {
+     "title": "Albipagrastim Alfa at 24 Hours Versus 48 Hours After Chemotherapy in Preventing Chemotherapy-Induced Neutropenia in Participants With Breast Cancer",
+     "key": {
+      "org": "Qilu",
+      "what": "Albipagrastim alfa , 24 hours after chemotherapy + Albipagrastim alfa, 48 hours after chemotherapy",
+      "cond": "Breast Cancer",
+      "acr": ""
+     },
+     "url": "https://clinicaltrials.gov/study/NCT07960095",
+     "cite": "NCT07960095",
+     "facts": [
+      "Qilu Pharmaceutical Co., Ltd.",
+      "94 participants",
+      "Breast Cancer"
+     ],
+     "note": ""
+    },
+    {
+     "title": "A Trial Assessing the Effect of Repinatrabit on Dietary Phenylalanine Intake",
+     "key": {
+      "org": "Otsuka Development & Commercialization",
+      "what": "Repinatrabit",
+      "cond": "Phenylketonuria",
+      "acr": ""
+     },
+     "url": "https://clinicaltrials.gov/study/NCT07961538",
+     "cite": "NCT07961538",
+     "facts": [
+      "Otsuka Pharmaceutical Development & Commercialization, Inc.",
+      "42 participants",
+      "Phenylketonuria"
+     ],
+     "note": ""
+    },
+    {
+     "title": "A Study of ATSN-101 Gene Therapy Testing if ATSN-101 is Safe and Helps Improve Vision in People With an Inherited Retina Disease Linked to the GUCY2D Gene",
+     "key": {
+      "org": "Atsena",
+      "what": "ATSN-101-1",
+      "cond": "Leber Congenital Amaurosis (LCA)",
+      "acr": "AURORA"
+     },
+     "url": "https://clinicaltrials.gov/study/NCT07963085",
+     "cite": "NCT07963085",
+     "facts": [
+      "Atsena Therapeutics Inc.",
+      "30 participants",
+      "Leber Congenital Amaurosis (LCA)"
+     ],
+     "note": ""
+    },
+    {
+     "title": "A Study to Learn More About the Long-Term Safety and Effects of Felzartamab Infusions in Adults With Kidney Transplants Who Have Antibody-Mediated Rejection (AMR) (ILT LTE)",
+     "key": {
+      "org": "Biogen",
+      "what": "Felzartamab",
+      "cond": "Antibody-mediated Rejection",
+      "acr": ""
+     },
+     "url": "https://clinicaltrials.gov/study/NCT07962786",
+     "cite": "NCT07962786",
+     "facts": [
+      "Biogen",
+      "22 participants",
+      "Antibody-mediated Rejection"
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "results": {
+   "total": 5,
+   "items": [
+    {
+     "title": "A Study of Doravirine/Islatravir (DOR/ISL [100mg/0.25mg], MK-8591A) for the Treatment of Human Immunodeficiency Virus 1 (HIV-1) Infection in Participants Who Previously Received DOR/ISL (MK-8591A-054)",
+     "key": {
+      "org": "Merck Sharp & Dohme",
+      "what": "DOR/ISL",
+      "cond": "HIV Infection",
+      "acr": ""
+     },
+     "url": "https://clinicaltrials.gov/study/NCT05766501",
+     "cite": "NCT05766501",
+     "facts": [
+      "Merck Sharp & Dohme LLC",
+      "641 participants",
+      "HIV Infection"
+     ],
+     "note": ""
+    },
+    {
+     "title": "Phase III Trial to Assess the Safety and Efficacy of TK-254RX in Patients With Contusions",
+     "key": {
+      "org": "Teikoku Seiyaku",
+      "what": "Esflurbiprofen Topical System",
+      "cond": "Contusions",
+      "acr": ""
+     },
+     "url": "https://clinicaltrials.gov/study/NCT06871046",
+     "cite": "NCT06871046",
+     "facts": [
+      "Teikoku Seiyaku Co., Ltd.",
+      "221 participants",
+      "Contusions"
+     ],
+     "note": ""
+    },
+    {
+     "title": "P3 Study to Assess Efficacy and Safety of Cefepime/Nacubactam and Aztreonam/Nacubactam Versus Best Available Therapy for Adults With Infection Due to Carbapenem Resistant Enterobacterales",
+     "key": {
+      "org": "Meiji Seika",
+      "what": "co-administration of cefepime and nacubactam + co-administration of aztreonam and nacubactam",
+      "cond": "Complicated Urinary Tract Infection",
+      "acr": "Integral-2"
+     },
+     "url": "https://clinicaltrials.gov/study/NCT05905055",
+     "cite": "NCT05905055",
+     "facts": [
+      "Meiji Seika Pharma Co., Ltd.",
+      "126 participants",
+      "Complicated Urinary Tract Infection, Acute Pyelonephritis"
+     ],
+     "note": ""
+    },
+    {
+     "title": "A Study of Aticaprant 10 mg as Adjunctive Therapy in Adult Participants With Major Depressive Disorder (MDD) With Moderate-to-severe Anhedonia and Inadequate Response to Current Antidepressant Therapy and Long-term Extension Treatment With Aticaprant",
+     "key": {
+      "org": "Janssen",
+      "what": "Aticaprant",
+      "cond": "Major Depressive Disorder",
+      "acr": "VENTURA-7"
+     },
+     "url": "https://clinicaltrials.gov/study/NCT06514742",
+     "cite": "NCT06514742",
+     "facts": [
+      "Janssen Research & Development, LLC",
+      "101 participants",
+      "Depressive Disorder, Major, Anhedonia"
+     ],
+     "note": ""
+    },
+    {
+     "title": "Study to Evaluate the Efficacy, Safety, and Tolerability of Valbenazine as an Adjunctive Treatment for Schizophrenia",
+     "key": {
+      "org": "Neurocrine",
+      "what": "Valbenazine",
+      "cond": "Schizophrenia",
+      "acr": ""
+     },
+     "url": "https://clinicaltrials.gov/study/NCT05654870",
+     "cite": "NCT05654870",
+     "facts": [
+      "Neurocrine Biosciences",
+      "8 participants",
+      "Schizophrenia"
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "stopped": {
+   "total": 8,
+   "items": [
+    {
+     "title": "A Study of Vaccination With 9-valent Extraintestinal Pathogenic Escherichia Coli Vaccine (ExPEC9V) in the Prevention of Invasive Extraintestinal Pathogenic Escherichia Coli Disease in Adults Aged 60 Years And Older With a History of Urinary Tract Infection in the Past 2 Years",
+     "key": {
+      "org": "Janssen",
+      "what": "ExPEC9V",
+      "cond": "Invasive Extraintestinal Pathogenic Escherichia Coli Disease (IED) Prevention",
+      "acr": ""
+     },
+     "url": "https://clinicaltrials.gov/study/NCT04899336",
+     "cite": "NCT04899336",
+     "facts": [
+      "Janssen Research & Development, LLC",
+      "17,797 participants",
+      "Invasive Extraintestinal Pathogenic Escherichia Coli Disease (IED) Prevention"
+     ],
+     "note": "Terminated: The study was terminated early for futility following a pre-planned interim analysis that did not demonstrate sufficient efficacy on the primary endpoint."
+    },
+    {
+     "title": "A Study to Evaluate Astegolimab in Participants With Chronic Obstructive Pulmonary Disease",
+     "key": {
+      "org": "Hoffmann-La Roche",
+      "what": "Astegolimab",
+      "cond": "Chronic Obstructive Pulmonary Disease (COPD)",
+      "acr": "ARNASA"
+     },
+     "url": "https://clinicaltrials.gov/study/NCT05595642",
+     "cite": "NCT05595642",
+     "facts": [
+      "Hoffmann-La Roche",
+      "1,380 participants",
+      "Chronic Obstructive Pulmonary Disease (COPD)"
+     ],
+     "note": "Terminated: The global population finished the study and was analyzed as planned. The Japan extension was terminated early due to reassessment of the program."
+    },
+    {
+     "title": "Pelacarsen Roll-over Extension Program",
+     "key": {
+      "org": "Novartis",
+      "what": "Pelacarsen",
+      "cond": "Atherosclerotic Cardiovascular Disease",
+      "acr": ""
+     },
+     "url": "https://clinicaltrials.gov/study/NCT06875973",
+     "cite": "NCT06875973",
+     "facts": [
+      "Novartis Pharmaceuticals",
+      "322 participants",
+      "Atherosclerotic Cardiovascular Disease"
+     ],
+     "note": "Terminated: Study terminated by sponsor following the outcome of the Lp(a)HORIZON study (NCT04023552), which did not meet its primary endpoint"
+    },
+    {
+     "title": "Lp(a) Lowering Study of Pelacarsen (TQJ230) With Background Inclisiran in Participants With Elevated Lp(a) and Established ASCVD",
+     "key": {
+      "org": "Novartis",
+      "what": "Pelacarsen + Inclisiran",
+      "cond": "Atherosclerotic Cardiovascular Disease (ASCVD)",
+      "acr": "ADD-VANTAGE"
+     },
+     "url": "https://clinicaltrials.gov/study/NCT06813911",
+     "cite": "NCT06813911",
+     "facts": [
+      "Novartis Pharmaceuticals",
+      "246 participants",
+      "Atherosclerotic Cardiovascular Disease (ASCVD)"
+     ],
+     "note": "Terminated: Study terminated by sponsor following the outcome of the Lp(a)HORIZON study (NCT04023552), which did not meet its primary endpoint"
+    },
+    {
+     "title": "A Study of Aticaprant 10 mg as Adjunctive Therapy in Adult Participants With Major Depressive Disorder (MDD) With Moderate-to-severe Anhedonia and Inadequate Response to Current Antidepressant Therapy and Long-term Extension Treatment With Aticaprant",
+     "key": {
+      "org": "Janssen",
+      "what": "Aticaprant",
+      "cond": "Major Depressive Disorder",
+      "acr": "VENTURA-7"
+     },
+     "url": "https://clinicaltrials.gov/study/NCT06514742",
+     "cite": "NCT06514742",
+     "facts": [
+      "Janssen Research & Development, LLC",
+      "101 participants",
+      "Depressive Disorder, Major, Anhedonia"
+     ],
+     "note": "Terminated: Early study termination due to insufficient efficacy."
+    },
+    {
+     "title": "Voclosporin in Adolescent and Pediatric Subjects With Lupus Nephritis",
+     "key": {
+      "org": "Aurinia",
+      "what": "Voclosporin",
+      "cond": "Adolescent Lupus Nephritis",
+      "acr": "VOCAL"
+     },
+     "url": "https://clinicaltrials.gov/study/NCT05288855",
+     "cite": "NCT05288855",
+     "facts": [
+      "Aurinia Pharmaceuticals Inc.",
+      "9 participants",
+      "Adolescent Lupus Nephritis, Pediatric Lupus Nephritis"
+     ],
+     "note": "Terminated: Sponsor decision (not related to safety)"
+    },
+    {
+     "title": "Study to Evaluate the Efficacy, Safety, and Tolerability of Valbenazine as an Adjunctive Treatment for Schizophrenia",
+     "key": {
+      "org": "Neurocrine",
+      "what": "Valbenazine",
+      "cond": "Schizophrenia",
+      "acr": ""
+     },
+     "url": "https://clinicaltrials.gov/study/NCT05654870",
+     "cite": "NCT05654870",
+     "facts": [
+      "Neurocrine Biosciences",
+      "8 participants",
+      "Schizophrenia"
+     ],
+     "note": "Terminated: Study ATS3020 was closed due to business reasons. Neurocrine Biosciences continued to conduct study ATS3019 (NCT05110157)."
+    },
+    {
+     "title": "Long-Term Voclosporin Treatment in Adolescent and Pediatric Subjects With Lupus Nephritis",
+     "key": {
+      "org": "Aurinia",
+      "what": "voclosporin",
+      "cond": "Adolescent Lupus Nephritis",
+      "acr": "VOCAL-EXT"
+     },
+     "url": "https://clinicaltrials.gov/study/NCT05962788",
+     "cite": "NCT05962788",
+     "facts": [
+      "Aurinia Pharmaceuticals Inc.",
+      "4 participants",
+      "Adolescent Lupus Nephritis, Pediatric Lupus Nephritis"
+     ],
+     "note": "Terminated: Sponsor decision (not related to safety)"
+    }
+   ]
+  },
+  "approvals": {
+   "total": 4,
+   "items": [
+    {
+     "title": "Bacfenssi",
+     "key": {
+      "org": "Polypid",
+      "what": "Bacfenssi",
+      "cond": "doxycycline hyclate",
+      "extra": "priority review"
+     },
+     "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA220740%22",
+     "cite": "NDA220740",
+     "facts": [
+      "Polypid Ltd",
+      "doxycycline hyclate",
+      "priority review",
+      "approved 2026-11-24"
+     ],
+     "note": ""
+    },
+    {
+     "title": "Ekitna",
+     "key": {
+      "org": "Cogent",
+      "what": "Ekitna",
+      "cond": "bezuclastinib",
+      "extra": "priority review"
+     },
+     "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA221283%22",
+     "cite": "NDA221283",
+     "facts": [
+      "Cogent Biosciences Inc",
+      "bezuclastinib",
+      "priority review",
+      "approved 2026-11-24"
+     ],
+     "note": ""
+    },
+    {
+     "title": "Welgemda",
+     "key": {
+      "org": "Ml Bio Solutions",
+      "what": "Welgemda",
+      "cond": "ribitol",
+      "extra": "priority review"
+     },
+     "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA220905%22",
+     "cite": "NDA220905",
+     "facts": [
+      "Ml Bio Solutions Inc",
+      "ribitol",
+      "priority review",
+      "approved 2026-11-23"
+     ],
+     "note": ""
+    },
+    {
+     "title": "Wilserdly",
+     "key": {
+      "org": "Genentech",
+      "what": "Wilserdly",
+      "cond": "giredestrant",
+      "extra": "priority review"
+     },
+     "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA221325%22",
+     "cite": "NDA221325",
+     "facts": [
+      "Genentech Inc",
+      "giredestrant",
+      "priority review",
+      "approved 2026-11-23"
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "sec": {
+   "total": 20,
+   "items": [
+    {
+     "title": "Vesicor Therapeutics Holdings, Inc.: signed a merger or acquisition agreement; completed an acquisition or sale",
+     "key": {
+      "org": "Vesicor Holdings",
+      "what": "Signed a merger or acquisition agreement; completed an acquisition or sale",
+      "acr": "BKHA",
+      "extra": "M&A"
+     },
+     "url": "https://www.sec.gov/Archives/edgar/data/2000775/000182912626012883/0001829126-26-012883-index.htm",
+     "cite": "0001829126-26-012883",
+     "facts": [
+      "Vesicor Therapeutics Holdings, Inc.",
+      "8-K Item 1.01, 2.01",
+      "filed 2026-11-25"
+     ],
+     "note": ""
+    },
+    {
+     "title": "Avenzo Therapeutics, Inc.: signed a merger or acquisition agreement; completed an acquisition or sale",
+     "key": {
+      "org": "Avenzo",
+      "what": "Signed a merger or acquisition agreement; completed an acquisition or sale",
+      "acr": "AVZO",
+      "extra": "M&A"
+     },
+     "url": "https://www.sec.gov/Archives/edgar/data/1739410/000119312526478423/0001193125-26-478423-index.htm",
+     "cite": "0001193125-26-478423",
+     "facts": [
+      "Avenzo Therapeutics, Inc.",
+      "8-K Item 1.01, 2.01",
+      "filed 2026-11-25"
+     ],
+     "note": ""
+    },
+    {
+     "title": "Vyome Holdings, Inc: signed a merger or acquisition agreement; completed an acquisition or sale",
+     "key": {
+      "org": "Vyome Holdings",
+      "what": "Signed a merger or acquisition agreement; completed an acquisition or sale",
+      "acr": "HIND",
+      "extra": "M&A"
+     },
+     "url": "https://www.sec.gov/Archives/edgar/data/1427570/000121390026123699/0001213900-26-123699-index.htm",
+     "cite": "0001213900-26-123699",
+     "facts": [
+      "Vyome Holdings, Inc",
+      "8-K Item 1.01, 2.01",
+      "filed 2026-11-24"
+     ],
+     "note": ""
+    },
+    {
+     "title": "INSMED Inc: signed a merger or acquisition agreement",
+     "key": {
+      "org": "INSMED",
+      "what": "Signed a merger or acquisition agreement",
+      "acr": "INSM",
+      "extra": "M&A"
+     },
+     "url": "https://www.sec.gov/Archives/edgar/data/1104506/000114036126045364/0001140361-26-045364-index.htm",
+     "cite": "0001140361-26-045364",
+     "facts": [
+      "INSMED Inc",
+      "8-K Item 1.01",
+      "filed 2026-11-24"
+     ],
+     "note": ""
+    },
+    {
+     "title": "Ultragenyx Pharmaceutical Inc.: completed an acquisition or sale",
+     "key": {
+      "org": "Ultragenyx",
+      "what": "Completed an acquisition or sale",
+      "acr": "RARE",
+      "extra": "M&A"
+     },
+     "url": "https://www.sec.gov/Archives/edgar/data/1515673/000119312526472306/0001193125-26-472306-index.htm",
+     "cite": "0001193125-26-472306",
+     "facts": [
+      "Ultragenyx Pharmaceutical Inc.",
+      "8-K Item 2.01",
+      "filed 2026-11-23"
+     ],
+     "note": ""
+    },
+    {
+     "title": "ImmunityBio, Inc.: signed a licensing or collaboration agreement",
+     "key": {
+      "org": "ImmunityBio",
+      "what": "Signed a licensing or collaboration agreement",
+      "acr": "IBRX",
+      "extra": "licensing"
+     },
+     "url": "https://www.sec.gov/Archives/edgar/data/1326110/000119312526470955/0001193125-26-470955-index.htm",
+     "cite": "0001193125-26-470955",
+     "facts": [
+      "ImmunityBio, Inc.",
+      "8-K Item 1.01",
+      "filed 2026-11-23"
+     ],
+     "note": ""
+    },
+    {
+     "title": "Atrium Therapeutics, Inc.: filed to go public (S-1)",
+     "key": {
+      "org": "Atrium",
+      "what": "Filed to go public (S-1)",
+      "acr": "RNA",
+      "extra": "IPO"
+     },
+     "url": "https://www.sec.gov/Archives/edgar/data/2093101/000119312526480175/0001193125-26-480175-index.htm",
+     "cite": "0001193125-26-480175",
+     "facts": [
+      "Atrium Therapeutics, Inc.",
+      "S-1",
+      "filed 2026-11-27"
+     ],
+     "note": ""
+    },
+    {
+     "title": "Kalohexis, Inc.: filed to go public (S-1)",
+     "key": {
+      "org": "Kalohexis",
+      "what": "Filed to go public (S-1)",
+      "acr": "",
+      "extra": "IPO"
+     },
+     "url": "https://www.sec.gov/Archives/edgar/data/2135148/000149315226054198/0001493152-26-054198-index.htm",
+     "cite": "0001493152-26-054198",
+     "facts": [
+      "Kalohexis, Inc.",
+      "S-1",
+      "filed 2026-11-25"
+     ],
+     "note": ""
+    },
+    {
+     "title": "Lantern Pharma Inc.: entered a material agreement",
+     "key": {
+      "org": "Lantern",
+      "what": "Entered a material agreement",
+      "acr": "LTRN",
+      "extra": ""
+     },
+     "url": "https://www.sec.gov/Archives/edgar/data/1763950/000149315226054494/0001493152-26-054494-index.htm",
+     "cite": "0001493152-26-054494",
+     "facts": [
+      "Lantern Pharma Inc.",
+      "8-K Item 1.01",
+      "filed 2026-11-27"
+     ],
+     "note": ""
+    },
+    {
+     "title": "Atea Pharmaceuticals, Inc.: entered a material agreement",
+     "key": {
+      "org": "Atea",
+      "what": "Entered a material agreement",
+      "acr": "AVIR",
+      "extra": ""
+     },
+     "url": "https://www.sec.gov/Archives/edgar/data/1593899/000119312526478520/0001193125-26-478520-index.htm",
+     "cite": "0001193125-26-478520",
+     "facts": [
+      "Atea Pharmaceuticals, Inc.",
+      "8-K Item 1.01",
+      "filed 2026-11-25"
+     ],
+     "note": ""
+    },
+    {
+     "title": "Retension Pharmaceuticals, Inc.: entered a material agreement",
+     "key": {
+      "org": "Retension",
+      "what": "Entered a material agreement",
+      "acr": "RTSN",
+      "extra": ""
+     },
+     "url": "https://www.sec.gov/Archives/edgar/data/2002988/000110465926132078/0001104659-26-132078-index.htm",
+     "cite": "0001104659-26-132078",
+     "facts": [
+      "Retension Pharmaceuticals, Inc.",
+      "8-K Item 1.01",
+      "filed 2026-11-25"
+     ],
+     "note": ""
+    },
+    {
+     "title": "Indaptus Therapeutics, Inc.: entered a material agreement",
+     "key": {
+      "org": "Indaptus",
+      "what": "Entered a material agreement",
+      "acr": "INDP",
+      "extra": ""
+     },
+     "url": "https://www.sec.gov/Archives/edgar/data/1857044/000149315226054210/0001493152-26-054210-index.htm",
+     "cite": "0001493152-26-054210",
+     "facts": [
+      "Indaptus Therapeutics, Inc.",
+      "8-K Item 1.01",
+      "filed 2026-11-25"
+     ],
+     "note": ""
+    },
+    {
+     "title": "AIM ImmunoTech Inc.: ended a material agreement",
+     "key": {
+      "org": "AIM ImmunoTech",
+      "what": "Ended a material agreement",
+      "acr": "AIM",
+      "extra": ""
+     },
+     "url": "https://www.sec.gov/Archives/edgar/data/946644/000149315226054047/0001493152-26-054047-index.htm",
+     "cite": "0001493152-26-054047",
+     "facts": [
+      "AIM ImmunoTech Inc.",
+      "8-K Item 1.02",
+      "filed 2026-11-24"
+     ],
+     "note": ""
+    },
+    {
+     "title": "Amylyx Pharmaceuticals, Inc.: entered a material agreement",
+     "key": {
+      "org": "Amylyx",
+      "what": "Entered a material agreement",
+      "acr": "AMLX",
+      "extra": ""
+     },
+     "url": "https://www.sec.gov/Archives/edgar/data/1658551/000119312526475608/0001193125-26-475608-index.htm",
+     "cite": "0001193125-26-475608",
+     "facts": [
+      "Amylyx Pharmaceuticals, Inc.",
+      "8-K Item 1.01",
+      "filed 2026-11-24"
+     ],
+     "note": ""
+    },
+    {
+     "title": "Apnimed, Inc.: entered a material agreement",
+     "key": {
+      "org": "Apnimed",
+      "what": "Entered a material agreement",
+      "acr": "APMD",
+      "extra": ""
+     },
+     "url": "https://www.sec.gov/Archives/edgar/data/1745648/000119312526472366/0001193125-26-472366-index.htm",
+     "cite": "0001193125-26-472366",
+     "facts": [
+      "Apnimed, Inc.",
+      "8-K Item 1.01",
+      "filed 2026-11-23"
+     ],
+     "note": ""
+    },
+    {
+     "title": "PharmaCyte Biotech, Inc.: signed a financing agreement",
+     "key": {
+      "org": "PharmaCyte Biotech",
+      "what": "Signed a financing agreement",
+      "acr": "PMCB",
+      "extra": "financing"
+     },
+     "url": "https://www.sec.gov/Archives/edgar/data/1157075/000168316826009159/0001683168-26-009159-index.htm",
+     "cite": "0001683168-26-009159",
+     "facts": [
+      "PharmaCyte Biotech, Inc.",
+      "8-K Item 1.01",
+      "filed 2026-11-27"
+     ],
+     "note": ""
+    },
+    {
+     "title": "Propanc Biopharma, Inc.: signed a financing agreement",
+     "key": {
+      "org": "Propanc",
+      "what": "Signed a financing agreement",
+      "acr": "PPCB",
+      "extra": "financing"
+     },
+     "url": "https://www.sec.gov/Archives/edgar/data/1517681/000149315226054492/0001493152-26-054492-index.htm",
+     "cite": "0001493152-26-054492",
+     "facts": [
+      "Propanc Biopharma, Inc.",
+      "8-K Item 1.01",
+      "filed 2026-11-27"
+     ],
+     "note": ""
+    },
+    {
+     "title": "Quantum Cyber N.V.: ended a financing agreement",
+     "key": {
+      "org": "Quantum Cyber N.V.",
+      "what": "Ended a financing agreement",
+      "acr": "QUCY",
+      "extra": "financing"
+     },
+     "url": "https://www.sec.gov/Archives/edgar/data/1874252/000121390026123383/0001213900-26-123383-index.htm",
+     "cite": "0001213900-26-123383",
+     "facts": [
+      "Quantum Cyber N.V.",
+      "8-K Item 1.02",
+      "filed 2026-11-24"
+     ],
+     "note": ""
+    },
+    {
+     "title": "Kymera Therapeutics, Inc.: signed a financing agreement",
+     "key": {
+      "org": "Kymera",
+      "what": "Signed a financing agreement",
+      "acr": "KYMR",
+      "extra": "financing"
+     },
+     "url": "https://www.sec.gov/Archives/edgar/data/1815442/000119312526476205/0001193125-26-476205-index.htm",
+     "cite": "0001193125-26-476205",
+     "facts": [
+      "Kymera Therapeutics, Inc.",
+      "8-K Item 1.01",
+      "filed 2026-11-24"
+     ],
+     "note": ""
+    },
+    {
+     "title": "DiaMedica Therapeutics Inc.: signed a financing agreement",
+     "key": {
+      "org": "DiaMedica",
+      "what": "Signed a financing agreement",
+      "acr": "DMAC",
+      "extra": "financing"
+     },
+     "url": "https://www.sec.gov/Archives/edgar/data/1401040/000143774926038185/0001437749-26-038185-index.htm",
+     "cite": "0001437749-26-038185",
+     "facts": [
+      "DiaMedica Therapeutics Inc.",
+      "8-K Item 1.01",
+      "filed 2026-11-24"
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "recalls": {
+   "total": 0,
+   "items": []
+  },
+  "fda_notices": {
+   "total": 5,
+   "items": [
+    {
+     "title": "Individualized Human Genome Editing Products: Considerations for BLA Submission and Postapproval Management; Draft Guidance for Industry; Extension of Comment Period",
+     "url": "https://www.federalregister.gov/documents/2026/11/27/2026-24021/individualized-human-genome-editing-products-considerations-for-bla-submission-and-postapproval",
+     "cite": "FR Doc. 2026-24021",
+     "facts": [
+      "Notice",
+      "2026-11-27"
+     ],
+     "note": ""
+    },
+    {
+     "title": "Over-the-Counter Monograph Order Requests: Format and Content; Guidance for Industry; Availability",
+     "url": "https://www.federalregister.gov/documents/2026/11/25/2026-24015/over-the-counter-monograph-order-requests-format-and-content-guidance-for-industry-availability",
+     "cite": "FR Doc. 2026-24015",
+     "facts": [
+      "Notice",
+      "2026-11-25"
+     ],
+     "note": ""
+    },
+    {
+     "title": "VIAVI Solutions; Filing of Color Additive Petition",
+     "url": "https://www.federalregister.gov/documents/2026/11/25/2026-24009/viavi-solutions-filing-of-color-additive-petition",
+     "cite": "FR Doc. 2026-24009",
+     "facts": [
+      "Proposed Rule",
+      "2026-11-25"
+     ],
+     "note": ""
+    },
+    {
+     "title": "Compounding Animal Drugs From Bulk Drug Substances: Compounding Under CGMP in Federally-Registered Facilities; Draft Guidance for Industry; Extension of Comment Period",
+     "url": "https://www.federalregister.gov/documents/2026/11/25/2026-23995/compounding-animal-drugs-from-bulk-drug-substances-compounding-under-cgmp-in-federally-registered",
+     "cite": "FR Doc. 2026-23995",
+     "facts": [
+      "Notice",
+      "2026-11-25"
+     ],
+     "note": ""
+    },
+    {
+     "title": "Tobacco Products Scientific Advisory Committee; Notice of Meeting; Establishment of a Public Docket; Request for Comments",
+     "url": "https://www.federalregister.gov/documents/2026/11/23/2026-23750/tobacco-products-scientific-advisory-committee-notice-of-meeting-establishment-of-a-public-docket",
+     "cite": "FR Doc. 2026-23750",
+     "facts": [
+      "Notice",
+      "2026-11-23"
+     ],
+     "note": ""
+    }
+   ]
+  }
+ }
+}
