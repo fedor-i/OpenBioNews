@@ -811,7 +811,7 @@
       "cond": "venglustat",
       "extra": "priority review"
      },
-     "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA221144%22",
+     "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=221144",
      "cite": "NDA221144",
      "facts": [
       "Genzyme Corp A Sanofi Co",
@@ -829,7 +829,7 @@
       "cond": "adrabetadex",
       "extra": "priority review"
      },
-     "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA220996%22",
+     "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220996",
      "cite": "NDA220996",
      "facts": [
       "Mandos Llc",
@@ -847,7 +847,7 @@
       "cond": "cemdisiran",
       "extra": "priority review"
      },
-     "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA221251%22",
+     "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=221251",
      "cite": "NDA221251",
      "facts": [
       "Regeneron Pharmaceuticals",
@@ -865,7 +865,7 @@
       "cond": "neladalkib",
       "extra": "priority review"
      },
-     "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA220936%22",
+     "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220936",
      "cite": "NDA220936",
      "facts": [
       "Nuvalent",
@@ -883,7 +883,7 @@
       "cond": "",
       "extra": ""
      },
-     "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA217062%22",
+     "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=217062",
      "cite": "NDA217062",
      "facts": [
       "Auson Pharm",
@@ -899,7 +899,7 @@
       "cond": "",
       "extra": ""
      },
-     "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA221313%22",
+     "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=221313",
      "cite": "NDA221313",
      "facts": [
       "Lupin Ltd",
@@ -915,7 +915,7 @@
       "cond": "phenylephrine hydrochloride in sodium chloride",
       "extra": ""
      },
-     "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA215783%22",
+     "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215783",
      "cite": "NDA215783",
      "facts": [
       "Inforlife",
@@ -932,7 +932,7 @@
       "cond": "giredestran",
       "extra": ""
      },
-     "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA220791%22",
+     "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220791",
      "cite": "NDA220791",
      "facts": [
       "Genentech Inc",

@@ -355,6 +355,12 @@ def test_non_biopharma_names_are_left_out():
     assert wb.parse_sec_hits(hits, "deal") == []
 
 
+def test_approval_links_go_to_the_drugs_at_fda_page():
+    nelkarmi = next(i for i in _collect()["sections"]["approvals"]["items"] if i["title"] == "Nelkarmi")
+    assert nelkarmi["url"] == ("https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm"
+                               "?event=overview.process&ApplNo=200001")
+
+
 def test_approvals_put_established_sponsors_first():
     orig = wb._sponsor_apps
     wb._sponsor_apps = lambda s: {"NOBRAND": 40}.get(s, 1)

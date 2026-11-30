@@ -216,6 +216,13 @@ def collect_trials(start: date, end: date) -> dict:
     return out
 
 
+def daf_url(appno: str) -> str:
+    """The application's page on Drugs@FDA, for readers (the API link is raw JSON)."""
+    digits = re.sub(r"\D", "", appno or "")
+    return (f"https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo={digits}"
+            if digits else _appl_url(appno))
+
+
 def _sponsor_apps(sponsor: str) -> int:
     """How many applications a sponsor has in Drugs@FDA: a rough, public measure of how
     established it is (0 if the lookup fails; ordering only, never shown)."""
@@ -270,7 +277,7 @@ def collect_approvals(start: date, end: date) -> dict:
                       "title": title, "key": {"org": short_org(app.get("sponsor_name", "").title()),
                                               "what": title, "cond": generic.lower() if generic else "",
                                               "extra": "priority review" if "priority review" in facts else ""},
-                      "url": _appl_url(appno),
+                      "url": daf_url(appno),
                       "cite": appno, "facts": [f for f in facts if f], "note": ""})
     # Priority reviews first; then established sponsors (more applications at FDA) ahead
     # of one-product companies, so a short list (a slide fits three) shows the names a

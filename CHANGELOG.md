@@ -15,6 +15,8 @@ to follow [Semantic Versioning](https://semver.org/).
   the sponsor is (its number of applications at FDA), so a slide that fits three rows, the
   video and the newsletter's highlights show the names readers know. More non-pharma
   filer names (cyber, crypto, blockchain…) are left out.
+- **Approval links open FDA's Drugs@FDA page** for the application instead of the openFDA
+  API's raw JSON (brief pages, newsletter edition, RSS; earlier weeks updated too).
 - **No record appears in two issues.** A record an earlier week already published in the
   same section is left out (only "stopped" could repeat, since it goes by the record's
   last update); the section notes how many were left out.
