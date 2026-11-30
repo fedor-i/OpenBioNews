@@ -42,6 +42,13 @@
   },
   {
    "lead": "Approved",
+   "org": "Genentech",
+   "what": "Wilserdly",
+   "cond": "giredestrant",
+   "extra": "priority review"
+  },
+  {
+   "lead": "Approved",
    "org": "Polypid",
    "what": "Bacfenssi",
    "cond": "doxycycline hyclate",
@@ -62,13 +69,6 @@
    "extra": "priority review"
   },
   {
-   "lead": "Approved",
-   "org": "Genentech",
-   "what": "Wilserdly",
-   "cond": "giredestrant",
-   "extra": "priority review"
-  },
-  {
    "lead": "Stopped",
    "org": "Janssen",
    "what": "ExPEC9V",
@@ -83,16 +83,16 @@
   },
   {
    "lead": "SEC",
-   "org": "Vesicor Holdings",
-   "what": "Signed a merger or acquisition agreement; completed an acquisition or sale",
-   "acr": "BKHA",
+   "org": "INSMED",
+   "what": "Signed a merger or acquisition agreement",
+   "acr": "INSM",
    "extra": "M&A"
   },
   {
    "lead": "SEC",
-   "org": "Avenzo",
-   "what": "Signed a merger or acquisition agreement; completed an acquisition or sale",
-   "acr": "AVZO",
+   "org": "Ultragenyx",
+   "what": "Completed an acquisition or sale",
+   "acr": "RARE",
    "extra": "M&A"
   }
  ]
