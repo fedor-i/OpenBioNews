@@ -126,6 +126,8 @@ jobs:
           if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
           week="$(ls docs/brief/data | sort | tail -1 | sed 's/.json//')"
           git commit -m "Weekly brief: week ending $week"
+          # main may have moved on while this ran; bring that in rather than fail the push
+          git pull --rebase origin main
           git push
           echo "changed=true" >> "$GITHUB_OUTPUT"
       - name: Deploy the site
