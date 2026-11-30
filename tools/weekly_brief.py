@@ -278,6 +278,9 @@ def collect_approvals(start: date, end: date) -> dict:
                                               "what": title, "cond": generic.lower() if generic else "",
                                               "extra": "priority review" if "priority review" in facts else ""},
                       "url": daf_url(appno),
+                      # Drugs@FDA can take weeks to publish a new approval's page; the
+                      # openFDA record this came from always exists.
+                      "source_url": _appl_url(appno),
                       "cite": appno, "facts": [f for f in facts if f], "note": ""})
     # Priority reviews first; then established sponsors (more applications at FDA) ahead
     # of one-product companies, so a short list (a slide fits three) shows the names a
@@ -335,7 +338,11 @@ def _sec_name(display: str) -> tuple[str, str]:
     (VRTX)  (CIK 0000875320)"."""
     name = re.sub(r"\s*\(CIK\s*\d+\)\s*$", "", display or "").strip()
     m = re.search(r"\s*\(([A-Z0-9.\-, ]{1,24})\)\s*$", name)
-    return (name[: m.start()].strip(), m.group(1).split(",")[0].strip()) if m else (name, "")
+    company, ticker = (name[: m.start()].strip(), m.group(1).split(",")[0].strip()) if m else (name, "")
+    letters = [c for c in company if c.isalpha()]
+    if letters and sum(c.isupper() for c in letters) > 0.6 * len(letters):   # "INSMED Inc"
+        company = re.sub(r"[A-Z]{2,}", lambda w: w.group(0).capitalize(), company)
+    return company, ticker
 
 
 def _efts_page(params: dict, ua: str, tries: int = 3) -> dict:
@@ -436,6 +443,46 @@ def _public_float(cik: str, ua: str) -> float:
     return float(max(facts, key=lambda f: f.get("end", ""))["val"])
 
 
+def money(usd: float) -> str:
+    """$21.1B, $0.69B, $45M."""
+    if usd >= 1e9:
+        return f"${usd / 1e9:.1f}B"
+    if usd >= 1e8:
+        return f"${usd / 1e9:.2f}B"
+    return f"${usd / 1e6:.0f}M"
+
+
+def sec_label(item: dict) -> str:
+    """What a filing is, in a few words: "M&A", "completed an acquisition", "licensing",
+    "financing", "IPO filing, S-1", "material agreement" or "ended an agreement"."""
+    k, facts = item.get("key") or {}, item.get("facts") or []
+    form = facts[1] if len(facts) > 1 else ""
+    if not form.startswith("8-K"):
+        return f"IPO filing, {form}" if form else "IPO filing"
+    nums = re.findall(r"\d\.\d\d", form)
+    if "2.01" in nums and "1.01" not in nums:
+        return "completed an acquisition"
+    if k.get("extra") in ("M&A", "licensing", "financing"):
+        return k["extra"]
+    return "ended an agreement" if nums == ["1.02"] else "material agreement"
+
+
+def sec_key(item: dict) -> dict:
+    """The short form used in lists, slides and the newsletter: what = the label,
+    cond = the company's public float, e.g. Insmed · M&A · $21.1B float."""
+    k = item["key"]
+    k["what"] = sec_label(item)
+    k["cond"] = f"{money(item['size'])} float" if item.get("size") else ""
+    return item
+
+
+def sec_line(item: dict) -> str:
+    """"Insmed (M&A, $21.1B float)"."""
+    k = item.get("key") or {}
+    inner = ", ".join(x for x in (k.get("what") or sec_label(item), k.get("cond")) if x)
+    return f"{k.get('org') or item['facts'][0]} ({inner})"
+
+
 def collect_sec(start: date, end: date) -> dict:
     """The week's biopharma deals (8-K Items 1.01, 1.02, 2.01) and IPO registrations
     (S-1, F-1) from EDGAR full-text search. SEC requires a contact email in the
@@ -479,6 +526,7 @@ def collect_sec(start: date, end: date) -> dict:
     # larger companies first (public float, as filed with the SEC), then newest.
     for it in items:
         it["size"] = _public_float(it.pop("cik", ""), ua)
+        sec_key(it)
     rank = {"M&A": 0, "licensing": 1, "IPO": 2, "": 3, "financing": 4}
     items.sort(key=lambda i: next((f for f in i["facts"] if f.startswith("filed ")), ""), reverse=True)
     items.sort(key=lambda i: (rank.get(i["key"].get("extra", ""), 3), -i["size"]))
@@ -637,7 +685,7 @@ def _week_body(brief: dict) -> list[str]:
                 facts = " · ".join(html.escape(f) for f in it["facts"])
                 note = f'<div class="note">{html.escape(it["note"])}</div>' if it.get("note") else ""
                 parts.append(f'<li><a href="{html.escape(it["url"])}">{html.escape(it["title"])}</a>'
-                             f'<div class="facts">{facts} · {html.escape(it["cite"])}</div>{note}</li>')
+                             f'<div class="facts">{facts} · {cite_html(it)}</div>{note}</li>')
             parts.append("</ol>")
             if sec["total"] > len(sec["items"]):
                 parts.append(f'<p class="what">Showing {len(sec["items"])} of {sec["total"]}.</p>')
@@ -645,6 +693,15 @@ def _week_body(brief: dict) -> list[str]:
             parts.append(f'<p class="err">{html.escape(sec["note"])}</p>')
         parts.append("</section>")
     return parts
+
+
+def cite_html(item: dict) -> str:
+    """The record's ID; linked to its source record when that differs from the main link
+    (approvals: the openFDA record, there before Drugs@FDA publishes its page)."""
+    cite = html.escape(item["cite"])
+    if item.get("source_url"):
+        return f'<a href="{html.escape(item["source_url"])}" title="openFDA record">{cite}</a>'
+    return cite
 
 
 def _footer(brief: dict) -> str:
@@ -730,6 +787,8 @@ def key_line(item: dict) -> str:
     """"Janssen: Aticaprant · Major Depressive Disorder (VENTURA-7)", falling back to
     the sponsor and a shortened title when a record has no usable key words."""
     k = item.get("key") or {}
+    if "size" in item:                    # an SEC filing
+        return sec_line(item)
     if not k.get("what"):
         return f"{item['facts'][0]}: {_short(item['title'])}"
     line = f"{k['org']}: {k['what']}" if k.get("org") else k["what"]
@@ -839,7 +898,7 @@ def highlights(brief: dict) -> list[tuple[str, str]]:
         out.append((f"Largest new Phase 3: {key_line(it)}" + (f", {n(it)}" if n(it) else ""), it["url"]))
     deal = next((i for i in items("sec") if (i.get("key") or {}).get("extra") in ("M&A", "licensing")), None)
     if deal:
-        out.append((f"Deal: {deal['title']}", deal["url"]))
+        out.append((f"Deal: {sec_line(deal)}", deal["url"]))
     prio = next((i for i in items("approvals") if "priority review" in i.get("facts", [])), None)
     if prio:
         out.append((f"Approved (priority review): {key_line(prio)}", prio["url"]))
@@ -875,7 +934,7 @@ def render_edition(brief: dict, per_section: int = 3) -> str:
         for it in sec["items"][:per_section]:
             head = key_line(it).lower()     # the bold line already names company, drug, condition
             facts = " · ".join(esc(f) for f in it["facts"][1:] if f.lower() not in head)
-            facts = f"{facts} · {esc(it['cite'])}" if facts else esc(it["cite"])
+            facts = f"{facts} · {cite_html(it)}" if facts else cite_html(it)
             note = f"<br><em>{esc(_short(it['note'], 220))}</em>" if it.get("note") else ""
             rows.append(f'<li><a href="{esc(it["url"])}"><strong>{esc(key_line(it))}</strong></a>'
                         f"<br>{facts}{note}</li>")

@@ -684,7 +684,8 @@
       "approved 2026-11-23"
      ],
      "note": "",
-     "sponsor_apps": 25
+     "sponsor_apps": 25,
+     "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA221325%22"
     },
     {
      "title": "Bacfenssi",
@@ -703,7 +704,8 @@
       "approved 2026-11-24"
      ],
      "note": "",
-     "sponsor_apps": 1
+     "sponsor_apps": 1,
+     "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA220740%22"
     },
     {
      "title": "Ekitna",
@@ -722,7 +724,8 @@
       "approved 2026-11-24"
      ],
      "note": "",
-     "sponsor_apps": 1
+     "sponsor_apps": 1,
+     "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA221283%22"
     },
     {
      "title": "Welgemda",
@@ -741,7 +744,8 @@
       "approved 2026-11-23"
      ],
      "note": "",
-     "sponsor_apps": 1
+     "sponsor_apps": 1,
+     "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA220905%22"
     }
    ]
   },
@@ -749,17 +753,18 @@
    "total": 19,
    "items": [
     {
-     "title": "INSMED Inc: signed a merger or acquisition agreement",
+     "title": "Insmed Inc: signed a merger or acquisition agreement",
      "key": {
-      "org": "INSMED",
-      "what": "Signed a merger or acquisition agreement",
+      "org": "Insmed",
+      "what": "M&A",
       "acr": "INSM",
-      "extra": "M&A"
+      "extra": "M&A",
+      "cond": "$21.1B float"
      },
      "url": "https://www.sec.gov/Archives/edgar/data/1104506/000114036126045364/0001140361-26-045364-index.htm",
      "cite": "0001140361-26-045364",
      "facts": [
-      "INSMED Inc",
+      "Insmed Inc",
       "8-K Item 1.01",
       "filed 2026-11-24"
      ],
@@ -770,9 +775,10 @@
      "title": "Ultragenyx Pharmaceutical Inc.: completed an acquisition or sale",
      "key": {
       "org": "Ultragenyx",
-      "what": "Completed an acquisition or sale",
+      "what": "completed an acquisition",
       "acr": "RARE",
-      "extra": "M&A"
+      "extra": "M&A",
+      "cond": "$3.4B float"
      },
      "url": "https://www.sec.gov/Archives/edgar/data/1515673/000119312526472306/0001193125-26-472306-index.htm",
      "cite": "0001193125-26-472306",
@@ -788,9 +794,10 @@
      "title": "Vesicor Therapeutics Holdings, Inc.: signed a merger or acquisition agreement; completed an acquisition or sale",
      "key": {
       "org": "Vesicor Holdings",
-      "what": "Signed a merger or acquisition agreement; completed an acquisition or sale",
+      "what": "M&A",
       "acr": "BKHA",
-      "extra": "M&A"
+      "extra": "M&A",
+      "cond": "$74M float"
      },
      "url": "https://www.sec.gov/Archives/edgar/data/2000775/000182912626012883/0001829126-26-012883-index.htm",
      "cite": "0001829126-26-012883",
@@ -806,9 +813,10 @@
      "title": "Avenzo Therapeutics, Inc.: signed a merger or acquisition agreement; completed an acquisition or sale",
      "key": {
       "org": "Avenzo",
-      "what": "Signed a merger or acquisition agreement; completed an acquisition or sale",
+      "what": "M&A",
       "acr": "AVZO",
-      "extra": "M&A"
+      "extra": "M&A",
+      "cond": "$11M float"
      },
      "url": "https://www.sec.gov/Archives/edgar/data/1739410/000119312526478423/0001193125-26-478423-index.htm",
      "cite": "0001193125-26-478423",
@@ -824,9 +832,10 @@
      "title": "Vyome Holdings, Inc: signed a merger or acquisition agreement; completed an acquisition or sale",
      "key": {
       "org": "Vyome Holdings",
-      "what": "Signed a merger or acquisition agreement; completed an acquisition or sale",
+      "what": "M&A",
       "acr": "HIND",
-      "extra": "M&A"
+      "extra": "M&A",
+      "cond": "$6M float"
      },
      "url": "https://www.sec.gov/Archives/edgar/data/1427570/000121390026123699/0001213900-26-123699-index.htm",
      "cite": "0001213900-26-123699",
@@ -842,9 +851,10 @@
      "title": "ImmunityBio, Inc.: signed a licensing or collaboration agreement",
      "key": {
       "org": "ImmunityBio",
-      "what": "Signed a licensing or collaboration agreement",
+      "what": "licensing",
       "acr": "IBRX",
-      "extra": "licensing"
+      "extra": "licensing",
+      "cond": "$0.69B float"
      },
      "url": "https://www.sec.gov/Archives/edgar/data/1326110/000119312526470955/0001193125-26-470955-index.htm",
      "cite": "0001193125-26-470955",
@@ -860,9 +870,10 @@
      "title": "Atrium Therapeutics, Inc.: filed to go public (S-1)",
      "key": {
       "org": "Atrium",
-      "what": "Filed to go public (S-1)",
+      "what": "IPO filing, S-1",
       "acr": "RNA",
-      "extra": "IPO"
+      "extra": "IPO",
+      "cond": ""
      },
      "url": "https://www.sec.gov/Archives/edgar/data/2093101/000119312526480175/0001193125-26-480175-index.htm",
      "cite": "0001193125-26-480175",
@@ -878,9 +889,10 @@
      "title": "Kalohexis, Inc.: filed to go public (S-1)",
      "key": {
       "org": "Kalohexis",
-      "what": "Filed to go public (S-1)",
+      "what": "IPO filing, S-1",
       "acr": "",
-      "extra": "IPO"
+      "extra": "IPO",
+      "cond": ""
      },
      "url": "https://www.sec.gov/Archives/edgar/data/2135148/000149315226054198/0001493152-26-054198-index.htm",
      "cite": "0001493152-26-054198",
@@ -896,9 +908,10 @@
      "title": "Amylyx Pharmaceuticals, Inc.: entered a material agreement",
      "key": {
       "org": "Amylyx",
-      "what": "Entered a material agreement",
+      "what": "material agreement",
       "acr": "AMLX",
-      "extra": ""
+      "extra": "",
+      "cond": "$0.52B float"
      },
      "url": "https://www.sec.gov/Archives/edgar/data/1658551/000119312526475608/0001193125-26-475608-index.htm",
      "cite": "0001193125-26-475608",
@@ -914,9 +927,10 @@
      "title": "Atea Pharmaceuticals, Inc.: entered a material agreement",
      "key": {
       "org": "Atea",
-      "what": "Entered a material agreement",
+      "what": "material agreement",
       "acr": "AVIR",
-      "extra": ""
+      "extra": "",
+      "cond": "$0.26B float"
      },
      "url": "https://www.sec.gov/Archives/edgar/data/1593899/000119312526478520/0001193125-26-478520-index.htm",
      "cite": "0001193125-26-478520",
@@ -932,9 +946,10 @@
      "title": "Lantern Pharma Inc.: entered a material agreement",
      "key": {
       "org": "Lantern",
-      "what": "Entered a material agreement",
+      "what": "material agreement",
       "acr": "LTRN",
-      "extra": ""
+      "extra": "",
+      "cond": "$34M float"
      },
      "url": "https://www.sec.gov/Archives/edgar/data/1763950/000149315226054494/0001493152-26-054494-index.htm",
      "cite": "0001493152-26-054494",
@@ -950,9 +965,10 @@
      "title": "AIM ImmunoTech Inc.: ended a material agreement",
      "key": {
       "org": "AIM ImmunoTech",
-      "what": "Ended a material agreement",
+      "what": "ended an agreement",
       "acr": "AIM",
-      "extra": ""
+      "extra": "",
+      "cond": "$6M float"
      },
      "url": "https://www.sec.gov/Archives/edgar/data/946644/000149315226054047/0001493152-26-054047-index.htm",
      "cite": "0001493152-26-054047",
@@ -968,9 +984,10 @@
      "title": "Indaptus Therapeutics, Inc.: entered a material agreement",
      "key": {
       "org": "Indaptus",
-      "what": "Entered a material agreement",
+      "what": "material agreement",
       "acr": "INDP",
-      "extra": ""
+      "extra": "",
+      "cond": "$6M float"
      },
      "url": "https://www.sec.gov/Archives/edgar/data/1857044/000149315226054210/0001493152-26-054210-index.htm",
      "cite": "0001493152-26-054210",
@@ -986,9 +1003,10 @@
      "title": "Retension Pharmaceuticals, Inc.: entered a material agreement",
      "key": {
       "org": "Retension",
-      "what": "Entered a material agreement",
+      "what": "material agreement",
       "acr": "RTSN",
-      "extra": ""
+      "extra": "",
+      "cond": ""
      },
      "url": "https://www.sec.gov/Archives/edgar/data/2002988/000110465926132078/0001104659-26-132078-index.htm",
      "cite": "0001104659-26-132078",
@@ -1004,9 +1022,10 @@
      "title": "Apnimed, Inc.: entered a material agreement",
      "key": {
       "org": "Apnimed",
-      "what": "Entered a material agreement",
+      "what": "material agreement",
       "acr": "APMD",
-      "extra": ""
+      "extra": "",
+      "cond": ""
      },
      "url": "https://www.sec.gov/Archives/edgar/data/1745648/000119312526472366/0001193125-26-472366-index.htm",
      "cite": "0001193125-26-472366",
@@ -1022,9 +1041,10 @@
      "title": "Kymera Therapeutics, Inc.: signed a financing agreement",
      "key": {
       "org": "Kymera",
-      "what": "Signed a financing agreement",
+      "what": "financing",
       "acr": "KYMR",
-      "extra": "financing"
+      "extra": "financing",
+      "cond": "$2.3B float"
      },
      "url": "https://www.sec.gov/Archives/edgar/data/1815442/000119312526476205/0001193125-26-476205-index.htm",
      "cite": "0001193125-26-476205",
@@ -1040,9 +1060,10 @@
      "title": "DiaMedica Therapeutics Inc.: signed a financing agreement",
      "key": {
       "org": "DiaMedica",
-      "what": "Signed a financing agreement",
+      "what": "financing",
       "acr": "DMAC",
-      "extra": "financing"
+      "extra": "financing",
+      "cond": "$96M float"
      },
      "url": "https://www.sec.gov/Archives/edgar/data/1401040/000143774926038185/0001437749-26-038185-index.htm",
      "cite": "0001437749-26-038185",
@@ -1058,9 +1079,10 @@
      "title": "PharmaCyte Biotech, Inc.: signed a financing agreement",
      "key": {
       "org": "PharmaCyte Biotech",
-      "what": "Signed a financing agreement",
+      "what": "financing",
       "acr": "PMCB",
-      "extra": "financing"
+      "extra": "financing",
+      "cond": "$6M float"
      },
      "url": "https://www.sec.gov/Archives/edgar/data/1157075/000168316826009159/0001683168-26-009159-index.htm",
      "cite": "0001683168-26-009159",
@@ -1076,9 +1098,10 @@
      "title": "Propanc Biopharma, Inc.: signed a financing agreement",
      "key": {
       "org": "Propanc",
-      "what": "Signed a financing agreement",
+      "what": "financing",
       "acr": "PPCB",
-      "extra": "financing"
+      "extra": "financing",
+      "cond": "$3M float"
      },
      "url": "https://www.sec.gov/Archives/edgar/data/1517681/000149315226054492/0001493152-26-054492-index.htm",
      "cite": "0001493152-26-054492",

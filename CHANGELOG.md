@@ -17,6 +17,12 @@ to follow [Semantic Versioning](https://semver.org/).
   filer names (cyber, crypto, blockchain…) are left out.
 - **Approval links open FDA's Drugs@FDA page** for the application instead of the openFDA
   API's raw JSON (brief pages, newsletter edition, RSS; earlier weeks updated too).
+- **SEC filings read "Insmed (M&A, $21.1B float)"** in the article, draft, images, video and
+  banner: the company, what the filing is (M&A, completed an acquisition, licensing,
+  financing, IPO filing) and its public float. All-caps registrant names are written
+  normally ("Insmed", not "INSMED").
+- **Approvals link to both** the Drugs@FDA page and, on the application number, the
+  openFDA record, because Drugs@FDA can take weeks to publish a new approval's page.
 - **No record appears in two issues.** A record an earlier week already published in the
   same section is left out (only "stopped" could repeat, since it goes by the record's
   last update); the section notes how many were left out.

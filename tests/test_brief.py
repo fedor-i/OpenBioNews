@@ -327,8 +327,10 @@ def test_sec_section_keeps_biopharma_deals_and_ipos_once_each():
     assert ipo["title"] == "NewBio Inc: filed to go public (S-1)" and ipo["facts"][-1] == "filed 2026-11-20"
     assert fin["title"] == "Smallcap Bio Inc: signed a financing agreement"
     assert deal["title"] == "Acme Therapeutics Inc: signed a licensing or collaboration agreement"
-    assert deal["key"] == {"org": "Acme", "what": "Signed a licensing or collaboration agreement",
+    assert deal["key"] == {"org": "Acme", "what": "licensing", "cond": "$2.0B float",
                            "acr": "ACME", "extra": "licensing"}
+    assert wb.key_line(deal) == "Acme (licensing, $2.0B float)"
+    assert wb.key_line(ipo) == "NewBio (IPO filing, S-1)" and wb.key_line(fin) == "Smallcap Bio (financing)"
     assert "8-K Item 1.01" in deal["facts"] and deal["cite"] == "0001234567-26-000001"
     assert deal["url"] == ("https://www.sec.gov/Archives/edgar/data/1234567/000123456726000001/"
                            "0001234567-26-000001-index.htm")
@@ -348,6 +350,16 @@ def test_larger_companies_lead_within_each_deal_type():
     finally:
         del EFTS_DEALS[-2:]
         EFTS_TYPES['"securities purchase agreement"'][:] = ["0008888888-26-000006"]
+
+
+def test_sec_labels_and_money():
+    assert [wb.money(x) for x in (21.1e9, 3.4e9, 0.69e9, 45e6)] == ["$21.1B", "$3.4B", "$0.69B", "$45M"]
+    item = {"key": {"extra": "M&A"}, "facts": ["X", "8-K Item 2.01", "filed 2026-11-23"]}
+    assert wb.sec_label(item) == "completed an acquisition"
+    item["facts"][1] = "8-K Item 1.01, 2.01"
+    assert wb.sec_label(item) == "M&A"
+    assert wb._sec_name("INSMED Inc  (INSM)  (CIK 0001104506)") == ("Insmed Inc", "INSM")
+    assert wb._sec_name("AIM ImmunoTech Inc.  (AIM)  (CIK 0000946644)")[0] == "AIM ImmunoTech Inc."
 
 
 def test_non_biopharma_names_are_left_out():
@@ -388,7 +400,7 @@ def test_edition_opens_with_the_weeks_highlights():
     brief = _collect()
     tops = [t for t, _ in wb.highlights(brief)]
     assert tops[0].startswith("Largest new Phase 3: Novo: Semaglutide") and "9,000 participants" in tops[0]
-    assert "Deal: Acme Therapeutics Inc: signed a licensing or collaboration agreement" in tops
+    assert "Deal: Acme (licensing, $2.0B float)" in tops
     assert any(t.startswith("Approved (priority review): Nuvalent") for t in tops)
     assert any(t.startswith("Stopped: ") and "(Futility)" in t for t in tops)
     page = wb.render_edition(brief)

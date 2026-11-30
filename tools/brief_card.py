@@ -56,9 +56,8 @@ def _line(key: str, item: dict) -> tuple[str, str, str]:
         detail = k.get("cond", "")
         if k.get("acr") and k["acr"] != what:
             detail = f"{detail} ({k['acr']})" if detail else k["acr"]
-    if key == "sec":                             # ticker · the form and item
-        form = (item.get("facts") or ["", ""])[1:2][0]   # "8-K Item 1.01", or "S-1" (already in what)
-        detail = " · ".join(x for x in (k.get("acr"), form if form not in what else "") if x)
+    if key == "sec":                             # label · public float · ticker
+        detail = " · ".join(x for x in (k.get("cond"), k.get("acr")) if x)
     if key in ("new_trials", "results", "stopped"):
         n = next((f for f in item.get("facts", []) if f.endswith("participants")), "")
         if n:

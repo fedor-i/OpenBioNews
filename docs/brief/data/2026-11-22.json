@@ -819,7 +819,8 @@
       "priority review",
       "approved 2026-11-18"
      ],
-     "note": ""
+     "note": "",
+     "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA221144%22"
     },
     {
      "title": "Lembaz",
@@ -837,7 +838,8 @@
       "priority review",
       "approved 2026-11-17"
      ],
-     "note": ""
+     "note": "",
+     "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA220996%22"
     },
     {
      "title": "Livsayis",
@@ -855,7 +857,8 @@
       "priority review",
       "approved 2026-11-18"
      ],
-     "note": ""
+     "note": "",
+     "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA221251%22"
     },
     {
      "title": "Nelkarmi",
@@ -873,7 +876,8 @@
       "priority review",
       "approved 2026-11-17"
      ],
-     "note": ""
+     "note": "",
+     "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA220936%22"
     },
     {
      "title": "NDA217062",
@@ -889,7 +893,8 @@
       "Auson Pharm",
       "approved 2026-11-18"
      ],
-     "note": ""
+     "note": "",
+     "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA217062%22"
     },
     {
      "title": "NDA221313",
@@ -905,7 +910,8 @@
       "Lupin Ltd",
       "approved 2026-11-18"
      ],
-     "note": ""
+     "note": "",
+     "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA221313%22"
     },
     {
      "title": "Phenylephrine Hydrochloride In Sodium Chloride",
@@ -922,7 +928,8 @@
       "phenylephrine hydrochloride in sodium chloride",
       "approved 2026-11-16"
      ],
-     "note": ""
+     "note": "",
+     "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA215783%22"
     },
     {
      "title": "Wilserdly",
@@ -939,7 +946,8 @@
       "giredestran",
       "approved 2026-11-16"
      ],
-     "note": ""
+     "note": "",
+     "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA220791%22"
     }
    ]
   },

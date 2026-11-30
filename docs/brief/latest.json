@@ -83,17 +83,19 @@
   },
   {
    "lead": "SEC",
-   "org": "INSMED",
-   "what": "Signed a merger or acquisition agreement",
+   "org": "Insmed",
+   "what": "M&A",
    "acr": "INSM",
-   "extra": "M&A"
+   "extra": "M&A",
+   "cond": "$21.1B float"
   },
   {
    "lead": "SEC",
    "org": "Ultragenyx",
-   "what": "Completed an acquisition or sale",
+   "what": "completed an acquisition",
    "acr": "RARE",
-   "extra": "M&A"
+   "extra": "M&A",
+   "cond": "$3.4B float"
   }
  ]
 }
