@@ -7,6 +7,12 @@ to follow [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Fixed (weekly brief)
+- **The LinkedIn video matches the newsletter.** It shows only the week's brief (the
+  overview, then one slide per section in the newsletter's order) instead of mixing in
+  the website's live 30-day feeds, which cover a different period.
+- **No record appears in two issues.** A record an earlier week already published in the
+  same section is left out (only "stopped" could repeat, since it goes by the record's
+  last update); the section notes how many were left out.
 - **The Monday run no longer depends on one scheduled start.** GitHub started this repo's
   scheduled jobs 10-12 hours late and skipped the first Monday brief entirely, so the
   workflow now has three scheduled tries (Monday 01:23 and 07:41 UTC, Tuesday 02:17 UTC)

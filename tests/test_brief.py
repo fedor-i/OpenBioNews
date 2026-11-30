@@ -287,17 +287,18 @@ def test_share_card_shows_counts_names_and_unavailable_sources():
     assert bc.card_html(brief, "post").count("<li>") > bc.card_html(brief, "card").count("<li>")
 
 
-def test_reel_picks_overviews_then_records_per_feed():
+def test_reel_shows_only_this_weeks_brief_in_newsletter_order():
     import brief_reel as br
-    slides = ([{"feed": "brief", "kind": "week"}] + [{"feed": "brief", "kind": "brief"}] * 4
-              + [{"feed": "stopped", "kind": "sum"}] + [{"feed": "stopped", "kind": "rec"}] * 4
-              + [{"feed": "recalls", "kind": "rec"}] * 2)
-    assert br.pick_slides(slides, 3) == [0, 1, 2, 5, 6, 7, 10, 11]   # brief: no records, so 3
-    brief = ([{"feed": "brief", "kind": "week"}, {"feed": "brief", "kind": "brief", "sec": "new_trials"},
-              {"feed": "brief", "kind": "brief", "sec": "results"}, {"feed": "brief", "kind": "brief", "sec": "sec"}])
-    assert br.pick_slides(brief, 3) == [0, 3, 1]              # SEC deals right after the overview
-    frame = br.frame_html(b"png", "", "Nov 16–22, 2026", 1, 3, ["brief", "stopped"], "stopped")
-    assert "<b>Stopped Phase 3 · 30 days</b>" in frame and frame.count('<i class="') == 3
+    slides = [{"feed": "brief", "kind": "week"}, {"feed": "brief", "kind": "brief", "sec": "sec"},
+              {"feed": "brief", "kind": "brief", "sec": "new_trials"},
+              {"feed": "brief", "kind": "brief", "sec": "approvals"},
+              {"feed": "brief", "kind": "brief", "sec": "stopped"},
+              {"feed": "stopped", "kind": "sum"}, {"feed": "recalls", "kind": "rec"}]
+    assert br.brief_slides(slides) == [0, 2, 4, 3, 1]        # week, new P3, stopped, approvals, SEC
+    frame = br.frame_html(b"png", "", "Nov 23–29, 2026", 1, 5,
+                          ["week", "new_trials", "stopped", "approvals", "sec"], "new_trials")
+    assert "<b>New Phase 3</b>" in frame and "SEC deals &amp; IPOs" in frame
+    assert frame.count('<i class="') == 5
 
 
 def test_newsletter_edition_is_paste_ready_and_not_indexed():
@@ -323,6 +324,18 @@ def test_sec_section_keeps_biopharma_deals_and_ipos_once_each():
     assert "8-K Item 1.01" in deal["facts"] and deal["cite"] == "0001234567-26-000001"
     assert deal["url"] == ("https://www.sec.gov/Archives/edgar/data/1234567/000123456726000001/"
                            "0001234567-26-000001-index.htm")
+
+
+def test_a_record_from_an_earlier_issue_is_not_repeated():
+    last, this = _collect(), _collect()
+    stopped = this["sections"]["stopped"]
+    assert stopped["total"] == 1
+    wb.drop_repeats(this, [last])                          # NCT3 was already in last week's
+    assert stopped["items"] == [] and stopped["total"] == 0 and stopped["repeats_left_out"] == 1
+    other = _collect()
+    other["sections"]["stopped"]["items"][0]["cite"] = "NCT9"
+    wb.drop_repeats(other, [last])                         # a different record stays
+    assert other["sections"]["stopped"]["total"] == 1
 
 
 def test_edition_opens_with_the_weeks_highlights():

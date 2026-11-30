@@ -439,6 +439,23 @@ def collect_sec(start: date, end: date) -> dict:
     return {"total": len(items), "items": items}
 
 
+def drop_repeats(brief: dict, earlier: list[dict]) -> dict:
+    """Leave out records an earlier week already published in the same section, so no
+    item appears in two issues. Only "stopped" can really repeat (it goes by the record's
+    last update, which can change again a week later); the other sections go by dates
+    that fall in one week. Each section notes how many it left out."""
+    for key, sec in brief["sections"].items():
+        if "items" not in sec:
+            continue
+        seen = {i["cite"] for b in earlier for i in (b.get("sections", {}).get(key, {}).get("items") or [])}
+        keep = [i for i in sec["items"] if i["cite"] not in seen]
+        dropped = len(sec["items"]) - len(keep)
+        if dropped:
+            sec["items"], sec["total"] = keep, sec["total"] - dropped
+            sec["repeats_left_out"] = dropped
+    return brief
+
+
 def collect(start: date, end: date) -> dict:
     sections = collect_trials(start, end)
     sections["approvals"] = collect_approvals(start, end)
@@ -912,6 +929,9 @@ def main(argv=None) -> int:
         else:
             start, end = last_full_week(datetime.now(timezone.utc).date())
         brief = collect(start, end)
+        earlier = [json.loads(f.read_text("utf-8")) for f in sorted((out / "data").glob("*.json"))
+                   if f.stem < str(end)]
+        drop_repeats(brief, earlier)
         (out / "data" / f"{end}.json").write_text(json.dumps(brief, indent=1, ensure_ascii=False), "utf-8")
         failed = [k for k, s in brief["sections"].items() if "error" in s]
         for k in failed:

@@ -2,8 +2,10 @@
 
 LinkedIn can't play the site's live slides from a link, but it autoplays a native
 video in the feed and shows an uploaded PDF as a swipeable carousel. This captures
-the front box's slides from the live site (or any URL serving docs/), puts each in a
-branded 1920x1080 frame with a progress strip, and writes:
+the weekly brief's slides from the site's front box (the week's overview, then one per
+section, in the newsletter's order; the site's live 30-day feeds are left out so the
+video matches the newsletter it's posted with) from the live site or any URL serving
+docs/, puts each in a branded 1920x1080 frame with a progress strip, and writes:
 
   <out>/reel.mp4    ~4.4 s per slide with short crossfades (H.264, silent)
   <out>/reel.pdf    one frame per page, for a LinkedIn "document" post
@@ -15,7 +17,7 @@ records the site links to. Needs Playwright with Chromium, and ffmpeg for the vi
 
 Usage:
   python tools/brief_reel.py --out reel/
-  python tools/brief_reel.py --site http://localhost:8000/ --per-feed 3
+  python tools/brief_reel.py --site http://localhost:8000/
 """
 
 from __future__ import annotations
@@ -34,35 +36,30 @@ W, H = 1920, 1080
 BOX_CSS_WIDTH = 760          # every label fits at this width (narrower truncates chips)
 SCALE = 2.5                  # capture scale, so the box stays sharp at 1800 px wide
 
-FEED_NAMES = {"brief": "This week's brief", "stopped": "Stopped Phase 3 · 30 days",
-              "industry": "Industry Phase 3 · this week", "recalls": "Class I recalls · 30 days"}
+# The brief's slides, in the newsletter's order, and how the progress strip names them.
+PARTS = [("week", "The week"), ("new_trials", "New Phase 3"), ("results", "Results posted"),
+         ("stopped", "Stopped"), ("approvals", "FDA approvals"), ("sec", "SEC deals & IPOs")]
 
 
-def pick_slides(slides: list[dict], per_feed: int) -> list[int]:
-    """Indexes to show: each feed's overview slides first (at most two when the feed
-    also has record slides), then its first record slides, up to ``per_feed`` slides
-    per feed, feeds in site order. In the brief, the SEC deals slide comes right after
-    the week's overview, since the video is often all a reader sees."""
-    out = []
-    for feed in dict.fromkeys(s["feed"] for s in slides):
-        idx = [i for i, s in enumerate(slides) if s["feed"] == feed]
-        records = [i for i in idx if slides[i]["kind"] == "rec"]
-        overview = [i for i in idx if slides[i]["kind"] != "rec"]
-        sec = [i for i in overview if slides[i].get("sec") == "sec"]
-        overview = overview[:1] + sec + [i for i in overview[1:] if i not in sec]
-        if records:
-            overview = overview[:2]
-        out += (overview + records)[:per_feed]
-    return out
+def brief_slides(slides: list[dict]) -> list[int]:
+    """Indexes of the brief's own slides (the week's overview, then one per section),
+    in the newsletter's order. The site's other feeds (live 30-day views) are left out,
+    so the video shows the same week as the newsletter it's posted with."""
+    order = {key: n for n, (key, _) in enumerate(PARTS)}
+    idx = [i for i, s in enumerate(slides) if s["feed"] == "brief"
+           and (s.get("sec") or s["kind"]) in order]
+    return sorted(idx, key=lambda i: order[slides[i].get("sec") or slides[i]["kind"]])
 
 
-def frame_html(slide_png: bytes, label: str, week: str, n: int, total: int, feeds: list[str],
-               feed: str) -> str:
+def frame_html(slide_png: bytes, label: str, week: str, n: int, total: int, parts: list[str],
+               part: str) -> str:
+    """One frame: the slide, a progress strip, and the brief's parts with this one bold."""
+    names = dict(PARTS)
     img = base64.b64encode(slide_png).decode()
     esc = html.escape
     steps = "".join(f'<i class="{"on" if k == n else "done" if k < n else ""}"></i>' for k in range(total))
-    chips = " · ".join(f'<b>{esc(FEED_NAMES.get(f, f))}</b>' if f == feed else esc(FEED_NAMES.get(f, f))
-                       for f in feeds)
+    chips = " · ".join(f'<b>{esc(names.get(x, x))}</b>' if x == part else esc(names.get(x, x))
+                       for x in parts)
     return f"""<!doctype html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=block" rel="stylesheet">
 <style>
@@ -90,7 +87,7 @@ footer b{{color:#0f3d38}}
 </body></html>"""
 
 
-def capture(site: str, per_feed: int, out: Path) -> list[Path]:
+def capture(site: str, out: Path) -> list[Path]:
     from playwright.sync_api import sync_playwright
     frames_dir = out / "frames"
     if frames_dir.exists():
@@ -109,8 +106,10 @@ def capture(site: str, per_feed: int, out: Path) -> list[Path]:
         # The week's dates, as the brief writes them ("Nov 16–22, 2026").
         label = page.evaluate("fetch('brief/latest.json').then(r => r.json()).then(j => j.label)"
                               ".catch(() => '')") or ""
-        feeds = list(dict.fromkeys(s["feed"] for s in slides))
-        chosen = pick_slides(slides, per_feed)
+        chosen = brief_slides(slides)
+        if not chosen:
+            raise RuntimeError("the site's front box has no brief slides (is brief/latest.json there?)")
+        parts = [slides[i].get("sec") or slides[i]["kind"] for i in chosen]
         shots = []
         for i in chosen:
             # Show slide i, paused; the box keeps the slide's own fixed height.
@@ -119,11 +118,11 @@ def capture(site: str, per_feed: int, out: Path) -> list[Path]:
                                    timeout=90_000)
             page.wait_for_timeout(800)
             stage = page.query_selector("#carousel .stage")
-            shots.append((stage.screenshot(), slides[i]["feed"]))
+            shots.append((stage.screenshot(), slides[i].get("sec") or slides[i]["kind"]))
         framer = browser.new_page(viewport={"width": W, "height": H}, device_scale_factor=1)
         paths = []
-        for n, (png, feed) in enumerate(shots):
-            framer.set_content(frame_html(png, "", label, n, len(shots), feeds, feed),
+        for n, (png, part) in enumerate(shots):
+            framer.set_content(frame_html(png, "", label, n, len(shots), parts, part),
                                wait_until="networkidle")
             framer.evaluate("document.fonts.ready")
             path = frames_dir / f"f{n:02d}.png"
@@ -166,12 +165,11 @@ def encode(frames: list[Path], out: Path, hold: float = 4.375, fade: float = 0.5
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--site", default=SITE, help="the site to capture (default: the live site)")
-    ap.add_argument("--per-feed", type=int, default=3, help="slides per feed (default 3)")
     ap.add_argument("--out", default="reel")
     args = ap.parse_args(argv)
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    frames = capture(args.site.rstrip("/") + "/", args.per_feed, out)
+    frames = capture(args.site.rstrip("/") + "/", out)
     video = encode(frames, out)
     print(f"{len(frames)} frames -> {out / 'reel.pdf'}" + (f", {video}" if video else ""))
     return 0
