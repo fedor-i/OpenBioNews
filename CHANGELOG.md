@@ -23,6 +23,8 @@ to follow [Semantic Versioning](https://semver.org/).
   normally ("Insmed", not "INSMED").
 - **Approvals link to both** the Drugs@FDA page and, on the application number, the
   openFDA record, because Drugs@FDA can take weeks to publish a new approval's page.
+- **A second SEC slide** (website banner and video): licensing, IPO filings and other
+  material agreements, which M&A otherwise crowds off the first one.
 - **No record appears in two issues.** A record an earlier week already published in the
   same section is left out (only "stopped" could repeat, since it goes by the record's
   last update); the section notes how many were left out.
