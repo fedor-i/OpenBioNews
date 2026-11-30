@@ -522,12 +522,12 @@ def collect_sec(start: date, end: date) -> dict:
     items = parse_sec_hits(hits["deal"], "deal", deal_types)
     seen = {i["cite"] for i in items}
     items += [i for i in parse_sec_hits(hits["ipo"], "ipo") if i["cite"] not in seen]
-    # Partnering and M&A first, then IPOs, other agreements and financings; within each,
-    # larger companies first (public float, as filed with the SEC), then newest.
+    # Deals (M&A and licensing) first, then IPOs, other agreements and financings; within
+    # each, larger companies first (public float, as filed with the SEC), then newest.
     for it in items:
         it["size"] = _public_float(it.pop("cik", ""), ua)
         sec_key(it)
-    rank = {"M&A": 0, "licensing": 1, "IPO": 2, "": 3, "financing": 4}
+    rank = {"M&A": 0, "licensing": 0, "IPO": 1, "": 2, "financing": 3}   # deals together, by size
     items.sort(key=lambda i: next((f for f in i["facts"] if f.startswith("filed ")), ""), reverse=True)
     items.sort(key=lambda i: (rank.get(i["key"].get("extra", ""), 3), -i["size"]))
     if failed:

@@ -791,6 +791,25 @@
      "size": 3400000000.0
     },
     {
+     "title": "ImmunityBio, Inc.: signed a licensing or collaboration agreement",
+     "key": {
+      "org": "ImmunityBio",
+      "what": "licensing",
+      "acr": "IBRX",
+      "extra": "licensing",
+      "cond": "$0.69B float"
+     },
+     "url": "https://www.sec.gov/Archives/edgar/data/1326110/000119312526470955/0001193125-26-470955-index.htm",
+     "cite": "0001193125-26-470955",
+     "facts": [
+      "ImmunityBio, Inc.",
+      "8-K Item 1.01",
+      "filed 2026-11-23"
+     ],
+     "note": "",
+     "size": 690200000.0
+    },
+    {
      "title": "Vesicor Therapeutics Holdings, Inc.: signed a merger or acquisition agreement; completed an acquisition or sale",
      "key": {
       "org": "Vesicor Holdings",
@@ -846,25 +865,6 @@
      ],
      "note": "",
      "size": 6402262.0
-    },
-    {
-     "title": "ImmunityBio, Inc.: signed a licensing or collaboration agreement",
-     "key": {
-      "org": "ImmunityBio",
-      "what": "licensing",
-      "acr": "IBRX",
-      "extra": "licensing",
-      "cond": "$0.69B float"
-     },
-     "url": "https://www.sec.gov/Archives/edgar/data/1326110/000119312526470955/0001193125-26-470955-index.htm",
-     "cite": "0001193125-26-470955",
-     "facts": [
-      "ImmunityBio, Inc.",
-      "8-K Item 1.01",
-      "filed 2026-11-23"
-     ],
-     "note": "",
-     "size": 690200000.0
     },
     {
      "title": "Atrium Therapeutics, Inc.: filed to go public (S-1)",
