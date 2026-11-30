@@ -4032,29 +4032,32 @@ function feedBrief(latest, week){
     let lede="";
     if(id==="approvals"){ const pr=items.filter(it=>(it.facts||[]).includes("priority review")).length;
       lede=pr?`<strong>${pr} of ${items.length}</strong> under priority review.`:""; }
-    else if(id==="sec"){ const by=x=>items.filter(it=>((it.key||{}).extra||"")===x).length;
-      const parts=[["licensing","licensing"],["M&A","M&A"],["IPO","IPO"],["financing","financing"],["","other"]]
-        .map(([k,l])=>[by(k),l]).filter(([n])=>n>0).map(([n,l])=>`<strong>${n}</strong> ${l}`);
-      lede=parts.join(" · ")+"."; }
     else { const orgs=tally(items,it=>(it.key||{}).org), ps=items.map(ppl).filter(x=>x!=null);
       const sum=ps.reduce((a,b)=>a+b,0);
       lede=`<strong>${orgs.length}</strong> sponsors`+(ps.length?` · <strong>${fmtN(sum)}</strong> participants${ps.length<items.length?` in ${ps.length} trials`:""}`:"")+"."; }
-    slides.push({kind:"brief", cat, href, sec:id, tiles, n:sec.total, noun, lede, listCap, rows:items.slice(0,5).map(row)});
     if(id==="sec"){
-      // A second SEC slide for what M&A crowds out of the first: licensing, IPO filings
-      // and other material agreements (largest companies first within each).
-      const order={"licensing":0, "IPO":1, "":2};
-      const more=items.filter(it=>((it.key||{}).extra||"") in order)
-        .map((it,k)=>({it,k})).sort((a,b)=>order[(a.it.key||{}).extra||""]-order[(b.it.key||{}).extra||""]||a.k-b.k).map(x=>x.it);
-      if(more.length){
-        const by=x=>more.filter(it=>((it.key||{}).extra||"")===x).length;
-        const parts=[["licensing","licensing"],["IPO","IPO filing"],["","other agreement"]]
-          .map(([k,l])=>[by(k),l]).filter(([n])=>n>0).map(([n,l])=>`<strong>${n}</strong> ${l}${n===1?"":"s"}`);
-        slides.push({kind:"brief", cat, href, sec:"sec_more", tiles, n:more.length,
-          noun:"SEC filings beyond M&A", lede:parts.join(" · ")+".", listCap:"Licensing, IPOs and other agreements",
-          rows:more.slice(0,5).map(row)});
+      // Two slides, no overlap: M&A on the first; licensing, IPO filings, other agreements
+      // and financings on the second (largest companies first within each type).
+      const type=it=>((it.key||{}).extra||"");
+      const ma=items.filter(it=>type(it)==="M&A");
+      if(ma.length) slides.push({kind:"brief", cat, href, sec:"sec", tiles, n:ma.length,
+        noun:`biopharma M&A filing${ma.length===1?"":"s"}`,
+        lede:`Of <strong>${sec.total}</strong> SEC deal and IPO filings this week. Largest companies first.`,
+        listCap:"M&A", rows:ma.slice(0,5).map(row)});
+      const order={"licensing":0, "IPO":1, "":2, "financing":3};
+      const rest=items.filter(it=>type(it) in order).map((it,k)=>({it,k}))
+        .sort((a,b)=>order[type(a.it)]-order[type(b.it)]||a.k-b.k).map(x=>x.it);
+      if(rest.length){
+        const by=x=>rest.filter(it=>type(it)===x).length;
+        const parts=[["licensing","licensing"],["IPO","IPO filing"],["","other agreement"],["financing","financing"]]
+          .map(([k,l])=>[by(k),l]).filter(([n])=>n>0).map(([n,l])=>`<strong>${n}</strong> ${l}${n===1||l==="licensing"?"":"s"}`);
+        slides.push({kind:"brief", cat, href, sec:"sec_more", tiles, n:rest.length,
+          noun:"other SEC filings", lede:parts.join(" · ")+".", listCap:"Licensing, IPOs and other agreements",
+          rows:rest.slice(0,5).map(row)});
       }
+      continue;
     }
+    slides.push({kind:"brief", cat, href, sec:id, tiles, n:sec.total, noun, lede, listCap, rows:items.slice(0,5).map(row)});
   }
   return {id:"brief", tab:"Brief", short:"Brief", more:" · this week", href, slides};
 }

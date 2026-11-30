@@ -305,7 +305,7 @@ def test_reel_shows_only_this_weeks_brief_in_newsletter_order():
     assert br.brief_slides(slides) == [0, 2, 4, 3, 1]        # week, new P3, stopped, approvals, SEC
     frame = br.frame_html(b"png", "", "Nov 23–29, 2026", 1, 5,
                           ["week", "new_trials", "stopped", "approvals", "sec"], "new_trials")
-    assert "<b>New Phase 3</b>" in frame and "SEC deals" in frame
+    assert "<b>New Phase 3</b>" in frame and "SEC: M&amp;A" in frame
     assert br.brief_slides(slides + [{"feed": "brief", "kind": "brief", "sec": "sec_more"}])[-1] == 7
     assert frame.count('<i class="') == 5
 

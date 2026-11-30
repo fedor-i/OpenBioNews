@@ -38,7 +38,7 @@ SCALE = 2.5                  # capture scale, so the box stays sharp at 1800 px 
 
 # The brief's slides, in the newsletter's order, and how the progress strip names them.
 PARTS = [("week", "The week"), ("new_trials", "New Phase 3"), ("results", "Results posted"),
-         ("stopped", "Stopped"), ("approvals", "FDA approvals"), ("sec", "SEC deals"),
+         ("stopped", "Stopped"), ("approvals", "FDA approvals"), ("sec", "SEC: M&A"),
          ("sec_more", "Licensing, IPOs & other")]
 
 
