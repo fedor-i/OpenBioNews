@@ -78,7 +78,9 @@ FEDREG = {"results": [
 
 def _hit(adsh, doc, form, sics, items=None, name="Acme Therapeutics Inc  (ACME)  (CIK 0001234567)",
          date="2026-11-18"):
-    src = {"ciks": ["0001234567"], "display_names": [name], "form": form, "root_form": form,
+    import re
+    cik = (re.search(r"CIK (\d+)", name) or re.search(r"(0001234567)", "0001234567")).group(1)
+    src = {"ciks": [cik], "display_names": [name], "form": form, "root_form": form,
            "file_date": date, "sics": sics}
     if items is not None:
         src["items"] = items
@@ -97,6 +99,7 @@ EFTS_DEALS = [
     _hit("0008888888-26-000006", "d8k.htm", "8-K", ["2834"], ["1.01"],
          name="Smallcap Bio Inc  (SCB)  (CIK 0008888888)", date="2026-11-21"),        # a financing
 ]
+FLOATS = {"0001234567": 2_000_000_000}                     # Acme is the larger company
 # The wording searches that tell what kind of agreement each 8-K is about.
 EFTS_TYPES = {'"license agreement"': ["0001234567-26-000001"],
               '"securities purchase agreement"': ["0008888888-26-000006"]}
@@ -144,6 +147,11 @@ def _router(fail_ct=False):
             return RECALLS
         if "federalregister" in url:
             return FEDREG
+        if "data.sec.gov" in url:                           # public float, by CIK
+            cik = url.split("CIK")[1][:10]
+            val = FLOATS.get(cik)
+            return {} if val is None else {"units": {"USD": [{"end": "2026-06-30", "val": val},
+                                                              {"end": "2025-06-30", "val": 1}]}}
         if "efts.sec.gov" in url:
             assert "@" in kw.get("headers", {}).get("User-Agent", ""), "SEC needs a contact email"
             return _efts(params or {})
@@ -324,6 +332,38 @@ def test_sec_section_keeps_biopharma_deals_and_ipos_once_each():
     assert "8-K Item 1.01" in deal["facts"] and deal["cite"] == "0001234567-26-000001"
     assert deal["url"] == ("https://www.sec.gov/Archives/edgar/data/1234567/000123456726000001/"
                            "0001234567-26-000001-index.htm")
+
+
+def test_larger_companies_lead_within_each_deal_type():
+    EFTS_TYPES['"securities purchase agreement"'].append("0001234567-26-000001")   # Acme: licensing wins
+    try:
+        two = [_hit("0008888888-26-000006", "d8k.htm", "8-K", ["2834"], ["1.01"],
+                    name="Smallcap Bio Inc  (SCB)  (CIK 0008888888)", date="2026-11-21"),
+               _hit("0001234567-26-000007", "d8k.htm", "8-K", ["2834"], ["1.01"], date="2026-11-17")]
+        EFTS_DEALS.extend(two)
+        EFTS_TYPES['"securities purchase agreement"'].append("0001234567-26-000007")
+        fin = [i for i in _collect()["sections"]["sec"]["items"] if i["key"]["extra"] == "financing"]
+        assert [i["cite"] for i in fin] == ["0001234567-26-000007", "0008888888-26-000006"]  # big, then new
+        assert fin[0]["size"] == 2_000_000_000 and fin[1]["size"] == 0
+    finally:
+        del EFTS_DEALS[-2:]
+        EFTS_TYPES['"securities purchase agreement"'][:] = ["0008888888-26-000006"]
+
+
+def test_non_biopharma_names_are_left_out():
+    hits = [_hit("0001-26-5", "a.htm", "8-K", ["2834"], ["1.01"], name="Quantum Cyber N.V.  (QCB)  (CIK 0001)")]
+    assert wb.parse_sec_hits(hits, "deal") == []
+
+
+def test_approvals_put_established_sponsors_first():
+    orig = wb._sponsor_apps
+    wb._sponsor_apps = lambda s: {"NOBRAND": 40}.get(s, 1)
+    try:
+        approvals = _collect()["sections"]["approvals"]["items"]
+    finally:
+        wb._sponsor_apps = orig
+    assert approvals[0]["title"] == "Nelkarmi"                    # priority review first
+    assert approvals[1]["cite"] == "NDA200003"                     # then the 40-application sponsor
 
 
 def test_a_record_from_an_earlier_issue_is_not_repeated():

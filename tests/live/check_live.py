@@ -243,7 +243,8 @@ def check_brief_sec_section():
                             f"({len(hits)} raw 8-K hits)")
     print(f"SEC section, {start}..{end}:")            # the full list, for reviewing quality
     for i in sec["items"]:
-        print(f"  {i['title']}  [{' · '.join(i['facts'][1:])}]  {i['url']}")
+        size = f"${i.get('size', 0) / 1e9:.2f}B float" if i.get("size") else "float n/a"
+        print(f"  [{i['key'].get('extra') or 'other'}] {i['title']}  ({size}; {' · '.join(i['facts'][1:])})")
     sample = "; ".join(i["title"] for i in sec["items"][:3])
     from collections import Counter
     kinds = Counter(i["key"].get("extra") or "other" for i in sec["items"])

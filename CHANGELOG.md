@@ -10,6 +10,11 @@ to follow [Semantic Versioning](https://semver.org/).
 - **The LinkedIn video matches the newsletter.** It shows only the week's brief (the
   overview, then one slide per section in the newsletter's order) instead of mixing in
   the website's live 30-day feeds, which cover a different period.
+- **Bigger names lead.** SEC filings are ordered by company size (public float, from each
+  filer's SEC cover-page data) within each deal type, and FDA approvals by how established
+  the sponsor is (its number of applications at FDA), so a slide that fits three rows, the
+  video and the newsletter's highlights show the names readers know. More non-pharma
+  filer names (cyber, crypto, blockchain…) are left out.
 - **No record appears in two issues.** A record an earlier week already published in the
   same section is left out (only "stopped" could repeat, since it goes by the record's
   last update); the section notes how many were left out.

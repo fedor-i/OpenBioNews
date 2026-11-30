@@ -75,7 +75,9 @@ DEAL_TYPES = [
 # Filers under the pharma industry codes that aren't biopharma (miners, cannabis,
 # supplements), by words in their names.
 NOT_BIOPHARMA = re.compile(r"\b(mines?|mining|minerals|cannabis|hemp|cbd|nutrition(al)?|vitamins?|"
-                           r"supplements?|nutraceuticals?)\b", re.I)
+                           r"supplements?|nutraceuticals?|cyber|crypto|bitcoin|blockchain|"
+                           r"digital assets?)\b", re.I)
+FLOAT_API = "https://data.sec.gov/api/xbrl/companyconcept/CIK{cik}/dei/EntityPublicFloat.json"
 MAX_ITEMS = 50
 CT_FIELDS = ("NCTId,BriefTitle,LeadSponsorName,EnrollmentCount,OverallStatus,Condition,"
              "WhyStopped,Phase,Acronym,InterventionName")
@@ -214,6 +216,19 @@ def collect_trials(start: date, end: date) -> dict:
     return out
 
 
+def _sponsor_apps(sponsor: str) -> int:
+    """How many applications a sponsor has in Drugs@FDA: a rough, public measure of how
+    established it is (0 if the lookup fails; ordering only, never shown)."""
+    if not sponsor:
+        return 0
+    try:
+        q = urllib.parse.quote(f'sponsor_name:"{sponsor}"')
+        meta = get_json(APPROVALS_API, raw_query=f"search={q}&limit=1", not_found_ok=True).get("meta") or {}
+        return int((meta.get("results") or {}).get("total") or 0)
+    except (HTTPJSONError, ValueError):
+        return 0
+
+
 def collect_approvals(start: date, end: date) -> dict:
     s8, e8 = start.strftime("%Y%m%d"), end.strftime("%Y%m%d")
     search = (f'submissions.submission_type:"ORIG"+AND+submissions.submission_status:"AP"'
@@ -251,12 +266,18 @@ def collect_approvals(start: date, end: date) -> dict:
         # Title-case real brand names only (Drugs@FDA shouts them); with no brand, fall
         # back to the application number as-is, so "NDA217062" isn't mangled.
         title = (brand.title() if brand.isupper() else brand) if brand else appno
-        items.append({"title": title, "key": {"org": short_org(app.get("sponsor_name", "").title()),
+        items.append({"_sponsor": app.get("sponsor_name", ""),
+                      "title": title, "key": {"org": short_org(app.get("sponsor_name", "").title()),
                                               "what": title, "cond": generic.lower() if generic else "",
                                               "extra": "priority review" if "priority review" in facts else ""},
                       "url": _appl_url(appno),
                       "cite": appno, "facts": [f for f in facts if f], "note": ""})
-    items.sort(key=lambda i: ("priority review" not in i["facts"], i["title"]))
+    # Priority reviews first; then established sponsors (more applications at FDA) ahead
+    # of one-product companies, so a short list (a slide fits three) shows the names a
+    # reader knows; then by name.
+    for it in items:
+        it["sponsor_apps"] = _sponsor_apps(it.pop("_sponsor", ""))
+    items.sort(key=lambda i: ("priority review" not in i["facts"], -i["sponsor_apps"], i["title"]))
     return {"total": len(items), "items": items}
 
 
@@ -381,13 +402,31 @@ def parse_sec_hits(hits: list[dict], kind: str, deal_types: dict | None = None) 
                if cik != "0" else f"https://efts.sec.gov/LATEST/search-index?q=%22{accn}%22")
         filed = src.get("file_date", "")
         dtype = deal_types.get(accn, "") if kind == "deal" else "IPO"
-        out.append({"title": f"{company}: {what}",
+        out.append({"cik": cik, "title": f"{company}: {what}",
                     "key": {"org": short_org(company), "what": what[0].upper() + what[1:], "acr": ticker,
                             "extra": dtype},
                     "url": url, "cite": accn,
                     "facts": [f for f in (company, detail, f"filed {filed}" if filed else "") if f],
                     "note": ""})
     return out
+
+
+def _public_float(cik: str, ua: str) -> float:
+    """A company's latest public float in USD, from its XBRL cover-page data: a public
+    measure of size, used only to order the list (0 when unknown, e.g. a new filer)."""
+    if not cik or cik == "0":
+        return 0.0
+    try:
+        data = get_json(FLOAT_API.format(cik=cik.zfill(10)), headers={"User-Agent": ua},
+                        timeout=30, not_found_ok=True)
+    except HTTPJSONError:
+        return 0.0
+    finally:
+        time.sleep(0.15)                  # SEC asks for at most 10 requests a second
+    facts = [f for unit in (data.get("units") or {}).values() for f in unit if f.get("val")]
+    if not facts:
+        return 0.0
+    return float(max(facts, key=lambda f: f.get("end", ""))["val"])
 
 
 def collect_sec(start: date, end: date) -> dict:
@@ -429,10 +468,13 @@ def collect_sec(start: date, end: date) -> dict:
     items = parse_sec_hits(hits["deal"], "deal", deal_types)
     seen = {i["cite"] for i in items}
     items += [i for i in parse_sec_hits(hits["ipo"], "ipo") if i["cite"] not in seen]
-    # Partnering and M&A first, then IPOs, other agreements and financings; newest first within.
+    # Partnering and M&A first, then IPOs, other agreements and financings; within each,
+    # larger companies first (public float, as filed with the SEC), then newest.
+    for it in items:
+        it["size"] = _public_float(it.pop("cik", ""), ua)
     rank = {"M&A": 0, "licensing": 1, "IPO": 2, "": 3, "financing": 4}
     items.sort(key=lambda i: next((f for f in i["facts"] if f.startswith("filed ")), ""), reverse=True)
-    items.sort(key=lambda i: rank.get(i["key"].get("extra", ""), 3))
+    items.sort(key=lambda i: (rank.get(i["key"].get("extra", ""), 3), -i["size"]))
     if failed:
         return {"total": len(items), "items": items,
                 "note": f"SEC's search didn't answer for {', '.join(failed)}; those may be missing."}
