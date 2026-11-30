@@ -5,13 +5,22 @@ name: Weekly brief
 # to review and edit before posting. The page itself is records only, each linked to
 # its official source, so it's published without a manual step.
 on:
+  # GitHub starts scheduled runs late on busy days (10-12 h on this repo) and sometimes
+  # drops them, so there are three tries; the first to run builds the week and the
+  # others see it's published and stop.
   schedule:
-    - cron: "37 6 * * 1"        # Mondays, 06:37 UTC
+    - cron: "23 1 * * 1"        # Mondays, 01:23 UTC
+    - cron: "41 7 * * 1"        # Mondays, 07:41 UTC
+    - cron: "17 2 * * 2"        # Tuesdays, 02:17 UTC (backup)
   workflow_dispatch:
     inputs:
       end:
         description: "Week ending on this Sunday (YYYY-MM-DD); blank = last full week"
         required: false
+      rebuild:
+        description: "Rebuild even if this week is already published"
+        type: boolean
+        default: false
 
 permissions:
   contents: write   # commit the new week's page
@@ -22,7 +31,35 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  plan:
+    # Is this week already published? Then a scheduled backup (or a second tap of Run
+    # workflow) has nothing to do.
+    runs-on: ubuntu-latest
+    outputs:
+      build: ${{ steps.check.outputs.build }}
+      week: ${{ steps.check.outputs.week }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - id: check
+        env:
+          END: ${{ github.event.inputs.end }}
+          REBUILD: ${{ github.event.inputs.rebuild }}
+        run: |
+          week="${END:-$(python -c "import sys; sys.path.insert(0, 'tools'); import weekly_brief as wb; from datetime import datetime, timezone; print(wb.last_full_week(datetime.now(timezone.utc).date())[1])")}"
+          echo "week=$week" >> "$GITHUB_OUTPUT"
+          if [ -f "docs/brief/data/$week.json" ] && [ "$REBUILD" != "true" ]; then
+            echo "build=false" >> "$GITHUB_OUTPUT"
+            echo "The week ending $week is already published; nothing to do (tick 'rebuild' to redo it)." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "build=true" >> "$GITHUB_OUTPUT"
+          fi
+
   brief:
+    needs: plan
+    if: needs.plan.outputs.build == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:

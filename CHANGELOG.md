@@ -6,6 +6,13 @@ to follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed (weekly brief)
+- **The Monday run no longer depends on one scheduled start.** GitHub started this repo's
+  scheduled jobs 10-12 hours late and skipped the first Monday brief entirely, so the
+  workflow now has three scheduled tries (Monday 01:23 and 07:41 UTC, Tuesday 02:17 UTC)
+  and a first step that stops if the week is already published. That also makes a
+  second tap of "Run workflow" a no-op unless "rebuild" is ticked.
+
 ### Added (weekly brief)
 - **SEC section: biopharma deals and IPO filings.** Each week, from EDGAR full-text
   search: 8-Ks from biopharma registrants (SEC industry codes 2834, 2835, 2836) reporting
