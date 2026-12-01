@@ -30,8 +30,12 @@ def test_head_is_centred_on_the_bowls_line_and_tilted_clockwise(g):
 
 
 @pytest.mark.parametrize("g", SIZES)
-def test_bowl_reaches_the_inner_circle_at_its_lowest_point(g):
-    assert g.bowl_centre[1] + g.bowl_r == pytest.approx(g.cy + g.inner)
+def test_bowl_is_one_circle_cut_by_the_construction_lines(g):
+    bx, by = g.bowl_centre
+    r = g.bowl_r
+    assert bx - r < g.bowl_left and by - r < g.bowl_top      # both lines cut it: straight left and top edges
+    assert math.hypot(g.bowl_left - bx, g.bowl_top - by) > r  # the circle's own arc joins them at top left
+    assert math.hypot(bx - g.cx, by - g.cy) + r > g.inner     # and the ring trims its lower right
 
 
 @pytest.mark.parametrize("g", SIZES)
