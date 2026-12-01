@@ -8,17 +8,20 @@ pointing down:
   ring    the disc, radius R; its inner edge is the circle of radius 7u
   hole    the inner circle left of x = cx - 2.5u (the crescent at the left)
   stem    the band of disc between that crescent and the bowl, 1.5 units wide
-  bowl    one circle centred at (cx + 2u, cy + 3u) whose radius, 8u - sqrt(13)u
-          (about 4.39u), makes it touch the disc's outer edge from inside; drawn
-          inside the ring, so it is cut only by construction lines: the stem's edge
-          (x = cx - u), the line u/2 below the head (y = cy - u) and the ring
-  head    a half-disc of radius 3u, curved side left like a "C", centred at
-          (cx + 2u, cy - 4.5u) on the bowl's centre line, then tilted 6 degrees
-          clockwise about that centre
+  head    a half-disc of radius 3u, curved side left like a "C", centred on the
+          line x = cx + 2u and raised until its circle touches the disc's outer edge
+          (centre about cy - 4.58u), then tilted 6 degrees clockwise about that centre
+  bowl    the one circle that touches three things: the disc's outer edge (from
+          inside), the stem's left line (x = cx - 2.5u) and the head's circle (from
+          outside). Solving gives a radius of about 4.48u, centred near
+          (cx + 1.98u, cy + 2.90u). Drawn inside the ring, it is cut only by
+          construction lines: the stem's right edge (x = cx - u), the line u/2 below
+          the head (y = cy - u) and the ring
 
-The head's curve reaches the stem exactly (cx + 2u - 3u = cx - u, the bowl's left
-edge), its middle sits on the bowl's centre line, and the tilt leaves a gap of about
-u/2 above the bowl. The ring trims the top of the head and the bowl's lower right.
+So both circles of the "b" touch the disc's outer edge, and they touch each other.
+The head's curve reaches the stem exactly (cx + 2u - 3u = cx - u), and the tilt
+leaves a gap of about 0.6u above the bowl. The ring trims the top of the head and
+the bowl's lower right.
 No shape in the mark is drawn by hand: every edge is a circle or a grid line.
 
 ``mark_svg()`` draws it in any size and colours; ``construction_svg()`` draws the
@@ -73,17 +76,41 @@ class Geometry:
         return self.cy - self.u
 
     @property
-    def bowl_centre(self) -> tuple[float, float]:
-        return self.cx + 2 * self.u, self.cy + 3 * self.u
+    def bowl(self) -> tuple[float, float, float]:
+        """(x, y, r) of the circle tangent to the disc's outer edge (inside), the line
+        x = hole_edge, and the head's circle (outside); found by bisection on r."""
+        hx, hy, hr = self.head
+        def centre(r):
+            x = self.hole_edge + r                  # tangent to the stem's left line
+            # tangent to the disc (|c| = R - r) and to the head (|c - h| = r + hr): subtracting
+            # the two squared equations leaves a line in (x, y)
+            dx, dy = x - self.cx, None
+            hxr, hyr = hx - self.cx, hy - self.cy
+            k = (r + hr) ** 2 - (self.R - r) ** 2 - hxr ** 2 - hyr ** 2 + 2 * dx * hxr
+            dy = -k / (2 * hyr)
+            return x, self.cy + dy
+        def miss(r):
+            x, y = centre(r)
+            return math.hypot(x - self.cx, y - self.cy) + r - self.R
+        lo, hi = 3 * self.u, 6 * self.u
+        for _ in range(80):
+            mid = (lo + hi) / 2
+            lo, hi = (lo, mid) if miss(lo) * miss(mid) <= 0 else (mid, hi)
+        r = (lo + hi) / 2
+        return (*centre(r), r)
 
     @property
-    def bowl_r(self) -> float:                     # touches the disc's outer edge from inside
-        bx, by = self.bowl_centre
-        return self.R - math.hypot(bx - self.cx, by - self.cy)
+    def bowl_centre(self) -> tuple[float, float]:
+        return self.bowl[:2]
+
+    @property
+    def bowl_r(self) -> float:
+        return self.bowl[2]
 
     @property
     def head(self) -> tuple[float, float, float]:  # (centre x, centre y, radius) before the tilt
-        return self.bowl_centre[0], self.cy - 4.5 * self.u, 3 * self.u
+        r, x = 3 * self.u, 2 * self.u             # on its grid line, curve reaching the stem
+        return self.cx + x, self.cy - math.sqrt((self.R - r) ** 2 - x ** 2), r   # touching the disc
 
     tilt: float = 6.0                              # head tilt in degrees, clockwise
 
