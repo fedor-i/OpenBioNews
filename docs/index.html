@@ -64,10 +64,11 @@
     *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
   }
   body{margin:0;background-color:var(--bg);color:var(--ink);
-    /* squared notebook paper */
-    background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
-    background-size:24px 24px;
     font:16px/1.55 "IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  /* squared notebook paper, pinned to the window: the page scrolls over it */
+  body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+    background-size:24px 24px}
   h1,h2,h3,.big b{font-family:Jost,"IBM Plex Sans",sans-serif}
   header{max-width:60rem;margin:0 auto;padding:1.6rem 1rem .2rem}
   .brand{font:700 1.6rem/1.1 Jost,"IBM Plex Sans",sans-serif;letter-spacing:-.015em;margin:0}
