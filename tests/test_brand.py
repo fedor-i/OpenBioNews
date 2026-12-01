@@ -59,4 +59,4 @@ def test_svg_is_well_formed_and_scales_with_one_number():
 def test_writes_every_file(tmp_path):
     assert brand.main(["--out", str(tmp_path)]) == 0
     names = {p.name for p in tmp_path.iterdir()}
-    assert names == set(brand.FILES) | {"construction.svg"}
+    assert names == set(brand.FILES) | {"construction.svg", "index.html"}
