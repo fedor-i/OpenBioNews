@@ -149,9 +149,14 @@ FILES = {"mark.svg": (AUBERGINE, PAPER, VERMILION),           # on light pages
          "favicon.svg": (AUBERGINE, PAPER, VERMILION)}
 
 
-# Square PNGs for profile pictures and the newsletter logo: name -> (size, background, mark colours).
-AVATARS = {"avatar.png": (800, PAPER, (AUBERGINE, PAPER, VERMILION)),
-           "avatar-dark.png": (800, AUBERGINE, (IVORY, AUBERGINE, VERMILION))}
+# Square PNGs for profile pictures and the newsletter logo.
+# name -> (size, background, mark colours, mark size as a share of the square)
+AVATARS = {"avatar.png": (800, PAPER, (AUBERGINE, PAPER, VERMILION), .78),
+           "avatar-dark.png": (800, AUBERGINE, (IVORY, AUBERGINE, VERMILION), .78),
+           # LinkedIn (newsletter and page logos): square images that LinkedIn also crops
+           # to a circle in the feed, so the mark fills most of that circle.
+           "linkedin-logo.png": (400, AUBERGINE, (IVORY, AUBERGINE, VERMILION), .9),
+           "linkedin-logo-light.png": (400, PAPER, (AUBERGINE, PAPER, VERMILION), .9)}
 
 
 def write_pngs(out: Path) -> list[Path]:
@@ -162,10 +167,10 @@ def write_pngs(out: Path) -> list[Path]:
     with sync_playwright() as p:
         exe = os.environ.get("OBN_CHROMIUM")
         browser = p.chromium.launch(**({"executable_path": exe} if exe else {}))
-        for name, (size, bg, (body, hole, bowl)) in AVATARS.items():
+        for name, (size, bg, (body, hole, bowl), share) in AVATARS.items():
             page = browser.new_page(viewport={"width": size, "height": size})
             page.set_content(f'<body style="margin:0;background:{bg};display:grid;place-items:center;'
-                             f'height:{size}px">{mark_svg(int(size * .78), body, hole, bowl, uid="a")}</body>')
+                             f'height:{size}px">{mark_svg(int(size * share), body, hole, bowl, uid="a")}</body>')
             page.screenshot(path=str(out / name))
             page.close()
             paths.append(out / name)
