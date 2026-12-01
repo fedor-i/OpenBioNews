@@ -8,17 +8,18 @@ pointing down:
   ring    the disc, radius R; its inner edge is the circle of radius 7u
   hole    the inner circle left of x = cx - 2.5u (the crescent at the left)
   stem    the band of disc between that crescent and the bowl, 1.5 units wide
-  bowl    one circle of radius 4.5u centred at (cx + 2u, cy + 3u), cut only by
-          construction lines: the stem's edge (x = cx - u), the line u/2 below the
-          head (y = cy - u) and the ring's inner edge
+  bowl    one circle centred at (cx + 2u, cy + 3u) whose radius, 8u - sqrt(13)u
+          (about 4.39u), makes it touch the disc's outer edge from inside; drawn
+          inside the ring, so it is cut only by construction lines: the stem's edge
+          (x = cx - u), the line u/2 below the head (y = cy - u) and the ring
   head    a half-disc of radius 3u, curved side left like a "C", centred at
           (cx + 2u, cy - 4.5u) on the bowl's centre line, then tilted 6 degrees
           clockwise about that centre
 
 The head's curve reaches the stem exactly (cx + 2u - 3u = cx - u, the bowl's left
 edge), its middle sits on the bowl's centre line, and the tilt leaves a gap of about
-u/2 above the bowl. The ring trims the top of the head and the bowl's lower right;
-no shape in the mark is drawn by hand, every edge is a circle or a grid line.
+u/2 above the bowl. The ring trims the top of the head and the bowl's lower right.
+No shape in the mark is drawn by hand: every edge is a circle or a grid line.
 
 ``mark_svg()`` draws it in any size and colours; ``construction_svg()`` draws the
 grid and the circles it is built from, for checking or for a brand sheet.
@@ -76,8 +77,9 @@ class Geometry:
         return self.cx + 2 * self.u, self.cy + 3 * self.u
 
     @property
-    def bowl_r(self) -> float:
-        return 4.5 * self.u
+    def bowl_r(self) -> float:                     # touches the disc's outer edge from inside
+        bx, by = self.bowl_centre
+        return self.R - math.hypot(bx - self.cx, by - self.cy)
 
     @property
     def head(self) -> tuple[float, float, float]:  # (centre x, centre y, radius) before the tilt
