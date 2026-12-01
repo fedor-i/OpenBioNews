@@ -85,15 +85,13 @@ jobs:
           python tools/brief_card.py
           python tools/weekly_brief.py --render-only
       - name: Make the LinkedIn video and swipeable PDF
-        # The site's front-box slides (with the new week) as an MP4 and a PDF for a
-        # LinkedIn "document" post. Captured from a local copy of docs/, so the new
-        # week shows before it's deployed. Optional, like the images above.
+        # The week's slides (tools/brief_slides.py), drawn from the same data file as
+        # the newsletter, as an MP4 and a PDF for a LinkedIn "document" post.
+        # Optional, like the images above.
         continue-on-error: true
         run: |
           sudo apt-get install -y --no-install-recommends ffmpeg >/dev/null
-          python -m http.server 8000 --directory docs >/dev/null 2>&1 &
-          sleep 2
-          python tools/brief_reel.py --site http://localhost:8000/ --out reel
+          python tools/brief_reel.py --out reel
       - name: Show the LinkedIn draft
         run: |
           {

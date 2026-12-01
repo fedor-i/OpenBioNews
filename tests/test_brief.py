@@ -280,7 +280,7 @@ def test_sitemap_and_feed_carry_the_share_images():
         assert locs == [wb.SITE, f"{wb.SITE}brief/", f"{wb.SITE}brief/{END}.html"]
 
 
-def test_share_card_shows_counts_names_and_unavailable_sources():
+def test_share_images_show_total_counts_names_and_unavailable_sources():
     import brief_card as bc
     brief = _collect()
     brief["sections"]["recalls"] = {"error": "HTTP 503"}
@@ -290,24 +290,55 @@ def test_share_card_shows_counts_names_and_unavailable_sources():
         assert f"width:{w}px;height:{h}px" in page
         assert "<b>2</b><span>New Phase 3 trials</span>" in page
         assert "Class I recalls: unavailable" in page              # never shown as zero
-        assert "Nuvalent · Nelkarmi" in page and "priority review" in page
-        assert "<script>alert(1)</script>" not in page             # record text is escaped
+        assert ">8</div><div class=\"lab\">biopharma records this week" in page   # 2+0+1+2+3, recalls left out
+        assert "Nuvalent <i>· Nelkarmi</i>" in page
+        assert "<script>" not in page.split("</style>")[1]          # record text is escaped
     assert bc.card_html(brief, "post").count("<li>") > bc.card_html(brief, "card").count("<li>")
 
 
-def test_reel_shows_only_this_weeks_brief_in_newsletter_order():
-    import brief_reel as br
-    slides = [{"feed": "brief", "kind": "week"}, {"feed": "brief", "kind": "brief", "sec": "sec"},
-              {"feed": "brief", "kind": "brief", "sec": "new_trials"},
-              {"feed": "brief", "kind": "brief", "sec": "approvals"},
-              {"feed": "brief", "kind": "brief", "sec": "stopped"},
-              {"feed": "stopped", "kind": "sum"}, {"feed": "recalls", "kind": "rec"}]
-    assert br.brief_slides(slides) == [0, 2, 4, 3, 1]        # week, new P3, stopped, approvals, SEC
-    frame = br.frame_html(b"png", "", "Nov 23–29, 2026", 1, 5,
-                          ["week", "new_trials", "stopped", "approvals", "sec"], "new_trials")
-    assert "<b>New Phase 3</b>" in frame and "SEC: M&amp;A" in frame
-    assert br.brief_slides(slides + [{"feed": "brief", "kind": "brief", "sec": "sec_more"}])[-1] == 7
-    assert frame.count('<i class="') == 5
+def test_slides_follow_the_newsletter_and_skip_empty_sections():
+    import brief_slides as bs
+    brief = _collect()
+    parts = [p for p, _ in bs.slides(brief)]
+    assert parts == ["week", "new_trials", "stopped", "approvals", "sec_more"]   # no results, no M&A this week
+    pages = dict(bs.slides(brief))
+    assert "01 / 05" in pages["week"] and "Next · <b>New Phase 3</b>" in pages["week"]
+    assert "05 / 05" in pages["sec_more"] and "Full brief" in pages["sec_more"]
+    assert ">All 2<small>by enrolment" in pages["new_trials"]
+    assert "licensing and IPOs first" in pages["sec_more"]
+    brief["sections"]["sec"] = {"error": "HTTP 500"}
+    assert [p for p, _ in bs.slides(brief)][-1] == "approvals"     # an unavailable section gets no slide
+    assert "SEC deals &amp; IPO filings: unavailable" in bs.slides(brief)[0][1]
+
+
+def test_slides_label_selections_and_mark_significant_records():
+    import brief_slides as bs
+    trial = lambda n, why="": {"key": {"org": "Acme", "what": "X"}, "facts": [f"{n:,} participants"], "note": why}
+    assert bs.scope(5, 25) == "Top 5 of 25" and bs.scope(4, 4) == "All 4"
+    assert bs.significant("new_trials", trial(10_000)) and not bs.significant("new_trials", trial(850))
+    assert bs.significant("stopped", trial(9, "Terminated: futility at interim analysis"))
+    assert not bs.significant("stopped", trial(9, "Terminated: business decision"))
+    assert bs.significant("sec_more", {"size": 2.3e9}) and not bs.significant("sec", {"size": 7e7})
+    brief = {"start": "2026-11-23", "end": "2026-11-29", "sections": {
+        "new_trials": {"total": 25, "items": [trial(10_000)] + [trial(800 - i) for i in range(9)]}}}
+    page = dict(bs.slides(brief))["new_trials"]
+    assert ">Top 5 of 25<small>by enrolment" in page and "5,000+ participants" in page
+    assert page.count('class="row hot"') == 1
+
+
+def test_stop_reasons_and_drug_names_are_shortened_faithfully():
+    import brief_slides as bs
+    assert bs.short_reason("Terminated: The study was terminated early for futility following a "
+                           "pre-planned interim analysis") == "futility at interim analysis"
+    assert bs.short_reason("Terminated: The global population finished the study and was analyzed as "
+                           "planned. The Japan extension was terminated early due to reassessment.") \
+        == "Japan extension stopped early; main study completed"
+    assert bs.short_reason("Terminated: Study terminated by sponsor following the outcome of the "
+                           "Lp(a)HORIZON study (NCT04023552), which did not meet its primary endpoint") \
+        == "after Lp(a)HORIZON missed its primary endpoint"
+    assert bs.tidy_drug("co-administration of cefepime and nacubactam + co-administration of "
+                        "aztreonam and nacubactam") == "cefepime/nacubactam + aztreonam/nacubactam"
+    assert bs.tidy_drug("Pelacarsen + Inclisiran") == "Pelacarsen + Inclisiran"
 
 
 def test_newsletter_edition_is_paste_ready_and_not_indexed():

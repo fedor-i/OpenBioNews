@@ -20,7 +20,8 @@ The bowl's half-disc reaches the inner circle's lowest point exactly (cy + 7u).
 grid and the circles it is built from, for checking or for a brand sheet.
 
 Usage:
-  python tools/brand.py --out docs/brand      # writes the SVG files listed in FILES
+  python tools/brand.py --out docs/brand          # writes the SVG files listed in FILES
+  python tools/brand.py --out docs/brand --png    # also avatar PNGs (needs Playwright)
 """
 
 from __future__ import annotations
@@ -148,9 +149,34 @@ FILES = {"mark.svg": (AUBERGINE, PAPER, VERMILION),           # on light pages
          "favicon.svg": (AUBERGINE, PAPER, VERMILION)}
 
 
+# Square PNGs for profile pictures and the newsletter logo: name -> (size, background, mark colours).
+AVATARS = {"avatar.png": (800, PAPER, (AUBERGINE, PAPER, VERMILION)),
+           "avatar-dark.png": (800, AUBERGINE, (IVORY, AUBERGINE, VERMILION))}
+
+
+def write_pngs(out: Path) -> list[Path]:
+    """The avatars, drawn by Chromium (Playwright; set OBN_CHROMIUM to use a given binary)."""
+    import os
+    from playwright.sync_api import sync_playwright
+    paths = []
+    with sync_playwright() as p:
+        exe = os.environ.get("OBN_CHROMIUM")
+        browser = p.chromium.launch(**({"executable_path": exe} if exe else {}))
+        for name, (size, bg, (body, hole, bowl)) in AVATARS.items():
+            page = browser.new_page(viewport={"width": size, "height": size})
+            page.set_content(f'<body style="margin:0;background:{bg};display:grid;place-items:center;'
+                             f'height:{size}px">{mark_svg(int(size * .78), body, hole, bowl, uid="a")}</body>')
+            page.screenshot(path=str(out / name))
+            page.close()
+            paths.append(out / name)
+        browser.close()
+    return paths
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--out", default="docs/brand")
+    ap.add_argument("--png", action="store_true", help="also write the avatar PNGs")
     args = ap.parse_args(argv)
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -158,7 +184,8 @@ def main(argv=None) -> int:
         (out / name).write_text(mark_svg(body=body, hole=hole, bowl=bowl, uid=name.split(".")[0]) + "\n",
                                 encoding="utf-8")
     (out / "construction.svg").write_text(construction_svg() + "\n", encoding="utf-8")
-    print(f"wrote {len(FILES) + 1} files to {out}")
+    n = len(FILES) + 1 + (len(write_pngs(out)) if args.png else 0)
+    print(f"wrote {n} files to {out}")
     return 0
 
 
