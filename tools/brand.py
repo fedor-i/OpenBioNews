@@ -1,0 +1,166 @@
+"""The OpenBioNews mark, built from geometry.
+
+The mark is a disc holding a lowercase "b". Every shape is placed on a grid whose
+unit is one eighth of the disc's radius, so the whole mark follows from two numbers:
+the radius ``R`` and the unit ``u = R / 8``. With the centre at (cx, cy) and y
+pointing down:
+
+  ring    the disc, radius R; its inner edge is the circle of radius 7u
+  hole    the inner circle left of x = cx - 2u (the crescent at the left)
+  stem    the band of disc between that crescent and the bowl, one unit wide
+  bowl    a rectangle from x = cx - u to the bowl's centre, closed by a half-disc
+          of radius 4u centred at (cx + 2u, cy + 3u); its corner is rounded by u/2
+  head    a half-disc of radius 2.5u, curved side left like a "C", its flat edge
+          on the bowl's centre line x = cx + 2u, centred at y = cy - 4u
+
+The head and the bowl share one vertical line, and the gap between them is u/2.
+The bowl's half-disc reaches the inner circle's lowest point exactly (cy + 7u).
+
+``mark_svg()`` draws it in any size and colours; ``construction_svg()`` draws the
+grid and the circles it is built from, for checking or for a brand sheet.
+
+Usage:
+  python tools/brand.py --out docs/brand      # writes the SVG files listed in FILES
+"""
+
+from __future__ import annotations
+
+import argparse
+import math
+import sys
+from dataclasses import dataclass
+from pathlib import Path
+
+AUBERGINE, INK, VERMILION, LILAC = "#65466F", "#29242D", "#C45335", "#D7D0DC"
+PAPER, IVORY = "#EEEBE6", "#F4F1E8"
+
+
+@dataclass(frozen=True)
+class Geometry:
+    """The mark's construction for a disc of radius ``R`` centred at (cx, cy)."""
+    R: float = 48.0
+    cx: float = 50.0
+    cy: float = 50.0
+
+    @property
+    def u(self) -> float:
+        return self.R / 8
+
+    @property
+    def inner(self) -> float:                      # inner edge of the ring
+        return 7 * self.u
+
+    @property
+    def hole_edge(self) -> float:                  # right edge of the crescent
+        return self.cx - 2 * self.u
+
+    @property
+    def bowl_left(self) -> float:
+        return self.cx - self.u
+
+    @property
+    def bowl_top(self) -> float:
+        return self.cy - self.u
+
+    @property
+    def bowl_centre(self) -> tuple[float, float]:
+        return self.cx + 2 * self.u, self.cy + 3 * self.u
+
+    @property
+    def bowl_r(self) -> float:
+        return 4 * self.u
+
+    @property
+    def head(self) -> tuple[float, float, float]:  # (x of the flat edge, centre y, radius)
+        return self.bowl_centre[0], self.cy - 4 * self.u, 2.5 * self.u
+
+    @property
+    def corner(self) -> float:                     # rounding of the bowl's top-left corner
+        return self.u / 2
+
+
+def _n(v: float) -> str:
+    """A coordinate as short SVG text."""
+    return f"{v:.3f}".rstrip("0").rstrip(".")
+
+
+def crescent_path(g: Geometry) -> str:
+    """The inner circle left of the hole edge: a circular segment, closed by a chord."""
+    dx = g.hole_edge - g.cx
+    h = math.sqrt(g.inner ** 2 - dx ** 2)
+    x, y1, y2 = g.hole_edge, g.cy - h, g.cy + h
+    return f"M{_n(x)} {_n(y1)} A{_n(g.inner)} {_n(g.inner)} 0 0 0 {_n(x)} {_n(y2)} Z"
+
+
+def bowl_path(g: Geometry) -> str:
+    """Rounded top-left corner, flat top to the centre line, half-disc down, back left."""
+    bx, by = g.bowl_centre
+    r, k, left, top = g.bowl_r, g.corner, g.bowl_left, g.bowl_top
+    return (f"M{_n(left + k)} {_n(top)} H{_n(bx)} "
+            f"A{_n(r)} {_n(r)} 0 0 1 {_n(bx)} {_n(by + r)} H{_n(left)} V{_n(top + k)} "
+            f"A{_n(k)} {_n(k)} 0 0 1 {_n(left + k)} {_n(top)} Z")
+
+
+def head_path(g: Geometry) -> str:
+    """A half-disc with its curve on the left, like a C."""
+    x, y, r = g.head
+    return f"M{_n(x)} {_n(y - r)} A{_n(r)} {_n(r)} 0 0 0 {_n(x)} {_n(y + r)} Z"
+
+
+def mark_svg(size: int | None = None, body: str = AUBERGINE, hole: str = PAPER,
+             bowl: str = VERMILION, uid: str = "obn", g: Geometry = Geometry()) -> str:
+    """The mark as an SVG element. ``hole`` is the colour of the cut-outs (the page
+    behind the mark); ``uid`` keeps clip-path ids unique when several marks share a page."""
+    dims = f' width="{size}" height="{size}"' if size else ""
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"{dims} role="img" '
+            f'aria-label="OpenBioNews"><defs><clipPath id="{uid}-in">'
+            f'<circle cx="{_n(g.cx)}" cy="{_n(g.cy)}" r="{_n(g.inner)}"/></clipPath></defs>'
+            f'<circle cx="{_n(g.cx)}" cy="{_n(g.cy)}" r="{_n(g.R)}" fill="{body}"/>'
+            f'<path d="{crescent_path(g)}" fill="{hole}"/>'
+            f'<path d="{head_path(g)}" fill="{hole}"/>'
+            f'<path d="{bowl_path(g)}" fill="{bowl}" clip-path="url(#{uid}-in)"/></svg>')
+
+
+def construction_svg(size: int = 800, g: Geometry = Geometry()) -> str:
+    """The mark over its construction: the u-grid, the circles and the shared centre line."""
+    u, line = g.u, 'stroke="#C45335" stroke-width=".25" fill="none"'
+    grid = "".join(f'<line x1="{_n(g.cx + i * u)}" y1="0" x2="{_n(g.cx + i * u)}" y2="100"/>'
+                   f'<line x1="0" y1="{_n(g.cy + i * u)}" x2="100" y2="{_n(g.cy + i * u)}"/>'
+                   for i in range(-8, 9))
+    bx, by = g.bowl_centre
+    hx, hy, hr = g.head
+    circles = (f'<circle cx="{_n(g.cx)}" cy="{_n(g.cy)}" r="{_n(g.inner)}" {line}/>'
+               f'<circle cx="{_n(bx)}" cy="{_n(by)}" r="{_n(g.bowl_r)}" {line}/>'
+               f'<circle cx="{_n(hx)}" cy="{_n(hy)}" r="{_n(hr)}" {line}/>'
+               f'<line x1="{_n(bx)}" y1="0" x2="{_n(bx)}" y2="100" {line} stroke-dasharray="1 1"/>'
+               f'<line x1="{_n(g.hole_edge)}" y1="0" x2="{_n(g.hole_edge)}" y2="100" {line} stroke-dasharray="1 1"/>'
+               + "".join(f'<circle cx="{_n(x)}" cy="{_n(y)}" r=".7" fill="#C45335"/>'
+                         for x, y in ((g.cx, g.cy), (bx, by), (hx, hy))))
+    inner = mark_svg(g=g, uid="cons").split(">", 1)[1].rsplit("</svg>", 1)[0]
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="{size}" height="{size}">'
+            f'<rect width="100" height="100" fill="{PAPER}"/>'
+            f'<g stroke="{LILAC}" stroke-width=".2">{grid}</g><g opacity=".9">{inner}</g>{circles}</svg>')
+
+
+# Files written by ``--out``: name -> (body, hole, bowl). "hole" is the background colour.
+FILES = {"mark.svg": (AUBERGINE, PAPER, VERMILION),           # on light pages
+         "mark-dark.svg": (IVORY, AUBERGINE, VERMILION),      # on aubergine
+         "favicon.svg": (AUBERGINE, PAPER, VERMILION)}
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--out", default="docs/brand")
+    args = ap.parse_args(argv)
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    for name, (body, hole, bowl) in FILES.items():
+        (out / name).write_text(mark_svg(body=body, hole=hole, bowl=bowl, uid=name.split(".")[0]) + "\n",
+                                encoding="utf-8")
+    (out / "construction.svg").write_text(construction_svg() + "\n", encoding="utf-8")
+    print(f"wrote {len(FILES) + 1} files to {out}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
