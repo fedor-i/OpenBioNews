@@ -613,20 +613,26 @@ def week_label(brief: dict) -> str:
 
 
 CSS = """
-:root{--bg:#eef6f4;--panel:#fff;--ink:#132321;--muted:#5b726e;--line:#d6e6e2;--accent:#0d9488}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1a18;--panel:#122320;
---ink:#e6efec;--muted:#8aa39e;--line:#22403b;--accent:#2dd4bf}}
+:root{--bg:#eeebe6;--panel:#f7f5f1;--ink:#29242d;--muted:#4f4655;--line:#d3cbd8;--accent:#65466f;
+--rule:#c45335;--grid:rgba(101,70,111,.05)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1e1a22;--panel:#29232e;
+--ink:#f4f1e8;--muted:#c9bfd0;--line:#43394a;--accent:#cfb2dc;--grid:rgba(244,241,232,.035)}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{margin:0;background-color:var(--bg);color:var(--ink);
+background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+background-size:24px 24px;font:16px/1.5 "IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+h1,h2{font-family:Jost,"IBM Plex Sans",sans-serif}
 main{max-width:820px;margin:0 auto;padding:24px 16px 48px}
 a{color:var(--accent)}
-.brand{font:700 1.05rem Georgia,serif;text-decoration:none;color:var(--ink)}
+.brand{font:700 1.15rem Jost,"IBM Plex Sans",sans-serif;text-decoration:none;color:var(--ink);
+display:inline-flex;align-items:center;gap:.45rem;letter-spacing:-.01em}
+.brand img{width:1.7rem;height:1.7rem}
 h1{font-size:1.6rem;margin:.6rem 0 .2rem}
 .sub{color:var(--muted);margin:0 0 1.2rem;font-size:.92rem}
 .stats{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.4rem;padding:0;list-style:none}
-.stats li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:.35rem .7rem;font-size:.85rem}
+.stats li{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:.35rem .7rem;font-size:.85rem}
 .stats b{font-size:1rem}
-section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem;margin:0 0 1rem}
+section{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--rule);border-radius:3px;padding:.9rem 1rem;margin:0 0 1rem}
 h2{font-size:1.15rem;margin:0 0 .15rem}
 .what{color:var(--muted);font-size:.85rem;margin:0 0 .6rem}
 ol{margin:0;padding-left:1.3rem}
@@ -636,7 +642,7 @@ ol a:hover{text-decoration:underline}
 .facts{color:var(--muted);font-size:.85rem}
 .note{font-size:.85rem;margin-top:.1rem}
 .empty,.err{color:var(--muted);font-size:.9rem;margin:0}
-.err{color:#b45309}
+.err{color:#a83f29}
 footer{color:var(--muted);font-size:.82rem;margin-top:1.6rem}
 .weeks li{margin:.5rem 0}
 """
@@ -660,6 +666,10 @@ def _page(title: str, body: str, description: str, url: str = "", image: str = "
             '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
             '<meta name="twitter:card" content="summary_large_image">'
             f'<link rel="alternate" type="application/rss+xml" title="OpenBioNews weekly brief" href="feed.xml">'
+            f'<link rel="icon" href="{SITE}brand/favicon.svg" type="image/svg+xml">'
+            '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+            '<link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700'
+            '&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">'
             f"<style>{CSS}</style></head><body><main>{body}</main></body></html>\n")
 
 
@@ -719,7 +729,7 @@ def _description(brief: dict) -> str:
 def render_week(brief: dict, card: bool = False) -> str:
     """``card``: the week has its own share image in cards/ (tools/brief_card.py)."""
     label = week_label(brief)
-    parts = [f'<a class="brand" href="{SITE}">OpenBioNews</a>',
+    parts = [f'<a class="brand" href="{SITE}"><img src="{SITE}brand/favicon.svg" alt="">OpenBioNews</a>',
              "<h1>This week in biopharma records</h1>",
              f'<p class="sub">{html.escape(label)} · every item links to its official record · '
              f'<a href="./">latest and all weeks</a> · <a href="feed.xml">RSS</a></p>',
@@ -741,11 +751,11 @@ def render_index(briefs: list[dict], card: bool = False) -> str:
              "original FDA approvals, Class I recalls and FDA notices, every item linked to its "
              "official record. Published every Monday.")
     if not briefs:
-        body = (f'<a class="brand" href="{SITE}">OpenBioNews</a><h1>This week in biopharma records</h1>'
+        body = (f'<a class="brand" href="{SITE}"><img src="{SITE}brand/favicon.svg" alt="">OpenBioNews</a><h1>This week in biopharma records</h1>'
                 f'<p class="sub">{intro} <a href="feed.xml">RSS</a></p>')
         return _page("This week in biopharma records — OpenBioNews", body, intro, url=f"{SITE}brief/")
     latest = briefs[0]
-    parts = [f'<a class="brand" href="{SITE}">OpenBioNews</a>',
+    parts = [f'<a class="brand" href="{SITE}"><img src="{SITE}brand/favicon.svg" alt="">OpenBioNews</a>',
              "<h1>This week in biopharma records</h1>",
              f'<p class="sub"><b>{html.escape(week_label(latest))}</b> · {intro} '
              f'<a href="feed.xml">RSS</a> · <a href="{latest["end"]}.html">link to this week</a></p>',

@@ -342,9 +342,9 @@ def test_group_sources_by_cluster():
 def test_on_accent_ink_token():
     # Text on an accent/warn/crit fill uses a theme-aware ink token (white in light
     # mode, near-black in dark mode) instead of a hardcoded white that goes ~1.9:1 on
-    # the bright dark-mode teal. No raw `color:#fff` should remain in the stylesheet.
+    # the light dark-mode accents. No raw `color:#fff` should remain in the stylesheet.
     assert "--on-accent:#ffffff" in SRC, "light-mode on-accent ink token removed"
-    assert "--on-accent:#06211e" in SRC, "dark-mode on-accent ink token removed"
+    assert "--on-accent:#1e1a22" in SRC, "dark-mode on-accent ink token removed"
     assert "color:#fff" not in SRC and "color:white" not in SRC, \
         "hardcoded white-on-accent re-introduced (fails contrast in dark mode)"
 

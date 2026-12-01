@@ -437,3 +437,39 @@ li .r{{font-family:'IBM Plex Mono';font-weight:500;white-space:nowrap}}
 <div class="foot">{"Every record linked: ClinicalTrials.gov · openFDA · SEC EDGAR<br><b>" + SITE_LABEL + "</b>" if post
 else "Every item linked to its official record · ClinicalTrials.gov · openFDA · SEC EDGAR"}</div></div>
 </body></html>"""
+
+
+def site_card_html() -> str:
+    """The site-wide 1200x630 preview image (docs/og.png), for links to the site
+    itself rather than to one week: the mark, what the site does and where it reads from."""
+    rows = [("Trials", "New Phase 3, results, stopped trials", "ClinicalTrials.gov"),
+            ("FDA", "Approvals, Class I recalls, notices", "openFDA"),
+            ("Deals", "M&A, licensing and IPO filings", "SEC EDGAR")]
+    lis = "".join(f'<li><span class="t">{esc(t)}</span><span class="o">{esc(w)}</span>'
+                  f'<span class="r">{esc(s)}</span></li>' for t, w, s in rows)
+    return f"""<!doctype html><html><head><meta charset="utf-8">{FONTS}<style>
+*{{margin:0;padding:0;box-sizing:border-box}}
+html,body{{width:1200px;height:630px;overflow:hidden}}
+body{{font-family:"IBM Plex Sans",sans-serif;color:{INK};background:{PAPER};display:grid;grid-template-columns:430px 1fr}}
+.L{{background-color:{AUB};{grid_aubergine(22)}color:{IVORY};padding:40px 36px 32px;display:flex;flex-direction:column;align-items:flex-start}}
+.L .m{{margin:auto 0}}
+.wm{{font:700 40px/1 Jost;letter-spacing:-.015em}}
+.when{{margin-top:12px;font:500 19px 'IBM Plex Mono';color:{LIL_TEXT}}}
+.R{{{grid_paper(22)}padding:44px 48px 30px 54px;display:flex;flex-direction:column}}
+h1{{font:600 52px/1.04 Jost;letter-spacing:-.02em}}
+p{{margin-top:16px;font-size:22px;line-height:1.35;color:{MUTED}}}
+ul{{list-style:none;margin-top:auto;border-top:3px solid {INK}}}
+li{{display:grid;grid-template-columns:96px minmax(0,1fr) auto;column-gap:14px;align-items:baseline;padding:13px 0;
+  border-bottom:1.5px solid {HAIR}}}
+li .t{{font:500 15px 'IBM Plex Mono';color:{VER_TEXT};text-transform:uppercase}}
+li .o{{font:600 21px Jost;white-space:nowrap}}
+li .r{{font:500 16px 'IBM Plex Mono';color:{MUTED}}}
+.foot{{margin-top:14px;display:flex;justify-content:space-between;white-space:nowrap;font:500 16px 'IBM Plex Mono';color:{MUTED}}}
+.foot b{{color:{INK};font-weight:500}}
+</style></head><body>
+<div class="L"><div class="m">{brand.mark_svg(300, body=IVORY, hole=AUB, uid="og")}</div>
+<div class="wm">OpenBioNews</div><div class="when">Every Monday · free · no login</div></div>
+<div class="R"><h1>Biopharma competitors, tracked in official records</h1>
+<p>Every item cited to its source, nothing made up.</p><ul>{lis}</ul>
+<div class="foot"><span>Weekly brief · live feeds · MCP</span><b>{SITE_LABEL}</b></div></div>
+</body></html>"""

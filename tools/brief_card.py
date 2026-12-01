@@ -18,6 +18,7 @@ site-wide preview image. Set OBN_CHROMIUM to use an existing Chromium binary.
 Usage:
   python tools/brief_card.py                  # the newest week in docs/brief/data
   python tools/brief_card.py --end 2026-11-22
+  python tools/brief_card.py --site-card docs/og.png   # the site-wide preview image
 """
 
 from __future__ import annotations
@@ -39,6 +40,25 @@ SIZES = bs.SIZES
 def card_html(brief: dict, kind: str = "card") -> str:
     """The image as a self-contained page; ``kind`` is "card" or "post"."""
     return bs.card_html(brief, kind)
+
+
+def render_page(page: str, path: Path, w: int, h: int) -> bool:
+    """Screenshot one self-contained page to ``path``; False when Playwright is missing."""
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        print("brief_card: Playwright isn't installed.", file=sys.stderr)
+        return False
+    with sync_playwright() as p:
+        exe = os.environ.get("OBN_CHROMIUM")
+        browser = p.chromium.launch(**({"executable_path": exe} if exe else {}))
+        pg = browser.new_page(viewport={"width": w, "height": h}, device_scale_factor=1)
+        pg.set_content(page, wait_until="networkidle")
+        pg.evaluate("document.fonts.ready")
+        pg.screenshot(path=str(path))
+        browser.close()
+    print(path)
+    return True
 
 
 def render(brief: dict, out_dir: Path) -> list[Path]:
@@ -70,7 +90,11 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--end", help="the week's end date (YYYY-MM-DD); default: the newest week")
     ap.add_argument("--out", default=str(wb.OUT))
+    ap.add_argument("--site-card", metavar="PNG",
+                    help="instead, write the site-wide preview image (docs/og.png) to PNG")
     args = ap.parse_args(argv)
+    if args.site_card:
+        return 0 if render_page(bs.site_card_html(), Path(args.site_card), 1200, 630) else 1
     out = Path(args.out)
     files = sorted((out / "data").glob("*.json"))
     if args.end:

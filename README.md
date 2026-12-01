@@ -1,3 +1,5 @@
+<img src="docs/brand/mark.svg" alt="" width="64" align="left">
+
 # OpenBioNews
 
 <!-- mcp-name: io.github.fedor-i/openbionews -->
@@ -17,14 +19,14 @@ ClinicalTrials.gov, the FDA, the Federal Register, PubMed and SEC EDGAR, in four
 | | |
 |---|---|
 | 🌐 **[Website](https://fedor-i.github.io/OpenBioNews/)** | Filter trials, recalls, approvals, shortages and filings in your browser. No install, no login, nothing tracked. |
-| 📰 **[Weekly brief](https://fedor-i.github.io/OpenBioNews/brief/)** ([RSS](https://fedor-i.github.io/OpenBioNews/brief/feed.xml)) | Every Monday: new industry Phase 3 trials, results posted, trials stopped (with the stated reason), FDA approvals, Class I recalls. |
+| 📰 **[Weekly brief](https://fedor-i.github.io/OpenBioNews/brief/)** ([RSS](https://fedor-i.github.io/OpenBioNews/brief/feed.xml)) | Every Monday: new industry Phase 3 trials, results posted, trials stopped (with the stated reason), FDA approvals, Class I recalls, and SEC deal and IPO filings. |
 | 🤖 **[MCP server](#use-it-from-an-ai-assistant-mcp)** | Your AI assistant pulls the records with their source links instead of guessing. 10 read-only tools, no API keys. |
 | 🖥️ **[Daily brief for your watch list](#quick-start)** | Runs on your machine for the companies, drugs and conditions you follow; email optional. |
 
 <a href="https://fedor-i.github.io/OpenBioNews/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/img/site-dark.png">
-    <img alt="The OpenBioNews website: this week's brief with 23 new Phase 3 trials, the top sponsors, and the week at a glance (results posted, trials stopped, FDA approvals, Class I recalls, FDA notices)" src="docs/img/site-light.png">
+    <img alt="The OpenBioNews website: this week's brief with 25 new Phase 3 trials, 5 with results, 8 stopped, 4 FDA approvals, 0 Class I recalls and 19 SEC filings, beside the largest new Phase 3 trials by participants" src="docs/img/site-light.png">
   </picture>
 </a>
 
