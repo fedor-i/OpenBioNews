@@ -1,14 +1,14 @@
-"""Optional semantic relevance ranking (classical ML — no LLM).
+"""Optional semantic relevance ranking (classical ML, no LLM).
 
 Scores how semantically close each record is to a query using TF-IDF + Latent
 Semantic Analysis (TruncatedSVD), a deterministic, local, CPU-only technique. This
 is the only part of OpenBioNews that uses a third-party package, so it lives behind
-the optional ``[ml]`` extra and is imported lazily — ``import`` fails cleanly with a
+the optional ``[ml]`` extra and is imported lazily; ``import`` fails cleanly with a
 helpful message when scikit-learn isn't installed, and the caller falls back to the
 built-in lexical relevance.
 
 Like every ranking here, it only *orders records that already exist and cite
-themselves* — it generates no text and asserts no new facts.
+themselves*: it generates no text and asserts no new facts.
 """
 
 from __future__ import annotations

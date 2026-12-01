@@ -3,9 +3,9 @@
 A backend turns a cluster of related articles into a short, neutral blurb.
 Three are shipped:
 
-* ``none``   — deterministic, no network, no model (default).
-* ``openai`` — any OpenAI-compatible ``/chat/completions`` endpoint.
-* ``ollama`` — a local model served by Ollama.
+* ``none``: deterministic, no network, no model (default).
+* ``openai``: any OpenAI-compatible ``/chat/completions`` endpoint.
+* ``ollama``: a local model served by Ollama.
 
 All three implement the same tiny interface (see ``base.Backend``), so the rest
 of the pipeline never cares which one is in use.

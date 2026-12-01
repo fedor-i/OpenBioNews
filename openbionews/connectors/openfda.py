@@ -1,7 +1,7 @@
 """openFDA drug-enforcement (recalls) connector.
 
-Reads the FDA's enforcement-report dataset — drug recalls with their reason,
-classification (Class I/II/III), status and dates — and turns recent ones into
+Reads the FDA's enforcement-report dataset (drug recalls with their reason,
+classification (Class I/II/III), status and dates) and turns recent ones into
 Items that cite the FDA record. Public JSON API, no key required (an optional
 key raises the rate limit). Server-side, so no browser CORS limits apply.
 

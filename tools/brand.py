@@ -192,7 +192,7 @@ def construction_svg(size: int = 800, g: Geometry = Geometry()) -> str:
 
 
 def sheet_html() -> str:
-    """docs/brand/index.html: the brand on one page — mark, construction, colours and
+    """docs/brand/index.html: the brand on one page: mark, construction, colours and
     their jobs, type, and the rules the weekly visuals follow."""
     sw = [("Aubergine", AUBERGINE, "Brand ground: panels, the mark, links", IVORY),
           ("Ink", INK, "Text and rules", IVORY),
@@ -252,9 +252,9 @@ significant records. As text it is always the darker <span class="m">#A83F29</sp
 with lightened values; every text pair is 5.7:1 or better.</p>
 
 <h2>Type</h2><div class="type">
-<p class="j">Jost — headings, numerals, the wordmark</p>
-<p class="p">IBM Plex Sans — body text, labels and record details.</p>
-<p class="mo">IBM Plex Mono — dates, sizes, IDs, n = 10,000</p></div>
+<p class="j">Jost: headings, numerals, the wordmark</p>
+<p class="p">IBM Plex Sans: body text, labels and record details.</p>
+<p class="mo">IBM Plex Mono: dates, sizes, IDs, n = 10,000</p></div>
 
 <h2>Rules for the weekly visuals</h2>
 <ul><li>Big numerals are the signature: the week's total on the opening slide, each section's count on its own.</li>

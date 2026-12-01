@@ -1,6 +1,6 @@
 """Tests for the OpenBioNews pipeline.
 
-Runs with pytest (`pytest`) or directly (`python tests/test_pipeline.py`) — the
+Runs with pytest (`pytest`) or directly (`python tests/test_pipeline.py`), the
 bottom of the file executes every test_* function without pytest installed.
 """
 
@@ -560,9 +560,9 @@ APPROVAL_FIXTURE = {"results": [{
         {"submission_type": "ORIG", "submission_number": "1", "submission_status": "AP",
          "submission_status_date": "20260926", "review_priority": "PRIORITY"},
         {"submission_type": "SUPPL", "submission_number": "2", "submission_status": "AP",
-         "submission_status_date": "20200101"},   # too old — filtered by cutoff
+         "submission_status_date": "20200101"},   # too old - filtered by cutoff
         {"submission_type": "ORIG", "submission_number": "0", "submission_status": "TENT",
-         "submission_status_date": "20260926"},    # not approved — skipped
+         "submission_status_date": "20260926"},    # not approved - skipped
     ],
 }]}
 
@@ -575,7 +575,7 @@ def test_openfda_approvals_parse():
     items = parse_approvals(APPROVAL_FIXTURE, cutoff=cutoff)
     assert len(items) == 1                      # only the recent approved ORIG
     it = items[0]
-    assert it.title == "Helyxa — FDA approval"  # brand title-cased
+    assert it.title == "Helyxa · FDA approval"  # brand title-cased
     assert "New approval" in it.tag and "Priority review" in it.tag
     assert it.source == "openFDA (Drug Approvals)" and it.topic == "fda_approvals"
     assert it.age_exempt and it.published.day == 26
@@ -622,7 +622,7 @@ def test_openfda_events_parse_and_query():
     reactions = parse_reactions(EVENTS_FIXTURE, limit=8)
     assert reactions == [("NAUSEA", 1234), ("FATIGUE", 987), ("HEADACHE", 654)]
     it = record_to_item("semaglutide", reactions)
-    assert it.title == "semaglutide — top adverse reactions (FAERS)"
+    assert it.title == "semaglutide · top adverse reactions (FAERS)"
     assert it.source == "openFDA (FAERS)" and it.topic == "fda_events" and it.age_exempt
     assert it.published is None                      # aggregate carries no single date
     assert "Nausea (1,234)" in it.summary            # titled + thousands-separated
@@ -644,7 +644,7 @@ def test_openfda_shortages_parse_and_query():
     from openbionews.connectors.openfda_shortages import parse_shortages, OpenFDAShortagesConnector
     from openbionews.connectors import get_connectors
     it = parse_shortages(SHORTAGE_FIXTURE)[0]
-    assert it.title == "Amoxicillin — shortage (Current)"
+    assert it.title == "Amoxicillin · shortage (Current)"
     assert it.tag == "Current · Anti-Infective · Generic Pharma Co"
     assert it.source == "openFDA (Drug Shortages)" and it.topic == "fda_shortages" and it.age_exempt
     assert "dps.fda.gov/drugshortages" in it.citations[0].url
@@ -678,7 +678,7 @@ def test_openfda_labels_parse_and_query():
     from openbionews.connectors.openfda_labels import parse_labels, OpenFDALabelsConnector
     from openbionews.connectors import get_connectors
     it = parse_labels(LABEL_FIXTURE, "examplemab")[0]
-    assert it.title == "Examplor — FDA label (indications & warnings)"
+    assert it.title == "Examplor · FDA label (indications & warnings)"
     assert it.source == "openFDA (Drug Labeling)" and it.topic == "fda_labels" and it.age_exempt
     assert it.published is None
     assert it.meta["boxed_warning"] is True and "Boxed warning" in it.tag
@@ -756,7 +756,7 @@ def test_edgar_parse():
     items = parse_hits(SEC_FIXTURE)
     assert len(items) == 1
     it = items[0]
-    assert it.title == "Moderna, Inc. (MRNA) — 8-K"   # "(CIK …)" stripped
+    assert it.title == "Moderna, Inc. (MRNA) · 8-K"   # "(CIK …)" stripped
     assert it.link == "https://www.sec.gov/Archives/edgar/data/1682852/000168285226000045/mrna-8k.htm"
     assert it.source == "SEC EDGAR" and it.age_exempt
     assert it.citations[0].label.startswith("EDGAR ")
@@ -798,7 +798,7 @@ def test_citation_render():
 
 
 def test_per_sentence_attribution():
-    """Each brief sentence binds to the source it was lifted from — no LLM."""
+    """Each brief sentence binds to the source it was lifted from, no LLM."""
     from openbionews import cite
     from openbionews.connectors.clinicaltrials import parse_studies
     from openbionews.compose import compose as compose_fn
@@ -817,7 +817,7 @@ def test_per_sentence_attribution():
 
 
 def test_change_detection():
-    """State is remembered between runs and the diff is surfaced — no LLM."""
+    """State is remembered between runs and the diff is surfaced, no LLM."""
     import os
     import tempfile
     from openbionews import history
@@ -841,7 +841,7 @@ def test_change_detection():
     history.annotate(run1, store); store.save()
     assert not run1[0].meta.get("change")
 
-    # Second run: the status moved — the diff is reported.
+    # Second run: the status moved - the diff is reported.
     store = history.StateStore(sp).load()
     assert not store.started_empty
     run2 = parse_studies({"studies": [study("TERMINATED")]})
@@ -849,7 +849,7 @@ def test_change_detection():
     assert run2[0].meta.get("change") == "Status: Recruiting → Terminated"
     assert run2[0].meta.get("change_kind") == "status"
 
-    # Third run: unchanged — no noise.
+    # Third run: unchanged - no noise.
     store = history.StateStore(sp).load()
     run3 = parse_studies({"studies": [study("TERMINATED")]})
     history.annotate(run3, store)
@@ -862,7 +862,7 @@ def test_end_to_end_demo():
     rendered, digest = build_demo_digest("markdown")
     assert digest.clusters, "demo should produce stories"
     assert "OpenBioNews" in rendered
-    # Like the default config, the demo is official records only — no trade press.
+    # Like the default config, the demo is official records only - no trade press.
     assert all(c.topic != "biotech" for c in digest.clusters)
 
 

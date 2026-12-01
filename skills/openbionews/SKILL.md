@@ -1,6 +1,6 @@
 ---
 name: openbionews
-description: Answer biopharma questions from official primary records — ClinicalTrials.gov, FDA (recalls, approvals, shortages, adverse events, labels), the Federal Register, PubMed and SEC EDGAR — using the OpenBioNews MCP tools, and cite every fact to its source record. Use when the user asks about a drug's or company's trials, FDA actions, safety signals, regulatory notices, recent literature or SEC filings, or wants a cross-agency briefing or watchlist update.
+description: Answer biopharma questions from official primary records (ClinicalTrials.gov, FDA recalls, approvals, shortages, adverse events and labels, the Federal Register, PubMed and SEC EDGAR) using the OpenBioNews MCP tools, and cite every fact to its source record. Use when the user asks about a drug's or company's trials, FDA actions, safety signals, regulatory notices, recent literature or SEC filings, or wants a cross-agency briefing or watchlist update.
 ---
 
 # OpenBioNews: cited answers from official biopharma records

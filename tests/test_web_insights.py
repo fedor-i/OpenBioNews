@@ -8,7 +8,7 @@ everywhere: it reads the page source and asserts the correctness guard rails are
 still present, so a refactor can't silently drop one (e.g. re-introduce the
 "always three themes" bug, or delete the rising-term noise filter).
 
-These are intentionally coarse string/structure checks, not behavioural tests —
+These are intentionally coarse string/structure checks, not behavioural tests,
 they protect invariants, they don't re-verify the maths. Keep the anchors in
 sync with docs/index.html when the analytics are deliberately changed.
 
@@ -43,14 +43,14 @@ def test_adaptive_theme_count_not_forced_to_three():
     assert re.search(r"for\(let k=2;k<=kmax", js), "adaptive-K silhouette sweep removed"
     # ...and the old bug (forcing K to 3 at the top of clusterTerms) must NOT return.
     assert not re.search(r"K\s*=\s*Math\.max\(1,\s*Math\.min\(K\s*\|\|\s*3", js), \
-        "clusterTerms is forcing K=3 again — adaptive K regressed"
+        "clusterTerms is forcing K=3 again, adaptive K regressed"
 
 
 def test_adaptive_k_collapses_single_topic():
     # A silhouette floor must gate the split, so a mono-topic corpus stays one theme
     # instead of being cut into two near-even halves with no real structure.
     js = _script()
-    assert "SIL_FLOOR" in js, "silhouette floor removed — mono-topic will be over-split"
+    assert "SIL_FLOOR" in js, "silhouette floor removed, mono-topic will be over-split"
     assert re.search(r"best<SIL_FLOOR\)\s*assign=run\(1\)", js), \
         "single-theme collapse (best<floor -> run(1)) regressed"
 
@@ -83,7 +83,7 @@ def test_supplemental_approvals_surface_but_filtered():
     js = _script()
     assert "/:s:/.test(r.id)" in js, "supplemental-approval detection removed"
     assert "Supplement" in js, "supplemental-approval label removed"
-    # Only substantive (label/efficacy) supplements are notable, deduped per app —
+    # Only substantive (label/efficacy) supplements are notable, deduped per app -
     # otherwise one drug's routine CMC churn floods the card and buries real recalls.
     assert "SUBSTANTIVE" in js, "supplemental class filter removed (CMC/REMS churn will flood Notable)"
     assert "const out=[], suppl=new Map();" in js, "per-application supplement dedup removed"
@@ -110,7 +110,7 @@ def test_coverage_boundary_banner():
 
 def test_insights_gathers_all_sources():
     # The Insights (beta summary) digest pulls from every source, not just the
-    # original five — Federal Register and PubMed are included in the fetch and the
+    # original five - Federal Register and PubMed are included in the fetch and the
     # by-source agency map.
     js = _script()
     assert "function fetchFedRegInsights" in js, "Federal Register not pulled into Insights"
@@ -128,7 +128,7 @@ def test_insights_gathers_all_sources():
 
 def test_aux_excluded_from_all_term_analytics():
     # Zeroing aux tokens isn't enough: YAKE! and BM25 re-tokenise raw text, and the
-    # max-doc-frequency filter counts documents — all three must exclude aux too, or
+    # max-doc-frequency filter counts documents - all three must exclude aux too, or
     # FAERS/label reference text leaks back into key phrases, ranking, and the MDF cut.
     js = _script()
     assert "yakeKeyphrases(recs.filter(r=>!r.aux)" in js, "YAKE! key phrases still include aux reference text"
@@ -141,7 +141,7 @@ def test_aux_excluded_from_all_term_analytics():
 
 def test_journal_and_agency_not_therapeutic_areas():
     # A PubMed journal name and a Federal Register issuing agency are NOT therapeutic
-    # areas — they must stay out of `areas` (which feeds "Top therapeutic areas") and
+    # areas - they must stay out of `areas` (which feeds "Top therapeutic areas") and
     # live in their own fields instead. Regression guard for journals/agencies showing
     # up as therapeutic areas.
     js = _script()
@@ -162,7 +162,7 @@ def test_executive_rollup_and_headline_split():
 
 def test_momentum_delta_half_window():
     # A half-window momentum line compares dated developments in the newer half of the
-    # window against the earlier half — deterministic, no second network fetch.
+    # window against the earlier half - deterministic, no second network fetch.
     js = _script()
     assert 'class="idelta"' in js, "half-window momentum line removed"
     assert "recent half" in js and "earlier half" in js, "momentum half-window framing removed"
@@ -184,7 +184,7 @@ def test_cross_agency_company_canonicalisation():
     js = _script()
     assert "function canonCompany" in js, "company canonicalisation removed"
     assert "function companyGroups" in js, "company grouping removed"
-    # & normalised to "and", industry descriptors stripped, suffix strip iterates —
+    # & normalised to "and", industry descriptors stripped, suffix strip iterates -
     # so "Eli Lilly & Co" == "Eli Lilly and Company" and "Novartis Pharmaceuticals"
     # == "Novartis Pharma" collapse to one row.
     assert 'replace(/&/g," and ")' in js, "'&' not normalised to 'and' in canonCompany"
@@ -195,7 +195,7 @@ def test_cross_agency_company_canonicalisation():
 def test_volume_series_equal_width_today_anchored():
     # The sparkline bins into whole-day periods (>=7 days), aiming for 6 even buckets
     # (4/2 for short windows), anchored so the last bucket ends at today. Every bucket
-    # is exactly `step` days — no partial edge, nothing to prorate — and windows under
+    # is exactly `step` days - no partial edge, nothing to prorate - and windows under
     # two weeks return [] (no chart).
     js = _script()
     assert "function volumeSeries(records, opts)" in js, "volumeSeries binning function missing"
@@ -235,7 +235,7 @@ def test_stoplist_covers_known_leaks():
 def test_therapeutic_areas_expand_to_condition_bundles():
     # The therapeutic-area seed buttons (Oncology/Cardiometabolic/Neurology/
     # Immunology/Rare disease) must each expand to a *bundle* of representative
-    # conditions, not a single disease — mirrors sources.py THERAPEUTIC_AREAS.
+    # conditions, not a single disease - mirrors sources.py THERAPEUTIC_AREAS.
     # Regression guard for "Immunology returns only rheumatoid arthritis".
     js = _script()
     assert re.search(r"immunology:\{label:", js), "immunology therapeutic-area topic removed"
@@ -292,7 +292,7 @@ def test_custom_date_range():
 
 def test_record_focused_view():
     # Every record gets a "related" affordance that opens a focus overlay pulling
-    # connected records across sources — including PubMed publications.
+    # connected records across sources - including PubMed publications.
     js = _script()
     assert "function openFocus" in js, "focused-view opener removed"
     assert "function addFocusButtons" in js, "related-record buttons removed"
@@ -402,13 +402,13 @@ def test_volume_chart_scoped_to_window():
 
 def test_momentum_and_rising_scoped_to_window():
     # Momentum and rising terms compare the newer vs earlier half of the *window*,
-    # not the full record span — so out-of-window records can't inflate the trend.
+    # not the full record span - so out-of-window records can't inflate the trend.
     js = _script()
     assert "const inWindow=d=>!!d && d>=R.fromISO && d<=winHi;" in js, "window predicate missing"
     assert "if(r.aux||!inWindow(r.date)) continue;" in js, "momentum not scoped to the window"
     assert "riseWindow(recs, docTokens, midISO, inWindow)" in js, "rising terms not scoped to the window"
     # The recent/earlier split point is the midpoint of the SCOPED span (capped at
-    # today), not R.toISO — so a custom future-end window can't push it past the data.
+    # today), not R.toISO - so a custom future-end window can't push it past the data.
     assert "(Date.parse(R.fromISO)+Date.parse(winHi))/2" in js, "momentum split point not scoped to winHi"
 
 
@@ -530,7 +530,7 @@ def test_summarize_renamed_build_digest():
 def test_themes_heading_drops_method_jargon():
     # The method name lives in the Methods line; the card heading is plain language.
     js = _script()
-    assert "Emergent themes — k-means clustering" not in js, "themes heading still carries method jargon"
+    assert "Emergent themes, k-means clustering" not in js, "themes heading still carries method jargon"
 
 
 def test_page_has_h1():

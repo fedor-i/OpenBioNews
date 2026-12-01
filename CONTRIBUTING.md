@@ -1,7 +1,7 @@
 # Contributing to OpenBioNews
 
 Thanks for helping build a free, self-hosted news tool. Contributions of every
-size are welcome — a typo fix, a new feed, a whole new connector.
+size are welcome: a typo fix, a new feed, a whole new connector.
 
 ## Ground rules
 
@@ -9,7 +9,7 @@ size are welcome — a typo fix, a new feed, a whole new connector.
   (3.9+). Don't add a runtime dependency without discussion; optional extras go
   under `[project.optional-dependencies]`.
 - **Privacy first.** The tool must never phone home. No telemetry, no analytics.
-- **Everything works offline where it can.** Failures degrade gracefully — a
+- **Everything works offline where it can.** Failures degrade gracefully: a
   dead feed is skipped, a failed LLM call falls back to no-LLM.
 
 ## Getting started
@@ -43,7 +43,7 @@ run `python3 tests/test_ranking_parity.py` (needs Node for the website half).
 that every tool still gets the fields it relies on; `python3 benchmarks/run_landmarks.py`
 scores salience ranking against known landmark trials. Both need the network and
 run daily in CI (`.github/workflows/live.yml`), so you don't have to run them for
-every PR — but do if you touch a connector or the ranking.
+every PR, but do if you touch a connector or the ranking.
 
 ## Adding a primary-source connector
 
@@ -62,7 +62,7 @@ short:
 
 ## Adding news feeds
 
-News feeds are optional extras (off by default) — official primary sources are
+News feeds are optional extras (off by default); official primary sources are
 the core, so a new connector is usually the more valuable contribution. To
 improve a bundle, edit `openbionews/sources.py`. Prefer official or well-known
 RSS/Atom feeds, and run `openbionews doctor` to confirm the URL resolves.

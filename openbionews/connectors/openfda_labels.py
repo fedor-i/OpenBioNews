@@ -1,7 +1,7 @@
 """openFDA drug-labeling connector.
 
-Surfaces the current FDA structured product label (SPL) for a watched drug — its
-approved indications and any boxed warning — one Item per drug, cited to the
+Surfaces the current FDA structured product label (SPL) for a watched drug (its
+approved indications and any boxed warning), one Item per drug, cited to the
 reproducible openFDA label query. This is reference data (what the label says
 today), not a dated feed, so records are age-exempt. Public JSON API, no key
 required; server-side, so no browser CORS limits.
@@ -57,7 +57,7 @@ def record_to_item(term: str, rec: dict, topic: str = "fda_labels",
     url = f"{API_URL}?search={enc}&limit=1"
     tag_parts = [x for x in ("Boxed warning" if boxed else "", manufacturer) if x]
     return Item(
-        title=f"{brand} — FDA label (indications & warnings)",
+        title=f"{brand} · FDA label (indications & warnings)",
         link=url,
         summary=summary,
         source="openFDA (Drug Labeling)",

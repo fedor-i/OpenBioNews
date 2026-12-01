@@ -1,13 +1,13 @@
 """Python ↔ website ranking parity.
 
 The MCP server (openbionews/mcp_server.py) and the hosted Insights page
-(docs/index.html) each implement the salience ("what matters") ranking — one in
+(docs/index.html) each implement the salience ("what matters") ranking, one in
 Python, one in JavaScript. tests/fixtures/ranking_vectors.json is the shared spec:
 every case is scored by BOTH implementations and checked against its expected
 value, so a weight changed on one side only fails here instead of drifting.
 
 The JavaScript side needs Node. It is skipped (with a notice) when Node isn't on
-PATH, unless OBN_REQUIRE_NODE=1 — CI sets that so the check can't silently vanish.
+PATH, unless OBN_REQUIRE_NODE=1, CI sets that so the check can't silently vanish.
 
 Runs with pytest (``pytest``) or directly (``python tests/test_ranking_parity.py``).
 """
@@ -95,7 +95,7 @@ for (const c of V.trial_salience.cases) {
 }
 for (const c of V.generic_salience.cases) {
   const rec = {agency:c.source, date:iso(c.age_days), title:"Record", cls:c.classification||""};
-  if (c.source === "shortages") rec.title = "Record — shortage" + (c.status ? ` (${c.status})` : "");
+  if (c.source === "shortages") rec.title = "Record · shortage" + (c.status ? ` (${c.status})` : "");
   out.generic.push(iSalienceScore(rec, c.match));
 }
 console.log(JSON.stringify(out));

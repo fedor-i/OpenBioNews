@@ -1,5 +1,5 @@
 name: Feature request
-description: Suggest an idea — a new source, filter, output, or improvement
+description: Suggest an idea: a new source, filter, output, or improvement
 labels: ["enhancement"]
 body:
   - type: textarea

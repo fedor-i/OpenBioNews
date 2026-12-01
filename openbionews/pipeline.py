@@ -42,7 +42,7 @@ def filter_items(items: list[Item], filters: dict) -> list[Item]:
             continue
         if exclude and any(k in haystack for k in exclude):
             continue
-        # Prefer the stable guid (NCT id, recall number, EDGAR accession) — some
+        # Prefer the stable guid (NCT id, recall number, EDGAR accession) - some
         # sources' links differ only by a query string, which _normalize_link
         # strips, so link-only dedup would wrongly collapse them.
         key = (item.guid or "").strip() or _normalize_link(item.link)
@@ -81,7 +81,7 @@ def cluster_items(items: list[Item], threshold: float = 0.5) -> list[Cluster]:
 
 
 # High-signal words that tend to mark a consequential story. Used only as a
-# small, transparent nudge in the importance score — never a hard filter.
+# small, transparent nudge in the importance score - never a hard filter.
 SALIENT_TERMS = {
     "approval", "approves", "approved", "fda", "ema", "recall", "recalled",
     "breakthrough", "acquires", "acquisition", "merger", "raises", "funding",

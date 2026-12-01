@@ -2,7 +2,7 @@
 
 Releases are published to [PyPI](https://pypi.org/) automatically by the
 `.github/workflows/publish.yml` workflow when you publish a GitHub Release.
-Authentication uses **PyPI Trusted Publishing** (OIDC) — no API token is stored
+Authentication uses **PyPI Trusted Publishing** (OIDC); no API token is stored
 in the repository.
 
 ## One-time setup (per project, on PyPI)

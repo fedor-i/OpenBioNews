@@ -76,7 +76,7 @@ def parse_feed(content: bytes | str, source_name: str = "", topic: str = "") -> 
         default_title = _text(title_parent.find("./{*}title")) or source_name
         # Search the WHOLE document: RSS 1.0 (bioRxiv, medRxiv) puts <item> elements
         # beside <channel> at the root, so a channel-scoped search finds none. Its
-        # channel holds only an <items> table of contents (rdf:Seq/rdf:li) — a
+        # channel holds only an <items> table of contents (rdf:Seq/rdf:li) - a
         # different tag name, so nothing is double-counted.
         for entry in root.findall(".//{*}item"):
             items.append(_rss_item(entry, source_name or default_title, topic))

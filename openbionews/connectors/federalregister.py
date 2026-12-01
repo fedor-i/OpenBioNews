@@ -1,7 +1,7 @@
 """Federal Register connector.
 
-Surfaces FDA regulatory documents — guidances, advisory-committee (adcomm)
-meeting notices, proposed and final rules — from the Federal Register, the daily
+Surfaces FDA regulatory documents (guidances, advisory-committee (adcomm)
+meeting notices, proposed and final rules) from the Federal Register, the daily
 journal of the US government. These are the primary records behind a regulatory
 calendar: when the FDA asks for comment, announces a panel, or finalises a rule.
 Public JSON API, no key required; server-side, so no browser CORS limits.
@@ -19,7 +19,7 @@ from ..models import Citation, Item
 from .base import Connector
 
 API_URL = "https://www.federalregister.gov/api/v1/documents.json"
-# The default agency filter — FDA. (Federal Register agency "slug".)
+# The default agency filter - FDA. (Federal Register agency "slug".)
 FDA_SLUG = "food-and-drug-administration"
 FIELDS = ["title", "html_url", "publication_date", "abstract", "type",
           "document_number", "agencies"]

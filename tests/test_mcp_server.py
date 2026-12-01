@@ -1,12 +1,12 @@
 """Smoke test for the MCP *server* wiring (openbionews.mcp_server.build_server).
 
 ``tests/test_mcp.py`` covers the tool *logic* with the standard library only. This
-module covers the other half — that the tools actually register against the real
-``mcp`` SDK and can be invoked through the server — which is exactly where an SDK
+module covers the other half, that the tools actually register against the real
+``mcp`` SDK and can be invoked through the server, which is exactly where an SDK
 API change slips past (e.g. the mcp 1.x ``FastMCP`` → 2.x ``MCPServer`` rename).
 
 It needs the optional ``mcp`` package, so it SKIPS cleanly (exit 0) when ``mcp``
-isn't installed — keeping the stdlib-only CI green — and a dedicated CI job installs
+isn't installed, keeping the stdlib-only CI green, and a dedicated CI job installs
 ``.[mcp]`` so the guard actually executes somewhere.
 
 Runs with pytest (skips) or directly (``python tests/test_mcp_server.py``).
@@ -96,7 +96,7 @@ def test_tool_call_round_trips_through_the_server():
 
 if __name__ == "__main__":
     if not HAVE_MCP:
-        print("SKIP: optional 'mcp' package not installed — "
+        print("SKIP: optional 'mcp' package not installed, "
               "install with `pip install \".[mcp]\"` to exercise the server wiring")
         sys.exit(0)
     failures = 0

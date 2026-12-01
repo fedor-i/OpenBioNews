@@ -1,4 +1,4 @@
-"""`openbionews doctor` — check that the config, sources, feeds and LLM are healthy."""
+"""`openbionews doctor`: check that the config, sources, feeds and LLM are healthy."""
 
 from __future__ import annotations
 
@@ -63,7 +63,7 @@ def run_doctor(cfg: dict, check_feeds: bool = True) -> int:
 
     feeds = cfg.get("feeds", [])
     if not feeds:
-        print("\nNews feeds: none (optional — add trade-press feeds with `openbionews setup`)")
+        print("\nNews feeds: none (optional: add trade-press feeds with `openbionews setup`)")
     elif check_feeds:
         print(f"\nNews feeds ({len(feeds)})")
         for feed in feeds:
@@ -73,7 +73,7 @@ def run_doctor(cfg: dict, check_feeds: bool = True) -> int:
                 if items:
                     print(f"  {OK} {name}: {len(items)} items")
                 else:
-                    # Reachable but nothing parsed — almost always an unrecognised feed
+                    # Reachable but nothing parsed - almost always an unrecognised feed
                     # format or a dead/moved feed, not a healthy one (see issue #7).
                     print(f"  {BAD} {name}: reachable but 0 items parsed "
                           "(unrecognised format, or the feed is empty/moved)")
@@ -84,7 +84,7 @@ def run_doctor(cfg: dict, check_feeds: bool = True) -> int:
 
     print()
     if problems == 0:
-        print(f"{OK} All good — run `openbionews run` to build your digest.")
+        print(f"{OK} All good. Run `openbionews run` to build your digest.")
         return 0
     print(f"{BAD} {problems} issue(s) found. Fix them or run `openbionews setup` again.")
     return 1

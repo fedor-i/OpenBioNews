@@ -1,7 +1,7 @@
 """PubMed connector (NCBI E-utilities).
 
-Surfaces biomedical literature for a watch list — the publications behind a
-target, drug or trial — each cited to its PubMed record (and DOI when present).
+Surfaces biomedical literature for a watch list (the publications behind a
+target, drug or trial), each cited to its PubMed record (and DOI when present).
 Two calls: ``esearch`` for matching PMIDs, then ``esummary`` for their metadata.
 Public API, no key required (a key only raises the rate limit); server-side, so
 no browser CORS limits.

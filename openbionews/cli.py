@@ -61,7 +61,7 @@ def cmd_run(args) -> int:
     if result.email_status:
         print(f"Email: {result.email_status}", file=sys.stderr)
     if result.fetch_errors and not args.quiet:
-        print(f"({len(result.fetch_errors)} source(s) failed — run `openbionews doctor`)", file=sys.stderr)
+        print(f"({len(result.fetch_errors)} source(s) failed; run `openbionews doctor`)", file=sys.stderr)
     return 0
 
 
@@ -83,7 +83,7 @@ def cmd_mcp(args) -> int:
 
 def cmd_sources(args) -> int:
     print("Optional news-feed bundles (off by default; add them with `openbionews setup`).")
-    print("The brief itself is built from official primary sources — these add trade press.\n")
+    print("The brief itself is built from official primary sources; these add trade press.\n")
     for key, bundle in sources.BUNDLES.items():
         default = " (suggested)" if key in sources.DEFAULT_BUNDLES else ""
         print(f"  {key}{default}: {bundle['label']}")

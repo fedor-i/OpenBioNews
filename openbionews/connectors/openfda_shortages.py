@@ -58,7 +58,7 @@ def record_to_item(rec: dict, topic: str = "fda_shortages") -> Item | None:
     tag_parts = [x for x in (status, (cats[0] if cats else ""), company) if x]
 
     return Item(
-        title=f"{name} — shortage" + (f" ({status})" if status else ""),
+        title=f"{name} · shortage" + (f" ({status})" if status else ""),
         link=url,
         summary=textutil.strip_html(reason),
         source="openFDA (Drug Shortages)",
@@ -124,7 +124,7 @@ class OpenFDAShortagesConnector(Connector):
         search = "+AND+".join(terms)
         enc = urllib.parse.quote(search, safe='+:"()')
         # Recency is applied client-side (date field formats vary), so no date
-        # range or sort in the query — both risk silently returning nothing.
+        # range or sort in the query - both risk silently returning nothing.
         return f"search={enc}&limit={self.max_per_query}" if search else f"limit={self.max_per_query}"
 
     def fetch(self) -> list[Item]:

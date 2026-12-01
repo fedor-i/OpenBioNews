@@ -1,10 +1,10 @@
-"""Model Context Protocol (MCP) server — expose OpenBioNews as tools for an AI.
+"""Model Context Protocol (MCP) server: expose OpenBioNews as tools for an AI.
 
 This inverts the usual relationship: the OpenBioNews core has no LLM and invents
 nothing, but *any* MCP-speaking assistant (Claude Desktop, Claude Code, …) can
-call these tools to pull **primary-source** biomedical records — ClinicalTrials.gov,
+call these tools to pull **primary-source** biomedical records (ClinicalTrials.gov,
 openFDA recalls / approvals / shortages / adverse events (FAERS) / labeling, the
-Federal Register, PubMed, and SEC EDGAR — each returned with the exact URL it traces
+Federal Register, PubMed, and SEC EDGAR), each returned with the exact URL it traces
 to. The assistant gets grounded, citable facts, not our prose.
 
 The tool *logic* here is pure standard library, so it imports and tests without
@@ -18,12 +18,12 @@ Every tool returns a JSON-serialisable dict carrying provenance:
     {"source", "endpoint", "retrieved_at", "as_of", "count", "results": [...]}
 or, on a reachable-but-failed upstream call, {..., "error": str, "results": []},
 or, on a successful-but-empty search, {..., "status": "no_current_results",
-"query_used", "results": []} — a trustworthy negative the model can cite.
+"query_used", "results": []}: a trustworthy negative the model can cite.
 
 Records are **lean by default** (pass ``verbose=True`` for the raw payload): one
 ``source`` object instead of three repeated links, plus a ``facts`` block that
-surfaces the structured numbers each connector already extracted — enrollment,
-dates, endpoints, reaction counts, filing form — so a downstream model can cite
+surfaces the structured numbers each connector already extracted (enrollment,
+dates, endpoints, reaction counts, filing form), so a downstream model can cite
 them rather than invent them. Nothing is summarised or fabricated.
 """
 
@@ -50,7 +50,7 @@ from .models import Item
 
 SERVER_NAME = "openbionews"
 
-# Valid ``rank_by`` modes — a Literal so the MCP tool schema advertises the enum and
+# Valid ``rank_by`` modes - a Literal so the MCP tool schema advertises the enum and
 # the server rejects an unknown value (e.g. a typo, or "impact") instead of silently
 # falling back. "semantic" needs the optional [ml] extra (falls back to "relevance").
 RankBy = Literal["recency", "relevance", "semantic", "salience"]
@@ -93,7 +93,7 @@ def _facts(item: Item) -> dict:
     """The structured values a connector already extracted, as a clean block.
 
     One rule: promote every non-empty ``meta`` field except the internal
-    ``track`` key. Nothing is computed or inferred here — these are the exact
+    ``track`` key. Nothing is computed or inferred here; these are the exact
     numbers (enrollment, counts, dates, form, …) the upstream record carried,
     so a downstream model can cite them instead of inventing them.
     """
@@ -127,12 +127,12 @@ def _term_regex(term):
 
 
 def _match(item: Item, facts: dict, query_terms) -> dict:
-    """Which query terms actually appear, and where — a cheap relevance signal.
+    """Which query terms actually appear, and where: a cheap relevance signal.
 
     Upstream keyword search can leak loosely-matched records (a different drug,
     a third-party filer). Reporting the terms that genuinely hit, and the field
     they hit, lets a caller down-weight or drop the strays. ``terms: []`` means
-    nothing matched the record's own text — treat as a likely stray.
+    nothing matched the record's own text; treat as a likely stray.
     """
     hay = {
         "title": _norm_text(item.title or ""),
@@ -151,9 +151,9 @@ def _match(item: Item, facts: dict, query_terms) -> dict:
     return {"terms": matched, "where": where}
 
 
-# Deterministic relevance scoring (classical ML/IR — no LLM, no new deps). The score
+# Deterministic relevance scoring (classical ML/IR - no LLM, no new deps). The score
 # orders records that already exist and cite themselves; it invents nothing.
-# Pivotal weighting for importance: Phase 3 (registrational — the landmark trial) ranks
+# Pivotal weighting for importance: Phase 3 (registrational - the landmark trial) ranks
 # above Phase 4 (post-marketing). Validated to bring landmark-trial recall to parity with
 # a web agent; the earlier PHASE4 > PHASE3 order buried pivotal outcomes trials.
 _PHASE_WEIGHT = {"PHASE3": 1.0, "PHASE4": 0.8, "PHASE2": 0.6, "PHASE1": 0.35,
@@ -166,7 +166,7 @@ def _trial_relevance(item: Item, query_terms) -> dict:
     """A transparent 0–1 relevance score for a trial and its component breakdown.
 
     Blends lexical query match with signal features that proxy how substantial and
-    current a study is — phase, recency of the last update, enrollment size, whether
+    current a study is: phase, recency of the last update, enrollment size, whether
     results are posted, and whether it was stopped. Deterministic and reproducible.
     """
     match, recency = _match_recency(item, query_terms)
@@ -195,11 +195,11 @@ def _trial_relevance(item: Item, query_terms) -> dict:
 # "What matters" rather than "what matches". Validated against landmark-trial recall
 # (6 drugs, 18 verified landmark trials): an EQUAL blend of structural maturity signals
 # matched a web agent's top-7 (~0.9 recall), while the earlier recency-weighted blend
-# scored ~0.39 — recency let recent Phase-4 studies crowd out pivotal Phase-3 / outcomes
+# scored ~0.39 - recency let recent Phase-4 studies crowd out pivotal Phase-3 / outcomes
 # trials. So recency is dropped from salience, and so is query match (the candidate pool
 # is already query-filtered; importance alone decides order within it). Fine-tuned
 # coefficients did not beat the equal blend in cross-validation, so we ship the simple
-# blend. NB: we intentionally do NOT use a raw reference/"publication footprint" count —
+# blend. NB: we intentionally do NOT use a raw reference/"publication footprint" count -
 # ct.gov's referencesModule mixes BACKGROUND (the investigators' bibliography) with
 # RESULT/DERIVED (papers reporting this trial), and counting all of it overweights small
 # investigator-initiated trials; a footprint signal, if ever added, must use RESULT+DERIVED only.
@@ -212,7 +212,7 @@ _STATUS_MATURITY = {
 
 
 def _trial_maturity(item: Item) -> float:
-    """How far along the study is — completed/with-results outranks just-recruiting."""
+    """How far along the study is: completed/with-results outranks just-recruiting."""
     return _STATUS_MATURITY.get((item.meta.get("status") or "").upper(), 0.5)
 
 
@@ -275,7 +275,7 @@ def _search(connector_cls, *, cfg=None, query_terms=None, since_iso=None, verbos
             "retrieved_at": _now(), "as_of": _today()}
     if since_iso is not None and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(since_iso)):
         # A malformed date would silently filter everything out and read as a
-        # trustworthy "no results" — reject it instead.
+        # trustworthy "no results" - reject it instead.
         return {**base, "error": f"since must be YYYY-MM-DD (got {since_iso!r})",
                 "count": 0, "results": []}
     try:
@@ -286,14 +286,14 @@ def _search(connector_cls, *, cfg=None, query_terms=None, since_iso=None, verbos
         items = [i for i in items
                  if not i.published or i.published.date().isoformat() >= since_iso]
     if require_match and query_terms:
-        # Drop records where no query term appears in the title, summary or facts —
+        # Drop records where no query term appears in the title, summary or facts -
         # the loose-keyword strays (a different drug) that upstream search leaks in.
         items = [i for i in items if _match(i, _facts(i), query_terms)["terms"]]
-    # Score the whole candidate pool, then (optionally) rank by it — before paging, so
+    # Score the whole candidate pool, then (optionally) rank by it - before paging, so
     # the top page is the most relevant, not the most relevant within a recency page.
     scores, ranked_by, note = {}, None, None
     # Salience is query-independent ("which matter most"), so it runs even with no
-    # query — e.g. the most severe of all recent recalls. The other modes need terms.
+    # query - e.g. the most severe of all recent recalls. The other modes need terms.
     wants_scores = bool(query_terms) or rank_by == "salience"
     if wants_scores and (score_fn is not None or salience_fn is not None):
         query_terms = query_terms or []
@@ -314,12 +314,12 @@ def _search(connector_cls, *, cfg=None, query_terms=None, since_iso=None, verbos
         if not scores and score_fn is not None:   # lexical: default, or a fallback above
             scores = {id(i): score_fn(i, query_terms) for i in items}
             # Any fall-back from a ranking mode (semantic w/o [ml], salience on an
-            # unsupported source) lands on lexical relevance — report it as such.
+            # unsupported source) lands on lexical relevance - report it as such.
             ranked_by = "relevance" if rank_by in _RANK_MODES else "recency"
         if ranked_by in _RANK_MODES:
             items.sort(key=lambda i: scores[id(i)]["score"], reverse=True)
     if not items:
-        # The search genuinely matched nothing — a citable negative. (Decided BEFORE
+        # The search genuinely matched nothing - a citable negative. (Decided BEFORE
         # paging: an offset past the end is not "no results", see below.)
         return {**base, "status": "no_current_results", "count": 0,
                 "query_used": watchlist, "results": []}
@@ -487,7 +487,7 @@ def _semantic_pool_scores(items, query_terms):
     """Semantic (LSA) scores over the whole candidate pool, blended with recency.
 
     Returns {id(item): {score, components}}, or None when the optional ``[ml]`` extra
-    isn't installed — the caller then falls back to lexical relevance.
+    isn't installed; the caller then falls back to lexical relevance.
     """
     try:
         from .mlrank import semantic_scores
@@ -505,7 +505,7 @@ def _semantic_pool_scores(items, query_terms):
 
 
 # --------------------------------------------------------------------------- #
-# Tool implementations (plain functions — no MCP dependency needed to call them)
+# Tool implementations (plain functions - no MCP dependency needed to call them)
 # --------------------------------------------------------------------------- #
 def search_clinical_trials(query: str, status: str | None = None, phase: str | None = None,
                            recent_days: int = 90, limit: int = 20, offset: int = 0,
@@ -517,14 +517,14 @@ def search_clinical_trials(query: str, status: str | None = None, phase: str | N
     ``since`` (YYYY-MM-DD) keeps only records on/after that date and flags each
     ``is_new``; ``offset`` pages through results and sets a ``truncated`` flag.
     ``require_match`` (default true) drops studies where the query term appears in no
-    field — the loose-keyword strays the registry's search leaks in; set it false to
+    field (the loose-keyword strays the registry's search leaks in); set it false to
     see everything and filter yourself via each result's ``match``.
 
     Every result carries a deterministic score (0–1) and ``rank_by`` picks the intent:
-    "recency" (default — what's new, most recently updated first); "relevance" (lexical
-    query match, over a wider recent pool); "semantic" (LSA similarity — needs the
+    "recency" (default: what's new, most recently updated first); "relevance" (lexical
+    query match, over a wider recent pool); "semantic" (LSA similarity; needs the
     optional ``[ml]`` extra, falls back to "relevance" with a ``ranking_note``); or
-    "salience" (**what matters** — an equal blend of enrollment, phase, results-posted
+    "salience" (**what matters**: an equal blend of enrollment, phase, results-posted
     and maturity, with recency and keyword match dropped, so a large mature pivotal trial
     outranks a small recent one; it searches a wide window and pool so a landmark older
     study can surface). The component breakdown
@@ -534,7 +534,7 @@ def search_clinical_trials(query: str, status: str | None = None, phase: str | N
     record.
     """
     _, rb, cap = _rank_cap(rank_by, offset + limit)
-    # Salience is "what matters", not "what's recent" — widen the window so a landmark
+    # Salience is "what matters", not "what's recent" - widen the window so a landmark
     # study updated outside the default recency window can still enter the pool.
     rd = max(recent_days, 1825) if rb == "salience" else recent_days
     cfg = {"recent_days": rd, "max_total": cap, "max_per_query": cap}
@@ -562,7 +562,7 @@ def search_fda_recalls(query: str = "", firm: str | None = None,
     """Search openFDA drug recalls. ``query`` matches the product; ``firm`` the
     recalling company; ``classification`` e.g. "Class I". Empty query + no firm
     returns all recent recalls. ``since``/``offset``/``rank_by`` and a per-result
-    ``relevance_score`` work as on search_clinical_trials — here the signal weights
+    ``relevance_score`` work as on search_clinical_trials; here the signal weights
     recall severity (Class I highest), so ``rank_by="salience"`` (no query needed)
     surfaces the most serious recalls first. Each result cites its openFDA record."""
     _, rb, cap = _rank_cap(rank_by, offset + limit)
@@ -662,7 +662,7 @@ def search_federal_register(query: str = "", recent_days: int = 30, limit: int =
                             verbose: bool = False) -> dict:
     """Search Federal Register documents (FDA guidances, advisory-committee notices,
     proposed/final rules). ``query`` is the search text; by default results are
-    limited to the FDA — set ``all_agencies`` true to search every agency.
+    limited to the FDA; set ``all_agencies`` true to search every agency.
     ``since``/``offset``/``rank_by`` and a per-result ``relevance_score`` work as on
     search_clinical_trials. Each result cites its Federal Register document."""
     _, rb, cap = _rank_cap(rank_by, offset + limit)
@@ -680,13 +680,13 @@ def search_sec_filings(query: str = "", company: str | None = None,
                        verbose: bool = False) -> dict:
     """Search SEC EDGAR filings. Two modes, picked by what you pass:
 
-    - **Entity mode** — give ``company`` (a name, ticker, or raw CIK; ``query`` is
+    - **Entity mode**: give ``company`` (a name, ticker, or raw CIK; ``query`` is
       then optional). The subject is resolved to its CIK and only that registrant's
       *own* filings are returned, so third-party filings that merely mention it (a
       fund's 13F, an NPORT-P) are excluded. ``query``, if also given, filters those
       filings by text in the form/description. ``own_filer_only=true`` applies the
       same entity scoping when you only have ``query`` (it is resolved as the entity).
-    - **Full-text mode** — give only ``query`` (and not ``own_filer_only``): a
+    - **Full-text mode**: give only ``query`` (and not ``own_filer_only``): a
       document full-text search that matches any filing mentioning the terms.
 
     ``form`` e.g. "8-K"; ``since``/``offset``/``rank_by`` and a per-result
@@ -694,7 +694,7 @@ def search_sec_filings(query: str = "", company: str | None = None,
     filing document. Set the OPENBIONEWS_EDGAR_UA env var to your email (SEC requests
     a contact).
 
-    Note: results are the filing *pointer* (form, filer, date, accession) — figures
+    Note: results are the filing *pointer* (form, filer, date, accession); figures
     are not extracted from the document body, so read the cited filing for numbers
     rather than inferring them."""
     base = {"source": EdgarConnector.name,
@@ -715,7 +715,7 @@ def search_sec_filings(query: str = "", company: str | None = None,
         try:
             cik = resolve_cik(subject, cfg.get("user_agent"))
         except HTTPJSONError as exc:
-            # Couldn't reach SEC's directory — say so, rather than "not found".
+            # Couldn't reach SEC's directory - say so, rather than "not found".
             hint = (" SEC requires a descriptive User-Agent with a contact: set the "
                     "OPENBIONEWS_EDGAR_UA environment variable to e.g. "
                     "'YourName your@email.com'." if "HTTP 403" in str(exc) else "")

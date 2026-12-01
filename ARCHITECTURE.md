@@ -11,8 +11,8 @@ config ─┤                                 ├─▶ filter ─▶ cluster �
         └─ fetch (optional RSS/Atom) ─────┘
 ```
 
-**Connectors** are the core: they read official primary records — trial
-registries, regulators, filings, the literature — and attach a `Citation` to each
+**Connectors** are the core: they read official primary records (trial
+registries, regulators, filings, the literature) and attach a `Citation` to each
 development, tracing it to its source document. The default config enables the
 FDA connectors that need no watch list. Trade-press RSS/Atom feeds are secondary
 and opt-in (off by default); when enabled, both streams merge into the same pipeline.
@@ -44,7 +44,7 @@ and opt-in (off by default); when enabled, both streams merge into the same pipe
 ## Design choices
 
 - **Deterministic core.** Grouping stories is done by title-token Jaccard
-  similarity — no model required. The LLM is optional and only writes prose.
+  similarity, no model required. The LLM is optional and only writes prose.
 - **Zero required dependencies.** The whole core is standard library, so the
   tool installs and runs anywhere Python does. `feedparser` is an optional
   upgrade, not a requirement.
@@ -55,15 +55,15 @@ and opt-in (off by default); when enabled, both streams merge into the same pipe
 
 ## How correctness is checked
 
-Three layers, because the failures that matter here are quiet ones — a search that
+Three layers, because the failures that matter here are quiet ones: a search that
 returns fewer or worse results without raising an error:
 
-1. **Unit tests on saved payloads** (`tests/`) — fast, offline, run on every push
+1. **Unit tests on saved payloads** (`tests/`): fast, offline, run on every push
    across Linux/macOS/Windows. They pin parsing, filtering, paging and scoring.
-2. **Ranking parity** (`tests/test_ranking_parity.py`) — the MCP server and the
+2. **Ranking parity** (`tests/test_ranking_parity.py`): the MCP server and the
    website each implement salience scoring; one set of expected values in
    `tests/fixtures/ranking_vectors.json` is checked against both, so they can't drift.
-3. **Live checks** (`.github/workflows/live.yml`, daily and on release) — the
+3. **Live checks** (`.github/workflows/live.yml`, daily and on release): the
    contract checks (`tests/live/check_live.py`) call every tool against the real
    APIs and verify the fields we depend on are still filled in; the landmark
    benchmark (`benchmarks/run_landmarks.py`) measures salience Recall@7 over 43
@@ -88,7 +88,7 @@ returns fewer or worse results without raising an error:
 4. Split parsing from fetching (a `parse_*` function) so it can be unit-tested
    with a fixture and no network.
 5. If the upstream API takes a field allowlist (ClinicalTrials.gov's `fields`),
-   request **every** leaf your parser reads — the API prunes the rest, and fixture
+   request **every** leaf your parser reads; the API prunes the rest, and fixture
    tests won't notice (they ignore the allowlist). Add a test that pins the list.
 
 Shipped connectors: `clinicaltrials`, `openfda` (drug recalls),

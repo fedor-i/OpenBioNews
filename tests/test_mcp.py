@@ -1,7 +1,7 @@
 """Tests for the MCP server's tool logic (openbionews.mcp_server).
 
-The tool functions are plain standard-library code — the optional ``mcp`` package
-is only needed to actually speak the protocol (serve()), not to compute results —
+The tool functions are plain standard-library code, the optional ``mcp`` package
+is only needed to actually speak the protocol (serve()), not to compute results,
 so these run in the stdlib-only CI. Upstream HTTP is mocked per connector, so no
 network is touched.
 
@@ -153,7 +153,7 @@ def test_item_to_dict_is_lean_by_default():
                 citations=[Citation(label="L", url="https://x/1", kind="registry")],
                 tag="Recruiting", meta={"status": "RECRUITING", "track": {"Status": "x"}})
     d = mcp_server._item_to_dict(item)
-    # The link lives in exactly one place now — the source object.
+    # The link lives in exactly one place now - the source object.
     assert d["source"] == {"id": "g", "name": "Src", "url": "https://x/1", "kind": "registry"}
     assert "url" not in d and "citation_url" not in d and "citations" not in d
     assert d["date"] == "2026-10-01" and d["status"] == "Recruiting"
@@ -282,7 +282,7 @@ def test_salience_surfaces_large_mature_trial():
         recent = mcp_server.search_clinical_trials("semaglutide")   # default recency, 90d
     assert sal["ranked_by"] == "salience"
     assert sal["results"][0]["source"]["id"] == "NCT_BIG"           # size/maturity wins
-    # the default 90-day window cuts the older landmark — salience's wide window is what
+    # the default 90-day window cuts the older landmark - salience's wide window is what
     # lets it compete (fixes the "never enters the pool" problem)
     assert "NCT_BIG" not in [r["source"]["id"] for r in recent["results"]]
     assert "NCT_BIG" in [r["source"]["id"] for r in sal["results"]]
@@ -495,7 +495,7 @@ def test_search_pubmed():
 def test_pubmed_keeps_hits_whose_title_omits_the_query():
     # PubMed matched "semaglutide" in the abstract/MeSH, which the tool never fetches.
     # The old default (require_match=true) checked only title/journal/authors, dropped
-    # every such paper, and reported "no_current_results" — a false negative caught by
+    # every such paper, and reported "no_current_results" - a false negative caught by
     # the live checks on 2026-11-05.
     with _patch(pubmed, _pubmed_fake):
         out = mcp_server.search_pubmed("semaglutide")
@@ -545,7 +545,7 @@ def test_sec_company_scopes_to_own_filings_query_optional():
         out = mcp_server.search_sec_filings(company="Viking Therapeutics")
     assert out["resolved_cik"] == "0001607678" and out["own_filer_only"] is True
     assert out["count"] == 2                         # both VKTX own filings
-    filers = {r["title"].split(" — ")[0] for r in out["results"]}
+    filers = {r["title"].split(" · ")[0] for r in out["results"]}
     assert filers == {"Viking Therapeutics, Inc."}   # no Persistent/Buffalo noise
 
 

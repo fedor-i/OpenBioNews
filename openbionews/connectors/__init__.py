@@ -1,7 +1,7 @@
 """Primary-source connectors.
 
-Unlike RSS feeds (secondary trade press), a connector reads an official record —
-a trial registry, a regulator, a filing system — and turns each new development
+Unlike RSS feeds (secondary trade press), a connector reads an official record
+(a trial registry, a regulator, a filing system) and turns each new development
 into an ``Item`` that cites the source document. This is the primary-source
 model that makes OpenBioNews a genuine alternative to paid biotech-intelligence
 feeds rather than a general news digest.

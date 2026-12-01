@@ -735,7 +735,7 @@ def render_week(brief: dict, card: bool = False) -> str:
              f'<p class="sub">{html.escape(label)} · every item links to its official record · '
              f'<a href="./">latest and all weeks</a> · <a href="feed.xml">RSS</a></p>',
              *_week_body(brief), _footer(brief)]
-    return _page(f"This week in biopharma records — {label}", "".join(parts), _description(brief),
+    return _page(f"This week in biopharma records: {label}", "".join(parts), _description(brief),
                  url=f"{SITE}brief/{brief['end']}.html",
                  image=f"{SITE}brief/cards/{brief['end']}.png" if card else "")
 
@@ -754,7 +754,7 @@ def render_index(briefs: list[dict], card: bool = False) -> str:
     if not briefs:
         body = (f'<a class="brand" href="{SITE}"><img src="{SITE}brand/favicon.svg" alt="">OpenBioNews</a><h1>This week in biopharma records</h1>'
                 f'<p class="sub">{intro} <a href="feed.xml">RSS</a></p>')
-        return _page("This week in biopharma records — OpenBioNews", body, intro, url=f"{SITE}brief/")
+        return _page("This week in biopharma records | OpenBioNews", body, intro, url=f"{SITE}brief/")
     latest = briefs[0]
     parts = [f'<a class="brand" href="{SITE}"><img src="{SITE}brand/favicon.svg" alt="">OpenBioNews</a>',
              "<h1>This week in biopharma records</h1>",
@@ -763,7 +763,7 @@ def render_index(briefs: list[dict], card: bool = False) -> str:
              *_week_body(latest),
              f'<section id="weeks"><h2>All weeks</h2><ol class="weeks">{rows}</ol></section>',
              _footer(latest)]
-    return _page("This week in biopharma records — OpenBioNews", "".join(parts), _description(latest),
+    return _page("This week in biopharma records | OpenBioNews", "".join(parts), _description(latest),
                  url=f"{SITE}brief/",
                  image=f"{SITE}brief/cards/{latest['end']}.png" if card else "")
 
@@ -783,7 +783,7 @@ def render_feed(briefs: list[dict], cards: dict | None = None) -> str:
         link = f"{SITE}brief/{b['end']}.html"
         image = (f'<enclosure url="{SITE}brief/cards/{b["end"]}-post.png" type="image/png" length="{cards[b["end"]]}"/>'
                  if b["end"] in cards else "")
-        items.append(f"<item><title>{esc('This week in biopharma records — ' + week_label(b))}</title>"
+        items.append(f"<item><title>{esc('This week in biopharma records: ' + week_label(b))}</title>"
                      f"<link>{link}</link><guid isPermaLink=\"true\">{link}</guid>"
                      f"<pubDate>{format_datetime(when)}</pubDate>"
                      f"<description>{esc(render_linkedin(b))}</description>{image}</item>")

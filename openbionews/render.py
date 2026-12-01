@@ -184,16 +184,16 @@ def render_text(digest: Digest, group_by: str = "topic") -> str:
                     sentences.append(f"{claim.text} [{n}]" if n else claim.text)
                 out.append("  " + " ".join(sentences))
                 note = _sources_note(cluster)
-                out.append(f"  {note} — {c.link}" if note else f"  {c.link}")
+                out.append(f"  {note} · {c.link}" if note else f"  {c.link}")
                 for n, citation in ordered:
-                    out.append(f"  [{n}] {citation.label} — {citation.url}")
+                    out.append(f"  [{n}] {citation.label} · {citation.url}")
             else:
                 if cluster.blurb:
                     out.append(f"  {cluster.blurb}")
                 note = _sources_note(cluster)
-                out.append(f"  {note} — {c.link}" if note else f"  {c.link}")
+                out.append(f"  {note} · {c.link}" if note else f"  {c.link}")
                 for citation in _dedup_citations(cluster):
-                    out.append(f"  Source: {citation.label} — {citation.url}")
+                    out.append(f"  Source: {citation.label} · {citation.url}")
             if cluster.significance:
                 out.append(f"  Why it matters (AI): {cluster.significance}")
             out.append("")

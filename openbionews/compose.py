@@ -27,8 +27,8 @@ def compose(
     warnings: list[str] = []
 
     # The deterministic cited claims are always the factual body. An LLM, when
-    # enabled and asked, adds only interpretation ("why it matters") on top —
-    # never the facts — so there is nothing for it to hallucinate into the record.
+    # enabled and asked, adds only interpretation ("why it matters") on top -
+    # never the facts - so there is nothing for it to hallucinate into the record.
     want_llm_note = want_significance and getattr(backend, "supports_significance", False)
 
     for i, cluster in enumerate(clusters):
@@ -45,7 +45,7 @@ def compose(
             try:
                 text = backend.summarize(cluster, significance=True)
                 cluster.significance = base.extract_significance(text)
-            except Exception as exc:  # noqa: BLE001 — a failed note never sinks the run
+            except Exception as exc:  # noqa: BLE001 - a failed note never sinks the run
                 warnings.append(f"'{cluster.canonical.title[:50]}': {exc}")
         if on_status:
             on_status(i + 1, len(clusters))

@@ -10,9 +10,9 @@
 <link rel="apple-touch-icon" href="brand/avatar-dark.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<title>OpenBioNews — track biopharma competitors in official records</title>
-<meta name="description" content="Track competitors' trials, FDA actions and SEC filings in official records — every item cited to its source. Free, no login, nothing tracked.">
-<meta property="og:title" content="OpenBioNews — track biopharma competitors in official records">
+<title>OpenBioNews: track biopharma competitors in official records</title>
+<meta name="description" content="Track competitors' trials, FDA actions and SEC filings in official records. Every item is cited to its source. Free, no login, nothing tracked.">
+<meta property="og:title" content="OpenBioNews: track biopharma competitors in official records">
 <meta property="og:description" content="Competitors' trials, FDA actions and SEC filings from official records, every item cited. Free, no login, nothing tracked.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://fedor-i.github.io/OpenBioNews/">
@@ -35,7 +35,7 @@
   :root{
     --bg:#eeebe6; --panel:#f7f5f1; --ink:#29242d; --muted:#4f4655; --line:#d3cbd8;
     --accent:#65466f; --accent2:#a83f29; --chip:#e7e1ea; --tag:#f4e1d9; --tagink:#8e3522;
-    --on-accent:#ffffff;  /* text on an accent/warn/crit fill — dark accents here, so white */
+    --on-accent:#ffffff;  /* text on an accent/warn/crit fill - dark accents here, so white */
     --viz1:#65466f; --viz2:#c45335; --viz3:#3f6fa8;  /* aubergine, vermilion, slate blue */
     --warn:#a83f29; --warnbg:#f6e2da; --crit:#9e2a1e; --critbg:#f8ddd6;
     --shadow:none;
@@ -425,7 +425,7 @@
   .icloud{line-height:2.1}
   .cw{display:inline-block;margin:.12rem .32rem;color:var(--muted);font-weight:700}
   .cw.a2{color:var(--accent2)}
-  /* theme colors (muted categorical) — top-3 emergent clusters tinted, rest muted */
+  /* theme colors (muted categorical) - top-3 emergent clusters tinted, rest muted */
   .cw.tc0,.mapw.tc0{color:var(--viz1);fill:var(--viz1)}
   .cw.tc1,.mapw.tc1{color:var(--viz2);fill:var(--viz2)}
   .cw.tc2,.mapw.tc2{color:var(--viz3);fill:var(--viz3)}
@@ -529,7 +529,7 @@
 <header>
   <button class="toggle" id="themeBtn" title="Toggle light/dark">◐ theme</button>
   <h1 class="brand"><span class="mk"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="hdr-in"><circle cx="50" cy="50" r="42"/></clipPath></defs><circle cx="50" cy="50" r="48" style="fill:var(--accent)"/><g clip-path="url(#hdr-in)"><path d="M35 10.77 A42 42 0 0 0 35 89.23 Z" style="fill:var(--bg)"/><path d="M63.882 4.603 A18 18 0 0 0 60.118 40.406 Z" style="fill:var(--bg)"/><clipPath id="hdr-bowl"><rect x="44" y="44" width="54" height="54"/></clipPath><circle cx="61.907" cy="67.411" r="26.907" fill="#C45335" clip-path="url(#hdr-bowl)"/></g></svg>OpenBioNews</span>
-    <small>Track competitors' trials, FDA actions and SEC filings in official records — every item cited to its source. Free, no login, nothing tracked.</small>
+    <small>Track competitors' trials, FDA actions and SEC filings in official records. Every item is cited to its source. Free, no login, nothing tracked.</small>
   </h1>
 </header>
 
@@ -562,7 +562,7 @@
     <button class="ghost wclear" id="watchClear" hidden>Clear</button>
     <span class="watchnew" id="watchNew" hidden></span>
   </div>
-  <div class="watchhint" id="watchHint">Add companies, drugs or topics once — then every tab shows that agency's news for them.</div>
+  <div class="watchhint" id="watchHint">Add companies, drugs or topics once, then every tab shows that agency's news for them.</div>
   <div class="watchseeds" id="watchSeeds">
     <span class="seedlabel">Quick add:</span>
     <button class="seed" data-add="oncology">Oncology</button>
@@ -582,11 +582,11 @@
     <button class="seed" data-add="Moderna">Moderna</button>
     <span class="seedsep" aria-hidden="true"></span>
     <span id="customSeeds"></span>
-    <button class="newtopic" id="newTopicBtn" title="Build your own topic — a saved bundle of terms and companies">+ New topic</button>
+    <button class="newtopic" id="newTopicBtn" title="Build your own topic: a saved bundle of terms and companies">+ New topic</button>
   </div>
   <div class="topicedit" id="topicEdit" hidden>
     <div class="te-title" id="te_title">New topic</div>
-    <input id="te_name" class="te-name" placeholder="Topic name — e.g. My ADC competitors" autocomplete="off">
+    <input id="te_name" class="te-name" placeholder="Topic name, e.g. My ADC competitors" autocomplete="off">
     <div class="te-terms">
       <span class="te-chips" id="te_chips"></span>
       <input id="te_term" class="te-term" placeholder="Add a company, drug or term, press Enter" autocomplete="off">
@@ -618,8 +618,8 @@
   <section id="panel-trials" role="tabpanel">
     <div class="filters">
       <div class="grid">
-        <div><label for="t_spons">Company / sponsor</label><input id="t_spons" placeholder="Moderna, Pfizer — comma to add more"></div>
-        <div><label for="t_cond">Condition</label><input id="t_cond" placeholder="melanoma, lymphoma — comma to add more"></div>
+        <div><label for="t_spons">Company / sponsor</label><input id="t_spons" placeholder="Moderna, Pfizer (comma to add more)"></div>
+        <div><label for="t_cond">Condition</label><input id="t_cond" placeholder="melanoma, lymphoma (comma to add more)"></div>
         <div><label for="t_intr">Drug / intervention</label><input id="t_intr" placeholder="e.g. mRNA-1345"></div>
         <div><label for="t_term">Keyword</label><input id="t_term" placeholder="any text"></div>
         <div><label for="t_status">Status</label>
@@ -684,9 +684,9 @@
         <div><label for="r_class">Classification</label>
           <select id="r_class">
             <option value="">Any class</option>
-            <option value="1">Class I — serious/fatal risk</option>
-            <option value="2">Class II — temporary/reversible</option>
-            <option value="3">Class III — unlikely harm</option>
+            <option value="1">Class I: serious/fatal risk</option>
+            <option value="2">Class II: temporary/reversible</option>
+            <option value="3">Class III: unlikely harm</option>
           </select>
         </div>
         <div><label for="r_status">Status</label>
@@ -786,7 +786,7 @@
   <section id="panel-events" role="tabpanel" hidden>
     <div class="filters">
       <div class="grid">
-        <div><label for="e_drug">Drug (generic or brand)</label><input id="e_drug" placeholder="e.g. semaglutide — or leave blank to use your watchlist"></div>
+        <div><label for="e_drug">Drug (generic or brand)</label><input id="e_drug" placeholder="e.g. semaglutide, or leave blank to use your watchlist"></div>
       </div>
       <div class="row">
         <button class="go" id="e_search">Summarize reactions</button>
@@ -800,13 +800,13 @@
   <section id="panel-labels" role="tabpanel" hidden>
     <div class="filters">
       <div class="grid">
-        <div><label for="l_drug">Drug (generic or brand)</label><input id="l_drug" placeholder="e.g. lecanemab — or leave blank to use your watchlist"></div>
+        <div><label for="l_drug">Drug (generic or brand)</label><input id="l_drug" placeholder="e.g. lecanemab, or leave blank to use your watchlist"></div>
       </div>
       <div class="row">
         <button class="go" id="l_search">Look up label</button>
         <button class="ghost" id="l_clear">Clear</button>
       </div>
-      <div class="ehint">The current FDA structured product label (SPL) for a drug — its approved <b>indications</b> and any <b>boxed warning</b>. Reference data, cited to openFDA.</div>
+      <div class="ehint">The current FDA structured product label (SPL) for a drug: its approved <b>indications</b> and any <b>boxed warning</b>. Reference data, cited to openFDA.</div>
     </div>
   </section>
 
@@ -814,13 +814,13 @@
   <section id="panel-fedreg" role="tabpanel" hidden>
     <div class="filters">
       <div class="grid">
-        <div><label for="g_q">Search term</label><input id="g_q" placeholder="e.g. accelerated approval — or leave blank to use your watchlist"></div>
+        <div><label for="g_q">Search term</label><input id="g_q" placeholder="e.g. accelerated approval, or leave blank to use your watchlist"></div>
       </div>
       <div class="row">
         <button class="go" id="g_search">Search</button>
         <button class="ghost" id="g_clear">Clear</button>
       </div>
-      <div class="ehint">FDA documents from the <b>Federal Register</b> — guidances, advisory-committee (adcomm) meeting notices, and proposed / final rules. The primary records behind a regulatory calendar.</div>
+      <div class="ehint">FDA documents from the <b>Federal Register</b>: guidances, advisory-committee (adcomm) meeting notices, and proposed / final rules. The primary records behind a regulatory calendar.</div>
     </div>
   </section>
 
@@ -838,15 +838,15 @@
         <div><label for="s_form">Filing type</label>
           <select id="s_form">
             <option value="">Any filing</option>
-            <option value="8-K">8-K — material event</option>
-            <option value="10-K">10-K — annual report</option>
-            <option value="10-Q">10-Q — quarterly report</option>
-            <option value="S-1">S-1 — registration / IPO</option>
-            <option value="424B5">424B — prospectus / offering</option>
-            <option value="SC 13D">SC 13D — activist ownership</option>
-            <option value="SC 13G">SC 13G — passive ownership</option>
-            <option value="DEF 14A">DEF 14A — proxy statement</option>
-            <option value="4">Form 4 — insider transaction</option>
+            <option value="8-K">8-K: material event</option>
+            <option value="10-K">10-K: annual report</option>
+            <option value="10-Q">10-Q: quarterly report</option>
+            <option value="S-1">S-1: registration / IPO</option>
+            <option value="424B5">424B: prospectus / offering</option>
+            <option value="SC 13D">SC 13D: activist ownership</option>
+            <option value="SC 13G">SC 13G: passive ownership</option>
+            <option value="DEF 14A">DEF 14A: proxy statement</option>
+            <option value="4">Form 4: insider transaction</option>
           </select>
         </div>
         <div><label for="s_recent">Filed within</label>
@@ -870,11 +870,11 @@
     </div>
   </section>
 
-  <!-- INSIGHTS (beta) — deterministic cross-agency digest -->
+  <!-- INSIGHTS (beta) - deterministic cross-agency digest -->
   <section id="panel-insights" role="tabpanel" hidden>
     <div class="filters">
       <div class="grid">
-        <div><label for="i_q">Topic / subject</label><input id="i_q" placeholder="Defaults to your watchlist — or type a subject (e.g. CRISPR, Moderna)"></div>
+        <div><label for="i_q">Topic / subject</label><input id="i_q" placeholder="Defaults to your watchlist, or type a subject (e.g. CRISPR, Moderna)"></div>
         <div><label for="i_period">Time window</label>
           <select id="i_period">
             <option value="7">Last 7 days</option>
@@ -890,18 +890,18 @@
         </div>
         <div><label for="i_mode">Mode</label>
           <select id="i_mode" title="Update: newest activity in the window. Research: landmark/pivotal trials by size, phase, results & maturity (wide window).">
-            <option value="update" selected>Update — what's new</option>
-            <option value="research">Research — what matters</option>
+            <option value="update" selected>Update: what's new</option>
+            <option value="research">Research: what matters</option>
           </select>
         </div>
       </div>
       <div class="row">
         <button class="go" id="i_run">Build digest</button>
         <button class="ghost" id="i_clear">Clear</button>
-        <span class="te-hint">Deterministic analysis — term frequency + TF-IDF over the primary-source records, no LLM. Every figure is counted from the sources listed beneath it.</span>
+        <span class="te-hint">Deterministic analysis: term frequency + TF-IDF over the primary-source records, no LLM. Every figure is counted from the sources listed beneath it.</span>
       </div>
     </div>
-    <div id="insights"><div class="iempty">Add companies, drugs or topics to your watchlist above (or type a subject), then hit <b>Build digest</b> for a cross-agency digest, key stats and a word cloud — built live from ClinicalTrials.gov, openFDA and SEC EDGAR, with every item cited to its source record.</div></div>
+    <div id="insights"><div class="iempty">Add companies, drugs or topics to your watchlist above (or type a subject), then hit <b>Build digest</b> for a cross-agency digest, key stats and a word cloud, built live from ClinicalTrials.gov, openFDA and SEC EDGAR, with every item cited to its source record.</div></div>
   </section>
 
   <div class="bar" id="resultsBar">
@@ -924,20 +924,20 @@
   <details class="help">
     <summary>A “Source” link won’t open? (403 / redirect)</summary>
     <p>Every card links to the real government record. When a link is blocked, it’s
-    the destination’s bot-protection (Akamai/CloudFront) refusing your browser — not
+    the destination’s bot-protection (Akamai/CloudFront) refusing your browser, not
     this site. Common culprits and fixes:</p>
     <ul>
       <li><b>Brave Shields</b> (or hardened privacy browsers): tap the 🦁 and lower
-      Shields for that site — its anti-fingerprinting trips the WAF.</li>
+      Shields for that site; its anti-fingerprinting trips the WAF.</li>
       <li><b>Ad/tracker/privacy extensions</b> (uBlock strict, Ghostery, Privacy
       Badger, AdGuard, DuckDuckGo): pause them for the government site.</li>
-      <li><b>VPN, Tor, or a datacenter/proxy IP</b>: gov WAFs flag these — turn it
+      <li><b>VPN, Tor, or a datacenter/proxy IP</b>: gov WAFs flag these, so turn it
       off or switch to a residential connection.</li>
       <li><b>In-app browsers</b> (opening from Instagram, X, LinkedIn, Slack): use
       “Open in Safari/Chrome” instead of the app’s built-in viewer.</li>
       <li><b>Blocked cookies/JavaScript or a strict content filter</b> (school,
       hospital or corporate network, e.g. Zscaler): the WAF sets a cookie the page
-      needs — allow cookies/JS or try another network.</li>
+      needs. Allow cookies/JS or try another network.</li>
     </ul>
     <p>Plain Safari, Chrome, Edge or Firefox with no blockers open every source
     normally.</p>
@@ -968,7 +968,7 @@ const CT_FIELDS = ["NCTId","BriefTitle","OverallStatus","LastUpdatePostDate","Le
   "Condition","InterventionName","BriefSummary","Phase","StudyType","EnrollmentCount","HasResults"].join(",");
 // Data-tab / watchlist cards also pull the full DetailedDescription so a study's
 // whole write-up is available (shown via the "… more" expander). The Insights pull
-// keeps the lean field set — it fetches up to 500 records and only needs the brief.
+// keeps the lean field set - it fetches up to 500 records and only needs the brief.
 const CT_FIELDS_FULL = CT_FIELDS + ",DetailedDescription";
 const FDA_API = "https://api.fda.gov/drug/enforcement.json";
 const FDA_APPROVALS_API = "https://api.fda.gov/drug/drugsfda.json";
@@ -1006,7 +1006,7 @@ function esc(s){ const d=document.createElement("div"); d.textContent=s==null?""
 function escA(s){ return esc(s).replace(/"/g,"&quot;"); }   // attribute-safe (esc skips quotes)
 function clip(s,n){ s=s||""; return s.length>n ? s.slice(0,n).replace(/\s+\S*$/,"")+"…" : s; }
 // Per-sentence citations: bind every sentence of a description to the record it
-// came from. Deterministic — the text is verbatim from the source. Each card cites
+// came from. Deterministic - the text is verbatim from the source. Each card cites
 // exactly one source; markers render "1" at build time and are renumbered to the
 // card's position in its list afterwards (see renumberCites), so the page reads as
 // a numbered reference list instead of a wall of "1".
@@ -1018,7 +1018,7 @@ function citeSentences(text, url, label){
   const sup=`<sup class="cite"><a href="${esc(url)}" target="_blank" rel="noopener noreferrer" title="${esc(label)}">1</a></sup>`;
   return parts.map(p=>esc(p.trim())+sup).join(" ");
 }
-// Renumber every citation marker in a list so references run 1..N by item order —
+// Renumber every citation marker in a list so references run 1..N by item order -
 // all markers inside one item share that item's number (one source per card). A
 // marker may be a bare <sup class="cite">1</sup> or wrap a link; set the leaf text.
 function renumberCites(container, itemSel){
@@ -1072,7 +1072,7 @@ async function getJson(url, noMatchOn404){
     const res = await fetch(url, {headers:{"Accept":"application/json"}});
     if(res.status===404 && noMatchOn404) return {__empty:true};
     if(res.ok) return res.json();
-    // openFDA puts the real reason in the body ({"error":{"message":"…"}}) —
+    // openFDA puts the real reason in the body ({"error":{"message":"…"}}) -
     // surface it so a bad query says *why*, not just "HTTP 400".
     let detail="";
     try{ const e=await res.json(); if(e&&e.error&&e.error.message) detail=": "+e.error.message; }catch(_){}
@@ -1152,7 +1152,7 @@ async function searchTrials(reset, fromWatch, termOverride){
   const f = trialsFilters();
   if(termOverride!=null) f.term = termOverride;   // watchlist query, without polluting the visible field
   if(reset){ ctToken=null; ctParams=f; $("results").innerHTML=""; }
-  if(!trialsHasFilter(f)){ if(!fromWatch && watch.length) return runWatch(true); $("status").textContent="Enter a company, condition, drug, keyword or status — or add one to your watchlist above."; return; }
+  if(!trialsHasFilter(f)){ if(!fromWatch && watch.length) return runWatch(true); $("status").textContent="Enter a company, condition, drug, keyword or status, or add one to your watchlist above."; return; }
   $("status").textContent="Searching ClinicalTrials.gov…"; $("moreBtn").hidden=true;
   try{
     const data = await getJson(buildCtUrl(ctParams||f, reset?null:ctToken));
@@ -1221,7 +1221,7 @@ async function searchRecalls(reset){
   watchActive=false;
   const f=recallsFilters();
   if(reset){ fdaSkip=0; fdaParams=f; $("results").innerHTML=""; }
-  if(!recallsHasFilter(f)){ if(watch.length) return runWatch(true); $("status").textContent="Enter a firm, drug, reason, class or status — or add one to your watchlist above."; return; }
+  if(!recallsHasFilter(f)){ if(watch.length) return runWatch(true); $("status").textContent="Enter a firm, drug, reason, class or status, or add one to your watchlist above."; return; }
   $("status").textContent="Searching openFDA…"; $("moreBtn").hidden=true;
   try{
     const data = await getJson(buildFdaUrl(fdaParams||f, reset?0:fdaSkip), true);
@@ -1277,7 +1277,7 @@ function approvalCards(app, range, includeSuppl){
   let name=first(brands)|| (products[0]&&products[0].brand_name) || first(generics) || app.application_number || "FDA drug";
   if(name && name===name.toUpperCase()) name=name.replace(/\b\w+/g,w=>w[0]+w.slice(1).toLowerCase());
   const appno=app.application_number||"";
-  // Cite the openFDA record the data came from — it always resolves to this exact
+  // Cite the openFDA record the data came from - it always resolves to this exact
   // application. FDA's classic Drugs@FDA (accessdata) page gets rerouted to a
   // generic hub by some link-preview tools/gateways, so we avoid it.
   const url=appno?`${FDA_APPROVALS_API}?search=application_number:%22${encodeURIComponent(appno)}%22`:FDA_APPROVALS_API;
@@ -1299,7 +1299,7 @@ function approvalCards(app, range, includeSuppl){
     el.dataset.id="a:"+appno+":"+(isOrig?"o":"s")+":"+(sub.submission_number||d||"");
     el.dataset.date=d;   // YYYYMMDD, for client-side "most recent" sort
     el.innerHTML=
-      `<h2><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(name)} — ${esc(kind)}</a></h2>`+
+      `<h2><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(name)} · ${esc(kind)}</a></h2>`+
       `<div class="tags">${tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>`+
       `<div class="summary">${citeSentences((sponsorDisp||"The sponsor")+" received "+(isOrig?"FDA approval":"a supplemental FDA approval")+" for "+name+(form?" ("+form+")":"")+".",url,"Drugs@FDA "+appno)}</div>`+
       `<div class="src">${dateStr?`approved ${esc(dateStr)} · `:""}↳ <sup class="cite">1</sup> <a href="${esc(url)}" target="_blank" rel="noopener noreferrer">Drugs@FDA ${esc(appno)}</a></div>`;
@@ -1311,7 +1311,7 @@ async function searchApprovals(reset){
   watchActive=false;
   const f=apprFilters();
   if(reset){ aprSkip=0; aprParams=f; $("results").innerHTML=""; }
-  if(!apprHasFilter(f)){ if(watch.length) return runWatch(true); $("status").textContent="Enter a company or a drug name — or add one to your watchlist above."; return; }
+  if(!apprHasFilter(f)){ if(watch.length) return runWatch(true); $("status").textContent="Enter a company or a drug name, or add one to your watchlist above."; return; }
   $("status").textContent="Searching Drugs@FDA…"; $("moreBtn").hidden=true;
   const rng=(aprParams||f).range;
   const range = rng ? {fromMs:Date.parse(rng.fromISO), toMs:Date.parse(rng.toISO)+864e5} : null;  // include the end day
@@ -1341,8 +1341,8 @@ function buildShrtUrl(f, skip){
   if(f.status) terms.push(`status:"${f.status}"`);
   const search=terms.join("+AND+");
   const q=search?`search=${encodeURIComponent(search).replace(/%2B/g,"+")}&`:"";
-  // No server sort: the shortages endpoint rejects sort=update_date (HTTP 400) —
-  // its date fields aren't reliably sortable — so "most recent" is done
+  // No server sort: the shortages endpoint rejects sort=update_date (HTTP 400) -
+  // its date fields aren't reliably sortable - so "most recent" is done
   // client-side (see sortLoadedByDate), as the Python connector also does.
   return `${FDA_SHORTAGES_API}?${q}limit=25&skip=${skip||0}`;
 }
@@ -1362,7 +1362,7 @@ function renderShortage(r){
   el.dataset.id="h:"+[name,company,first(r.generic_name),first(r.package_ndc),first(r.strength),first(r.dosage_form)].filter(Boolean).join("|");
   el.dataset.date=String(d).replace(/[^0-9]/g,"").slice(0,8);   // YYYYMMDD, for client-side "most recent" sort
   el.innerHTML=
-    `<h2><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(name)} — shortage${status?` (${esc(status)})`:""}</a></h2>`+
+    `<h2><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(name)} · shortage${status?` (${esc(status)})`:""}</a></h2>`+
     `<div class="tags">${tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>`+
     (reason?`<div class="summary">${citeSentences(reason,url,"FDA Drug Shortages")}</div>`:"")+
     `<div class="src">${d?`updated ${esc(String(d).slice(0,10))} · `:""}↳ <sup class="cite">1</sup> <a href="${esc(url)}" target="_blank" rel="noopener noreferrer">FDA Drug Shortages</a></div>`;
@@ -1376,7 +1376,7 @@ async function searchShortages(reset){
   // a watchlist → drive from the watchlist. A deliberately-chosen status (Resolved
   // / Any) counts as a manual search and is honoured, so it is NOT diverted.
   if(!f.drug && !f.company && f.status==="Current" && watch.length) return runWatch(true);
-  if(!shrtHasFilter(f)){ $("status").textContent="Pick a status, or enter a drug or company — or add one to your watchlist above."; return; }
+  if(!shrtHasFilter(f)){ $("status").textContent="Pick a status, or enter a drug or company, or add one to your watchlist above."; return; }
   $("status").textContent="Searching openFDA shortages…"; $("moreBtn").hidden=true;
   try{
     const data=await getJson(buildShrtUrl(shrParams||f, reset?0:shrSkip), true);
@@ -1431,7 +1431,7 @@ async function searchSec(reset, fromWatch, qOverride){
   const f=secFilters();
   if(qOverride!=null) f.q = qOverride;            // watchlist query, without polluting the visible field
   if(reset){ secFrom=0; secParams=f; $("results").innerHTML=""; }
-  if(!secHasFilter(f)){ if(!fromWatch && watch.length) return runWatch(true); $("status").textContent="Enter a company, ticker or keyword to search filings — or add one to your watchlist above."; return; }
+  if(!secHasFilter(f)){ if(!fromWatch && watch.length) return runWatch(true); $("status").textContent="Enter a company, ticker or keyword to search filings, or add one to your watchlist above."; return; }
   $("status").textContent="Searching SEC EDGAR…"; $("moreBtn").hidden=true;
   try{
     const data = await getJson(buildSecUrl(secParams||f, reset?0:secFrom));
@@ -1453,7 +1453,7 @@ async function searchSec(reset, fromWatch, qOverride){
   }catch(err){
     $("results").appendChild(secFallbackCard(secParams||f,
       "In-browser search was blocked by SEC ("+err.message+")."));
-    $("status").textContent = "SEC blocks in-page search from other sites — use the link below.";
+    $("status").textContent = "SEC blocks in-page search from other sites; use the link below.";
     $("moreBtn").hidden = true;
   }
 }
@@ -1475,7 +1475,7 @@ function renderFiling(h){
   el.dataset.id="s:"+((h._id)||accn||(company+"|"+date));
   el.dataset.date=(date||"").replace(/-/g,"");   // YYYYMMDD, for client-side "most recent" sort
   el.innerHTML =
-    `<h2><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(company)} — ${esc(form)}</a></h2>`+
+    `<h2><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(company)} · ${esc(form)}</a></h2>`+
     `<div class="tags">${tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>`+
     (desc?`<div class="summary">${citeSentences(desc,url,"EDGAR "+(accn||"filing"))}</div>`:"")+
     `<div class="src">${date?`filed ${esc(date)} · `:""}`+
@@ -1487,7 +1487,7 @@ function renderFiling(h){
 // server-side date sort (Drugs@FDA approvals, SEC EDGAR). Only cards that carry a
 // data-date (YYYYMMDD) are reordered; among them an empty date sinks to the
 // bottom. Cards without the attribute (e.g. the SEC fallback card) aren't matched
-// and stay where they are — fine today, since that card is only shown alone.
+// and stay where they are - fine today, since that card is only shown alone.
 function sortLoadedByDate(){
   const box=$("results");
   const arts=[...box.querySelectorAll("article[data-date]")];
@@ -1499,13 +1499,13 @@ function sortLoadedByDate(){
 // ---- errors ----
 function showErr(name, err){
   $("status").innerHTML = `<span class="err">Could not reach ${esc(name)} (${esc(err.message)}). `+
-    `It may be busy or blocked by your network — try again shortly.</span>`;
+    `It may be busy or blocked by your network. Try again shortly.</span>`;
 }
 
 // ================= FDA ADVERSE EVENTS (FAERS) =================
 // Aggregate, not a record list: for each drug we ask openFDA to COUNT reports by
 // reaction term, then show the top reactions as bars. FAERS is spontaneous
-// reporting, so a count is NOT an incidence rate and implies no causation — the
+// reporting, so a count is NOT an incidence rate and implies no causation - the
 // card says so and nothing is inferred.
 const FAERS_API="https://api.fda.gov/drug/event.json";
 const FAERS_DASH="https://fis.fda.gov/sense/app/95239e26-e0be-42d9-a960-9a5f7f1c25ee/sheet/7a47a261-d58b-4203-a8aa-6d3021737452/state/analysis";
@@ -1526,10 +1526,10 @@ function renderEventsCard(drug, rows){
   const el=document.createElement("article");
   el.dataset.id="e:"+String(drug).toLowerCase();
   el.innerHTML=
-    `<h2><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(drug)} — top adverse reactions (FAERS)</a></h2>`+
+    `<h2><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(drug)} · top adverse reactions (FAERS)</a></h2>`+
     `<div class="tags"><span class="tag">FAERS</span><span class="tag">${top.length} reactions</span></div>`+
     `<div class="istats" style="grid-template-columns:1fr;margin:.3rem 0">${bars}</div>`+
-    `<div class="ehint">Spontaneous reports, not incidence rates — a high count does not mean the drug caused the reaction.</div>`+
+    `<div class="ehint">Spontaneous reports, not incidence rates: a high count does not mean the drug caused the reaction.</div>`+
     `<div class="src">↳ <sup class="cite">1</sup> <a href="${esc(url)}" target="_blank" rel="noopener noreferrer">openFDA FAERS query</a> · <a href="${esc(FAERS_DASH)}" target="_blank" rel="noopener noreferrer">FDA FAERS dashboard</a></div>`;
   return el;
 }
@@ -1579,7 +1579,7 @@ function renderLabelCard(drug, rec){
   const el=document.createElement("article");
   el.dataset.id="l:"+String(drug).toLowerCase();
   el.innerHTML=
-    `<h2><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(brand)} — FDA label (indications & warnings)</a></h2>`+
+    `<h2><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(brand)} · FDA label (indications & warnings)</a></h2>`+
     `<div class="tags">${tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>`+
     `<div class="summary">${citeSentences(body,url,"openFDA (Drug Labeling)")}</div>`+
     `<div class="src">↳ <sup class="cite">1</sup> <a href="${esc(url)}" target="_blank" rel="noopener noreferrer">openFDA label</a></div>`;
@@ -1610,7 +1610,7 @@ function maybeAutoLabels(){
 }
 
 // ================= FEDERAL REGISTER =================
-// FDA guidances / advisory-committee notices / rules — record-list, newest first.
+// FDA guidances / advisory-committee notices / rules - record-list, newest first.
 const FEDREG_API="https://www.federalregister.gov/api/v1/documents.json";
 const FEDREG_FIELDS=["title","html_url","publication_date","abstract","type","document_number","agencies"];
 function fedregUrl(term){
@@ -1663,17 +1663,17 @@ function maybeAutoFedReg(){
 // ================= RECORD FOCUSED VIEW =================
 // "Related records" on any record opens an overlay that pulls in connected records
 // across sources: publications (PubMed), trials, FDA recalls / shortages / labels
-// / adverse events, and Federal Register documents — all keyed off the record's
+// / adverse events, and Federal Register documents - all keyed off the record's
 // main entity, each cited and linked to its primary source. Every group loads
 // independently, so one source being slow or unreachable never blocks the rest.
-// (SEC is omitted — EDGAR full-text search isn't reliably browser-fetchable.)
+// (SEC is omitted - EDGAR full-text search isn't reliably browser-fetchable.)
 const PM_ESEARCH="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi";
 const PM_ESUMMARY="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi";
 // Trial titles are descriptive sentences ("Assessing Benefits and Harms of
 // Cannabis/Cannabinoid Use Among Cancer Patients…"); the useful match signal is the
 // distinctive nouns (cannabis, cannabinoid, cancer), not the boilerplate. Strip the
 // filler and keep the content words. FDA/label/FAERS titles put the drug before
-// " — ", so we take that head first and it survives as-is.
+// " - ", so we take that head first and it survives as-is.
 const FOCUS_STOP=new Set(("a an the of in on at by for to and or but with without versus vs among between into "+
   "from about over under study studies trial trials phase open label randomized randomised double blind blinded "+
   "placebo controlled control pilot feasibility evaluation evaluating assessment assessing benefit benefits harm "+
@@ -1682,14 +1682,14 @@ const FOCUS_STOP=new Set(("a an the of in on at by for to and or but with withou
   "participant participants group groups arm arms cohort dose escalation first second third line prospective "+
   "retrospective multicenter multicentre comparison comparing compared new novel early late long term short "+
   "role impact association associations health care disease disorder syndrome therapy therapies based within").split(/\s+/));
-// Drug (INN) name stems — tokens ending in these are almost certainly the drug,
+// Drug (INN) name stems - tokens ending in these are almost certainly the drug,
 // so they rank first and drive the FDA lookups.
 const DRUG_SUFFIX=/(mab|nib|tinib|ciclib|parib|lisib|degib|rafenib|zomib|zumab|ximab|umab|vir|vastatin|statin|sartan|prazole|gliptin|gliflozin|afil|dipine|olol|pril|azepam|cycline|mycin|cillin|conazole|navir|ciclovir|setron|tide|sen|parin)$/;
 function focusKeywords(text){
   const words=String(text||"").toLowerCase().replace(/[\/,;:]/g," ").replace(/[^\w\s-]/g,"").split(/\s+/).filter(Boolean);
   const kept=[]; const seen=new Set();
   for(const w of words){ if(w.length>2 && !FOCUS_STOP.has(w) && !seen.has(w)){ seen.add(w); kept.push(w); } }
-  // Rank: drug-name stems first, then longer (more distinctive) terms — so a title
+  // Rank: drug-name stems first, then longer (more distinctive) terms - so a title
   // like "Single Port … Laparoscopic Cholecystectomy" keys off "cholecystectomy",
   // not "single port four".
   return kept.sort((a,b)=>{
@@ -1699,10 +1699,10 @@ function focusKeywords(text){
   });
 }
 // A record's related-search tokens: the drug/brand head (FDA cards) plus ranked
-// content words. Returns {tokens, term} — tokens drive the FDA OR-queries, term
+// content words. Returns {tokens, term} - tokens drive the FDA OR-queries, term
 // (top few, space-joined) is the free-text query for PubMed / trials / Fed Register.
 function focusTokens(title){
-  const head=String(title||"").split(" — ")[0].split("(")[0].trim();
+  const head=String(title||"").split(" · ")[0].split("(")[0].trim();
   let toks=focusKeywords(head);
   if(!toks.length) toks=[head.replace(/^(a |an |the )/i,"").split(/\s+/)[0]].filter(Boolean);
   const drugs=toks.filter(t=>DRUG_SUFFIX.test(t));
@@ -1711,7 +1711,7 @@ function focusTokens(title){
   return {tokens:toks.slice(0,6), term};
 }
 // OR every token across every field, so each distinct drug in a comparison trial
-// ("rituximab" OR "mosunetuzumab") matches — openFDA matches a quoted phrase, so a
+// ("rituximab" OR "mosunetuzumab") matches - openFDA matches a quoted phrase, so a
 // multi-word term as one phrase would match nothing.
 function ofdaClause(fields, tokens){
   const toks=(Array.isArray(tokens)?tokens:[tokens]).map(t=>String(t).replace(/"/g,"").trim()).filter(Boolean);
@@ -1767,7 +1767,7 @@ async function fGroupRecalls(ctx){
   const d=await getJson(`${FDA_API}?search=${ofdaClause(["openfda.brand_name","openfda.generic_name"],ctx.fdaTokens)}&limit=5`, true);
   return ((d.results)||[]).map(r=>{ const of=r.openfda||{};
     const name=(of.brand_name&&of.brand_name[0])||clip(r.product_description,80)||"Recall";
-    return {title:name+" — recall",
+    return {title:name+" · recall",
             url:r.recall_number?`${FDA_API}?search=recall_number:%22${encodeURIComponent(r.recall_number)}%22`:"https://www.fda.gov/drugs/drug-recalls",
             meta:[r.classification,r.recalling_firm].filter(Boolean).join(" · ")}; });
 }
@@ -1775,7 +1775,7 @@ async function fGroupShortages(ctx){
   const d=await getJson(`${FDA_SHORTAGES_API}?search=${ofdaClause(["generic_name","proprietary_name"],ctx.fdaTokens)}&limit=5`, true);
   return ((d.results)||[]).map(r=>{ const first=v=>Array.isArray(v)?(v[0]||""):(v||"");
     const name=first(r.proprietary_name)||first(r.generic_name)||"Shortage";
-    return {title:name+" — shortage"+(r.status?` (${r.status})`:""),
+    return {title:name+" · shortage"+(r.status?` (${r.status})`:""),
             url:`https://dps.fda.gov/drugshortages/search?query=${encodeURIComponent(name)}`,
             meta:r.company_name||""}; });
 }
@@ -1784,7 +1784,7 @@ async function fGroupLabels(ctx){
   const d=await getJson(`${LABEL_API}?search=${ofdaClause(LF,ctx.fdaTokens)}&limit=3`, true);
   return ((d.results)||[]).map(r=>{ const of=r.openfda||{}; const brand=(of.brand_name&&of.brand_name[0])||ctx.fdaTokens[0]||ctx.term;
     const boxed=r.boxed_warning&&r.boxed_warning.length;
-    return {title:brand+" — FDA label",
+    return {title:brand+" · FDA label",
             url:`${LABEL_API}?search=${ofdaClause(LF,[brand])}&limit=1`,
             meta:boxed?"⚠ boxed warning":""}; });
 }
@@ -1879,7 +1879,7 @@ function fillFocusGroup(i, items){
     return `<div class="fitem${it.badge?(soft?" flinked flinked-soft":" flinked"):""}">`+
       (it.badge?`<span class="fbadge${soft?" fbadge-soft":""}">${esc(it.badge)}</span> `:"")+
       `<a href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">${esc(it.title)}</a>`+
-      `${it.meta?` <span class="fmeta">— ${esc(it.meta)}</span>`:""}</div>`;
+      `${it.meta?` <span class="fmeta">· ${esc(it.meta)}</span>`:""}</div>`;
   }).join("");
   if(note) note.outerHTML=html;
 }
@@ -1950,7 +1950,7 @@ function markSummaries(scope){
         link.textContent=open?"show less":"… more"; link.setAttribute("aria-expanded", open?"true":"false"); };
       el.insertAdjacentElement("afterend", link);
     } else {
-      el.classList.remove("clampable");                  // short enough — no clamp, no link
+      el.classList.remove("clampable");                  // short enough - no clamp, no link
     }
   });
 }
@@ -2018,7 +2018,7 @@ function renderWatchChips(){
     const tp=topicFor(t);
     if(tp){
       c.classList.add("topicchip");
-      c.title="Topic: "+tp.label+" — searches "+tp.terms.slice(0,4).join(", ")+" and lead companies (not the literal \""+t+"\")";
+      c.title="Topic: "+tp.label+". Searches "+tp.terms.slice(0,4).join(", ")+" and lead companies (not the literal \""+t+"\")";
     }
     c.innerHTML = (tp?"":'')+esc(t)+' <b data-i="'+i+'" title="Remove">✕</b>';
     box.appendChild(c);
@@ -2043,7 +2043,7 @@ function renderCustomSeeds(){
   userTopics.forEach((t,i)=>{
     const span=document.createElement("span"); span.className="cseed";
     const add=document.createElement("button"); add.className="cadd"; add.dataset.add=t.label;
-    add.textContent=t.label; add.title="Add to watchlist — searches: "+(t.terms||[]).join(", ");
+    add.textContent=t.label; add.title="Add to watchlist. Searches: "+(t.terms||[]).join(", ");
     const ed=document.createElement("button"); ed.className="cedit"; ed.dataset.edit=i; ed.textContent="✎"; ed.title="Edit topic";
     span.appendChild(add); span.appendChild(ed); box.appendChild(span);
   });
@@ -2091,7 +2091,7 @@ function saveTopic(){
   const name=$("te_name").value.replace(/[~|]/g," ").replace(/\s+/g," ").trim();
   if(!name){ teWarn("Give the topic a name."); $("te_name").focus(); return; }
   const clash=builtinTopicConflict(name);
-  if(clash){ teWarn('That name matches the built-in "'+clash+'" topic — pick a different name.'); $("te_name").focus(); return; }
+  if(clash){ teWarn('That name matches the built-in "'+clash+'" topic. Pick a different name.'); $("te_name").focus(); return; }
   const pend=$("te_term").value.trim(); if(pend) addTeTerm(pend); $("te_term").value="";
   if(!teTerms.length){ teWarn("Add at least one term or company."); $("te_term").focus(); return; }
   const oldLabel = teEditing>=0 ? (userTopics[teEditing].label||"") : null;
@@ -2130,7 +2130,7 @@ function removeWatch(i){
   else { $("results").innerHTML=""; $("moreBtn").hidden=true; watchActive=false;
     $("status").textContent="Watchlist cleared. Add a company, drug or topic, or use a tab's filters."; }
 }
-// A watch term often appears under different names across agencies — SEC files
+// A watch term often appears under different names across agencies - SEC files
 // as "BRISTOL MYERS SQUIBB CO", ClinicalTrials.gov lists "Bristol-Myers Squibb".
 // We expand each term into extra name variants so one list matches everywhere.
 // Expansion is strictly ADDITIVE (OR'd in): it can only add true matches, never
@@ -2138,7 +2138,7 @@ function removeWatch(i){
 // tickers, which would pull noise into the full-text sources).
 const CORP_SUFFIX = /[,\s]+(inc|inc\.|corp|corp\.|corporation|co|co\.|company|ltd|ltd\.|llc|plc|ag|sa|nv|holdings|group|limited)$/i;
 // Keys may be abbreviations a user would type; VALUES are full company names
-// only — never a bare ticker/abbreviation, which would pull noise into the
+// only - never a bare ticker/abbreviation, which would pull noise into the
 // full-text (trials/SEC) searches.
 const WATCH_ALIASES = {
   "bms":["Bristol-Myers Squibb","Bristol Myers Squibb"],
@@ -2155,7 +2155,7 @@ const WATCH_ALIASES = {
   "merck":["Merck Sharp & Dohme"],
   "az":["AstraZeneca"],
 };
-// Topic expansion. A short topic word like "AI" is useless as a raw keyword — it
+// Topic expansion. A short topic word like "AI" is useless as a raw keyword - it
 // matches the token "AI" inside product names (e.g. the "Sureclick AI" auto-
 // injector), not the concept. When a watch term names a known topic we search
 // its meaningful phrases and lead companies instead of the bare token. Mirrors
@@ -2226,7 +2226,7 @@ const WATCH_TOPICS = {
     sponsors:["Altos Labs","Unity Biotechnology","BioAge Labs"]},
 };
 // User-built topics: named bundles of terms the user saves (localStorage). They
-// behave like built-in topics — matched by their label — and expand to exactly
+// behave like built-in topics - matched by their label - and expand to exactly
 // the terms the user listed (no acronym filtering; we respect their choices).
 let userTopics = [];
 try { userTopics = JSON.parse(localStorage.getItem("obn_topics")||"[]") || []; } catch(e) { userTopics = []; }
@@ -2404,9 +2404,9 @@ $("watchClear").onclick=()=>{ watch=[]; iRecords=[]; saveWatch(); renderWatchChi
 renderWatchChips();
 renderCustomSeeds();
 
-// ================= INSIGHTS (beta) — deterministic cross-agency digest =================
+// ================= INSIGHTS (beta) - deterministic cross-agency digest =================
 // "Traditional" text analytics over the primary-source records: term frequency,
-// TF-IDF sentence scoring for an extractive summary, and counted stats. No LLM —
+// TF-IDF sentence scoring for an extractive summary, and counted stats. No LLM -
 // every figure is derived from the records fetched, which are listed beneath so
 // each number stays auditable. Runs entirely in the browser.
 const I_STOP = new Set(("a an and or the of to in for on at by from with without as is are was were be been being "+
@@ -2532,7 +2532,7 @@ function normApproval(app){
     out.push({agency:"approvals", id:"a:"+appno+":"+(isOrig?"o":"s")+":"+(sub.submission_number||d||""),
       appno, scls:(sub.submission_class_code||"").toUpperCase(),   // EFFICACY / LABELING / MANUF (CMC) / REMS …
       url: appno?`${FDA_APPROVALS_API}?search=application_number:%22${encodeURIComponent(appno)}%22`:FDA_APPROVALS_API,
-      date: isoFromYmd(d), title:name+(isOrig?" — FDA approval":" — supplemental approval"),
+      date: isoFromYmd(d), title:name+(isOrig?" · FDA approval":" · supplemental approval"),
       text:(sp||"The sponsor")+" received "+(isOrig?"FDA approval":"a supplemental FDA approval")+" for "+name+".",
       company:sp, areas:[]});
   }
@@ -2546,7 +2546,7 @@ function normShortage(r){
   return {agency:"shortages",
     id:"h:"+[name,r.company_name||"",first(r.generic_name),first(r.package_ndc),first(r.strength),first(r.dosage_form)].filter(Boolean).join("|"),
     url:`https://dps.fda.gov/drugshortages/search?query=${encodeURIComponent(name)}`,
-    date:String(d).slice(0,10), title:name+" — shortage"+(r.status?` (${r.status})`:""),
+    date:String(d).slice(0,10), title:name+" · shortage"+(r.status?` (${r.status})`:""),
     text:r.reason_for_shortage||r.availability||"", company:r.company_name||"", areas:cats.filter(Boolean)};
 }
 function normFiling(h){
@@ -2556,7 +2556,7 @@ function normFiling(h){
     :(cik?`https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${cikInt}`:"https://www.sec.gov/cgi-bin/browse-edgar");
   const names=s.display_names||[]; const form=s.root_form||s.form||s.file_type||"Filing";
   return {agency:"sec", id:"s:"+((h._id)||accn||((names[0]||"")+"|"+(s.file_date||""))),
-    url, date:s.file_date||"", title:(names.length?names[0]:(s.file_description||"SEC filing"))+" — "+form,
+    url, date:s.file_date||"", title:(names.length?names[0]:(s.file_description||"SEC filing"))+" · "+form,
     text:s.file_description||"", company:names.length?names[0]:"", areas:[], form};
 }
 
@@ -2567,18 +2567,18 @@ function normFedReg(d){
   if(!url || !title) return null;
   const ag=(d.agencies||[]).map(a=>a&&a.name).filter(Boolean)[0]||"";
   const type=d.type||"";
-  // NB: the issuing agency is NOT a therapeutic area — keep areas empty so it
+  // NB: the issuing agency is NOT a therapeutic area - keep areas empty so it
   // never pollutes the "Top therapeutic areas" bar; expose it as its own field.
   return {agency:"fedreg", id:"g:"+(d.document_number||url), url,
-    date:(d.publication_date||"").slice(0,10), title:title+(type?" — "+type:""),
+    date:(d.publication_date||"").slice(0,10), title:title+(type?" · "+type:""),
     text:d.abstract||"", company:"", areas:[], gov:ag||""};
 }
 function pubmedDateISO(s){
   s=String(s||"").trim();
-  // Numeric form — "2026/09/15 00:00" (sortpubdate) or "2026-09-15" (epubdate).
+  // Numeric form - "2026/09/15 00:00" (sortpubdate) or "2026-09-15" (epubdate).
   let m=/^(\d{4})[\/-](\d{1,2})(?:[\/-](\d{1,2}))?/.exec(s);
   if(m) return `${m[1]}-${m[2].padStart(2,"0")}-${(m[3]||"1").padStart(2,"0")}`;
-  // Textual form — "2026 Sep 15" / "2026 Sep" / "2026".
+  // Textual form - "2026 Sep 15" / "2026 Sep" / "2026".
   m=/^(\d{4})\s*([A-Za-z]{3})?\s*(\d{1,2})?/.exec(s);
   if(!m) return "";
   const mon={jan:"01",feb:"02",mar:"03",apr:"04",may:"05",jun:"06",jul:"07",aug:"08",sep:"09",oct:"10",nov:"11",dec:"12"}[(m[2]||"").toLowerCase()]||"01";
@@ -2586,7 +2586,7 @@ function pubmedDateISO(s){
 }
 function normPubMed(r, pmid){
   const title=String(r.title||"").replace(/<[^>]+>/g,"").trim(); if(!title) return null;
-  // NB: the journal is NOT a therapeutic area — keep areas empty so it never
+  // NB: the journal is NOT a therapeutic area - keep areas empty so it never
   // pollutes the "Top therapeutic areas" bar; expose it as its own field.
   // Date: prefer the ELECTRONIC pub date (when the paper actually went online) over
   // sortpubdate/pubdate, which for an ahead-of-print article is the assigned *future*
@@ -2627,7 +2627,7 @@ async function fetchPubMedInsights(terms, fromISO, toISO){
   }catch(err){ iErrors.push("PubMed ("+err.message+")"); return []; }
 }
 // "Also tracked" reference sources: FAERS adverse-event summaries and FDA labels,
-// per watched drug. Marked aux:true and given no analytics text — they're counted in
+// per watched drug. Marked aux:true and given no analytics text - they're counted in
 // "By source" and shown as cited cards, but kept out of the word cloud / clustering /
 // rising terms (aggregate counts and undated reference data would distort those).
 async function fetchFaersInsights(terms){
@@ -2638,7 +2638,7 @@ async function fetchFaersInsights(terms){
       const rows=((d&&d.results)||[]).slice(0,6); if(!rows.length) return;
       const txt=rows.map(r=>titleCase(r.term)+" ("+Number(r.count).toLocaleString()+")").join(", ");
       out.push({agency:"events", aux:true, id:"ev:"+term.toLowerCase(), url:eventsCountUrl(term),
-        date:"", company:"", areas:[], title:term+" — top adverse reactions (FAERS)",
+        date:"", company:"", areas:[], title:term+" · top adverse reactions (FAERS)",
         text:"Most-reported FAERS reactions: "+txt+". Counts are spontaneous reports, not incidence rates."});
     }catch(err){ iErrors.push("FAERS ("+err.message+")"); }
   }));
@@ -2654,7 +2654,7 @@ async function fetchLabelsInsights(terms){
       const ind=(Array.isArray(rec.indications_and_usage)?rec.indications_and_usage.join(" "):(rec.indications_and_usage||"")).replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim();
       const boxed=!!(rec.boxed_warning&&rec.boxed_warning.length);
       out.push({agency:"labels", aux:true, boxed, company:brand, id:"lb:"+term.toLowerCase(), url:labelUrl(term),
-        date:"", areas:[], title:brand+" — FDA label",
+        date:"", areas:[], title:brand+" · FDA label",
         text:(boxed?"⚠ Boxed warning. ":"")+(ind?("Indications: "+ind.slice(0,400)):"FDA label on file.")});
     }catch(err){ iErrors.push("FDA labels ("+err.message+")"); }
   }));
@@ -2662,7 +2662,7 @@ async function fetchLabelsInsights(terms){
 }
 
 // ---- windowed, fully-paginated gather ----
-// Pull *every* record in the chosen time window — not a fixed first page — so
+// Pull *every* record in the chosen time window - not a fixed first page - so
 // different topics over different periods each get their complete set. Each source
 // pages until the window is exhausted (reported total reached, a short last page,
 // or no more results), with only a generous per-source page cap as a safety net.
@@ -2704,7 +2704,7 @@ async function fetchInsights(terms, range){
   const fromISO=range.fromISO, toISO=range.toISO||todayISO();
   const fromYmd=fromISO.replace(/-/g,""), toYmd=toISO.replace(/-/g,"");
   const inWin=r=>!r.date || (r.date>=fromISO && r.date<=toISO);   // client-side window (both bounds) for undated-sort sources
-  // ClinicalTrials.gov — last-update window, newest first. The recency pass stays
+  // ClinicalTrials.gov - last-update window, newest first. The recency pass stays
   // windowed (so the windowed analytics aren't distorted); Research mode adds a second,
   // WIDE-window pass sorted by enrollment so landmark/pivotal trials enter before
   // salience ranks them. Fetch the detailed write-up too for the "… more" expander.
@@ -2714,15 +2714,15 @@ async function fetchInsights(terms, range){
     p.append("filter.advanced",`AREA[LastUpdatePostDate]RANGE[${from},${range.custom?toISO:"MAX"}]`);
     p.append("fields",CT_FIELDS_FULL); p.append("pageSize","500"); p.append("countTotal","true"); p.append("sort",sort);
     return CT_API+"?"+p.toString(); };
-  // openFDA recalls — report_date window (server-filtered + sorted)
+  // openFDA recalls - report_date window (server-filtered + sorted)
   const recSearch=fdaOrExpr(terms,["recalling_firm","product_description"])+`+AND+report_date:[${fromYmd}+TO+${toYmd}]`;
   const recBase=`${FDA_API}?search=${encodeURIComponent(recSearch).replace(/%2B/g,"+")}&sort=report_date:desc`;
-  // Drugs@FDA — no server date filter; keep AP submissions in-window client-side
+  // Drugs@FDA - no server date filter; keep AP submissions in-window client-side
   const aprSearch=fdaOrExpr(terms,["sponsor_name","openfda.brand_name","openfda.generic_name"])+'+AND+submissions.submission_status:"AP"';
   const aprBase=`${FDA_APPROVALS_API}?search=${encodeURIComponent(aprSearch).replace(/%2B/g,"+")}`;
-  // openFDA shortages — no reliable date filter; keep in-window client-side
+  // openFDA shortages - no reliable date filter; keep in-window client-side
   const shrBase=`${FDA_SHORTAGES_API}?search=${encodeURIComponent(fdaOrExpr(terms,["company_name","generic_name","proprietary_name"])).replace(/%2B/g,"+")}`;
-  // SEC EDGAR — filed-within window
+  // SEC EDGAR - filed-within window
   const secp=new URLSearchParams(); secp.append("q", terms.map(t=>/[\s&]/.test(t)?`"${t}"`:t).join(" OR "));
   secp.append("dateRange","custom"); secp.append("startdt",fromISO); secp.append("enddt",toISO);
   const ctParse=d=>(d.studies||[]).map(normTrial).filter(Boolean);
@@ -2740,10 +2740,10 @@ async function fetchInsights(terms, range){
     pageSkip("Drugs@FDA", aprBase, d=>(d.results||[]).map(normApproval).flat().filter(r=>r&&inWin(r)), 1000, 6, true),
     pageSkip("openFDA shortages", shrBase, d=>(d.results||[]).map(normShortage).filter(r=>r&&inWin(r)), 1000, 4, true),
     pageSec("SEC EDGAR", SEC_API+"?"+secp.toString(), d=>(dig(d,"hits","hits")||[]).map(normFiling).filter(Boolean), 8),
-    fetchFedRegInsights(terms, fromISO, toISO),     // Federal Register — FDA docs in window
-    fetchPubMedInsights(terms, fromISO, toISO),     // PubMed — literature in window
-    fetchFaersInsights(terms),                      // FAERS adverse events — also tracked
-    fetchLabelsInsights(terms),                     // FDA labels — also tracked
+    fetchFedRegInsights(terms, fromISO, toISO),     // Federal Register - FDA docs in window
+    fetchPubMedInsights(terms, fromISO, toISO),     // PubMed - literature in window
+    fetchFaersInsights(terms),                      // FAERS adverse events - also tracked
+    fetchLabelsInsights(terms),                     // FDA labels - also tracked
   ]);
   const seen=new Set(), recs=[];
   for(const g of groups) for(const r of g){ if(r && r.id && !seen.has(r.id)){ seen.add(r.id); recs.push(r); } }
@@ -2798,7 +2798,7 @@ function pageRank(nodes, adj, d, iters){
   return pr;
 }
 // TextRank (Mihalcea & Tarau, 2004): rank terms by centrality in a word
-// co-occurrence graph (sliding window) — a term is salient if it co-occurs with
+// co-occurrence graph (sliding window) - a term is salient if it co-occurs with
 // other salient terms, which beats raw frequency for surfacing themes.
 function textRankTerms(docTokens, topn){
   const WIN=4, adj=new Map(), nodes=new Set();
@@ -2862,7 +2862,7 @@ function yakeKeyphrases(records, stop, topn){
   return out;
 }
 // BM25 (Robertson / Spärck Jones): relevance of each record to the subject query
-// — the ranking function behind modern search engines. Orders the sources and
+// - the ranking function behind modern search engines. Orders the sources and
 // picks the most on-topic records to summarize.
 function bm25Rank(records, queryTerms){
   const k1=1.5, b=0.75;
@@ -2917,7 +2917,7 @@ function similarRecords(docTokens, opts){
 // ---- emergent sub-theme clustering (spherical k-means on PPMI vectors) ----
 // Cluster the salient terms by their *distributional* profile: each term becomes a
 // PPMI co-occurrence vector (which other terms it appears beside), and we run
-// cosine k-means on those vectors — terms used in similar contexts land together.
+// cosine k-means on those vectors - terms used in similar contexts land together.
 // This beats single-pass nearest-anchor (no refinement) and label propagation
 // (collapses a dense graph into one community). Fully deterministic: farthest-point
 // (k-means++ style) seeding, fixed Lloyd iterations, lexicographic tie-breaks.
@@ -2982,8 +2982,8 @@ function clusterTerms(terms, docTokens, K){
   // theme count fits the data (a mono-topic list stays 1, a broad one spreads),
   // instead of always forcing 3. Deterministic; ties prefer fewer clusters.
   const SIL_FLOOR=0.05;                                   // below this, no real multi-theme structure → one theme.
-  // (Measured: a genuinely single-topic corpus scores ~0; real-but-dense corpora — many
-  // records sharing clinical/AI vocabulary — land ~0.05–0.12, so 0.12 was clipping real
+  // (Measured: a genuinely single-topic corpus scores ~0; real-but-dense corpora - many
+  // records sharing clinical/AI vocabulary - land ~0.05–0.12, so 0.12 was clipping real
   // structure and collapsing large pulls to a single theme. 0.05 keeps the mono-topic
   // guard while letting dense multi-topic pulls separate.)
   let assign;
@@ -2993,7 +2993,7 @@ function clusterTerms(terms, docTokens, K){
     let best=-2;
     for(let k=2;k<=kmax;k++){ const a=run(k); const s=silhouette(a); if(s>best+1e-9){ best=s; assign=a; } }
     // A genuinely single-topic corpus has no good >1 split; don't manufacture a
-    // theme boundary — collapse to one cluster unless a split clears the floor.
+    // theme boundary - collapse to one cluster unless a split clears the floor.
     if(!assign || best<SIL_FLOOR) assign=run(1);
   }
   // order clusters largest-first; remap colour indices and collect member terms
@@ -3018,7 +3018,7 @@ function buildThemes(records, docTokens, assign, groups){
     if(bi>=0) recIdxs[bi].push(ri);
   });
   const clusters=[];
-  for(let k=0;k<K;k++){ if(recIdxs[k].length<2) continue;   // a lone record is already in Sources — don't manufacture a one-item "theme"
+  for(let k=0;k<K;k++){ if(recIdxs[k].length<2) continue;   // a lone record is already in Sources - don't manufacture a one-item "theme"
     clusters.push({label:groups[k].slice(0,3).join(" · "), terms:groups[k], recIdxs:recIdxs[k], count:recIdxs[k].length, cidx:k}); }
   clusters.sort((a,b)=>b.count-a.count||a.cidx-b.cidx);
   return clusters;
@@ -3026,7 +3026,7 @@ function buildThemes(records, docTokens, assign, groups){
 // ---- rising / trending terms (momentum) ----
 // Deterministic novelty detection: compare each content term's document-rate in the
 // highlighted (recent) window against its rate in the older baseline. Terms whose
-// recent share materially exceeds baseline (or are entirely new) are "rising" — so
+// recent share materially exceeds baseline (or are entirely new) are "rising" - so
 // "what's new" names the themes actually accelerating, not just a raw record count.
 function risingTerms(docTokens, recentFlags, topn){
   topn=topn||8;
@@ -3034,12 +3034,12 @@ function risingTerms(docTokens, recentFlags, topn){
   docTokens.forEach((toks,i)=>{ const isR=!!recentFlags[i]; if(isR)rN++; else bN++;
     const tgt=isR?rec:base; for(const w of new Set(toks)) tgt.set(w,(tgt.get(w)||0)+1); });
   // Guard rails: both halves need enough documents to compare, and a term needs
-  // real support in the recent half — otherwise a short window turns every
+  // real support in the recent half - otherwise a short window turns every
   // single-mention term into "new", which is noise, not momentum.
   if(rN<4 || bN<4) return [];
   const out=[];
   for(const [w,rc] of rec){
-    if(rc<2) continue;                                  // min support — not a one-off mention
+    if(rc<2) continue;                                  // min support - not a one-off mention
     const bc=base.get(w)||0;
     const lift=(rc/rN)/((bc+0.5)/(bN+1));               // +0.5 smoothing keeps brand-new terms finite
     if(bc===0 || lift>=1.5)
@@ -3073,12 +3073,12 @@ function notableEvents(records){
     } else if(r.agency==="trials"){
       const st=(r.status||"").toUpperCase();
       // Terminated / withdrawn / suspended trials are the negative signal analysts
-      // scan for first — their own category.
+      // scan for first - their own category.
       if(/TERMINAT|WITHDRAWN|SUSPENDED/.test(st)) out.push({rec:r, sev:1, cat:"halted", kind:prettyStatus(r.status), note:"Trial halted"});
     } else if(r.agency==="approvals"){
       if(/:o:/.test(r.id)) out.push({rec:r, sev:1, cat:"approvals", kind:"New approval", note:"Original FDA approval"});
       // Only a label/efficacy expansion is notable, and only the most recent one per
-      // drug — a blockbuster's many routine supplements must not flood the card or
+      // drug - a blockbuster's many routine supplements must not flood the card or
       // crowd out a real Class II recall (sev 2), so supplements sit at sev 3.
       else if(/:s:/.test(r.id) && SUBSTANTIVE.test(r.scls||"")){
         const key=r.appno||r.id, cur=suppl.get(key);
@@ -3091,11 +3091,11 @@ function notableEvents(records){
       // not a new dated event and not an incidence rate. Frame it that way.
       out.push({rec:r, sev:2, cat:"events", kind:"FAERS", note:"Reported reactions (signal, not incidence)"});
     } else if(r.agency==="labels"){
-      // A boxed warning is the FDA's strongest label caution — surface it even though
+      // A boxed warning is the FDA's strongest label caution - surface it even though
       // the label itself is "also tracked" reference data (no event date).
       if(r.boxed) out.push({rec:r, sev:1, cat:"boxed", kind:"Boxed warning", note:"Strongest FDA label caution (standing)"});
     } else if(r.agency==="fedreg"){
-      out.push({rec:r, sev:4, cat:"regulatory", kind:"Fed. Register", note:(r.title.split(" — ").pop()||"Document")});
+      out.push({rec:r, sev:4, cat:"regulatory", kind:"Fed. Register", note:(r.title.split(" · ").pop()||"Document")});
     } else if(r.agency==="pubmed"){
       out.push({rec:r, sev:5, cat:"papers", kind:"Publication", note:r.journal||"PubMed"});
     }
@@ -3126,7 +3126,7 @@ function notableCategories(records){
 // ---- volume over time, for a pure-SVG sparkline (time signal) ----
 // Buckets of a WHOLE number of days (>= 7), aiming for 6 even buckets (4 or 2 for
 // short windows), ANCHORED so the last bucket ends at today. Every bucket is exactly
-// `step` days — nothing partial at either end — so counts are directly comparable and
+// `step` days - nothing partial at either end - so counts are directly comparable and
 // there is nothing to prorate (calendar-month binning left the current month partial,
 // which spiked when scaled up and dipped when left raw). Windows under two weeks are
 // too short to bucket meaningfully, so they return [] (no chart). The oldest few days
@@ -3157,7 +3157,7 @@ function volumeSeries(records, opts){
 }
 // ---- packed word cloud (Wordle-style spiral layout) ----
 // Place the salient terms largest-first along an Archimedean spiral from the
-// centre, each moving outward until it no longer overlaps a placed word — the
+// centre, each moving outward until it no longer overlaps a placed word - the
 // classic dense word-cloud packing, with ~a quarter of the words set vertical.
 // Fully deterministic: fixed order, a stable string hash picks rotation, and text
 // is measured with canvas measureText (stable for a given font). Returns the
@@ -3177,7 +3177,7 @@ function wordleLayout(entries){
     const bw=(rot?th:tw)+PAD*2, bh=(rot?tw:th)+PAD*2;
     let x=0,y=0;
     for(let step=0; step<4000; step++){
-      const t=0.22*step; x=t*Math.cos(t); y=t*Math.sin(t)*0.62; // flattened spiral — clouds read wider than tall
+      const t=0.22*step; x=t*Math.cos(t); y=t*Math.sin(t)*0.62; // flattened spiral - clouds read wider than tall
       if(!placed.some(p=> Math.abs(x-p.x)<(bw+p.bw)/2 && Math.abs(y-p.y)<(bh+p.bh)/2)) break;
     }
     placed.push({x,y,bw,bh}); words.push({term, size:fs, rot, x, y, bw, bh});
@@ -3188,11 +3188,11 @@ function wordleLayout(entries){
   return {words, minX, minY, W:maxX-minX, H:maxY-minY};
 }
 
-// "since last you checked" — a chosen window, or everything unseen since last visit.
-// The selected time window, in days — now scopes what fetchInsights pulls.
+// "since last you checked" - a chosen window, or everything unseen since last visit.
+// The selected time window, in days - now scopes what fetchInsights pulls.
 function windowDays(){ return +($("i_period")&&$("i_period").value) || 90; }
 function windowLabel(d){ return d<=7?"last 7 days":d<=30?"last 30 days":d<=90?"last 90 days":d<=180?"last 6 months":"last year"; }
-// The Insights time window as a range — a preset ("last N days") or a custom from–to.
+// The Insights time window as a range - a preset ("last N days") or a custom from–to.
 function windowRange(){
   const dr=dateRange("i_period");
   if(dr && dr.custom){
@@ -3203,7 +3203,7 @@ function windowRange(){
   return {fromISO:daysAgoISO(days), toISO:todayISO(), days, label:windowLabel(days), custom:false};
 }
 // Insights keeps its OWN seen-state, keyed by the subject it actually pulled, so
-// "new since your last visit" is honest and self-consistent — it diffs against what
+// "new since your last visit" is honest and self-consistent - it diffs against what
 // Insights showed you before, not the per-tab watchlist views (which only record
 // what you scrolled there and so over- or under-count here). First look makes no
 // "new" claim at all.
@@ -3280,7 +3280,7 @@ function iBars(entries, max, cls, facet){
     `<span class="bar2${cls?" "+cls:""}" style="width:${Math.max(2,Math.round(72*v/max))}px"></span>`+
     `<span class="cnt">${v}</span></div>`).join("");
 }
-// Pure-SVG volume-over-time sparkline — deterministic, zero-dependency time signal.
+// Pure-SVG volume-over-time sparkline - deterministic, zero-dependency time signal.
 function iSparkline(series){
   if(series.length<2) return "";
   const W=150,H=30,pad=3,n=series.length,max=Math.max(...series.map(s=>s[1]))||1;
@@ -3295,12 +3295,12 @@ const I_AG={trials:"ClinicalTrials.gov",recalls:"FDA recalls",approvals:"FDA app
 // under a run of publications, so let the reader pick a record type up front).
 const I_CAT={trials:"Trials",recalls:"Recalls",approvals:"Approvals",shortages:"Shortages",sec:"SEC filings",fedreg:"Fed. Register",pubmed:"Publications",events:"Adverse events",labels:"Labels"};
 const I_AGENCIES=Object.keys(I_AG);   // every source the Insights digest gathers (superset of the data-tab TABS)
-// Deterministic relevance score for a record (0–1) — the same classical, no-LLM basis
+// Deterministic relevance score for a record (0–1) - the same classical, no-LLM basis
 // as the MCP tools: lexical match (normalised BM25) + recency + a per-source signal
 // (trial phase/status, recall severity, original vs supplemental approval, current
 // shortage). It only reorders records that already cite themselves; it invents nothing.
 // Shared scoring primitives. These must stay numerically identical to the MCP server
-// (openbionews/mcp_server.py) — tests/fixtures/ranking_vectors.json pins both sides.
+// (openbionews/mcp_server.py) - tests/fixtures/ranking_vectors.json pins both sides.
 // Pivotal weighting: Phase 3 (registrational) > Phase 4 (post-marketing); a study
 // listing several phases takes its highest weight.
 const I_PHASE_W={PHASE3:1.0,PHASE4:0.8,PHASE2:0.6,PHASE1:0.35,EARLY_PHASE1:0.25,NA:0.3};
@@ -3317,15 +3317,15 @@ function iRecency(date){
 // Per-source "signal": recall severity, original vs supplemental approval, current shortage.
 // null = this source has no signal (Federal Register, PubMed, SEC).
 function iSignal(rec){
-  if(rec.agency==="recalls"){                  // Class I most serious (check III/II before I — substring)
+  if(rec.agency==="recalls"){                  // Class I most serious (check III/II before I - substring)
     const c=(rec.cls||"").toUpperCase();
     return /CLASS III/.test(c)?0.3:/CLASS II/.test(c)?0.6:/CLASS I/.test(c)?1.0:0.5;
   }
-  if(rec.agency==="approvals") return /—\s*FDA approval/.test(rec.title)?1.0:0.6;   // original approval > supplemental
+  if(rec.agency==="approvals") return /·\s*FDA approval/.test(rec.title)?1.0:0.6;   // original approval > supplemental
   if(rec.agency==="shortages") return /\(current\)/i.test(rec.title)?1.0:0.4;
   return null;
 }
-// Deterministic relevance score for a record (0–1) — the same classical, no-LLM basis
+// Deterministic relevance score for a record (0–1) - the same classical, no-LLM basis
 // as the MCP tools: lexical match (normalised BM25) + recency + a per-source signal
 // (trial phase/status, recall severity, original vs supplemental approval, current
 // shortage). It only reorders records that already cite themselves; it invents nothing.
@@ -3339,7 +3339,7 @@ function iRelevanceScore(rec, bm, maxBm){
   }
   return 0.5*match + 0.3*recency + 0.2*signal;
 }
-// Research mode: "what matters", not "what's new". Mirrors the MCP salience ranker —
+// Research mode: "what matters", not "what's new". Mirrors the MCP salience ranker -
 // for trials an equal blend of enrollment, phase, results-posted and maturity (recency
 // and keyword match dropped), validated against landmark-trial recall. Other sources
 // use the MCP's signal-first blend (signal .6 / recency .3 / match .1; recency .6 /
@@ -3370,11 +3370,11 @@ function renderInsights(){
   const stop=iSubjectStop();
   let docTokens=iDocTokens(recs, stop);
   // "Also tracked" aux records (FAERS / FDA labels) are counted in By-source and
-  // shown as cards, but contribute no tokens — keep them out of the word cloud,
+  // shown as cards, but contribute no tokens - keep them out of the word cloud,
   // clustering, rising terms and similarity (they'd distort aggregate/reference data).
   recs.forEach((r,i)=>{ if(r.aux) docTokens[i]=[]; });
   // Dynamic max-document-frequency filter: drop terms that appear in more than 55%
-  // of records — corpus-ubiquitous, non-discriminative boilerplate (e.g. "study",
+  // of records - corpus-ubiquitous, non-discriminative boilerplate (e.g. "study",
   // generic trial language) that otherwise dominates the cloud and glues every
   // record into one theme. Only applied once there are enough records to be sure.
   { const N=recs.reduce((n,r)=>n+(r.aux?0:1),0), dfm=new Map();   // count only non-aux docs (aux tokens are already zeroed)
@@ -3397,15 +3397,15 @@ function renderInsights(){
   const R=windowRange(); const days=R.days, winLabel=R.label;
   const iSig=iSubjectSig(), prevSeen=iSeen[iSig], baseHas=!!prevSeen, baseSet=new Set(prevSeen||[]);
   // "New since your last visit" is an Update-mode notion. Research mode pulls landmark
-  // trials from outside the window that were never in the baseline — counting them as
+  // trials from outside the window that were never in the baseline - counting them as
   // new (or saving them into it) would corrupt Update mode's what's-new signal.
   const _research=iModeVal()==="research";
-  // The window's upper bound, never past today — the time-series (momentum, rising
+  // The window's upper bound, never past today - the time-series (momentum, rising
   // terms, sparkline) is scoped to [fromISO, winHi] so out-of-window records (e.g. a
   // PubMed hit with an older print date) can't distort the trend or the period.
   const winHi=(R.toISO && R.toISO<todayISO())?R.toISO:todayISO();
   const inWindow=d=>!!d && d>=R.fromISO && d<=winHi;
-  // newer half of the window = "recent" for momentum — split at the midpoint of the
+  // newer half of the window = "recent" for momentum - split at the midpoint of the
   // SCOPED span [fromISO, winHi], so a custom window ending in the future doesn't push
   // the split past the real data (which the chart also caps at today).
   const midISO=new Date((Date.parse(R.fromISO)+Date.parse(winHi))/2).toISOString().slice(0,10);
@@ -3426,7 +3426,7 @@ function renderInsights(){
   // Split the headline count: dated "developments" (the 7 analytic sources) vs
   // "reference cards" (FAERS + labels, aux/also-tracked, which have no event date).
   const coreN=recs.reduce((n,r)=>n+(r.aux?0:1),0), auxN=recs.length-coreN;
-  // records matching a facet value — the drill-in targets
+  // records matching a facet value - the drill-in targets
   const idsWhere=pred=>recs.filter(pred).map(r=>r.id);
   const idsForTerm=w=>recs.filter((r,i)=>docTokens[i].includes(w)).map(r=>r.id);
   const idsForPhrase=p=>{ const lp=p.toLowerCase(); return recs.filter(r=>(r.title+" "+(r.text||"")).toLowerCase().includes(lp)).map(r=>r.id); };
@@ -3436,7 +3436,7 @@ function renderInsights(){
   const nCount=k=>{ const c=noteCats.find(x=>x.key===k); return c?c.items.length:0; };
   const riseW=riseWindow(recs, docTokens, midISO, inWindow);
   const rising=risingTerms(riseW.tokens, riseW.flags, 10);
-  // Deterministic, cited-downstream counts — the one line an analyst reads first.
+  // Deterministic, cited-downstream counts - the one line an analyst reads first.
   const rollupBits=[
     [nCount("recalls"),  "recall"],
     [nCount("halted"),   "trial halt"],
@@ -3453,7 +3453,7 @@ function renderInsights(){
   // in the newer half of the window vs the earlier half.
   let recentN=0, earlierN=0;
   for(const r of recs){ if(r.aux||!inWindow(r.date)) continue; (r.date>=midISO?recentN++:earlierN++); }
-  // Only quote a % when each half has enough dated records to mean something — mirrors
+  // Only quote a % when each half has enough dated records to mean something - mirrors
   // the rising-terms guard, so a "2 vs 1" sliver doesn't render a confident "+100%".
   const deltaStable = recentN>=3 && earlierN>=3;
   const deltaPct = deltaStable ? Math.round((recentN-earlierN)/earlierN*100) : null;
@@ -3465,7 +3465,7 @@ function renderInsights(){
     `<h2>${esc(iSubjectLabel||"Your watchlist")}</h2>`+
     `<p class="imeta"><b>${coreN}</b> development${coreN!==1?"s":""} · ${periodTxt}</p>`+
     `<p class="imeta2">`+
-      (auxN?`+ <b>${auxN}</b> reference card${auxN!==1?"s":""} <span class="ihint">(FAERS + labels — standing references, no event date)</span> · `:"")+
+      (auxN?`+ <b>${auxN}</b> reference card${auxN!==1?"s":""} <span class="ihint">(FAERS + labels: standing references, no event date)</span> · `:"")+
       `across ${active.length} source${active.length!==1?"s":""}`+
       (newest?` · newest ${esc(newest)}`:"")+(oldest&&oldest!==newest?` · back to ${esc(oldest)}`:"")+
     `</p>`+
@@ -3484,14 +3484,14 @@ function renderInsights(){
   if(coreN>0) html+=`<button class="ijump" id="ijump">Jump to the ${coreN} source record${coreN!==1?"s":""} ↓</button>`;
   if(iErrors.length) html+=`<div class="ierr">Some sources were unreachable: ${esc(iDedupeErrors().join(" · "))}</div>`;
   if(iNotes.length) html+=`<div class="inote">${iNotes.map(n=>esc(n)).join(" · ")}. Narrow the subject or shorten the window for the full set.</div>`;
-  html+=`<div class="icov"><b>Coverage:</b> ClinicalTrials.gov · FDA recalls / approvals / shortages · Federal Register · SEC EDGAR · PubMed, plus FDA adverse events (FAERS) &amp; labels <i>(also tracked)</i> — <b>US regulators plus PubMed literature</b>. No EMA / ex-US regulators, no press releases. Nothing here ≠ nothing happened.</div>`+
-    `<div class="imethods">Methods: <b>TextRank</b> salience · <b>YAKE!</b> keyphrases · <b>BM25</b> ranking · <b>k-means</b> clustering · rising-term novelty — all classical, deterministic, no LLM.</div>`+
+  html+=`<div class="icov"><b>Coverage:</b> ClinicalTrials.gov · FDA recalls / approvals / shortages · Federal Register · SEC EDGAR · PubMed, plus FDA adverse events (FAERS) &amp; labels <i>(also tracked)</i>: <b>US regulators plus PubMed literature</b>. No EMA / ex-US regulators, no press releases. Nothing here ≠ nothing happened.</div>`+
+    `<div class="imethods">Methods: <b>TextRank</b> salience · <b>YAKE!</b> keyphrases · <b>BM25</b> ranking · <b>k-means</b> clustering · rising-term novelty. All classical, deterministic, no LLM.</div>`+
     `</div>`;
 
-  // ---- Notable right now — one collapsible drawer per category (cited) ----
+  // ---- Notable right now - one collapsible drawer per category (cited) ----
   if(noteCats.length){
     const CAP=10;
-    html+=`<div class="icard inotable"><h3>Notable right now <span class="ihint">by category — click a drawer to expand</span></h3>`+
+    html+=`<div class="icard inotable"><h3>Notable right now <span class="ihint">by category: click a drawer to expand</span></h3>`+
       noteCats.map(c=>`<details class="ndrawer tone-${c.tone}"${c.open?" open":""}>`+
         `<summary><span class="ndot"></span>${esc(c.label)}<span class="ncount">${c.items.length}</span></summary>`+
         `<div class="ndbody">`+
@@ -3500,7 +3500,7 @@ function renderInsights(){
           `<span class="nmeta">${e.rec.company?esc(e.rec.company)+" · ":""}${esc(e.note)}${e.rec.date?" · "+esc(e.rec.date):""}</span></div>`+
           (e.rec.text?`<div class="ntext">${citeSentences(clip(e.rec.text,240),e.rec.url,I_AG[e.rec.agency]||"Source")}</div>`:"")+
           `</div>`).join("")+
-        (c.items.length>CAP?`<div class="nmore">+${c.items.length-CAP} more — see Sources below</div>`:"")+
+        (c.items.length>CAP?`<div class="nmore">+${c.items.length-CAP} more: see Sources below</div>`:"")+
         `</div></details>`).join("")+
       `</div>`;
   }
@@ -3509,7 +3509,7 @@ function renderInsights(){
   // cloud, key phrases) are captured into one collapsed "Patterns & analysis" drawer
   // so the primary-source records land right under the summary, not below seven
   // widgets. The facets inside still filter the Sources list; collapsed by default,
-  // they sit *above* that list when opened — the conventional filter direction.
+  // they sit *above* that list when opened - the conventional filter direction.
   const analysisStart=html.length;
   // ---- Emergent themes (spherical k-means; colours match the word cloud) ----
   const clusters=buildThemes(recs, docTokens, termCluster, termGroups);
@@ -3545,9 +3545,9 @@ function renderInsights(){
       ((rising.total||rising.length)>rising.length?`<div class="ihint" style="margin-top:.4rem">Showing the top ${rising.length} of ${rising.total} accelerating terms.</div>`:"")+
       `</div>`;
   } else if(riseW.n){
-    // Guard rails suppressed the list — say so, so "no momentum" reads differently
+    // Guard rails suppressed the list - say so, so "no momentum" reads differently
     // from "not enough dated history to compute it" (an empty card looks like a bug).
-    html+=`<div class="icard irise"><h3>Rising terms</h3><div class="ihint">Not enough dated history in this window to measure momentum — widen the time window or broaden the subject.</div></div>`;
+    html+=`<div class="icard irise"><h3>Rising terms</h3><div class="ihint">Not enough dated history in this window to measure momentum. Widen the time window or broaden the subject.</div></div>`;
   }
 
   if(cloud.length){
@@ -3566,21 +3566,21 @@ function renderInsights(){
       const texts=layout.words.map(w=>`<text class="mapw ifacet ${colorClass(w.term)}" x="${w.x.toFixed(1)}" y="${w.y.toFixed(1)}" `+
         `font-size="${w.size}" text-anchor="middle" dominant-baseline="central"${w.rot?` transform="rotate(-90 ${w.x.toFixed(1)} ${w.y.toFixed(1)})"`:""} `+
         `data-facet="term:${escA(w.term)}" data-ids="${escA(JSON.stringify(idsForTerm(w.term)))}">`+
-        `<title>${esc(w.term)} — ${(freq.get(w.term)||0)}× in these records</title>${esc(w.term)}</text>`).join("");
-      html+=`<div class="icard"><h3>Word cloud — terms by theme <span class="ihint">click to filter</span></h3>`+
+        `<title>${esc(w.term)}: ${(freq.get(w.term)||0)}× in these records</title>${esc(w.term)}</text>`).join("");
+      html+=`<div class="icard"><h3>Word cloud: terms by theme <span class="ihint">click to filter</span></h3>`+
         `<svg class="imap" viewBox="${vb}" role="img" aria-label="Packed word cloud of the most salient terms, sized by salience and colored by theme">${texts}</svg>`+
         `<div class="mapcap">size = TextRank salience · color = emergent theme</div>`+
         `<div class="maplegend">${legend}</div></div>`;
     } else {
       // fallback: flat cloud, recolored by theme (still muted)
-      html+=`<div class="icard icloud"><h3>Word cloud — TextRank salience <span class="ihint">click to filter</span></h3>`+
+      html+=`<div class="icard icloud"><h3>Word cloud: TextRank salience <span class="ihint">click to filter</span></h3>`+
         cloud.map(([w,s])=>`<span class="cw ifacet ${colorClass(w)}" data-facet="term:${escA(w)}" data-ids="${escA(JSON.stringify(idsForTerm(w)))}" style="font-size:${(0.82+1.9*Math.sqrt(s/maxF)).toFixed(2)}rem" title="${(freq.get(w)||0)}× in these records">${esc(w)}</span>`).join("")+
         `<div class="maplegend" style="margin-top:.4rem">${legend}</div></div>`;
     }
   }
   const phrases=yakeKeyphrases(recs.filter(r=>!r.aux), stop, 12);   // aux reference text excluded from key phrases
   if(phrases.length)
-    html+=`<div class="icard"><h3>Key phrases — YAKE! <span class="ihint">click to filter</span></h3>`+phrases.map(([p])=>`<span class="kphrase ifacet" data-facet="phrase:${escA(p)}" data-ids="${escA(JSON.stringify(idsForPhrase(p)))}">${esc(p)}</span>`).join("")+`</div>`;
+    html+=`<div class="icard"><h3>Key phrases: YAKE! <span class="ihint">click to filter</span></h3>`+phrases.map(([p])=>`<span class="kphrase ifacet" data-facet="phrase:${escA(p)}" data-ids="${escA(JSON.stringify(idsForPhrase(p)))}">${esc(p)}</span>`).join("")+`</div>`;
 
   // Pull the analytic cards out of the main flow and fold them into one collapsed
   // drawer, so what follows (the Sources list) is the first substantial thing read.
@@ -3589,7 +3589,7 @@ function renderInsights(){
   if(analysisHtml.trim()){
     const nThemes=clusters.length;
     html+=`<details class="ianalysis"><summary>Patterns &amp; analysis `+
-      `<span class="ihint">themes${nThemes?` (${nThemes})`:""}, companies, word cloud, key phrases — click to filter</span></summary>`+
+      `<span class="ihint">themes${nThemes?` (${nThemes})`:""}, companies, word cloud, key phrases · click to filter</span></summary>`+
       `<div class="iabody">${analysisHtml}</div></details>`;
   }
 
@@ -3600,13 +3600,13 @@ function renderInsights(){
   const typeChips=active.map(t=>
     `<button class="istype ifacet" aria-pressed="false" data-facet="source:${escA(I_CAT[t]||t)}" data-ids="${escA(JSON.stringify(idsWhere(r=>r.agency===t)))}">`+
     `${esc(I_CAT[t]||t)} <b>${perAgency[t]}</b></button>`).join("");
-  html+=`<h3 class="isrc-h">Sources — ${coreN} development${coreN!==1?"s":""}${auxN?` + ${auxN} reference card${auxN!==1?"s":""}`:""}, ranked by ${_research?"importance <span class=\"ihint\">(research mode — size · phase · results · maturity)</span>":"relevance"}${srcNote}</h3>`+
+  html+=`<h3 class="isrc-h">Sources: ${coreN} development${coreN!==1?"s":""}${auxN?` + ${auxN} reference card${auxN!==1?"s":""}`:""}, ranked by ${_research?"importance <span class=\"ihint\">(research mode: size · phase · results · maturity)</span>":"relevance"}${srcNote}</h3>`+
     (active.length>1?`<div class="isrctypes" id="isrctypes"><span class="istlabel">Jump to type:</span>${typeChips}</div>`:"")+
     `<div class="isrcview" id="isrcview"><button data-view="ranked">Ranked</button><button data-view="grouped">Grouped by cluster</button></div>`+
     `<div id="ifilter" hidden></div><div id="isrc"></div></div>`;
   box.innerHTML=html;
 
-  // "Jump to sources" — scroll the records into view past the analytics cards (honours
+  // "Jump to sources" - scroll the records into view past the analytics cards (honours
   // reduced-motion, same as the facet-filter scroll).
   const jump=box.querySelector("#ijump");
   if(jump) jump.onclick=()=>{ const h=box.querySelector(".isrc-h"); if(!h) return;
@@ -3621,8 +3621,8 @@ function renderInsights(){
   // Precompute nearest neighbours for the rendered cards (TF-IDF cosine over the same
   // filtered tokens as the digest), so each reference can offer a "find similar" jump.
   const simFor=similarRecords(docTokens);
-  // Let the filter build a card for ANY record on demand (by id), so a filter — above
-  // all "find similar" — can surface a match that ranked below the source-list cap,
+  // Let the filter build a card for ANY record on demand (by id), so a filter - above
+  // all "find similar" - can surface a match that ranked below the source-list cap,
   // instead of being silently limited to the records that happened to render.
   const recById=new Map(recs.map((r,i)=>[r.id,{r,i}]));
   iMakeCard=id=>{ const e=recById.get(id); return e?iCard(e.r, unseen(e.r), simFor(e.i).map(([j])=>recs[j].id)):null; };
@@ -3646,7 +3646,7 @@ function renderInsights(){
   const nb=box.querySelector(".inotable"); if(nb) renumberCites(nb, ".ievent");  // Notable: one number per event
   wireFacets(box);
   // "Grouped by cluster" view: the same records sectioned by their emergent-theme
-  // cluster (largest first) + an "Other" bucket — a clustered way to read the list.
+  // cluster (largest first) + an "Other" bucket - a clustered way to read the list.
   // Reuses the record→cluster map that already drives the Themes card; purely a
   // re-layout of the existing cards, so chips, citations and filtering still work.
   const recCluster=new Map();
@@ -3831,7 +3831,7 @@ function loadFromUrl(){
   renderWatchChips(); loadBaseline();
   // Sort resolution: a shared link must reproduce the sharer's view, so when the
   // page is opened with ANY query state (a copied/replaceState link) the URL wins
-  // — its sort if present, else the default "recent" (the sharer omits a default
+  // - its sort if present, else the default "recent" (the sharer omits a default
   // sort). Only a bare visit (no query at all) falls back to this viewer's own
   // saved preference.
   let sortSaved=null; try{ sortSaved=localStorage.getItem("obn_sort"); }catch(e){}

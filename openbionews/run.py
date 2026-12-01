@@ -55,7 +55,7 @@ def build_digest(cfg: dict[str, Any], log: Callable[[str], None] | None = None) 
                 citems = conn.fetch()
                 items.extend(citems)
                 _status(conn.label, len(citems), None)
-            except Exception as exc:  # noqa: BLE001 — a dead source never sinks the run
+            except Exception as exc:  # noqa: BLE001 - a dead source never sinks the run
                 result.fetch_errors.append((conn.label, str(exc)))
                 _status(conn.label, 0, str(exc))
 

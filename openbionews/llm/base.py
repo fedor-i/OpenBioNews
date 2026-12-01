@@ -8,7 +8,7 @@ SYSTEM_PROMPT = (
     "You are a concise news editor. Write a neutral, factual one- or two-sentence "
     "summary of the story below for a daily digest. Use only the information "
     "provided; do not speculate, editorialize, or invent facts. No preamble, no "
-    "headline — just the summary sentence(s)."
+    "headline: just the summary sentence(s)."
 )
 
 # Used when the user turns on "why it matters" (LLM backends only).
@@ -48,8 +48,8 @@ def extract_significance(text: str) -> str:
     """Pull just the 'Why it matters' clause from a significance summary.
 
     The significance prompt returns a factual sentence followed by a
-    'Why it matters: …' sentence. The factual half is already covered — and
-    cited — by the deterministic claims, so we keep only the interpretation and
+    'Why it matters: …' sentence. The factual half is already covered, and
+    cited, by the deterministic claims, so we keep only the interpretation and
     drop the label (the renderer adds its own)."""
     if not text:
         return ""

@@ -66,7 +66,7 @@ jobs:
         with:
           python-version: "3.12"
       # Install the optional 'mcp' extra so the server wiring (build_server →
-      # tool registration → round-trip) is actually exercised — this is the guard
+      # tool registration → round-trip) is actually exercised - this is the guard
       # that catches an mcp SDK API change the stdlib-only jobs can't see.
       - name: Install with the MCP extra
         run: pip install ".[mcp]"
@@ -82,7 +82,7 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      # Install the optional 'ml' extra so the semantic (LSA) ranker actually runs —
+      # Install the optional 'ml' extra so the semantic (LSA) ranker actually runs -
       # the stdlib-only jobs exercise the graceful fallback instead.
       - name: Install with the ML extra
         run: pip install ".[ml]"
@@ -131,7 +131,7 @@ jobs:
             echo "::warning::pull attempt $i for ${{ matrix.image }} failed; backing off"
             sleep $((i * 10))
           done
-          echo "::warning::could not pull ${{ matrix.image }} after retries — skipping this distro"
+          echo "::warning::could not pull ${{ matrix.image }} after retries, skipping this distro"
           exit 1
       # Only runs if the image actually pulled. A genuine code failure here turns the
       # job red (visible), but the job's continue-on-error keeps the overall run green.

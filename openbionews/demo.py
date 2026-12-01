@@ -2,7 +2,7 @@
 
 Builds a brief from primary sources (ClinicalTrials.gov, FDA recalls, approvals and
 shortages, SEC filings) entirely from bundled fixtures, with no network. Like the
-default configuration it has no trade-press feeds — those are opt-in. It
+default configuration it has no trade-press feeds; those are opt-in. It
 runs the real pipeline (filter → cluster → rank → compose → render), so
 ``openbionews run --demo`` is an honest preview of what the tool produces,
 including source citations, on any machine.
@@ -56,7 +56,7 @@ def build_demo_digest(fmt: str = "markdown", group_by: str = "topic") -> tuple[s
     clusters = pipeline.rank_clusters(clusters)
     clusters = pipeline.limit_clusters(clusters, max_items=40, max_per_topic=0)
     profile = {
-        "title": "OpenBioNews — Demo Brief",
+        "title": "OpenBioNews: Demo Brief",
         "intro": "Built offline from bundled samples of official records "
                  "(ClinicalTrials.gov, FDA, SEC filings), each cited. Trade-press "
                  "news feeds are optional and off by default.",

@@ -2,7 +2,7 @@
 
 The unit tests run on saved sample payloads, so they can't notice when an agency
 changes its API: a renamed field, a dropped parameter, a new page-size limit. Those
-failures don't raise — they quietly return thinner or wrong results (the 0.8.4
+failures don't raise, they quietly return thinner or wrong results (the 0.8.4
 enrollment bug was exactly this). This script calls each MCP tool for real and
 checks the *shape* of what comes back: records exist, the fields we rely on are
 filled in, filters are honoured, and a known landmark trial is still found.
@@ -14,7 +14,7 @@ It runs daily in CI (.github/workflows/live.yml); run it locally with:
 
 Exit code 1 if any contract check fails. An API that can't be reached (timeouts,
 5xx after retries) is reported as UNREACHABLE and doesn't fail the run unless
---strict is passed — an agency outage isn't a bug in OpenBioNews.
+--strict is passed, an agency outage isn't a bug in OpenBioNews.
 """
 
 from __future__ import annotations
@@ -36,7 +36,7 @@ LILLY_CIK = "0000059478"
 
 
 class Unreachable(Exception):
-    """The upstream API couldn't be reached — an outage, not a contract break."""
+    """The upstream API couldn't be reached: an outage, not a contract break."""
 
 
 class Skipped(Exception):
@@ -87,7 +87,7 @@ def check_trials_fields_and_salience():
     need(len(res) >= 10, f"only {len(res)} semaglutide trials returned")
     need(out.get("ranked_by") == "salience", f"ranked_by={out.get('ranked_by')!r}")
     # The fields the salience score reads. If ct.gov prunes or renames one, the score
-    # silently degrades — this is the check that would have caught the 0.8.4 bug.
+    # silently degrades - this is the check that would have caught the 0.8.4 bug.
     need(share(res, lambda r: (meta(r).get("enrollment") or 0) > 0) >= 0.8, "enrollment mostly missing")
     need(share(res, lambda r: meta(r).get("phases")) >= 0.8, "phases mostly missing")
     need(share(res, lambda r: meta(r).get("status")) == 1.0, "status missing")
@@ -200,7 +200,7 @@ def check_sec_entity_scoping():
     try:
         out = call(ms.search_sec_filings, company="LLY", recent_days=180, limit=10)
     except AssertionError as exc:
-        if "HTTP 403" in str(exc):   # SEC wants a contact User-Agent — configuration, not a break
+        if "HTTP 403" in str(exc):   # SEC wants a contact User-Agent - configuration, not a break
             raise Skipped("SEC refused the request; add a repository secret EDGAR_UA "
                           "like 'OpenBioNews-CI you@example.com'") from exc
         raise

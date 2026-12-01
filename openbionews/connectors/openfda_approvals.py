@@ -1,6 +1,6 @@
 """openFDA drug-approvals connector (Drugs@FDA).
 
-Surfaces recent FDA **approvals** — the highest-signal biopharma event. It reads
+Surfaces recent FDA **approvals**: the highest-signal biopharma event. It reads
 the Drugs@FDA application dataset, finds submissions that were approved (status
 ``AP``) within the recency window, and turns each into an Item that cites the
 application's Drugs@FDA page. Covers both original approvals (a new drug) and
@@ -45,7 +45,7 @@ def _display_name(app: dict) -> str:
 
 
 def _appl_url(application_number: str) -> str:
-    # Link to the openFDA record the data actually came from — it always resolves
+    # Link to the openFDA record the data actually came from - it always resolves
     # to this exact application. FDA's classic Drugs@FDA (accessdata) page can be
     # rerouted to a generic hub by link-preview tools and gateways, so we cite the
     # primary API record instead (as the recalls connector does).
@@ -92,7 +92,7 @@ def application_items(app: dict, cutoff=None, include_supplements: bool = True,
         summary += "."
 
         out.append(Item(
-            title=f"{name} — {kind}",
+            title=f"{name} · {kind}",
             link=url,
             summary=summary,
             source="openFDA (Drug Approvals)",

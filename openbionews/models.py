@@ -22,7 +22,7 @@ class Claim:
     """One sentence of a story's brief, bound to the source it was lifted from.
 
     Every claim is a verbatim sentence from a primary-source record, so the
-    attribution is exact — no generation, nothing to hallucinate.
+    attribution is exact: no generation, nothing to hallucinate.
     """
 
     text: str
@@ -61,7 +61,7 @@ class Cluster:
     blurb: str = ""
     # Per-sentence, source-bound brief (deterministic; see cite.py).
     claims: list[Claim] = field(default_factory=list)
-    # Optional LLM interpretation ("why it matters"). Analysis, not a cited fact —
+    # Optional LLM interpretation ("why it matters"). Analysis, not a cited fact -
     # rendered as a clearly-labelled note below the deterministic claims.
     significance: str = ""
 

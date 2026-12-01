@@ -1,7 +1,7 @@
 """Tests for the optional semantic ranker (openbionews.mlrank).
 
 Needs the optional ``[ml]`` extra (scikit-learn), so it SKIPS cleanly (exit 0) when
-that isn't installed — keeping the stdlib-only CI green — and a dedicated CI job
+that isn't installed, keeping the stdlib-only CI green, and a dedicated CI job
 installs ``.[ml]`` so this actually executes somewhere. The stdlib fallback (when the
 extra is absent) is covered in tests/test_mcp.py.
 
@@ -57,7 +57,7 @@ def test_semantic_scores_empty_docs():
 
 if __name__ == "__main__":
     if not HAVE_ML:
-        print("SKIP: optional '[ml]' extra not installed — "
+        print("SKIP: optional '[ml]' extra not installed, "
               "install with `pip install \".[ml]\"` to exercise semantic ranking")
         sys.exit(0)
     failures = 0

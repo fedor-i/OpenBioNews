@@ -1,6 +1,6 @@
 """openFDA FAERS adverse-events connector.
 
-Individual FAERS reports are one patient each — too noisy to digest. Instead
+Individual FAERS reports are one patient each: too noisy to digest. Instead
 this summarises, per watched drug, the *most-reported adverse reactions* in a
 recency window, using openFDA's server-side ``count`` aggregation, and cites the
 reproducible openFDA query. One high-signal Item per drug, not a flood of
@@ -55,7 +55,7 @@ def record_to_item(term: str, reactions: list[tuple[str, int]],
     url = f"{API_URL}?search={enc}&count=patient.reaction.reactionmeddrapt.exact"
     tag = f"FAERS · {len(reactions)} reactions" + (f" · {total:,} reports" if total else "")
     return Item(
-        title=f"{term} — top adverse reactions (FAERS)",
+        title=f"{term} · top adverse reactions (FAERS)",
         link=url,
         summary=build_summary(term, reactions),
         source="openFDA (FAERS)",

@@ -6,8 +6,8 @@ but bundles for adjacent beats are included so the tool is useful to anyone.
 
 Every feed here is a publicly advertised RSS/Atom endpoint. If a publisher
 changes or removes a feed, ``openbionews doctor`` will flag it and the user can
-edit their config. Nothing here is guaranteed to stay valid forever — feeds
-move — so treat this as a sensible starting point, not a fixed catalogue.
+edit their config. Nothing here is guaranteed to stay valid forever (feeds
+move), so treat this as a sensible starting point, not a fixed catalogue.
 """
 
 from __future__ import annotations
@@ -57,7 +57,7 @@ BUNDLES: dict[str, dict] = {
              "url": "https://www.sciencedaily.com/rss/plants_animals/genetics.xml"},
             {"name": "Phys.org Biology",
              "url": "https://phys.org/rss-feed/biology-news/"},
-            {"name": "Nature — Latest",
+            {"name": "Nature: Latest",
              "url": "https://www.nature.com/nature.rss"},
         ],
     },

@@ -17,7 +17,7 @@ from .base import Connector
 
 API_URL = "https://clinicaltrials.gov/api/v2/studies"
 
-# The specific leaf fields we need — keeps the payload small. MUST include every leaf
+# The specific leaf fields we need - keeps the payload small. MUST include every leaf
 # study_to_item reads: the ct.gov v2 `fields` param prunes everything else, so a missing
 # name here silently yields empty facts (e.g. a dropped EnrollmentCount zeroes the
 # salience enrollment signal). Keep this in sync with study_to_item.
@@ -155,11 +155,11 @@ class ClinicalTrialsConnector(Connector):
         self.max_total = int(cfg.get("max_total", 60) or 60)
         self.statuses = [s for s in cfg.get("statuses", []) if s]
         # Canonical ct.gov phase tokens (e.g. "PHASE3"), filtered server-side so the
-        # recency/page limit applies to matching studies — not to an all-phase page
+        # recency/page limit applies to matching studies - not to an all-phase page
         # that is then whittled down to almost nothing.
         self.phases = [p for p in cfg.get("phases", []) if p]
         # Salience mode ("what matters"): the caller ranks by enrollment/phase/results,
-        # so a newest-updated page isn't the right candidate pool — a landmark trial
+        # so a newest-updated page isn't the right candidate pool - a landmark trial
         # (large, but last updated a while ago) must be able to enter. In this mode we
         # add a second pass sorted by enrollment, skip the recency cutoff, and return
         # the whole union for the caller to rank (rather than truncating by date).
@@ -195,7 +195,7 @@ class ClinicalTrialsConnector(Connector):
 
         # Recency pass always; in salience mode also pull the largest trials by
         # enrollment so a landmark (large but older-updated) study can compete. The
-        # enrollment sort is best-effort — if the API rejects it, salience still works
+        # enrollment sort is best-effort - if the API rejects it, salience still works
         # off the recency pool rather than failing the whole fetch.
         sorts = ["LastUpdatePostDate:desc"]
         if self.salience:

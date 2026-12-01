@@ -2,8 +2,8 @@
 
 The highest-value signal in biopharma monitoring is not *what exists* but *what
 changed*: a trial that moved to Terminated, results that were posted, a recall
-that was reclassified. OpenBioNews remembers the salient state of each item —
-keyed by its stable id (NCT number, recall number, EDGAR accession) — from one
+that was reclassified. OpenBioNews remembers the salient state of each item,
+keyed by its stable id (NCT number, recall number, EDGAR accession), from one
 run to the next, and flags the differences on the following run.
 
 Pure standard library, and deterministic: the "what changed" line is a literal
@@ -76,7 +76,7 @@ def annotate(items: list[Item], store: StateStore) -> list[Item]:
     """Compare each item to its last-seen state, set ``meta['change']`` /
     ``meta['change_kind']``, and record the new state. Mutates and returns items.
 
-    On the very first run (an empty store) nothing is flagged — otherwise every
+    On the very first run (an empty store) nothing is flagged; otherwise every
     item would read as "new". Items are recorded so the *next* run has a baseline.
     """
     first_run = store.started_empty

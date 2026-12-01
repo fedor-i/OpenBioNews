@@ -1,4 +1,4 @@
-"""Per-sentence source attribution — deterministic, no LLM.
+"""Per-sentence source attribution, deterministic, no LLM.
 
 Every sentence in a story's brief is a verbatim sentence lifted from a
 primary-source record (a ClinicalTrials.gov study, an FDA record, an EDGAR
@@ -6,8 +6,8 @@ filing), so the sentence-to-source binding is exact. There is no generated
 prose here and therefore nothing to hallucinate: this is the honest core of
 OpenBioNews's "cited" promise, and it needs no model to run.
 
-``attribute`` walks a cluster's items — the earliest/canonical first, then the
-rest — taking the lead sentence from each distinct source before filling in
+``attribute`` walks a cluster's items (the earliest/canonical first, then the
+rest), taking the lead sentence from each distinct source before filling in
 further detail, so a multi-source story surfaces several primary sources rather
 than repeating one. Each returned :class:`~openbionews.models.Claim` carries the
 citation of the item its sentence came from.
@@ -67,7 +67,7 @@ def number_citations(claims: list[Claim]):
 
     Returns ``(markers, ordered)`` where ``markers`` maps each claim's index in
     ``claims`` to its 1-based citation number (absent for uncited claims), and
-    ``ordered`` is the list of ``(number, Citation)`` in first-appearance order —
+    ``ordered`` is the list of ``(number, Citation)`` in first-appearance order,
     the source key rendered beneath the brief.
     """
     order: dict[str, int] = {}

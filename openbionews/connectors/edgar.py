@@ -26,7 +26,7 @@ DEFAULT_UA = "OpenBioNews/0.3 (contact: set email in config; +https://github.com
 
 # Corporate-form words dropped when matching a name to a registrant (so
 # "Viking Therapeutics Inc" resolves from "Viking Therapeutics"). Industry words
-# like "therapeutics" are kept — they're what make the name distinctive.
+# like "therapeutics" are kept - they're what make the name distinctive.
 _FORM_SUFFIXES = {
     "inc", "incorporated", "corp", "corporation", "co", "company", "ltd", "limited",
     "plc", "llc", "lp", "sa", "nv", "ag", "the",
@@ -61,7 +61,7 @@ def _load_tickers(user_agent: str | None) -> list[dict]:
 def resolve_cik(name: str, user_agent: str | None = None) -> str | None:
     """Resolve a company name, ticker, or raw CIK to a zero-padded 10-digit CIK.
 
-    Returns None if nothing matches confidently — the caller then reports the
+    Returns None if nothing matches confidently; the caller then reports the
     entity as not found rather than silently falling back to a noisy full-text
     search (which is what let third-party filings leak in before).
 
@@ -109,7 +109,7 @@ def submission_to_item(cik, entity: str, form: str, filing_date: str, accn: str,
     except (ValueError, TypeError):
         pass
     return Item(
-        title=f"{entity} — {form}",
+        title=f"{entity} · {form}",
         link=url,
         summary=desc or f"{form} filing",
         source="SEC EDGAR",
@@ -179,7 +179,7 @@ def hit_to_item(hit: dict, topic: str = "sec_filings") -> Item | None:
     if not company and not accn:
         return None
     return Item(
-        title=f"{company} — {form}",
+        title=f"{company} · {form}",
         link=url,
         summary=src.get("file_description", "") or f"{form} filing",
         source="SEC EDGAR",
@@ -241,7 +241,7 @@ class EdgarConnector(Connector):
             return False, "no watch list (add sponsors/drugs/terms)"
         note = f"{len(self._query_values())} quer(ies)"
         if self.user_agent == DEFAULT_UA:
-            note += " — set connectors.edgar.user_agent to your email (SEC asks for one)"
+            note += "; set connectors.edgar.user_agent to your email (SEC asks for one)"
         return True, note
 
     def _params(self, q: str, offset: int) -> dict:

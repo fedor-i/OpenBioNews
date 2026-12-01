@@ -199,7 +199,7 @@ def _merge_defaults(data: dict[str, Any]) -> dict[str, Any]:
             for key, sub in value.items():
                 if section == "connectors" and key not in data[section] and isinstance(sub, dict):
                     # A source added in a later release stays off for an existing
-                    # config — upgrading must not change what someone's brief reads.
+                    # config - upgrading must not change what someone's brief reads.
                     sub = {**sub, "enabled": False}
                 data[section].setdefault(key, sub)
     return data
@@ -214,7 +214,7 @@ def validate_config(cfg: dict[str, Any]) -> list[str]:
                if isinstance(c, dict) and c.get("enabled")]
     if not feeds and not enabled:
         problems.append("Nothing to read: no primary source is enabled and no news "
-                        "feeds are configured — run `openbionews setup`.")
+                        "feeds are configured; run `openbionews setup`.")
     for i, feed in enumerate(feeds):
         if not feed.get("url"):
             problems.append(f"Feed #{i + 1} is missing a URL.")

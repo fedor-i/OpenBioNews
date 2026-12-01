@@ -22,7 +22,7 @@ def get_json(url: str, params: dict | None = None, timeout: int = 30,
              raw_query: str = "") -> dict:
     """GET a URL and parse JSON.
 
-    ``not_found_ok`` returns ``{}`` on HTTP 404 instead of raising — openFDA
+    ``not_found_ok`` returns ``{}`` on HTTP 404 instead of raising; openFDA
     signals "no matches" with a 404. ``raw_query`` appends an already-encoded
     query string (for APIs like openFDA whose ``+AND+`` operators must not be
     re-encoded); it is combined with ``params`` when both are given.

@@ -2,7 +2,7 @@ name: Publish to PyPI
 
 # Publishes the package when you cut a GitHub Release (tag like v0.3.0), then lists
 # that version in the official MCP Registry (registry.modelcontextprotocol.io).
-# Uses PyPI Trusted Publishing (OIDC) — no API token stored in the repo.
+# Uses PyPI Trusted Publishing (OIDC) - no API token stored in the repo.
 # One-time setup on PyPI: create the project's "Trusted Publisher" pointing at
 #   owner: fedor-i, repo: OpenBioNews, workflow: publish.yml, environment: pypi
 # See https://docs.pypi.org/trusted-publishers/

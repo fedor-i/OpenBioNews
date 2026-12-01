@@ -1,7 +1,7 @@
 """The default, dependency-free summarizer.
 
 No model, no network: it lifts the lead sentences from the article the feed
-already provides. Deterministic and instant — good enough for a readable digest,
+already provides. Deterministic and instant: good enough for a readable digest,
 and the reason OpenBioNews works out of the box with nothing installed.
 """
 

@@ -63,7 +63,7 @@ def ask_choice(question: str, options: list[tuple[str, str]], default_key: str) 
             return options[idx][0]
     except ValueError:
         pass
-    print("  (not recognized — using default)")
+    print("  (not recognized; using default)")
     return default_key
 
 
@@ -100,7 +100,7 @@ def run_wizard(path: Path | None = None, existing: dict | None = None) -> dict:
     if not sys.stdin.isatty():
         cfg = existing or config_mod.default_config()
         saved_path = config_mod.save_config(cfg, path)
-        print("No interactive terminal detected — wrote the default configuration.")
+        print("No interactive terminal detected; wrote the default configuration.")
         print(f"Config written to: {saved_path}")
         print("Edit it directly, or run `openbionews setup` in a real terminal to customize.")
         return cfg
@@ -108,7 +108,7 @@ def run_wizard(path: Path | None = None, existing: dict | None = None) -> dict:
     cfg = existing or config_mod.default_config()
 
     print(RULE)
-    print("  OpenBioNews — setup")
+    print("  OpenBioNews setup")
     print("  A free, self-hosted brief from official primary sources.")
     print(RULE)
     print("Press Enter to accept the default shown in [brackets] at any step.\n")
@@ -123,9 +123,9 @@ def run_wizard(path: Path | None = None, existing: dict | None = None) -> dict:
         cfg["profile"].get("intro", ""),
     )
 
-    # 2. Primary sources (official records, traced to their documents) — the core.
-    print("\nOpenBioNews reads official records — trial registries, the FDA, the "
-          "Federal Register, PubMed and SEC filings — and cites the source document.")
+    # 2. Primary sources (official records, traced to their documents) - the core.
+    print("\nOpenBioNews reads official records (trial registries, the FDA, the "
+          "Federal Register, PubMed and SEC filings) and cites the source document.")
     conns = cfg.setdefault("connectors", {})
     ct = conns.setdefault("clinicaltrials", {})
     fda = conns.setdefault("openfda", {})
@@ -195,11 +195,11 @@ def run_wizard(path: Path | None = None, existing: dict | None = None) -> dict:
     for c in (ct, fda, apr, shr, frg, edg):
         c["recent_days"] = recent
     if apr["enabled"]:
-        # Approvals are less frequent — widen the window unless the user set one.
+        # Approvals are less frequent - widen the window unless the user set one.
         apr["recent_days"] = max(recent, 90)
     if edg["enabled"]:
         edg["user_agent"] = ask_text(
-            "  SEC asks for a contact — your name and email",
+            "  SEC asks for a contact: your name and email",
             edg.get("user_agent") or "")
         edg["forms"] = _csv(ask_text("  SEC form types (comma-separated)",
                                      ", ".join(edg.get("forms", ["8-K"]))))
@@ -207,7 +207,7 @@ def run_wizard(path: Path | None = None, existing: dict | None = None) -> dict:
         needs_watch = [n for n, c in (("ClinicalTrials.gov", ct), ("PubMed", pub),
                                       ("SEC EDGAR", edg)) if c.get("enabled")]
         if needs_watch:
-            print(f"  ! {', '.join(needs_watch)} need a watch list to search — "
+            print(f"  ! {', '.join(needs_watch)} need a watch list to search; "
                   "they'll return nothing until you add one.")
     enabled = [n for n, c in (("ClinicalTrials.gov", ct), ("FDA recalls", fda),
                               ("FDA approvals", apr), ("FDA shortages", shr),
@@ -216,9 +216,9 @@ def run_wizard(path: Path | None = None, existing: dict | None = None) -> dict:
     print(f"  → primary sources: {', '.join(enabled) or 'none selected'}")
 
     # 3. Optional trade-press news feeds, alongside the official records.
-    if ask_yes_no("\nAlso include trade-press news feeds (RSS)? Optional — the brief "
+    if ask_yes_no("\nAlso include trade-press news feeds (RSS)? Optional; the brief "
                   "doesn't need them", default=bool(cfg.get("feeds"))):
-        bundle_options = [(k, f"{v['label']} — {v['description']}") for k, v in sources.BUNDLES.items()]
+        bundle_options = [(k, f"{v['label']} · {v['description']}") for k, v in sources.BUNDLES.items()]
         chosen_bundles = ask_multi(
             "Which news topics?",
             bundle_options,
@@ -245,7 +245,7 @@ def run_wizard(path: Path | None = None, existing: dict | None = None) -> dict:
         cfg["profile"]["bundles"] = []
         cfg["feeds"] = []
     if not enabled and not cfg["feeds"]:
-        print("  ! Nothing selected — your brief will be empty. Run `openbionews setup` again "
+        print("  ! Nothing selected: your brief will be empty. Run `openbionews setup` again "
               "to pick a source.")
 
     # Focus filters apply to everything in the brief, records and news alike.
@@ -260,7 +260,7 @@ def run_wizard(path: Path | None = None, existing: dict | None = None) -> dict:
     backend = ask_choice(
         "How should story summaries be written?",
         [
-            ("none", "No LLM — use the article's own lead sentences (instant, offline, free)"),
+            ("none", "No LLM: use the article's own lead sentences (instant, offline, free)"),
             ("ollama", "Local model via Ollama (private, free, runs on your machine)"),
             ("openai", "An OpenAI-compatible API (OpenAI, OpenRouter, Groq, LM Studio…)"),
         ],
@@ -291,7 +291,7 @@ def run_wizard(path: Path | None = None, existing: dict | None = None) -> dict:
     fmt = ask_choice(
         "Output format for the digest file?",
         [("markdown", "Markdown (.md)"), ("html", "HTML web page (.html)"),
-         ("text", "Plain text (.txt)"), ("rss", "RSS feed (.xml) — subscribe in any reader")],
+         ("text", "Plain text (.txt)"), ("rss", "RSS feed (.xml): subscribe in any reader")],
         cfg["output"].get("format", "markdown"),
     )
     cfg["output"]["format"] = fmt

@@ -1,7 +1,7 @@
 """Landmark-trial benchmark: does rank_by="salience" put the trials that matter on top?
 
 For each drug in benchmarks/landmarks.json this asks the MCP tool for that drug's
-trials ranked by salience, and measures Recall@k — the share of the drug's
+trials ranked by salience, and measures Recall@k: the share of the drug's
 landmark trials that appear in the top k. The plain recency ranking is scored too,
 as the baseline salience has to beat. The macro average over drugs is the headline.
 
@@ -36,7 +36,7 @@ from openbionews.httputil import HTTPJSONError, get_json  # noqa: E402
 GOLD = ROOT / "benchmarks" / "landmarks.json"
 STUDY_URL = "https://clinicaltrials.gov/api/v2/studies/{}"
 # "salience_unfiltered" is a diagnostic: salience without require_match. A landmark it
-# finds but plain salience doesn't was dropped by the keyword filter — typically a trial
+# finds but plain salience doesn't was dropped by the keyword filter - typically a trial
 # registered under a code name (AZD9291, MEDI8897) that never spells out the drug name.
 MODES = ("salience", "recency", "salience_unfiltered")
 DEPTH = 20          # how deep we look, to report where a miss actually ranked
@@ -106,12 +106,12 @@ def run(k: int, drugs) -> dict:
 
 def _miss_text(misses) -> str:
     return ", ".join(f"{m['name']} (#{m['rank']})" if m["rank"] else f"{m['name']} (not in top {DEPTH})"
-                     for m in misses) or "—"
+                     for m in misses) or "-"
 
 
 def report(res: dict) -> str:
     k = res["k"]
-    lines = [f"## Landmark benchmark — Recall@{k}",
+    lines = [f"## Landmark benchmark: Recall@{k}",
              "",
              f"{res['drugs']} drugs, {res['trials']} landmark trials. "
              f"**Salience {res['macro_recall']['salience']:.2f}** vs recency baseline "
@@ -119,7 +119,7 @@ def report(res: dict) -> str:
              f"{res['micro_recall']['salience']:.2f} vs {res['micro_recall']['recency']:.2f}).",
              "",
              f"Without the keyword filter (`require_match=false`) salience scores "
-             f"{res['macro_recall']['salience_unfiltered']:.2f} — the gap is landmarks the "
+             f"{res['macro_recall']['salience_unfiltered']:.2f}; the gap is landmarks the "
              f"filter drops because the record never names the drug.",
              "",
              f"| Drug | Area | Salience R@{k} | Recency R@{k} | Unfiltered R@{k} | Missed by salience (rank) |",

@@ -32,7 +32,7 @@ def is_configured(email_cfg: dict) -> bool:
 def build_message(digest: Digest, html_body: str, text_body: str, email_cfg: dict) -> EmailMessage:
     msg = EmailMessage()
     date = digest.generated_at.strftime("%d %b %Y")
-    msg["Subject"] = f"{digest.title} — {date}"
+    msg["Subject"] = f"{digest.title} · {date}"
     msg["From"] = email_cfg["from_addr"]
     msg["To"] = ", ".join(email_cfg["to_addrs"])
     msg.set_content(text_body)
