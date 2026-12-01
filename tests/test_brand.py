@@ -12,21 +12,21 @@ import brand  # noqa: E402
 SIZES = [brand.Geometry(), brand.Geometry(R=480, cx=500, cy=500), brand.Geometry(R=8, cx=8, cy=8)]
 
 
-def _inside(g, x, y):
-    return math.hypot(x - g.cx, y - g.cy) <= g.inner + 1e-9
-
-
 @pytest.mark.parametrize("g", SIZES)
-def test_head_sits_inside_the_ring_and_clear_of_the_bowl(g):
+def test_head_reaches_the_stem_and_clears_the_bowl(g):
     x, y, r = g.head
-    assert _inside(g, x, y - r) and _inside(g, x, y + r) and _inside(g, x - r, y)
-    gap = g.bowl_top - (y + r)
-    assert gap == pytest.approx(g.u / 2)
+    assert x - r == pytest.approx(g.bowl_left)          # the curve's leftmost point meets the stem
+    (_, _), (_, bottom) = brand.head_ends(g)            # tilted clockwise: the lower end is the lowest point
+    gap = g.bowl_top - bottom
+    assert g.u / 2 <= gap < 0.6 * g.u
 
 
 @pytest.mark.parametrize("g", SIZES)
-def test_head_and_bowl_share_one_vertical_line(g):
+def test_head_is_centred_on_the_bowls_line_and_tilted_clockwise(g):
     assert g.head[0] == g.bowl_centre[0]
+    (x1, y1), (x2, y2) = brand.head_ends(g)
+    assert x1 > g.head[0] > x2 and y1 < y2               # top end leans right: clockwise
+    assert math.degrees(math.atan2(x1 - x2, y2 - y1)) == pytest.approx(g.tilt)
 
 
 @pytest.mark.parametrize("g", SIZES)
@@ -35,8 +35,8 @@ def test_bowl_reaches_the_inner_circle_at_its_lowest_point(g):
 
 
 @pytest.mark.parametrize("g", SIZES)
-def test_stem_is_one_unit_wide(g):
-    assert g.bowl_left - g.hole_edge == pytest.approx(g.u)
+def test_stem_is_one_and_a_half_units_wide(g):
+    assert g.bowl_left - g.hole_edge == pytest.approx(1.5 * g.u)
 
 
 def test_svg_is_well_formed_and_scales_with_one_number():

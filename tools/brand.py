@@ -6,15 +6,18 @@ the radius ``R`` and the unit ``u = R / 8``. With the centre at (cx, cy) and y
 pointing down:
 
   ring    the disc, radius R; its inner edge is the circle of radius 7u
-  hole    the inner circle left of x = cx - 2u (the crescent at the left)
-  stem    the band of disc between that crescent and the bowl, one unit wide
+  hole    the inner circle left of x = cx - 2.5u (the crescent at the left)
+  stem    the band of disc between that crescent and the bowl, 1.5 units wide
   bowl    a rectangle from x = cx - u to the bowl's centre, closed by a half-disc
           of radius 4u centred at (cx + 2u, cy + 3u); its corner is rounded by u/2
-  head    a half-disc of radius 2.5u, curved side left like a "C", its flat edge
-          on the bowl's centre line x = cx + 2u, centred at y = cy - 4u
+  head    a half-disc of radius 3u, curved side left like a "C", centred at
+          (cx + 2u, cy - 4.5u) on the bowl's centre line, then tilted 6 degrees
+          clockwise about that centre
 
-The head and the bowl share one vertical line, and the gap between them is u/2.
-The bowl's half-disc reaches the inner circle's lowest point exactly (cy + 7u).
+The head's curve reaches the stem exactly (cx + 2u - 3u = cx - u, the bowl's left
+edge), its middle sits on the bowl's centre line, and the tilt leaves a gap of about
+u/2 above the bowl. The ring trims the top of the head. The bowl's half-disc reaches
+the inner circle's lowest point exactly (cy + 7u).
 
 ``mark_svg()`` draws it in any size and colours; ``construction_svg()`` draws the
 grid and the circles it is built from, for checking or for a brand sheet.
@@ -52,8 +55,12 @@ class Geometry:
         return 7 * self.u
 
     @property
+    def stem(self) -> float:                       # stem width
+        return 1.5 * self.u
+
+    @property
     def hole_edge(self) -> float:                  # right edge of the crescent
-        return self.cx - 2 * self.u
+        return self.bowl_left - self.stem
 
     @property
     def bowl_left(self) -> float:
@@ -72,8 +79,10 @@ class Geometry:
         return 4 * self.u
 
     @property
-    def head(self) -> tuple[float, float, float]:  # (x of the flat edge, centre y, radius)
-        return self.bowl_centre[0], self.cy - 4 * self.u, 2.5 * self.u
+    def head(self) -> tuple[float, float, float]:  # (centre x, centre y, radius) before the tilt
+        return self.bowl_centre[0], self.cy - 4.5 * self.u, 3 * self.u
+
+    tilt: float = 6.0                              # head tilt in degrees, clockwise
 
     @property
     def corner(self) -> float:                     # rounding of the bowl's top-left corner
@@ -102,10 +111,19 @@ def bowl_path(g: Geometry) -> str:
             f"A{_n(k)} {_n(k)} 0 0 1 {_n(left + k)} {_n(top)} Z")
 
 
-def head_path(g: Geometry) -> str:
-    """A half-disc with its curve on the left, like a C."""
+def head_ends(g: Geometry) -> tuple[tuple[float, float], tuple[float, float]]:
+    """The ends of the head's flat edge after the tilt (top, bottom); y points down,
+    so a positive angle turns the head clockwise on screen."""
     x, y, r = g.head
-    return f"M{_n(x)} {_n(y - r)} A{_n(r)} {_n(r)} 0 0 0 {_n(x)} {_n(y + r)} Z"
+    a = math.radians(g.tilt)
+    return (x + r * math.sin(a), y - r * math.cos(a)), (x - r * math.sin(a), y + r * math.cos(a))
+
+
+def head_path(g: Geometry) -> str:
+    """A half-disc with its curve on the left, like a C, tilted by ``g.tilt``."""
+    (x1, y1), (x2, y2) = head_ends(g)
+    r = g.head[2]
+    return f"M{_n(x1)} {_n(y1)} A{_n(r)} {_n(r)} 0 0 0 {_n(x2)} {_n(y2)} Z"
 
 
 def mark_svg(size: int | None = None, body: str = AUBERGINE, hole: str = PAPER,
@@ -117,13 +135,14 @@ def mark_svg(size: int | None = None, body: str = AUBERGINE, hole: str = PAPER,
             f'aria-label="OpenBioNews"><defs><clipPath id="{uid}-in">'
             f'<circle cx="{_n(g.cx)}" cy="{_n(g.cy)}" r="{_n(g.inner)}"/></clipPath></defs>'
             f'<circle cx="{_n(g.cx)}" cy="{_n(g.cy)}" r="{_n(g.R)}" fill="{body}"/>'
-            f'<path d="{crescent_path(g)}" fill="{hole}"/>'
+            f'<g clip-path="url(#{uid}-in)"><path d="{crescent_path(g)}" fill="{hole}"/>'
             f'<path d="{head_path(g)}" fill="{hole}"/>'
-            f'<path d="{bowl_path(g)}" fill="{bowl}" clip-path="url(#{uid}-in)"/></svg>')
+            f'<path d="{bowl_path(g)}" fill="{bowl}"/></g></svg>')
 
 
 def construction_svg(size: int = 800, g: Geometry = Geometry()) -> str:
-    """The mark over its construction: the u-grid, the circles and the shared centre line."""
+    """The mark over its construction: the u-grid, the circles, the shared centre line,
+    the stem's edges and the head's tilted axis."""
     u, line = g.u, 'stroke="#C45335" stroke-width=".25" fill="none"'
     grid = "".join(f'<line x1="{_n(g.cx + i * u)}" y1="0" x2="{_n(g.cx + i * u)}" y2="100"/>'
                    f'<line x1="0" y1="{_n(g.cy + i * u)}" x2="100" y2="{_n(g.cy + i * u)}"/>'
@@ -135,6 +154,8 @@ def construction_svg(size: int = 800, g: Geometry = Geometry()) -> str:
                f'<circle cx="{_n(hx)}" cy="{_n(hy)}" r="{_n(hr)}" {line}/>'
                f'<line x1="{_n(bx)}" y1="0" x2="{_n(bx)}" y2="100" {line} stroke-dasharray="1 1"/>'
                f'<line x1="{_n(g.hole_edge)}" y1="0" x2="{_n(g.hole_edge)}" y2="100" {line} stroke-dasharray="1 1"/>'
+               f'<line x1="{_n(g.bowl_left)}" y1="0" x2="{_n(g.bowl_left)}" y2="100" {line} stroke-dasharray="1 1"/>'
+               + '<line x1="{}" y1="{}" x2="{}" y2="{}" {} />'.format(*map(_n, (head_ends(g)[0] + head_ends(g)[1])), line)
                + "".join(f'<circle cx="{_n(x)}" cy="{_n(y)}" r=".7" fill="#C45335"/>'
                          for x, y in ((g.cx, g.cy), (bx, by), (hx, hy))))
     inner = mark_svg(g=g, uid="cons").split(">", 1)[1].rsplit("</svg>", 1)[0]
