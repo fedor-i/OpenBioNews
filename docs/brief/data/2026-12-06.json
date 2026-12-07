@@ -604,10 +604,10 @@
    "total": 23,
    "items": [
     {
-     "title": "Bio-Techne Corp: ended a merger or acquisition agreement; completed an acquisition or sale",
+     "title": "Bio-Techne Corp: was acquired (completed merger)",
      "key": {
       "org": "Bio-Techne",
-      "what": "completed an acquisition",
+      "what": "was acquired",
       "acr": "TECH",
       "extra": "M&A",
       "cond": "$9.1B float"
@@ -616,10 +616,10 @@
      "cite": "0001140361-26-046493",
      "facts": [
       "Bio-Techne Corp",
-      "8-K Item 1.02, 2.01",
+      "8-K Item 1.02, 2.01, 3.01, 5.01",
       "filed 2026-12-02"
      ],
-     "note": "",
+     "note": "Acquired by Merck KGaA, Darmstadt, Germany, for an enterprise value of about US$11.3 billion ($73.00 per share in cash), per the press release filed with the 8-K.",
      "size": 9100000000.0
     },
     {
@@ -684,10 +684,10 @@
      "size": 81900000.0
     },
     {
-     "title": "Remix Therapeutics, Inc.: signed a merger or acquisition agreement; completed an acquisition or sale",
+     "title": "Remix Therapeutics, Inc.: completed a reverse merger",
      "key": {
       "org": "Remix",
-      "what": "M&A",
+      "what": "completed a reverse merger",
       "acr": "PASG",
       "extra": "M&A",
       "cond": "$25M float"
@@ -696,7 +696,7 @@
      "cite": "0001193125-26-482130",
      "facts": [
       "Remix Therapeutics, Inc.",
-      "8-K Item 1.01, 2.01",
+      "8-K Item 1.01, 2.01, 5.01, 5.06",
       "filed 2026-11-30"
      ],
      "note": "",

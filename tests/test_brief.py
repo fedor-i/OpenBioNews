@@ -399,9 +399,22 @@ def test_larger_companies_lead_within_each_deal_type():
 def test_sec_labels_and_money():
     assert [wb.money(x) for x in (21.1e9, 3.4e9, 0.69e9, 45e6)] == ["$21.1B", "$3.4B", "$0.69B", "$45M"]
     item = {"key": {"extra": "M&A"}, "facts": ["X", "8-K Item 2.01", "filed 2026-11-23"]}
-    assert wb.sec_label(item) == "completed an acquisition"
+    assert wb.sec_label(item) == "completed an acquisition or sale"     # Item 2.01 covers both
     item["facts"][1] = "8-K Item 1.01, 2.01"
     assert wb.sec_label(item) == "M&A"
+    # A filer whose control changed (5.01) or that was delisted (3.01) was the one bought.
+    hit = _hit("0001140361-26-046493", "ef8k.htm", "8-K", ["2836"],
+               ["1.02", "2.01", "3.01", "3.03", "5.01", "5.02", "5.03", "7.01", "9.01"],
+               name="BIO-TECHNE Corp  (TECH)  (CIK 0000842023)")
+    [bt] = wb.parse_sec_hits([hit], "deal")
+    assert bt["key"]["what"] == "Was acquired (completed merger)" and bt["key"]["extra"] == "M&A"
+    assert bt["facts"][1] == "8-K Item 1.02, 2.01, 3.01, 5.01"
+    assert wb.sec_label(bt) == "was acquired"
+    hit = _hit("0001193125-26-482130", "d8k.htm", "8-K", ["2836"],
+               ["1.01", "2.01", "2.02", "3.03", "4.01", "5.01", "5.02", "5.03", "5.05", "5.06", "7.01", "9.01"],
+               name="Remix Therapeutics, Inc.  (PASG)  (CIK 0001787297)")
+    [rm] = wb.parse_sec_hits([hit], "deal")
+    assert rm["key"]["what"] == "Completed a reverse merger" and wb.sec_label(rm) == "completed a reverse merger"
     assert wb._sec_name("INSMED Inc  (INSM)  (CIK 0001104506)") == ("Insmed Inc", "INSM")
     assert wb._sec_name("AIM ImmunoTech Inc.  (AIM)  (CIK 0000946644)")[0] == "AIM ImmunoTech Inc."
 

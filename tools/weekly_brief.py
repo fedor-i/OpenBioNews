@@ -389,6 +389,7 @@ def parse_sec_hits(hits: list[dict], kind: str, deal_types: dict | None = None) 
         form = src.get("root_form") or src.get("form") or ""
         if not accn or accn in seen or not BIOPHARMA_SICS & set(map(str, src.get("sics") or [])):
             continue
+        taken_over = False
         if kind == "deal":
             if form != "8-K":
                 continue
@@ -403,6 +404,16 @@ def parse_sec_hits(hits: list[dict], kind: str, deal_types: dict | None = None) 
                      "2.01": SEC_ITEMS["2.01"]}
             what = "; ".join(words[i] for i in items)
             detail = "8-K Item " + ", ".join(items)
+            # A completed deal (2.01) that also delists the filer (3.01) means the filer
+            # was the one bought. A change in shell status (5.06) marks a reverse merger;
+            # a change in control (5.01) alone, a merger that changed control.
+            raw = set(src.get("items") or [])
+            if "2.01" in items and raw & {"3.01", "5.06", "5.01"}:
+                taken_over = True
+                what = ("was acquired (completed merger)" if "3.01" in raw else
+                        "completed a reverse merger" if "5.06" in raw else "completed a merger; control changed")
+                dtype = "M&A"
+                detail = "8-K Item " + ", ".join(sorted(set(items) | (raw & {"3.01", "5.01", "5.06"})))
         else:
             if form not in ("S-1", "F-1"):
                 continue
@@ -415,7 +426,7 @@ def parse_sec_hits(hits: list[dict], kind: str, deal_types: dict | None = None) 
         url = (f"https://www.sec.gov/Archives/edgar/data/{cik}/{accn.replace('-', '')}/{accn}-index.htm"
                if cik != "0" else f"https://efts.sec.gov/LATEST/search-index?q=%22{accn}%22")
         filed = src.get("file_date", "")
-        dtype = deal_types.get(accn, "") if kind == "deal" else "IPO"
+        dtype = ("M&A" if taken_over else deal_types.get(accn, "")) if kind == "deal" else "IPO"
         out.append({"cik": cik, "title": f"{company}: {what}",
                     "key": {"org": short_org(company), "what": what[0].upper() + what[1:], "acr": ticker,
                             "extra": dtype},
@@ -453,15 +464,22 @@ def money(usd: float) -> str:
 
 
 def sec_label(item: dict) -> str:
-    """What a filing is, in a few words: "M&A", "completed an acquisition", "licensing",
+    """What a filing is, in a few words: "M&A", "was acquired", "completed a reverse
+    merger", "completed an acquisition or sale" (Item 2.01 covers both), "licensing",
     "financing", "IPO filing, S-1", "material agreement" or "ended an agreement"."""
     k, facts = item.get("key") or {}, item.get("facts") or []
     form = facts[1] if len(facts) > 1 else ""
     if not form.startswith("8-K"):
         return f"IPO filing, {form}" if form else "IPO filing"
     nums = re.findall(r"\d\.\d\d", form)
+    if "2.01" in nums and "3.01" in nums:
+        return "was acquired"
+    if "2.01" in nums and "5.06" in nums:
+        return "completed a reverse merger"
+    if "2.01" in nums and "5.01" in nums:
+        return "merger, control changed"
     if "2.01" in nums and "1.01" not in nums:
-        return "completed an acquisition"
+        return "completed an acquisition or sale"
     if k.get("extra") in ("M&A", "licensing", "financing"):
         return k["extra"]
     return "ended an agreement" if nums == ["1.02"] else "material agreement"
