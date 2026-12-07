@@ -553,6 +553,108 @@ def drop_repeats(brief: dict, earlier: list[dict]) -> dict:
     return brief
 
 
+# Sections whose records can continue a story from an earlier issue.
+THREADS = ("new_trials", "results", "stopped", "approvals", "sec")
+
+
+def _drug(item: dict) -> str:
+    """The lead drug of a record ("Pelacarsen + Inclisiran" -> "Pelacarsen")."""
+    return ((item.get("key") or {}).get("what") or "").split(" + ")[0].strip()
+
+
+def _thread(key: str, item: dict) -> tuple | None:
+    """What makes two records the same story: the company for SEC filings, the company
+    and lead drug otherwise. None when the record has no usable names."""
+    org = ((item.get("key") or {}).get("org") or "").strip().lower()
+    if not org:
+        return None
+    if key == "sec":
+        return ("sec", org)
+    drug = _drug(item).lower()
+    return (key, org, drug) if drug else None
+
+
+def mark_context(brief: dict, earlier: list[dict]) -> dict:
+    """Note, on each record, how it connects to the rest of the brief:
+
+    * ``thread``: the same company and drug (the same company, for SEC filings) in the
+      same section of an earlier issue, e.g. a third pelacarsen trial stopped in two
+      weeks. {"n": how many so far including this one, "since": the first week's start}.
+    * ``also``: the same trial in another section this week (it posted results and was
+      stopped in the same week).
+
+    Records are never dropped here; drop_repeats handles exact repeats."""
+    weeks = sorted(earlier, key=lambda b: b["end"])
+    secs = brief["sections"]
+    for key in THREADS:
+        seen_now: dict = {}
+        for it in secs.get(key, {}).get("items") or []:
+            th = _thread(key, it)
+            if th is None:
+                continue
+            before = [(b["start"], i.get("cite")) for b in weeks
+                      for i in (b.get("sections", {}).get(key, {}).get("items") or []) if _thread(key, i) == th]
+            n = len(before) + seen_now.get(th, 0) + 1
+            seen_now[th] = seen_now.get(th, 0) + 1
+            if before:
+                it["thread"] = {"n": n, "since": before[0][0]}
+            else:
+                it.pop("thread", None)
+    where: dict = {}
+    for key in ("new_trials", "results", "stopped"):
+        for it in secs.get(key, {}).get("items") or []:
+            where.setdefault(it.get("cite") or it.get("url"), []).append(key)
+    for key in ("new_trials", "results", "stopped"):
+        for it in secs.get(key, {}).get("items") or []:
+            other = [k for k in where[it.get("cite") or it.get("url")] if k != key]
+            if other:
+                it["also"] = other
+            else:
+                it.pop("also", None)
+    return brief
+
+
+def distinct_records(brief: dict) -> int:
+    """The week's records counted once each: the six counts' sum, less the trials that
+    appear in two sections in the same week."""
+    secs = with_all_sections(brief)["sections"]
+    total = sum(secs[k].get("total", 0) for k in ("new_trials", "results", "stopped", "approvals", "recalls", "sec")
+                if "error" not in secs[k])
+    seen, twice = set(), 0
+    for k in ("new_trials", "results", "stopped"):
+        for it in ([] if "error" in secs[k] else secs[k].get("items") or []):
+            rid = it.get("cite") or it.get("url")
+            twice += rid in seen
+            seen.add(rid)
+    return total - twice
+
+
+def _ordinal(n: int) -> str:
+    return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
+
+
+def context_notes(key: str, item: dict) -> list[str]:
+    """Plain-language notes for a record's links to other records, e.g.
+    ["3rd pelacarsen trial stopped since Nov 23", "also posted results this week"]."""
+    out = []
+    th = item.get("thread")
+    if th:
+        d = date.fromisoformat(th["since"])
+        since = f"since {d:%b} {d.day}"
+        drug = _drug(item)
+        drug = drug if not drug.istitle() or " " in drug or "-" in drug or any(c.isdigit() for c in drug) else drug.lower()
+        org = (item.get("key") or {}).get("org", "")
+        out.append({"new_trials": f"{_ordinal(th['n'])} new {drug} Phase 3 {since}",
+                    "results": f"{_ordinal(th['n'])} {drug} Phase 3 result {since}",
+                    "stopped": f"{_ordinal(th['n'])} {drug} trial stopped {since}",
+                    "approvals": f"{_ordinal(th['n'])} approval for {org} {since}",
+                    "sec": f"{_ordinal(th['n'])} filing from {org} {since}"}[key])
+    for other in item.get("also") or []:
+        out.append({"new_trials": "also new this week", "results": "also posted results this week",
+                    "stopped": "also stopped this week"}[other])
+    return out
+
+
 def collect(start: date, end: date) -> dict:
     sections = collect_trials(start, end)
     sections["approvals"] = collect_approvals(start, end)
@@ -642,6 +744,7 @@ ol a{text-decoration:none}
 ol a:hover{text-decoration:underline}
 .facts{color:var(--muted);font-size:.85rem}
 .note{font-size:.85rem;margin-top:.1rem}
+.ctx{font-size:.8rem;margin-top:.1rem;color:var(--accent);font-weight:600}
 .empty,.err{color:var(--muted);font-size:.9rem;margin:0}
 .err{color:#a83f29}
 footer{color:var(--muted);font-size:.82rem;margin-top:1.6rem}
@@ -695,6 +798,9 @@ def _week_body(brief: dict) -> list[str]:
             for it in sec["items"]:
                 facts = " · ".join(html.escape(f) for f in it["facts"])
                 note = f'<div class="note">{html.escape(it["note"])}</div>' if it.get("note") else ""
+                ctx = context_notes(key, it)
+                if ctx:
+                    note += f'<div class="ctx">{html.escape(" · ".join(ctx))}</div>'
                 parts.append(f'<li><a href="{html.escape(it["url"])}">{html.escape(it["title"])}</a>'
                              f'<div class="facts">{facts} · {cite_html(it)}</div>{note}</li>')
             parts.append("</ol>")
@@ -826,9 +932,11 @@ def render_linkedin(brief: dict) -> str:
         return "error" not in secs.get(key, {"error": NOT_YET})
 
     def examples(key, n=2):
-        return "".join(f"\n   – {key_line(i)}" for i in secs[key]["items"][:n])
+        return "".join(f"\n   – {key_line(i)}" + (f" ({'; '.join(context_notes(key, i))})" if context_notes(key, i) else "")
+                       for i in secs[key]["items"][:n])
 
-    lines = [f"This week in biopharma records ({label})", ""]
+    lines = [f"This week in biopharma records ({label}): {distinct_records(brief)} records, each linked "
+             "to its official source", ""]
     if ok("new_trials"):
         t = secs["new_trials"]
         lines.append(f"• {_n(t['total'], 'new industry Phase 3 trial', 'new industry Phase 3 trials')}"
@@ -1051,6 +1159,7 @@ def main(argv=None) -> int:
         earlier = [json.loads(f.read_text("utf-8")) for f in sorted((out / "data").glob("*.json"))
                    if f.stem < str(end)]
         drop_repeats(brief, earlier)
+        mark_context(brief, earlier)
         (out / "data" / f"{end}.json").write_text(json.dumps(brief, indent=1, ensure_ascii=False), "utf-8")
         failed = [k for k, s in brief["sections"].items() if "error" in s]
         for k in failed:

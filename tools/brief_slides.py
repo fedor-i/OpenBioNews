@@ -138,6 +138,21 @@ def _date(iso: str) -> str:
     return f"{d:%b} {d.day}"
 
 
+def tags(part: str, item: dict) -> list[str]:
+    """Short labels for how a record continues a story: "3rd since Nov 23" for the same
+    company and drug in an earlier issue, "also posted results" for a trial in two
+    sections this week. The full wording is in the brief and the post draft."""
+    key = "sec" if part == "sec_more" else part
+    out = []
+    th = item.get("thread")
+    if th:
+        d = dt.date.fromisoformat(th["since"])
+        out.append(f"{wb._ordinal(th['n'])} since {d:%b} {d.day}")
+    out += [{"new_trials": "also new", "results": "also posted results", "stopped": "also stopped"}[o]
+            for o in item.get("also") or [] if key != o]
+    return out
+
+
 def fields(part: str, item: dict, drop: tuple[str, ...] = ()) -> tuple[str, str, str, str]:
     """(company, what, detail line, right-hand value) for one record. ``drop`` removes
     words the slide's header already says (e.g. "priority review" when all are)."""
@@ -226,7 +241,9 @@ def _count_cells(brief: dict) -> str:
 
 
 def week_total(brief: dict) -> int:
-    return sum(n for _, n, _ in counts(brief) if n)
+    """Records this week, each counted once (a trial that posted results and was stopped
+    in the same week is one record)."""
+    return wb.distinct_records(brief)
 
 
 def highlights(brief: dict, approvals: int = 1) -> list[tuple[str, str, dict]]:
@@ -286,8 +303,9 @@ def section_slide(brief: dict, order: list[str], part: str, label: str, items: l
     for n, (it, hot) in enumerate(zip(shown, marked)):
         org, what, cond, right = fields(part, it, drop)
         name = f'{esc(org)} <span>· {esc(what)}</span>' if org else esc(what)
+        tg = "".join(f'<em class="tg">{esc(t)}</em>' for t in tags(part, it))
         rows.append(f'<div class="row{" hot" if hot else ""}"><span class="n">{n + 1:02d}</span>'
-                    f'<div><div class="o" style="font-size:{name_size(f"{org} · {what}")}px">{name}</div>'
+                    f'<div><div class="o" style="font-size:{name_size(f"{org} · {what}")}px">{name}{tg}</div>'
                     f'{"<div class=s>" + esc(cond) + "</div>" if cond else ""}</div>'
                     f'<span class="r">{esc(right)}</span></div>')
     return f"""<!doctype html><html><head><meta charset="utf-8">{FONTS}<style>{SLIDE_CSS}
@@ -307,6 +325,8 @@ h2 .lg i{{width:22px;height:22px;background:{VER}}}
 .row .o{{font-family:Jost;font-weight:600;line-height:1.08;display:-webkit-box;-webkit-line-clamp:2;
   -webkit-box-orient:vertical;overflow:hidden}}
 .row .o span{{font-weight:500}}
+.row .o .tg{{font:500 22px/1 'IBM Plex Mono';font-style:normal;color:{IVORY};background:{AUB};padding:5px 9px 4px;
+  margin-left:16px;vertical-align:.35em;text-transform:uppercase;letter-spacing:.02em;white-space:nowrap}}
 .row .s{{font:400 33px/1.25 'IBM Plex Sans';color:{MUTED};margin-top:8px;display:-webkit-box;
   -webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}
 .row .r{{font:500 38px 'IBM Plex Mono';text-align:right;white-space:nowrap}}

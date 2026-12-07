@@ -518,3 +518,36 @@ if __name__ == "__main__":
                 print(f"  FAIL {name}: {exc}")
     print("all passed" if not failed else f"{failed} failed")
     sys.exit(1 if failed else 0)
+
+
+def test_continuations_and_same_week_repeats_are_noted():
+    def trial(cite, org, what, n=100, why=""):
+        return {"cite": cite, "url": f"https://clinicaltrials.gov/study/{cite}", "title": what,
+                "key": {"org": org, "what": what}, "facts": [org, f"{n} participants"], "note": why}
+    wk1 = {"start": "2026-11-23", "end": "2026-11-29", "sections": {
+        "stopped": {"total": 2, "items": [trial("NCT1", "Novartis", "Pelacarsen"),
+                                          trial("NCT2", "Novartis", "Pelacarsen + Inclisiran")]},
+        "sec": {"total": 1, "items": [{"cite": "A1", "url": "u1", "title": "x", "size": 6.9e8, "facts": ["ImmunityBio", "8-K"],
+                                      "key": {"org": "ImmunityBio", "what": "licensing", "extra": "licensing", "cond": "$0.69B float"}}]}}}
+    wk2 = {"start": "2026-11-30", "end": "2026-12-06", "sections": {
+        "results": {"total": 1, "items": [trial("NCT9", "InflaRx", "vilobelimab")]},
+        "stopped": {"total": 2, "items": [trial("NCT3", "Novartis", "Pelacarsen", 4309),
+                                          trial("NCT9", "InflaRx", "vilobelimab", why="Terminated: futility")]},
+        "sec": {"total": 1, "items": [{"cite": "A2", "url": "u2", "title": "y", "size": 6.9e8, "facts": ["ImmunityBio", "8-K"],
+                                      "key": {"org": "ImmunityBio", "what": "M&A", "extra": "M&A", "cond": "$0.69B float"}}]},
+        "new_trials": {"total": 0, "items": []}, "approvals": {"total": 0, "items": []},
+        "recalls": {"total": 0, "items": []}}}
+    wb.mark_context(wk2, [wk1])
+    s = wk2["sections"]
+    assert wb.context_notes("stopped", s["stopped"]["items"][0]) == ["3rd pelacarsen trial stopped since Nov 23"]
+    assert wb.context_notes("stopped", s["stopped"]["items"][1]) == ["also posted results this week"]
+    assert wb.context_notes("results", s["results"]["items"][0]) == ["also stopped this week"]
+    assert wb.context_notes("sec", s["sec"]["items"][0]) == ["2nd filing from ImmunityBio since Nov 23"]
+    assert wb.distinct_records(wk2) == 3                     # 1 + 2 + 1 SEC, less the trial counted twice
+    assert "3 records" in wb.render_linkedin(wk2).splitlines()[0]
+    assert "(3rd pelacarsen trial stopped since Nov 23)" in wb.render_linkedin(wk2)
+    import brief_slides as bs
+    page = dict(bs.slides(wk2))["stopped"]
+    assert ">3rd since Nov 23<" in page and ">also posted results<" in page
+    wb.mark_context(wk1, [])                                 # a first week has no threads
+    assert not any("thread" in i for i in wk1["sections"]["stopped"]["items"])

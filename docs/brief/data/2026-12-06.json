@@ -332,7 +332,10 @@
       "463 participants",
       "Schizophrenia"
      ],
-     "note": ""
+     "note": "",
+     "also": [
+      "stopped"
+     ]
     },
     {
      "title": "A Study to Find Out if ASP5354 Can Clearly Help Show the Ureter During Surgery in People With or Without Kidney Disease",
@@ -366,7 +369,10 @@
       "55 participants",
       "Pyoderma Gangrenosum"
      ],
-     "note": ""
+     "note": "",
+     "also": [
+      "stopped"
+     ]
     }
    ]
   },
@@ -388,7 +394,11 @@
       "4,309 participants",
       "Cardiovascular Disease and Lipoprotein(a)"
      ],
-     "note": "Terminated: Study terminated by sponsor following the outcome of the Lp(a)HORIZON study (NCT04023552), which did not meet its primary endpoint"
+     "note": "Terminated: Study terminated by sponsor following the outcome of the Lp(a)HORIZON study (NCT04023552), which did not meet its primary endpoint",
+     "thread": {
+      "n": 3,
+      "since": "2026-11-23"
+     }
     },
     {
      "title": "A Clinical Study to Evaluate the Long-term Safety and Tolerability of an Investigational Drug in People With Schizophrenia",
@@ -405,7 +415,10 @@
       "463 participants",
       "Schizophrenia"
      ],
-     "note": "Terminated: Study terminated early, main goals achieved"
+     "note": "Terminated: Study terminated early, main goals achieved",
+     "also": [
+      "results"
+     ]
     },
     {
      "title": "Double-blind, Randomized, Placebo-controlled, Multicenter Study to Evaluate the Efficacy and Safety of Ravulizumab Administered Intravenously in Adult Participants at High Risk of Delayed Graft Function After Kidney Transplantation",
@@ -507,7 +520,10 @@
       "55 participants",
       "Pyoderma Gangrenosum"
      ],
-     "note": "Terminated: Study stopped for futility"
+     "note": "Terminated: Study stopped for futility",
+     "also": [
+      "results"
+     ]
     },
     {
      "title": "Phase 3 Efficacy and Safety Laboratory Classroom Study in Pediatrics (6-12) With ADHD Using CTx-1301",
@@ -642,7 +658,11 @@
       "filed 2026-12-01"
      ],
      "note": "",
-     "size": 690200000.0
+     "size": 690200000.0,
+     "thread": {
+      "n": 2,
+      "since": "2026-11-23"
+     }
     },
     {
      "title": "Coherus Oncology, Inc.: signed a merger or acquisition agreement",
