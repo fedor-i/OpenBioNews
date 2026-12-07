@@ -67,8 +67,8 @@ def participants(item: dict) -> int:
 SIGNIFICANT = {
     "new_trials": (lambda it: participants(it) >= 5000, "5,000+ participants"),
     "results": (lambda it: participants(it) >= 1000, "1,000+ participants"),
-    "stopped": (lambda it: bool(STOP_WHY.search(it.get("note", ""))), "efficacy or safety"),
-    "sec": (lambda it: (it.get("size") or 0) >= 1e9, "$1B+ public float"),
+    "stopped": (lambda it: bool(STOP_WHY.search(affirmed(it.get("note", "")))), "efficacy or safety"),
+    "sec": (lambda it: (it.get("size") or 0) >= 1e9, "$1B+ float"),
 }
 
 
@@ -78,7 +78,21 @@ def significant(part: str, item: dict) -> bool:
 
 
 # The sponsor's stated reason for stopping, in a few words.
+# Phrases that rule a reason OUT ("unrelated to safety", "not safety-related") must
+# not count as that reason.
+NEGATED = re.compile(r"(?:un)?related to safety|not (?:a )?safety[- ]related|not related to safety|"
+                     r"no (?:new )?(?:safety )?concerns?(?: identified)?|not due to (?:safety|efficacy)|"
+                     r"(?:with )?no (?:new )?safety (?:signals?|issues?|concerns?)", re.I)
+
+
+def affirmed(note: str) -> str:
+    """The note with its negated reasons removed."""
+    return NEGATED.sub(" ", note)
+
+
 REASONS = [
+    (re.compile(r"not enrolled any|no (?:patients|participants) (?:were )?enrolled", re.I),
+     lambda m, t: "no patients enrolled"),
     (re.compile(r"(\w+) extension was terminated", re.I),
      lambda m, t: f"{m.group(1)} extension stopped early"
      + ("; main study completed" if re.search(r"finished|completed|as planned", t, re.I) else "")),
@@ -88,7 +102,8 @@ REASONS = [
     (re.compile(r"outcome of the (\S+) (study|trial)", re.I),
      lambda m, t: f"after {m.group(1)} missed its primary endpoint"
      if re.search(r"did not meet|missed", t, re.I) else f"after the {m.group(1)} results"),
-    (re.compile(r"business|strategic|portfolio|commercial", re.I), lambda m, t: "business decision"),
+    (re.compile(r"business|strategic|strategy|portfolio|commercial|priorit", re.I), lambda m, t: "business decision"),
+    (re.compile(r"sponsor(?:'s)? decision", re.I), lambda m, t: "sponsor decision"),
     (re.compile(r"enrol|recruit|accrual", re.I), lambda m, t: "slow enrolment"),
     (re.compile(r"safety", re.I), lambda m, t: "safety"),
 ]
@@ -97,16 +112,22 @@ REASONS = [
 def short_reason(note: str) -> str:
     """The stated reason in a few words; otherwise its opening words."""
     text = note.split(":", 1)[-1].strip().rstrip(".")
+    plain = affirmed(text)
     for pat, say in REASONS:
-        m = pat.search(text)
+        m = pat.search(plain)
         if m:
             return say(m, text)
     return wb._short(text, 48)
 
 
 def tidy_drug(what: str) -> str:
-    """'co-administration of a and b + co-administration of c and d' -> 'a/b + c/d'."""
+    """'co-administration of a and b + co-administration of c and d' -> 'a/b + c/d';
+    names the registry shouts in capitals are written in title case (codes kept)."""
     w = re.sub(r"(?i)co-?administration of\s+", "", what)
+    letters = [c for c in w if c.isalpha()]
+    if len(letters) > 12 and sum(c.isupper() for c in letters) / len(letters) > 0.8:
+        w = " ".join(t.capitalize() if len(t) > 3 and t.isalpha() and t.isupper() else t
+                     for t in w.split(" "))
     if " + " in w:
         w = " + ".join(re.sub(r"\s+and\s+", "/", part) for part in w.split(" + "))
     return w
@@ -357,7 +378,7 @@ def slides(brief: dict) -> list[tuple[str, str]]:
          ("priority review",) if all_prio else ()),
         ("sec", "SEC: M&A filings", ma, len(ma), "largest companies first · ticker · public float", ()),
         ("sec_more", "Licensing, IPOs & other SEC filings", more, len(more),
-         "licensing and IPOs first · ticker · public float", ()),
+         "licensing and IPOs first · ticker · float", ()),
     ]
     plan = [p for p in plan if p[2]]
     order = ["week"] + [p[0] for p in plan]

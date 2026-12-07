@@ -339,6 +339,18 @@ def test_stop_reasons_and_drug_names_are_shortened_faithfully():
     assert bs.tidy_drug("co-administration of cefepime and nacubactam + co-administration of "
                         "aztreonam and nacubactam") == "cefepime/nacubactam + aztreonam/nacubactam"
     assert bs.tidy_drug("Pelacarsen + Inclisiran") == "Pelacarsen + Inclisiran"
+    # A reason the sponsor rules out is not the reason, and is not highlighted.
+    assert bs.short_reason("Terminated: Sponsor decision, unrelated to safety") == "sponsor decision"
+    assert not bs.significant("stopped", {"note": "Terminated: Sponsor decision, unrelated to safety"})
+    alexion = ("Terminated: discontinued following an IDMC recommendation after a planned interim futility "
+               "analysis. The decision was not safety-related, with no new concerns identified.")
+    assert bs.short_reason(alexion) == "futility at interim analysis" and bs.significant("stopped", {"note": alexion})
+    assert bs.short_reason("Suspended: The study has not enrolled any patients. The study design is "
+                           "under discussion.") == "no patients enrolled"
+    assert bs.short_reason("Withdrawn: Strategic change in development priorities.") == "business decision"
+    assert bs.tidy_drug("RESPIRATORY SYNCYTIAL VIRUS PREFUSION F SUBUNIT VACCINE + HZ/su VACCINE") \
+        == "Respiratory Syncytial Virus Prefusion F Subunit Vaccine + HZ/su Vaccine"
+    assert bs.tidy_drug("SEP-363856") == "SEP-363856"
 
 
 def test_newsletter_edition_is_paste_ready_and_not_indexed():
