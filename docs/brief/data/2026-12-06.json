@@ -1,0 +1,1189 @@
+{
+ "start": "2026-11-30",
+ "end": "2026-12-06",
+ "generated_at": "2026-12-07T09:55:11Z",
+ "sections": {
+  "new_trials": {
+   "total": 12,
+   "items": [
+    {
+     "title": "A Study of IBI343 in Combination With Chemotherapy as First-Line Treatment for CLDN18.2-Positive Advanced Pancreatic Cancer",
+     "key": {
+      "org": "Innovent Biopharmaceutical Technology (Hangzhou)",
+      "what": "IBI343 + gemcitabine",
+      "cond": "Pancreatic Cancer",
+      "acr": ""
+     },
+     "url": "https://clinicaltrials.gov/study/NCT07973394",
+     "cite": "NCT07973394",
+     "facts": [
+      "Innovent Biopharmaceutical Technology (Hangzhou) Co., LTD.",
+      "500 participants",
+      "Pancreatic Cancer"
+     ],
+     "note": ""
+    },
+    {
+     "title": "A Study to Evaluate DEP117 for the Treatment of Acute Exacerbation of Persistent Allergic Rhinitis in Adolescents and Adults (ATINS)",
+     "key": {
+      "org": "EMS",
+      "what": "DEP117 + Desloratadine",
+      "cond": "Persistent Allergic Rhinitis",
+      "acr": "ATINS"
+     },
+     "url": "https://clinicaltrials.gov/study/NCT07973355",
+     "cite": "NCT07973355",
+     "facts": [
+      "EMS",
+      "380 participants",
+      "Persistent Allergic Rhinitis"
+     ],
+     "note": ""
+    },
+    {
+     "title": "Phase 3 Evaluation of [68Ga]Ga-PentixaFor PET/CT for Subtyping Primary Aldosteronism",
+     "key": {
+      "org": "Pentixapharm",
+      "what": "[68Ga]Ga-PentixaFor PET/CT",
+      "cond": "Primary Aldosteronism",
+      "acr": "PANDA"
+     },
+     "url": "https://clinicaltrials.gov/study/NCT07974629",
+     "cite": "NCT07974629",
+     "facts": [
+      "Pentixapharm AG",
+      "325 participants",
+      "Primary Aldosteronism, Primary Hyperaldosteronism"
+     ],
+     "note": ""
+    },
+    {
+     "title": "A Research Study Investigating How Well the Medicine NNC0487-0111 Helps People in China With Excess Body Weight Lose Weight",
+     "key": {
+      "org": "Novo Nordisk A/S",
+      "what": "NNC0487-0111",
+      "cond": "Obesity",
+      "acr": "AMAZE 11"
+     },
+     "url": "https://clinicaltrials.gov/study/NCT07970885",
+     "cite": "NCT07970885",
+     "facts": [
+      "Novo Nordisk A/S",
+      "300 participants",
+      "Obesity, Overweight"
+     ],
+     "note": ""
+    },
+    {
+     "title": "A Clinical Study of SCT650C in Patients With Moderate-to-Severe Plaque Psoriasis",
+     "key": {
+      "org": "Sinocelltech",
+      "what": "SCT650C",
+      "cond": "Moderate-to-severe Plaque Psoriasis",
+      "acr": ""
+     },
+     "url": "https://clinicaltrials.gov/study/NCT07972757",
+     "cite": "NCT07972757",
+     "facts": [
+      "Sinocelltech Ltd.",
+      "300 participants",
+      "Moderate-to-severe Plaque Psoriasis"
+     ],
+     "note": ""
+    },
+    {
+     "title": "A Phase III Clinical Study to Evaluate the Diagnostic Efficacy and Safety of PET/CT in Detecting Pelvic Lymph Node Metastasis in Prostate Cancer Participants Scheduled for Radical Prostatectomy",
+     "key": {
+      "org": "Jiangsu HengRui Medicine",
+      "what": "HRS-1738",
+      "cond": "Prostate Cancer Participants With Suspected Pelvic Lymph Node Metastasis Scheduled for Radical Prostatectomy",
+      "acr": ""
+     },
+     "url": "https://clinicaltrials.gov/study/NCT07968948",
+     "cite": "NCT07968948",
+     "facts": [
+      "Jiangsu HengRui Medicine Co., Ltd.",
+      "222 participants",
+      "Prostate Cancer Participants With Suspected Pelvic Lymph Node Metastasis Scheduled for Radical Prostatectomy"
+     ],
+     "note": ""
+    },
+    {
+     "title": "A Phase 3 Study of AJ201 (Rosolutamide) in Spinal and Bulbar Muscular Atrophy: ROMA-KD",
+     "key": {
+      "org": "AnnJi",
+      "what": "AJ201",
+      "cond": "Spinal and Bulbar Muscular Atrophy",
+      "acr": ""
+     },
+     "url": "https://clinicaltrials.gov/study/NCT07968662",
+     "cite": "NCT07968662",
+     "facts": [
+      "AnnJi Pharmaceutical Co., Ltd.",
+      "200 participants",
+      "Spinal and Bulbar Muscular Atrophy, Kennedy's Disease"
+     ],
+     "note": ""
+    },
+    {
+     "title": "A Study in China to Test if Tenecteplase Helps People to Recover From an Acute Stroke When Given 4.5 to 24 Hours After the Person Was Last Seen Well (PersisTENce)",
+     "key": {
+      "org": "Boehringer Ingelheim",
+      "what": "tenecteplase + ASA",
+      "cond": "Acute Ischemic Stroke",
+      "acr": ""
+     },
+     "url": "https://clinicaltrials.gov/study/NCT07966140",
+     "cite": "NCT07966140",
+     "facts": [
+      "Boehringer Ingelheim",
+      "200 participants",
+      "Acute Ischemic Stroke"
+     ],
+     "note": ""
+    },
+    {
+     "title": "A Study to Investigate Safety and Efficacy of Gefurulimab SC Compared With Placebo in Participants Aged ≥18 Years of Age With MGFA Class I MG",
+     "key": {
+      "org": "Alexion",
+      "what": "Gefurulimab",
+      "cond": "Ocular Myasthenia Gravis",
+      "acr": "FOCUS-MG"
+     },
+     "url": "https://clinicaltrials.gov/study/NCT07968220",
+     "cite": "NCT07968220",
+     "facts": [
+      "Alexion Pharmaceuticals, Inc.",
+      "196 participants",
+      "Ocular Myasthenia Gravis"
+     ],
+     "note": ""
+    },
+    {
+     "title": "A Study to Investigate the Efficacy and Safety of Zaltenibart Compared With C5 Inhibitor Ravulizumab in Adult Participants With PNH Who Are naïve to Complement-inhibitor Treatment",
+     "key": {
+      "org": "Novo Nordisk A/S",
+      "what": "Zaltenibart + Ravulizumab",
+      "cond": "Paroxysmal Nocturnal Hemoglobinuria",
+      "acr": "ZETA-PNH-1"
+     },
+     "url": "https://clinicaltrials.gov/study/NCT07973537",
+     "cite": "NCT07973537",
+     "facts": [
+      "Novo Nordisk A/S",
+      "90 participants",
+      "Paroxysmal Nocturnal Hemoglobinuria"
+     ],
+     "note": ""
+    },
+    {
+     "title": "Lutetium (177Lu) Oxodotreotide With or Without Bevacizumab Versus Bevacizumab in SSTR-Positive Recurrent Refractory Meningioma",
+     "key": {
+      "org": "Sinotau Group",
+      "what": "Lutetium  Oxodotreotide + Bevacizumab",
+      "cond": "Refractory Meningioma",
+      "acr": ""
+     },
+     "url": "https://clinicaltrials.gov/study/NCT07972770",
+     "cite": "NCT07972770",
+     "facts": [
+      "Sinotau Pharmaceutical Group",
+      "45 participants",
+      "Refractory Meningioma"
+     ],
+     "note": ""
+    },
+    {
+     "title": "PRO-252 Versus Krytantek Ofteno® PF in Participants With Primary Open-Angle Glaucoma and/or Ocular Hypertension",
+     "key": {
+      "org": "Laboratorios Sophia de C.V.",
+      "what": "PRO-252 + Krytantek Ofteno® PF",
+      "cond": "Glaucoma Open-Angle",
+      "acr": ""
+     },
+     "url": "https://clinicaltrials.gov/study/NCT07972029",
+     "cite": "NCT07972029",
+     "facts": [
+      "Laboratorios Sophia S.A de C.V.",
+      "42 participants",
+      "Glaucoma Open-Angle, Glaucoma"
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "results": {
+   "total": 9,
+   "items": [
+    {
+     "title": "Perioperative Enfortumab Vedotin (EV) Plus Pembrolizumab (MK-3475) Versus Neoadjuvant Chemotherapy for Cisplatin-Eligible Muscle Invasive Bladder Cancer (MIBC) (MK-3475-B15/ KEYNOTE-B15 / EV-304)",
+     "key": {
+      "org": "Merck Sharp & Dohme",
+      "what": "Pembrolizumab + Enfortumab vedotin",
+      "cond": "Bladder Cancer",
+      "acr": "KEYNOTE-B15"
+     },
+     "url": "https://clinicaltrials.gov/study/NCT04700124",
+     "cite": "NCT04700124",
+     "facts": [
+      "Merck Sharp & Dohme LLC",
+      "808 participants",
+      "Bladder Cancer"
+     ],
+     "note": ""
+    },
+    {
+     "title": "A Study to Evaluate the Efficacy and Safety of BLI5100 in Patients With Non-Erosive Reflux Disease",
+     "key": {
+      "org": "Braintree Laboratories",
+      "what": "BLI5100",
+      "cond": "Non-erosive Reflux Disease",
+      "acr": ""
+     },
+     "url": "https://clinicaltrials.gov/study/NCT05587322",
+     "cite": "NCT05587322",
+     "facts": [
+      "Braintree Laboratories",
+      "788 participants",
+      "Non-erosive Reflux Disease"
+     ],
+     "note": ""
+    },
+    {
+     "title": "A Study to Evaluate the Efficacy and Safety of Povorcitinib (INCB054707) in Participants With Moderate to Severe Hidradenitis Suppurativa",
+     "key": {
+      "org": "Incyte",
+      "what": "Povorcitinib",
+      "cond": "Hidradenitis Suppurativa (HS)",
+      "acr": "STOP-HS1"
+     },
+     "url": "https://clinicaltrials.gov/study/NCT05620823",
+     "cite": "NCT05620823",
+     "facts": [
+      "Incyte Corporation",
+      "608 participants",
+      "Hidradenitis Suppurativa (HS)"
+     ],
+     "note": ""
+    },
+    {
+     "title": "Comparative Efficacy, Safety, PK, and Immunogenicity Study",
+     "key": {
+      "org": "Shandong Boan Biotechnology",
+      "what": "LY06006 + EU-Prolia",
+      "cond": "Postmenopausal Osteoporosis",
+      "acr": ""
+     },
+     "url": "https://clinicaltrials.gov/study/NCT05853354",
+     "cite": "NCT05853354",
+     "facts": [
+      "Shandong Boan Biotechnology Co., Ltd",
+      "530 participants",
+      "Postmenopausal Osteoporosis"
+     ],
+     "note": ""
+    },
+    {
+     "title": "A Study to Evaluate the Safety and Immunogenicity of RSVpreF Coadministered With Herpes Zoster Vaccine in Adults",
+     "key": {
+      "org": "Pfizer",
+      "what": "RESPIRATORY SYNCYTIAL VIRUS PREFUSION F SUBUNIT VACCINE + HZ/su VACCINE",
+      "cond": "Respiratory Syncytial Virus (RSV)",
+      "acr": "PISSARRO"
+     },
+     "url": "https://clinicaltrials.gov/study/NCT06890416",
+     "cite": "NCT06890416",
+     "facts": [
+      "Pfizer",
+      "526 participants",
+      "Respiratory Syncytial Virus (RSV)"
+     ],
+     "note": ""
+    },
+    {
+     "title": "A Clinical Study That Will Measure How Well SEP-363856 Works and How Safe it is in Adults With Generalized Anxiety Disorder",
+     "key": {
+      "org": "Otsuka Development & Commercialization",
+      "what": "SEP-363856",
+      "cond": "Generalized Anxiety Disorder",
+      "acr": ""
+     },
+     "url": "https://clinicaltrials.gov/study/NCT05729373",
+     "cite": "NCT05729373",
+     "facts": [
+      "Otsuka Pharmaceutical Development & Commercialization, Inc.",
+      "488 participants",
+      "Generalized Anxiety Disorder"
+     ],
+     "note": ""
+    },
+    {
+     "title": "A Clinical Study to Evaluate the Long-term Safety and Tolerability of an Investigational Drug in People With Schizophrenia",
+     "key": {
+      "org": "Otsuka Development & Commercialization",
+      "what": "SEP-363856",
+      "cond": "Schizophrenia",
+      "acr": ""
+     },
+     "url": "https://clinicaltrials.gov/study/NCT04109950",
+     "cite": "NCT04109950",
+     "facts": [
+      "Otsuka Pharmaceutical Development & Commercialization, Inc.",
+      "463 participants",
+      "Schizophrenia"
+     ],
+     "note": ""
+    },
+    {
+     "title": "A Study to Find Out if ASP5354 Can Clearly Help Show the Ureter During Surgery in People With or Without Kidney Disease",
+     "key": {
+      "org": "Astellas Global Development",
+      "what": "pudexacianinium chloride",
+      "cond": "Intraoperative Ureter Visualization",
+      "acr": ""
+     },
+     "url": "https://clinicaltrials.gov/study/NCT05999747",
+     "cite": "NCT05999747",
+     "facts": [
+      "Astellas Pharma Global Development, Inc.",
+      "95 participants",
+      "Intraoperative Ureter Visualization, Abdominolpelvic Surgery"
+     ],
+     "note": ""
+    },
+    {
+     "title": "Phase III Trial to Investigate Efficacy and Safety of Vilobelimab in Ulcerative Pyoderma Gangrenosum",
+     "key": {
+      "org": "InflaRx",
+      "what": "vilobelimab",
+      "cond": "Pyoderma Gangrenosum",
+      "acr": ""
+     },
+     "url": "https://clinicaltrials.gov/study/NCT05964413",
+     "cite": "NCT05964413",
+     "facts": [
+      "InflaRx GmbH",
+      "55 participants",
+      "Pyoderma Gangrenosum"
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "stopped": {
+   "total": 11,
+   "items": [
+    {
+     "title": "An Open Label Extension (OLE) Study (Following Completion of CTQJ230A12301) to Evaluate Long-term Safety and Tolerability of Pelacarsen (TQJ230)",
+     "key": {
+      "org": "Novartis",
+      "what": "Pelacarsen",
+      "cond": "Cardiovascular Disease and Lipoprotein(a)",
+      "acr": ""
+     },
+     "url": "https://clinicaltrials.gov/study/NCT07517263",
+     "cite": "NCT07517263",
+     "facts": [
+      "Novartis Pharmaceuticals",
+      "4,309 participants",
+      "Cardiovascular Disease and Lipoprotein(a)"
+     ],
+     "note": "Terminated: Study terminated by sponsor following the outcome of the Lp(a)HORIZON study (NCT04023552), which did not meet its primary endpoint"
+    },
+    {
+     "title": "A Clinical Study to Evaluate the Long-term Safety and Tolerability of an Investigational Drug in People With Schizophrenia",
+     "key": {
+      "org": "Otsuka Development & Commercialization",
+      "what": "SEP-363856",
+      "cond": "Schizophrenia",
+      "acr": ""
+     },
+     "url": "https://clinicaltrials.gov/study/NCT04109950",
+     "cite": "NCT04109950",
+     "facts": [
+      "Otsuka Pharmaceutical Development & Commercialization, Inc.",
+      "463 participants",
+      "Schizophrenia"
+     ],
+     "note": "Terminated: Study terminated early, main goals achieved"
+    },
+    {
+     "title": "Double-blind, Randomized, Placebo-controlled, Multicenter Study to Evaluate the Efficacy and Safety of Ravulizumab Administered Intravenously in Adult Participants at High Risk of Delayed Graft Function After Kidney Transplantation",
+     "key": {
+      "org": "Alexion",
+      "what": "Ravulizumab",
+      "cond": "Delayed Graft Function",
+      "acr": "AWAKE"
+     },
+     "url": "https://clinicaltrials.gov/study/NCT06830798",
+     "cite": "NCT06830798",
+     "facts": [
+      "Alexion Pharmaceuticals, Inc.",
+      "279 participants",
+      "Delayed Graft Function, DGF"
+     ],
+     "note": "Terminated: Alexion discontinued ALXN1210-DGF-321 following an IDMC recommendation after a planned interim futility analysis. The trial was unlikely to meet its primary endpoint. The decision was not safety-related, with no new concerns identified."
+    },
+    {
+     "title": "Long-term Extension Study of Ulviprubart (ABC008) in Subjects With Inclusion Body Myositis",
+     "key": {
+      "org": "Abcuro",
+      "what": "Ulviprubart",
+      "cond": "Inclusion Body Myositis (IBM)",
+      "acr": ""
+     },
+     "url": "https://clinicaltrials.gov/study/NCT06450886",
+     "cite": "NCT06450886",
+     "facts": [
+      "Abcuro, Inc.",
+      "275 participants",
+      "Inclusion Body Myositis (IBM)"
+     ],
+     "note": "Terminated: Sponsor decision, unrelated to safety"
+    },
+    {
+     "title": "A Study of Poziotinib in Previously Treated Participants With Locally Advanced or Metastatic NSCLC Harboring HER2 Exon 20 Mutations",
+     "key": {
+      "org": "Spectrum",
+      "what": "Poziotinib + Docetaxel",
+      "cond": "NSCLC",
+      "acr": "PINNACLE"
+     },
+     "url": "https://clinicaltrials.gov/study/NCT05378763",
+     "cite": "NCT05378763",
+     "facts": [
+      "Spectrum Pharmaceuticals, Inc",
+      "268 participants",
+      "NSCLC"
+     ],
+     "note": "Suspended: The study has not enrolled any patients. The study design is under discussion and will likely be redesigned in consultation with the FDA."
+    },
+    {
+     "title": "An Open-label Extension Study to Evaluate Long-term Efficacy and Safety of Odevixibat in Children With Biliary Atresia",
+     "key": {
+      "org": "Albireo",
+      "what": "Odevixibat",
+      "cond": "Biliary Atresia",
+      "acr": "BOLD-EXT"
+     },
+     "url": "https://clinicaltrials.gov/study/NCT05426733",
+     "cite": "NCT05426733",
+     "facts": [
+      "Albireo, an Ipsen Company",
+      "108 participants",
+      "Biliary Atresia"
+     ],
+     "note": "Terminated: Terminated due to BOLD study top-line results"
+    },
+    {
+     "title": "SHR-A1921 for Injection in Patients With Platinum-Resistant Recurrent Epithelial Ovarian Cancer",
+     "key": {
+      "org": "Suzhou Suncadia",
+      "what": "SHR-A1921 + Doxorubicin",
+      "cond": "Ovarian Cancer",
+      "acr": ""
+     },
+     "url": "https://clinicaltrials.gov/study/NCT06394492",
+     "cite": "NCT06394492",
+     "facts": [
+      "Suzhou Suncadia Biopharmaceuticals Co., Ltd.",
+      "65 participants",
+      "Ovarian Cancer"
+     ],
+     "note": "Terminated: Sponsor develops strategy adjustment"
+    },
+    {
+     "title": "Phase III Trial to Investigate Efficacy and Safety of Vilobelimab in Ulcerative Pyoderma Gangrenosum",
+     "key": {
+      "org": "InflaRx",
+      "what": "vilobelimab",
+      "cond": "Pyoderma Gangrenosum",
+      "acr": ""
+     },
+     "url": "https://clinicaltrials.gov/study/NCT05964413",
+     "cite": "NCT05964413",
+     "facts": [
+      "InflaRx GmbH",
+      "55 participants",
+      "Pyoderma Gangrenosum"
+     ],
+     "note": "Terminated: Study stopped for futility"
+    },
+    {
+     "title": "Phase 3 Efficacy and Safety Laboratory Classroom Study in Pediatrics (6-12) With ADHD Using CTx-1301",
+     "key": {
+      "org": "Cingulate",
+      "what": "CTx-1301 - Dexmethylphenidate 6.25mg + CTx-1301 - Dexmethylphenidate 12.5mg",
+      "cond": "ADHD",
+      "acr": ""
+     },
+     "url": "https://clinicaltrials.gov/study/NCT05924594",
+     "cite": "NCT05924594",
+     "facts": [
+      "Cingulate Therapeutics",
+      "45 participants",
+      "ADHD, ADHD - Combined Type"
+     ],
+     "note": "Suspended: Continuation of the study is not required for NDA submission via the 505(b)(2) pathway"
+    },
+    {
+     "title": "Study of Formoterol 6 mcg/Fluticasone 125 mcg by Eurofarma Laboratórios S.A. Versus Alenia® 6 mcg/200 mcg in Patients With Asthma (FORASMA)",
+     "key": {
+      "org": "Eurofarma Laboratorios",
+      "what": "N0783 + Alenia®",
+      "cond": "Moderate Asthma",
+      "acr": "FORASMA"
+     },
+     "url": "https://clinicaltrials.gov/study/NCT07318350",
+     "cite": "NCT07318350",
+     "facts": [
+      "Eurofarma Laboratorios S.A.",
+      "Moderate Asthma"
+     ],
+     "note": "Withdrawn: Strategic change in development priorities."
+    },
+    {
+     "title": "Fixed-dose Combination of an Angiotensin Receptor Blocker and Thiazide Diuretic for Essential Hypertension",
+     "key": {
+      "org": "Eurofarma Laboratorios",
+      "what": "N0877 + Benicar HCT ® Tablets 40 mg/25 mg",
+      "cond": "Essential Arterial Hypertension",
+      "acr": "ATHESA"
+     },
+     "url": "https://clinicaltrials.gov/study/NCT06608472",
+     "cite": "NCT06608472",
+     "facts": [
+      "Eurofarma Laboratorios S.A.",
+      "Essential Arterial Hypertension"
+     ],
+     "note": "Withdrawn: Strategic change in development priorities."
+    }
+   ]
+  },
+  "approvals": {
+   "total": 1,
+   "items": [
+    {
+     "title": "Pemetrexed For Injection",
+     "key": {
+      "org": "Dr Reddys Labs",
+      "what": "Pemetrexed For Injection",
+      "cond": "pemetrexed",
+      "extra": ""
+     },
+     "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=208297",
+     "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA208297%22",
+     "cite": "NDA208297",
+     "facts": [
+      "Dr Reddys Labs Inc",
+      "pemetrexed",
+      "approved 2026-11-30"
+     ],
+     "note": "",
+     "sponsor_apps": 22
+    }
+   ]
+  },
+  "sec": {
+   "total": 23,
+   "items": [
+    {
+     "title": "Bio-Techne Corp: ended a merger or acquisition agreement; completed an acquisition or sale",
+     "key": {
+      "org": "Bio-Techne",
+      "what": "completed an acquisition",
+      "acr": "TECH",
+      "extra": "M&A",
+      "cond": "$9.1B float"
+     },
+     "url": "https://www.sec.gov/Archives/edgar/data/842023/000114036126046493/0001140361-26-046493-index.htm",
+     "cite": "0001140361-26-046493",
+     "facts": [
+      "Bio-Techne Corp",
+      "8-K Item 1.02, 2.01",
+      "filed 2026-12-02"
+     ],
+     "note": "",
+     "size": 9100000000.0
+    },
+    {
+     "title": "Biohaven Ltd.: signed a licensing or collaboration agreement",
+     "key": {
+      "org": "Biohaven",
+      "what": "licensing",
+      "acr": "BHVN",
+      "extra": "licensing",
+      "cond": "$1.0B float"
+     },
+     "url": "https://www.sec.gov/Archives/edgar/data/1935979/000193597926000099/0001935979-26-000099-index.htm",
+     "cite": "0001935979-26-000099",
+     "facts": [
+      "Biohaven Ltd.",
+      "8-K Item 1.01",
+      "filed 2026-12-03"
+     ],
+     "note": "",
+     "size": 1044000000.0
+    },
+    {
+     "title": "ImmunityBio, Inc.: signed a merger or acquisition agreement",
+     "key": {
+      "org": "ImmunityBio",
+      "what": "M&A",
+      "acr": "IBRX",
+      "extra": "M&A",
+      "cond": "$0.69B float"
+     },
+     "url": "https://www.sec.gov/Archives/edgar/data/1326110/000119312526483057/0001193125-26-483057-index.htm",
+     "cite": "0001193125-26-483057",
+     "facts": [
+      "ImmunityBio, Inc.",
+      "8-K Item 1.01",
+      "filed 2026-12-01"
+     ],
+     "note": "",
+     "size": 690200000.0
+    },
+    {
+     "title": "Coherus Oncology, Inc.: signed a merger or acquisition agreement",
+     "key": {
+      "org": "Coherus Oncology",
+      "what": "M&A",
+      "acr": "CHRS",
+      "extra": "M&A",
+      "cond": "$82M float"
+     },
+     "url": "https://www.sec.gov/Archives/edgar/data/1512762/000110465926133632/0001104659-26-133632-index.htm",
+     "cite": "0001104659-26-133632",
+     "facts": [
+      "Coherus Oncology, Inc.",
+      "8-K Item 1.01",
+      "filed 2026-12-02"
+     ],
+     "note": "",
+     "size": 81900000.0
+    },
+    {
+     "title": "Remix Therapeutics, Inc.: signed a merger or acquisition agreement; completed an acquisition or sale",
+     "key": {
+      "org": "Remix",
+      "what": "M&A",
+      "acr": "PASG",
+      "extra": "M&A",
+      "cond": "$25M float"
+     },
+     "url": "https://www.sec.gov/Archives/edgar/data/1787297/000119312526482130/0001193125-26-482130-index.htm",
+     "cite": "0001193125-26-482130",
+     "facts": [
+      "Remix Therapeutics, Inc.",
+      "8-K Item 1.01, 2.01",
+      "filed 2026-11-30"
+     ],
+     "note": "",
+     "size": 25400000.0
+    },
+    {
+     "title": "NeuroSense Therapeutics Ltd.: filed to go public (F-1)",
+     "key": {
+      "org": "NeuroSense",
+      "what": "IPO filing, F-1",
+      "acr": "NRSN",
+      "extra": "IPO",
+      "cond": ""
+     },
+     "url": "https://www.sec.gov/Archives/edgar/data/1875091/000121390026126046/0001213900-26-126046-index.htm",
+     "cite": "0001213900-26-126046",
+     "facts": [
+      "NeuroSense Therapeutics Ltd.",
+      "F-1",
+      "filed 2026-12-02"
+     ],
+     "note": "",
+     "size": 0.0
+    },
+    {
+     "title": "Purple Biotech Ltd.: filed to go public (F-1)",
+     "key": {
+      "org": "Purple Biotech",
+      "what": "IPO filing, F-1",
+      "acr": "PPBT",
+      "extra": "IPO",
+      "cond": ""
+     },
+     "url": "https://www.sec.gov/Archives/edgar/data/1614744/000121390026125631/0001213900-26-125631-index.htm",
+     "cite": "0001213900-26-125631",
+     "facts": [
+      "Purple Biotech Ltd.",
+      "F-1",
+      "filed 2026-12-02"
+     ],
+     "note": "",
+     "size": 0.0
+    },
+    {
+     "title": "Siga Technologies Inc: entered a material agreement",
+     "key": {
+      "org": "Siga Technologies",
+      "what": "material agreement",
+      "acr": "SIGA",
+      "extra": "",
+      "cond": "$0.30B float"
+     },
+     "url": "https://www.sec.gov/Archives/edgar/data/1010086/000114036126046463/0001140361-26-046463-index.htm",
+     "cite": "0001140361-26-046463",
+     "facts": [
+      "Siga Technologies Inc",
+      "8-K Item 1.01",
+      "filed 2026-12-02"
+     ],
+     "note": "",
+     "size": 302150075.0
+    },
+    {
+     "title": "Macrogenics Inc: entered a material agreement",
+     "key": {
+      "org": "Macrogenics",
+      "what": "material agreement",
+      "acr": "MGNX",
+      "extra": "",
+      "cond": "$74M float"
+     },
+     "url": "https://www.sec.gov/Archives/edgar/data/1125345/000112534526000079/0001125345-26-000079-index.htm",
+     "cite": "0001125345-26-000079",
+     "facts": [
+      "Macrogenics Inc",
+      "8-K Item 1.01",
+      "filed 2026-12-04"
+     ],
+     "note": "",
+     "size": 73900000.0
+    },
+    {
+     "title": "Imunon, Inc.: entered a material agreement",
+     "key": {
+      "org": "Imunon",
+      "what": "material agreement",
+      "acr": "IMNN",
+      "extra": "",
+      "cond": "$21M float"
+     },
+     "url": "https://www.sec.gov/Archives/edgar/data/749647/000149315226055166/0001493152-26-055166-index.htm",
+     "cite": "0001493152-26-055166",
+     "facts": [
+      "Imunon, Inc.",
+      "8-K Item 1.01",
+      "filed 2026-12-03"
+     ],
+     "note": "",
+     "size": 21200000.0
+    },
+    {
+     "title": "BioAtla, Inc.: entered a material agreement",
+     "key": {
+      "org": "BioAtla",
+      "what": "material agreement",
+      "acr": "BCAB",
+      "extra": "",
+      "cond": "$19M float"
+     },
+     "url": "https://www.sec.gov/Archives/edgar/data/1826892/000119312526488348/0001193125-26-488348-index.htm",
+     "cite": "0001193125-26-488348",
+     "facts": [
+      "BioAtla, Inc.",
+      "8-K Item 1.01",
+      "filed 2026-12-04"
+     ],
+     "note": "",
+     "size": 18700000.0
+    },
+    {
+     "title": "Exicure, Inc.: entered a material agreement",
+     "key": {
+      "org": "Exicure",
+      "what": "material agreement",
+      "acr": "XCUR",
+      "extra": "",
+      "cond": "$16M float"
+     },
+     "url": "https://www.sec.gov/Archives/edgar/data/1698530/000119312526481733/0001193125-26-481733-index.htm",
+     "cite": "0001193125-26-481733",
+     "facts": [
+      "Exicure, Inc.",
+      "8-K Item 1.01",
+      "filed 2026-11-30"
+     ],
+     "note": "",
+     "size": 16400000.0
+    },
+    {
+     "title": "Korsana Biosciences, Inc.: entered a material agreement",
+     "key": {
+      "org": "Korsana",
+      "what": "material agreement",
+      "acr": "KRSA",
+      "extra": "",
+      "cond": "$6M float"
+     },
+     "url": "https://www.sec.gov/Archives/edgar/data/1755237/000119312526488341/0001193125-26-488341-index.htm",
+     "cite": "0001193125-26-488341",
+     "facts": [
+      "Korsana Biosciences, Inc.",
+      "8-K Item 1.01",
+      "filed 2026-12-04"
+     ],
+     "note": "",
+     "size": 5700000.0
+    },
+    {
+     "title": "Jaguar Health, Inc.: entered a material agreement",
+     "key": {
+      "org": "Jaguar Health",
+      "what": "material agreement",
+      "acr": "JAGX",
+      "extra": "",
+      "cond": "$4M float"
+     },
+     "url": "https://www.sec.gov/Archives/edgar/data/1585608/000119312526486999/0001193125-26-486999-index.htm",
+     "cite": "0001193125-26-486999",
+     "facts": [
+      "Jaguar Health, Inc.",
+      "8-K Item 1.01",
+      "filed 2026-12-03"
+     ],
+     "note": "",
+     "size": 3800000.0
+    },
+    {
+     "title": "60 Degrees Pharmaceuticals, Inc.: entered a material agreement",
+     "key": {
+      "org": "60 Degrees",
+      "what": "material agreement",
+      "acr": "SXTP",
+      "extra": "",
+      "cond": "$3M float"
+     },
+     "url": "https://www.sec.gov/Archives/edgar/data/1946563/000121390026126203/0001213900-26-126203-index.htm",
+     "cite": "0001213900-26-126203",
+     "facts": [
+      "60 Degrees Pharmaceuticals, Inc.",
+      "8-K Item 1.01",
+      "filed 2026-12-03"
+     ],
+     "note": "",
+     "size": 3340000.0
+    },
+    {
+     "title": "Bioadaptives, Inc.: entered a material agreement; ended an agreement",
+     "key": {
+      "org": "Bioadaptives",
+      "what": "material agreement",
+      "acr": "BDPT",
+      "extra": "",
+      "cond": "$0M float"
+     },
+     "url": "https://www.sec.gov/Archives/edgar/data/1575142/000164033426001888/0001640334-26-001888-index.htm",
+     "cite": "0001640334-26-001888",
+     "facts": [
+      "Bioadaptives, Inc.",
+      "8-K Item 1.01, 1.02",
+      "filed 2026-12-02"
+     ],
+     "note": "",
+     "size": 252181.0
+    },
+    {
+     "title": "Karyopharm Therapeutics Inc.: signed a financing agreement",
+     "key": {
+      "org": "Karyopharm",
+      "what": "financing",
+      "acr": "KPTIQ",
+      "extra": "financing",
+      "cond": "$37M float"
+     },
+     "url": "https://www.sec.gov/Archives/edgar/data/1503802/000119312526487276/0001193125-26-487276-index.htm",
+     "cite": "0001193125-26-487276",
+     "facts": [
+      "Karyopharm Therapeutics Inc.",
+      "8-K Item 1.01",
+      "filed 2026-12-04"
+     ],
+     "note": "",
+     "size": 37000000.0
+    },
+    {
+     "title": "Tempest Therapeutics, Inc.: signed a financing agreement",
+     "key": {
+      "org": "Tempest",
+      "what": "financing",
+      "acr": "TPST",
+      "extra": "financing",
+      "cond": "$30M float"
+     },
+     "url": "https://www.sec.gov/Archives/edgar/data/1544227/000121390026124969/0001213900-26-124969-index.htm",
+     "cite": "0001213900-26-124969",
+     "facts": [
+      "Tempest Therapeutics, Inc.",
+      "8-K Item 1.01",
+      "filed 2026-11-30"
+     ],
+     "note": "",
+     "size": 30100000.0
+    },
+    {
+     "title": "FibroBiologics, Inc.: signed a financing agreement",
+     "key": {
+      "org": "FibroBiologics",
+      "what": "financing",
+      "acr": "FBLG",
+      "extra": "financing",
+      "cond": "$22M float"
+     },
+     "url": "https://www.sec.gov/Archives/edgar/data/1958777/000119312526488383/0001193125-26-488383-index.htm",
+     "cite": "0001193125-26-488383",
+     "facts": [
+      "FibroBiologics, Inc.",
+      "8-K Item 1.01",
+      "filed 2026-12-04"
+     ],
+     "note": "",
+     "size": 21600000.0
+    },
+    {
+     "title": "FibroBiologics, Inc.: signed a financing agreement",
+     "key": {
+      "org": "FibroBiologics",
+      "what": "financing",
+      "acr": "FBLG",
+      "extra": "financing",
+      "cond": "$22M float"
+     },
+     "url": "https://www.sec.gov/Archives/edgar/data/1958777/000119312526482057/0001193125-26-482057-index.htm",
+     "cite": "0001193125-26-482057",
+     "facts": [
+      "FibroBiologics, Inc.",
+      "8-K Item 1.01",
+      "filed 2026-11-30"
+     ],
+     "note": "",
+     "size": 21600000.0
+    },
+    {
+     "title": "IGC Pharma, Inc.: signed a financing agreement",
+     "key": {
+      "org": "IGC",
+      "what": "financing",
+      "acr": "IGC",
+      "extra": "financing",
+      "cond": "$18M float"
+     },
+     "url": "https://www.sec.gov/Archives/edgar/data/1326205/000118518526005796/0001185185-26-005796-index.htm",
+     "cite": "0001185185-26-005796",
+     "facts": [
+      "IGC Pharma, Inc.",
+      "8-K Item 1.01",
+      "filed 2026-12-04"
+     ],
+     "note": "",
+     "size": 18462163.0
+    },
+    {
+     "title": "Polomar Health Services, Inc.: signed a financing agreement",
+     "key": {
+      "org": "Polomar Health Services",
+      "what": "financing",
+      "acr": "PMHS",
+      "extra": "financing",
+      "cond": "$4M float"
+     },
+     "url": "https://www.sec.gov/Archives/edgar/data/1265521/000149315226055464/0001493152-26-055464-index.htm",
+     "cite": "0001493152-26-055464",
+     "facts": [
+      "Polomar Health Services, Inc.",
+      "8-K Item 1.01",
+      "filed 2026-12-04"
+     ],
+     "note": "",
+     "size": 3610302.0
+    },
+    {
+     "title": "Evofem Biosciences, Inc.: signed a financing agreement",
+     "key": {
+      "org": "Evofem",
+      "what": "financing",
+      "acr": "EVFM",
+      "extra": "financing",
+      "cond": "$1M float"
+     },
+     "url": "https://www.sec.gov/Archives/edgar/data/1618835/000149315226055427/0001493152-26-055427-index.htm",
+     "cite": "0001493152-26-055427",
+     "facts": [
+      "Evofem Biosciences, Inc.",
+      "8-K Item 1.01",
+      "filed 2026-12-04"
+     ],
+     "note": "",
+     "size": 1200000.0
+    }
+   ]
+  },
+  "recalls": {
+   "total": 0,
+   "items": []
+  },
+  "fda_notices": {
+   "total": 15,
+   "items": [
+    {
+     "title": "Administrative Detention of Tobacco Products",
+     "url": "https://www.federalregister.gov/documents/2026/12/04/2026-24659/administrative-detention-of-tobacco-products",
+     "cite": "FR Doc. 2026-24659",
+     "facts": [
+      "Proposed Rule",
+      "2026-12-04"
+     ],
+     "note": ""
+    },
+    {
+     "title": "Medical Devices; Hematology and Pathology Devices; Classification of the Automated Cell-Locating Device for Bone Marrow Aspirate",
+     "url": "https://www.federalregister.gov/documents/2026/12/04/2026-24604/medical-devices-hematology-and-pathology-devices-classification-of-the-automated-cell-locating",
+     "cite": "FR Doc. 2026-24604",
+     "facts": [
+      "Rule",
+      "2026-12-04"
+     ],
+     "note": ""
+    },
+    {
+     "title": "AstraZeneca AB: Determination That the License for ANDEXXA (Coagulation Factor Xa (Recombinant), Inactivated-zhzo) Was Revoked for Reasons of Safety, Purity or Potency",
+     "url": "https://www.federalregister.gov/documents/2026/12/04/2026-24603/astrazeneca-ab-determination-that-the-license-for-andexxa-coagulation-factor-xa-recombinant",
+     "cite": "FR Doc. 2026-24603",
+     "facts": [
+      "Notice",
+      "2026-12-04"
+     ],
+     "note": ""
+    },
+    {
+     "title": "Medical Devices; General and Plastic Surgery Devices; Classification of the Table Mounted Miniaturized Electromechanical Surgical System",
+     "url": "https://www.federalregister.gov/documents/2026/12/04/2026-24602/medical-devices-general-and-plastic-surgery-devices-classification-of-the-table-mounted-miniaturized",
+     "cite": "FR Doc. 2026-24602",
+     "facts": [
+      "Rule",
+      "2026-12-04"
+     ],
+     "note": ""
+    },
+    {
+     "title": "Uniform Compliance Date for Food Labeling Regulations",
+     "url": "https://www.federalregister.gov/documents/2026/12/03/2026-24517/uniform-compliance-date-for-food-labeling-regulations",
+     "cite": "FR Doc. 2026-24517",
+     "facts": [
+      "Rule",
+      "2026-12-03"
+     ],
+     "note": ""
+    },
+    {
+     "title": "Section 505(b)(2) Applications Proposing Nonprescription Use; Request for Information",
+     "url": "https://www.federalregister.gov/documents/2026/12/03/2026-24479/section-505b2-applications-proposing-nonprescription-use-request-for-information",
+     "cite": "FR Doc. 2026-24479",
+     "facts": [
+      "Notice",
+      "2026-12-03"
+     ],
+     "note": ""
+    },
+    {
+     "title": "E6(R3) Good Clinical Practice: Annex 2; International Council for Harmonisation; Guidance for Industry; Availability",
+     "url": "https://www.federalregister.gov/documents/2026/12/03/2026-24478/e6r3-good-clinical-practice-annex-2-international-council-for-harmonisation-guidance-for-industry",
+     "cite": "FR Doc. 2026-24478",
+     "facts": [
+      "Notice",
+      "2026-12-03"
+     ],
+     "note": ""
+    },
+    {
+     "title": "Medical Devices; Cardiovascular Devices; Classification of the Temporary Coil Embolization Assist Device for Peripheral Vascular Use",
+     "url": "https://www.federalregister.gov/documents/2026/12/02/2026-24395/medical-devices-cardiovascular-devices-classification-of-the-temporary-coil-embolization-assist",
+     "cite": "FR Doc. 2026-24395",
+     "facts": [
+      "Rule",
+      "2026-12-02"
+     ],
+     "note": ""
+    },
+    {
+     "title": "Katelyn May Grummel: Final Debarment Order",
+     "url": "https://www.federalregister.gov/documents/2026/12/02/2026-24394/katelyn-may-grummel-final-debarment-order",
+     "cite": "FR Doc. 2026-24394",
+     "facts": [
+      "Notice",
+      "2026-12-02"
+     ],
+     "note": ""
+    },
+    {
+     "title": "Medical Devices; Exemption From Premarket Notification: Sunlamp Products Using Light-Emitting Diode (LED) Ultraviolet Light Sources for Aesthetic Tanning",
+     "url": "https://www.federalregister.gov/documents/2026/12/02/2026-24393/medical-devices-exemption-from-premarket-notification-sunlamp-products-using-light-emitting-diode",
+     "cite": "FR Doc. 2026-24393",
+     "facts": [
+      "Notice",
+      "2026-12-02"
+     ],
+     "note": ""
+    },
+    {
+     "title": "Recommendations for Testing Blood Donations for Human T-Lymphotropic Viruses I and II; Draft Guidance for Industry; Availability",
+     "url": "https://www.federalregister.gov/documents/2026/12/02/2026-24392/recommendations-for-testing-blood-donations-for-human-t-lymphotropic-viruses-i-and-ii-draft-guidance",
+     "cite": "FR Doc. 2026-24392",
+     "facts": [
+      "Notice",
+      "2026-12-02"
+     ],
+     "note": ""
+    },
+    {
+     "title": "Medical Devices; Radiology Devices; Classification of the Radiology Software for Opportunistic Evaluation of Low Bone Mineral Density",
+     "url": "https://www.federalregister.gov/documents/2026/12/02/2026-24391/medical-devices-radiology-devices-classification-of-the-radiology-software-for-opportunistic",
+     "cite": "FR Doc. 2026-24391",
+     "facts": [
+      "Rule",
+      "2026-12-02"
+     ],
+     "note": ""
+    },
+    {
+     "title": "Medical Devices; Radiology Devices; Classification of the Post-Ablation Tissue Response Prediction Software",
+     "url": "https://www.federalregister.gov/documents/2026/11/30/2026-24214/medical-devices-radiology-devices-classification-of-the-post-ablation-tissue-response-prediction",
+     "cite": "FR Doc. 2026-24214",
+     "facts": [
+      "Rule",
+      "2026-11-30"
+     ],
+     "note": ""
+    },
+    {
+     "title": "Medical Devices; Gastroenterology-Urology Devices; Classification of the Gastrointestinal Capsule Endoscopy Analysis Software Device",
+     "url": "https://www.federalregister.gov/documents/2026/11/30/2026-24213/medical-devices-gastroenterology-urology-devices-classification-of-the-gastrointestinal-capsule",
+     "cite": "FR Doc. 2026-24213",
+     "facts": [
+      "Rule",
+      "2026-11-30"
+     ],
+     "note": ""
+    },
+    {
+     "title": "Global Blood Therapeutics; Withdrawal of Approval of New Drug Application for OXBRYTA (Voxelotor) Tablets, 300 Milligrams and 500 Milligrams and OXBRYTA (Voxelotor) Tablet, for Suspension, 300 Milligrams",
+     "url": "https://www.federalregister.gov/documents/2026/11/30/2026-24166/global-blood-therapeutics-withdrawal-of-approval-of-new-drug-application-for-oxbryta-voxelotor",
+     "cite": "FR Doc. 2026-24166",
+     "facts": [
+      "Notice",
+      "2026-11-30"
+     ],
+     "note": ""
+    }
+   ]
+  }
+ }
+}

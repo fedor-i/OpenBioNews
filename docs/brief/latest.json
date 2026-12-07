@@ -1,101 +1,79 @@
 {
- "end": "2026-11-29",
- "label": "Nov 23–29, 2026",
- "url": "2026-11-29.html",
+ "end": "2026-12-06",
+ "label": "Nov 30–Dec 6, 2026",
+ "url": "2026-12-06.html",
  "slides": [
   {
-   "text": "25 new Phase 3 trials"
+   "text": "12 new Phase 3 trials"
   },
   {
-   "text": "5 Phase 3 trials with results"
+   "text": "9 Phase 3 trials with results"
   },
   {
-   "text": "4 FDA approvals"
+   "text": "1 FDA approval"
   },
   {
    "text": "0 Class I recalls"
   },
   {
    "lead": "New Phase 3",
-   "org": "AstraZeneca",
-   "what": "Laroprovstat/Rosuvastatin",
-   "cond": "Acute Myocardial Infarction",
-   "acr": "reAZURE-AMI"
+   "org": "Innovent Biopharmaceutical Technology (Hangzhou)",
+   "what": "IBI343 + gemcitabine",
+   "cond": "Pancreatic Cancer"
   },
   {
    "lead": "New Phase 3",
-   "org": "Guangdong Hengrui",
-   "what": "SHR-1209",
-   "cond": "Intracranial Atherosclerotic Stenosis"
+   "org": "EMS",
+   "what": "DEP117 + Desloratadine",
+   "cond": "Persistent Allergic Rhinitis",
+   "acr": "ATINS"
   },
   {
    "lead": "Results",
    "org": "Merck Sharp & Dohme",
-   "what": "DOR/ISL",
-   "cond": "HIV Infection"
+   "what": "Pembrolizumab + Enfortumab vedotin",
+   "cond": "Bladder Cancer",
+   "acr": "KEYNOTE-B15"
   },
   {
    "lead": "Results",
-   "org": "Teikoku Seiyaku",
-   "what": "Esflurbiprofen Topical System",
-   "cond": "Contusions"
+   "org": "Braintree Laboratories",
+   "what": "BLI5100",
+   "cond": "Non-erosive Reflux Disease"
   },
   {
    "lead": "Approved",
-   "org": "Genentech",
-   "what": "Wilserdly",
-   "cond": "giredestrant",
-   "extra": "priority review"
-  },
-  {
-   "lead": "Approved",
-   "org": "Polypid",
-   "what": "Bacfenssi",
-   "cond": "doxycycline hyclate",
-   "extra": "priority review"
-  },
-  {
-   "lead": "Approved",
-   "org": "Cogent",
-   "what": "Ekitna",
-   "cond": "bezuclastinib",
-   "extra": "priority review"
-  },
-  {
-   "lead": "Approved",
-   "org": "Ml Bio Solutions",
-   "what": "Welgemda",
-   "cond": "ribitol",
-   "extra": "priority review"
+   "org": "Dr Reddys Labs",
+   "what": "Pemetrexed For Injection",
+   "cond": "pemetrexed"
   },
   {
    "lead": "Stopped",
-   "org": "Janssen",
-   "what": "ExPEC9V",
-   "cond": "Invasive Extraintestinal Pathogenic Escherichia Coli Disease (IED) Prevention"
+   "org": "Novartis",
+   "what": "Pelacarsen",
+   "cond": "Cardiovascular Disease and Lipoprotein(a)"
   },
   {
    "lead": "Stopped",
-   "org": "Hoffmann-La Roche",
-   "what": "Astegolimab",
-   "cond": "Chronic Obstructive Pulmonary Disease (COPD)",
-   "acr": "ARNASA"
+   "org": "Otsuka Development & Commercialization",
+   "what": "SEP-363856",
+   "cond": "Schizophrenia"
   },
   {
    "lead": "SEC",
-   "org": "Insmed",
-   "what": "M&A",
-   "acr": "INSM",
-   "extra": "M&A",
-   "cond": "$21.1B float"
-  },
-  {
-   "lead": "SEC",
-   "org": "Ultragenyx",
+   "org": "Bio-Techne",
    "what": "completed an acquisition",
-   "acr": "RARE",
+   "acr": "TECH",
    "extra": "M&A",
-   "cond": "$3.4B float"
+   "cond": "$9.1B float"
+  },
+  {
+   "lead": "SEC",
+   "org": "Biohaven",
+   "what": "licensing",
+   "acr": "BHVN",
+   "extra": "licensing",
+   "cond": "$1.0B float"
   }
  ]
 }
