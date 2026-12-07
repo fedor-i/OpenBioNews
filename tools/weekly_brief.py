@@ -35,6 +35,7 @@ import html
 import json
 import os
 import re
+import urllib.request
 import sys
 import time
 import urllib.parse
@@ -236,6 +237,15 @@ def _sponsor_apps(sponsor: str) -> int:
         return 0
 
 
+# FDA's chemical classification of an original NDA (Drugs@FDA "TYPE n"): whether it
+# is a new medicine or a new version of an existing one. BLAs carry no type.
+APPROVAL_TYPES = {"TYPE 1": "new molecular entity", "TYPE 2": "new active ingredient",
+                  "TYPE 3": "new dosage form", "TYPE 4": "new combination",
+                  "TYPE 5": "new formulation or manufacturer", "TYPE 6": "new indication",
+                  "TYPE 7": "previously marketed, unapproved", "TYPE 8": "OTC switch",
+                  "TYPE 9": "new indication, not to be marketed", "TYPE 10": "new indication, marketed separately"}
+
+
 def collect_approvals(start: date, end: date) -> dict:
     s8, e8 = start.strftime("%Y%m%d"), end.strftime("%Y%m%d")
     search = (f'submissions.submission_type:"ORIG"+AND+submissions.submission_status:"AP"'
@@ -265,8 +275,10 @@ def collect_approvals(start: date, end: date) -> dict:
         if not generic:
             generic = ", ".join(a.get("name", "") for a in products[0].get("active_ingredients", []) or [])
         sub = orig[0]
+        kind = APPROVAL_TYPES.get((sub.get("submission_class_code") or "").upper(), "")
         facts = [app.get("sponsor_name", "").title(),
                  generic.lower() if generic else "",
+                 kind,
                  "priority review" if (sub.get("review_priority") or "").upper() == "PRIORITY" else "",
                  f"approved {sub['submission_status_date'][:4]}-{sub['submission_status_date'][4:6]}-"
                  f"{sub['submission_status_date'][6:]}"]
@@ -276,7 +288,8 @@ def collect_approvals(start: date, end: date) -> dict:
         items.append({"_sponsor": app.get("sponsor_name", ""),
                       "title": title, "key": {"org": short_org(app.get("sponsor_name", "").title()),
                                               "what": title, "cond": generic.lower() if generic else "",
-                                              "extra": "priority review" if "priority review" in facts else ""},
+                                              "extra": "priority review" if "priority review" in facts else "",
+                                              "kind": kind},
                       "url": daf_url(appno),
                       # Drugs@FDA can take weeks to publish a new approval's page; the
                       # openFDA record this came from always exists.
@@ -436,6 +449,117 @@ def parse_sec_hits(hits: list[dict], kind: str, deal_types: dict | None = None) 
     return out
 
 
+def _text(page: str) -> str:
+    """A filing page as plain text."""
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", page)))
+
+
+DEAL_PARENT = re.compile(r"\(the\s*[“\"]\s*Company\s*[”\"]\s*\),\s*(.+?),\s+an?\s+[^()]{3,90}?\(\s*(?:the\s*)?[“\"]\s*Parent\s*[”\"]")
+DEAL_VALUE = re.compile(r"(?:enterprise value|equity value|transaction value|aggregate (?:purchase price|consideration)|valued at)"
+                        r"[^.$€]{0,40}?(?:US)?\$\s?([\d.,]+)\s*(billion|million)", re.I)
+DEAL_HEAD = re.compile(r"(?:US)?\$\s?([\d.,]+)\s*(billion|million)\s+acquisition", re.I)
+DEAL_PER_SHARE = re.compile(r"right to receive \$\s?([\d.,]+)\s+(?:per share\s+)?in cash", re.I)
+
+
+def deal_terms(texts: list[str]) -> dict:
+    """The buyer, deal value and price per share, as the filing states them, from the
+    text of a completed-merger 8-K and its press release. Keys present only when found."""
+    out = {}
+    for t in texts:
+        if "by" not in out and (m := DEAL_PARENT.search(t)):
+            out["by"] = m.group(1).strip()
+        if "value" not in out and (m := DEAL_VALUE.search(t) or DEAL_HEAD.search(t)):
+            n = float(m.group(1).replace(",", ""))
+            out["value"] = money(n * (1e9 if m.group(2).lower() == "billion" else 1e6))
+        if "per_share" not in out and (m := DEAL_PER_SHARE.search(t)):
+            out["per_share"] = f"${float(m.group(1).replace(',', '')):.2f} per share in cash"
+    return out
+
+
+def _fetch_text(url: str, ua: str) -> str:
+    req = urllib.request.Request(url, headers={"User-Agent": ua})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return r.read().decode("utf-8", "ignore")
+
+
+def filing_docs(index: str) -> list[str]:
+    """The documents of an EDGAR filing, from its index page: the main form first (SEC
+    links it through the inline-XBRL viewer, /ix?doc=...), then the exhibits."""
+    main = re.findall(r'href="/ix\?doc=(/Archives/edgar/data/[^"]+?\.htm)"', index)
+    rest = [d for d in re.findall(r'href="(/Archives/edgar/data/[^"]+?\.htm)"', index)
+            if not d.endswith("-index.htm")]
+    out = []
+    for d in main + rest:
+        if d not in out:
+            out.append(d)
+    return out
+
+
+def deal_nature(text: str) -> str:
+    """What an 8-K's Item 1.01 is really about, from its opening: "settlement" or
+    "amendment", or "" for a new agreement. The phrase search that finds deal filings
+    also matches filings that merely mention an old merger or license agreement."""
+    i = text.find("Item 1.01")
+    head = text[i:i + 600] if i >= 0 else text[:600]
+    if re.search(r"\bsettlement\b|\bsettle(?:d|s)?\b", head, re.I):
+        return "settlement"
+    if re.search(r"\bamend(?:ed|ing|ment)\b|side letter|\bwaiver\b|earn-?out", head, re.I):
+        return "amendment"
+    return ""
+
+
+def refine_deal(item: dict, ua: str) -> None:
+    """Read a deal filing's 8-K and relabel it when Item 1.01 is a settlement or an
+    amendment of an earlier agreement rather than a new deal. Leaves it as is when the
+    filing can't be read."""
+    try:
+        doc = next(iter(filing_docs(_fetch_text(item["url"], ua))), "")
+        if not doc:
+            return
+        time.sleep(0.2)
+        nature = deal_nature(_text(_fetch_text("https://www.sec.gov" + doc, ua)))
+    except Exception:  # noqa: BLE001 - keep the phrase-search label
+        return
+    k = item["key"]
+    noun = {"M&A": "M&A", "licensing": "licensing", "financing": "financing"}.get(k.get("extra", ""), "material")
+    if nature == "settlement":
+        k["what"], k["extra"] = "settlement agreement", ""
+    elif nature == "amendment":
+        k["what"] = f"amended {'an' if noun[0] in 'AEIOUaeiouM' else 'a'} {noun} agreement"   # "an M&A'
+    else:
+        return
+    item["title"] = f"{item['facts'][0]}: {k['what']}"
+
+
+def already_public(item: dict, ua: str) -> bool | None:
+    """Whether an S-1/F-1 filer is already a public company (it trades on an exchange
+    or has filed annual or quarterly reports): then its registration is for a follow-on
+    offering, not an IPO. None when SEC's records can't be read."""
+    m = re.search(r"/edgar/data/(\d+)/", item.get("url", ""))
+    if not m:
+        return None
+    try:
+        data = json.loads(_fetch_text(f"https://data.sec.gov/submissions/CIK{int(m.group(1)):010d}.json", ua))
+    except Exception:  # noqa: BLE001
+        return None
+    forms = (data.get("filings", {}).get("recent", {}) or {}).get("form", [])
+    return bool(data.get("exchanges")) or any(f in ("10-K", "20-F", "10-Q", "40-F") for f in forms)
+
+
+def acquisition_terms(item: dict, ua: str) -> dict:
+    """For a filer that was acquired: read its 8-K and press-release exhibit for the
+    deal's terms. {} when they can't be read or found (the item is still listed)."""
+    try:
+        docs = filing_docs(_fetch_text(item["url"], ua))[:4]           # the 8-K, then exhibits
+        texts = []
+        for d in docs:
+            time.sleep(0.2)                                              # SEC's fair-access limit
+            texts.append(_text(_fetch_text("https://www.sec.gov" + d, ua)))
+        return deal_terms(texts)
+    except Exception:  # noqa: BLE001 - the terms are extra; the record stands without them
+        return {}
+
+
 def _public_float(cik: str, ua: str) -> float:
     """A company's latest public float in USD, from its XBRL cover-page data: a public
     measure of size, used only to order the list (0 when unknown, e.g. a new filer)."""
@@ -469,6 +593,8 @@ def sec_label(item: dict) -> str:
     "financing", "IPO filing, S-1", "material agreement" or "ended an agreement"."""
     k, facts = item.get("key") or {}, item.get("facts") or []
     form = facts[1] if len(facts) > 1 else ""
+    if (k.get("what") or "").startswith("registered an offering"):
+        return k["what"]
     if not form.startswith("8-K"):
         return f"IPO filing, {form}" if form else "IPO filing"
     nums = re.findall(r"\d\.\d\d", form)
@@ -480,6 +606,8 @@ def sec_label(item: dict) -> str:
         return "merger, control changed"
     if "2.01" in nums and "1.01" not in nums:
         return "completed an acquisition or sale"
+    if (k.get("what") or "").startswith(("amended", "settlement")):
+        return k["what"]
     if k.get("extra") in ("M&A", "licensing", "financing"):
         return k["extra"]
     return "ended an agreement" if nums == ["1.02"] else "material agreement"
@@ -495,8 +623,13 @@ def sec_key(item: dict) -> dict:
 
 
 def sec_line(item: dict) -> str:
-    """"Insmed (M&A, $21.1B float)"."""
+    """"Insmed (M&A, $21.1B float)"; for a company that was bought, the deal instead:
+    "Bio-Techne (acquired by Merck KGaA, Darmstadt, Germany, $11.3B deal)"."""
     k = item.get("key") or {}
+    d = item.get("deal") or {}
+    if d.get("by"):
+        inner = ", ".join(x for x in (f"acquired by {d['by']}", d.get("value") and f"{d['value']} deal") if x)
+        return f"{k.get('org') or item['facts'][0]} ({inner})"
     inner = ", ".join(x for x in (k.get("what") or sec_label(item), k.get("cond")) if x)
     return f"{k.get('org') or item['facts'][0]} ({inner})"
 
@@ -544,6 +677,16 @@ def collect_sec(start: date, end: date) -> dict:
     # each, larger companies first (public float, as filed with the SEC), then newest.
     for it in items:
         it["size"] = _public_float(it.pop("cik", ""), ua)
+        if it["key"].get("extra") == "IPO" and already_public(it, ua):
+            form = it["facts"][1] if len(it["facts"]) > 1 else ""
+            it["key"]["what"], it["key"]["extra"] = f"registered an offering ({form})", "financing"
+            it["title"] = f"{it['facts'][0]}: registered a follow-on offering ({form})"
+        if it["key"].get("extra") in ("M&A", "licensing") and "2.01" not in it["facts"][1]:
+            refine_deal(it, ua)
+        if (it["key"].get("what") or "").lower().startswith("was acquired"):
+            terms = acquisition_terms(it, ua)      # the buyer and the deal's value, as filed
+            if terms:
+                it["deal"] = terms
         sec_key(it)
     rank = {"M&A": 0, "licensing": 0, "IPO": 1, "": 2, "financing": 3}   # deals together, by size
     items.sort(key=lambda i: next((f for f in i["facts"] if f.startswith("filed ")), ""), reverse=True)

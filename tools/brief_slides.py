@@ -168,10 +168,15 @@ def fields(part: str, item: dict, drop: tuple[str, ...] = ()) -> tuple[str, str,
     elif part == "approvals":
         d = next((f[9:] for f in item.get("facts", []) if f.startswith("approved ")), "")
         right = _date(d) if d else ""
-        cond = " · ".join(x for x in (cond, k.get("extra")) if x and x not in drop)
+        cond = " · ".join(x for x in (cond, k.get("kind"), k.get("extra")) if x and x not in drop)
     elif part in ("sec", "sec_more"):
         right = " · ".join(x for x in (k.get("acr"), k.get("cond", "").replace(" float", "")) if x)
         cond = ""
+        d = item.get("deal") or {}
+        if d.get("by"):                    # a company that was bought: show the deal, not its float
+            what = f"acquired by {d['by']}"
+            right = " · ".join(x for x in (k.get("acr"), d.get("value") and f"{d['value']} deal") if x)
+            cond = d.get("per_share", "")
     return org, what, cond, right
 
 
@@ -258,7 +263,7 @@ def highlights(brief: dict, approvals: int = 1) -> list[tuple[str, str, dict]]:
     if items("new_trials"):
         out.append(("Largest trial", "new_trials", items("new_trials")[0]))
     if ma:
-        out.append(("Largest M&A filer", "sec", ma[0]))
+        out.append(("Biggest deal" if (ma[0].get("deal") or {}).get("value") else "Largest M&A filer", "sec", ma[0]))
     out += [("Approved", "approvals", i) for i in appr[:approvals]]
     if items("stopped"):
         out.append(("Stopped", "stopped", items("stopped")[0]))

@@ -161,8 +161,12 @@ def _router(fail_ct=False):
 
 def _collect(ua="OpenBioNews-test test@example.com", **kw):
     import os
-    orig, orig_ua, orig_sleep = wb.get_json, os.environ.get("OPENBIONEWS_EDGAR_UA"), wb.time.sleep
-    wb.get_json, wb.time.sleep = _router(**kw), (lambda s: None)
+    orig, orig_ua, orig_sleep, orig_fetch = (wb.get_json, os.environ.get("OPENBIONEWS_EDGAR_UA"),
+                                             wb.time.sleep, wb._fetch_text)
+
+    def offline(url, ua):                         # filing pages: never fetched in tests
+        raise OSError("offline test")
+    wb.get_json, wb.time.sleep, wb._fetch_text = _router(**kw), (lambda s: None), offline
     if ua is None:
         os.environ.pop("OPENBIONEWS_EDGAR_UA", None)
     else:
@@ -170,7 +174,7 @@ def _collect(ua="OpenBioNews-test test@example.com", **kw):
     try:
         return wb.collect(START, END)
     finally:
-        wb.get_json, wb.time.sleep = orig, orig_sleep
+        wb.get_json, wb.time.sleep, wb._fetch_text = orig, orig_sleep, orig_fetch
         if orig_ua is None:
             os.environ.pop("OPENBIONEWS_EDGAR_UA", None)
         else:
@@ -564,3 +568,49 @@ def test_continuations_and_same_week_repeats_are_noted():
     assert ">3rd since Nov 23<" in page and ">also posted results<" in page
     wb.mark_context(wk1, [])                                 # a first week has no threads
     assert not any("thread" in i for i in wk1["sections"]["stopped"]["items"])
+
+
+def test_acquired_company_shows_the_deal_not_its_float():
+    intro = ("Agreement and Plan of Merger, by and among Bio-Techne Corporation, a Minnesota corporation "
+             "(the “ Company ”), Merck KGaA, Darmstadt, Germany, a German corporation with general partners "
+             "(“ Parent ”), and EMD Holdings NewCo. Each share was converted into the right to receive $73.00 in cash.")
+    release = ("Merck KGaA, Darmstadt, Germany, Completes US$ 11.3 Billion Acquisition of Bio-Techne ... "
+               "for an enterprise value of approximately US$ 11.3 billion (€ 9.9 billion).")
+    terms = wb.deal_terms([intro, release])
+    assert terms == {"by": "Merck KGaA, Darmstadt, Germany", "value": "$11.3B",
+                     "per_share": "$73.00 per share in cash"}
+    item = {"title": "Bio-Techne Corp: was acquired", "url": "u", "cite": "c", "size": 9.1e9, "deal": terms,
+            "facts": ["Bio-Techne Corp", "8-K Item 1.02, 2.01, 3.01, 5.01", "filed 2026-12-02"],
+            "key": {"org": "Bio-Techne", "what": "was acquired", "acr": "TECH", "extra": "M&A", "cond": "$9.1B float"}}
+    assert wb.sec_line(item) == "Bio-Techne (acquired by Merck KGaA, Darmstadt, Germany, $11.3B deal)"
+    import brief_slides as bs
+    org, what, cond, right = bs.fields("sec", item)
+    assert (what, right, cond) == ("acquired by Merck KGaA, Darmstadt, Germany", "TECH · $11.3B deal",
+                                   "$73.00 per share in cash")
+    assert "$9.1B" not in right
+    assert wb.deal_terms(["no merger terms here"]) == {}
+
+
+def test_deal_filings_are_read_for_what_they_really_are():
+    index = ('<a href="/ix?doc=/Archives/edgar/data/1/0001/d8k.htm">d8k.htm</a>'
+             '<a href="/Archives/edgar/data/1/0001/ex10-1.htm">ex</a><a href="/Archives/edgar/data/1/0001/0001-index.htm">i</a>')
+    assert wb.filing_docs(index) == ["/Archives/edgar/data/1/0001/d8k.htm", "/Archives/edgar/data/1/0001/ex10-1.htm"]
+    assert wb.deal_nature("Item 1.01 Entry into a Material Definitive Agreement. Binding Settlement Term Sheet "
+                          "... former stockholders under the Merger Agreement") == "settlement"
+    assert wb.deal_nature("Item 1.01 ... entered into a letter agreement (the Side Letter) amending their "
+                          "license agreement") == "amendment"
+    assert wb.deal_nature("Item 1.01 ... entered into an Agreement and Plan of Merger with Acme") == ""
+    assert wb.APPROVAL_TYPES["TYPE 5"] == "new formulation or manufacturer"
+
+
+def test_a_listed_company_registering_shares_is_not_an_ipo():
+    orig = wb._fetch_text
+    try:
+        wb._fetch_text = lambda url, ua: '{"exchanges": ["Nasdaq"], "filings": {"recent": {"form": ["20-F"]}}}'
+        assert wb.already_public({"url": "https://www.sec.gov/Archives/edgar/data/1875091/x/y-index.htm"}, "ua")
+        wb._fetch_text = lambda url, ua: '{"exchanges": [], "filings": {"recent": {"form": ["S-1", "S-1/A"]}}}'
+        assert not wb.already_public({"url": "https://www.sec.gov/Archives/edgar/data/2000001/x/y-index.htm"}, "ua")
+    finally:
+        wb._fetch_text = orig
+    item = {"key": {"what": "registered an offering (F-1)", "extra": "financing"}, "facts": ["NeuroSense", "F-1"]}
+    assert wb.sec_label(item) == "registered an offering (F-1)"

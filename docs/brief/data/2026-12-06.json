@@ -585,7 +585,8 @@
       "org": "Dr Reddys Labs",
       "what": "Pemetrexed For Injection",
       "cond": "pemetrexed",
-      "extra": ""
+      "extra": "",
+      "kind": "new formulation or manufacturer"
      },
      "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=208297",
      "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA208297%22",
@@ -593,6 +594,7 @@
      "facts": [
       "Dr Reddys Labs Inc",
       "pemetrexed",
+      "new formulation or manufacturer",
       "approved 2026-11-30"
      ],
      "note": "",
@@ -619,14 +621,19 @@
       "8-K Item 1.02, 2.01, 3.01, 5.01",
       "filed 2026-12-02"
      ],
-     "note": "Acquired by Merck KGaA, Darmstadt, Germany, for an enterprise value of about US$11.3 billion ($73.00 per share in cash), per the press release filed with the 8-K.",
-     "size": 9100000000.0
+     "note": "",
+     "size": 9100000000.0,
+     "deal": {
+      "by": "Merck KGaA, Darmstadt, Germany",
+      "per_share": "$73.00 per share in cash",
+      "value": "$11.3B"
+     }
     },
     {
-     "title": "Biohaven Ltd.: signed a licensing or collaboration agreement",
+     "title": "Biohaven Ltd.: amended a licensing agreement",
      "key": {
       "org": "Biohaven",
-      "what": "licensing",
+      "what": "amended a licensing agreement",
       "acr": "BHVN",
       "extra": "licensing",
       "cond": "$1.0B float"
@@ -642,33 +649,10 @@
      "size": 1044000000.0
     },
     {
-     "title": "ImmunityBio, Inc.: signed a merger or acquisition agreement",
-     "key": {
-      "org": "ImmunityBio",
-      "what": "M&A",
-      "acr": "IBRX",
-      "extra": "M&A",
-      "cond": "$0.69B float"
-     },
-     "url": "https://www.sec.gov/Archives/edgar/data/1326110/000119312526483057/0001193125-26-483057-index.htm",
-     "cite": "0001193125-26-483057",
-     "facts": [
-      "ImmunityBio, Inc.",
-      "8-K Item 1.01",
-      "filed 2026-12-01"
-     ],
-     "note": "",
-     "size": 690200000.0,
-     "thread": {
-      "n": 2,
-      "since": "2026-11-23"
-     }
-    },
-    {
-     "title": "Coherus Oncology, Inc.: signed a merger or acquisition agreement",
+     "title": "Coherus Oncology, Inc.: amended an M&A agreement",
      "key": {
       "org": "Coherus Oncology",
-      "what": "M&A",
+      "what": "amended an M&A agreement",
       "acr": "CHRS",
       "extra": "M&A",
       "cond": "$82M float"
@@ -703,42 +687,27 @@
      "size": 25400000.0
     },
     {
-     "title": "NeuroSense Therapeutics Ltd.: filed to go public (F-1)",
+     "title": "ImmunityBio, Inc.: settlement agreement",
      "key": {
-      "org": "NeuroSense",
-      "what": "IPO filing, F-1",
-      "acr": "NRSN",
-      "extra": "IPO",
-      "cond": ""
+      "org": "ImmunityBio",
+      "what": "settlement agreement",
+      "acr": "IBRX",
+      "extra": "",
+      "cond": "$0.69B float"
      },
-     "url": "https://www.sec.gov/Archives/edgar/data/1875091/000121390026126046/0001213900-26-126046-index.htm",
-     "cite": "0001213900-26-126046",
+     "url": "https://www.sec.gov/Archives/edgar/data/1326110/000119312526483057/0001193125-26-483057-index.htm",
+     "cite": "0001193125-26-483057",
      "facts": [
-      "NeuroSense Therapeutics Ltd.",
-      "F-1",
-      "filed 2026-12-02"
+      "ImmunityBio, Inc.",
+      "8-K Item 1.01",
+      "filed 2026-12-01"
      ],
      "note": "",
-     "size": 0.0
-    },
-    {
-     "title": "Purple Biotech Ltd.: filed to go public (F-1)",
-     "key": {
-      "org": "Purple Biotech",
-      "what": "IPO filing, F-1",
-      "acr": "PPBT",
-      "extra": "IPO",
-      "cond": ""
-     },
-     "url": "https://www.sec.gov/Archives/edgar/data/1614744/000121390026125631/0001213900-26-125631-index.htm",
-     "cite": "0001213900-26-125631",
-     "facts": [
-      "Purple Biotech Ltd.",
-      "F-1",
-      "filed 2026-12-02"
-     ],
-     "note": "",
-     "size": 0.0
+     "size": 690200000.0,
+     "thread": {
+      "n": 2,
+      "since": "2026-11-23"
+     }
     },
     {
      "title": "Siga Technologies Inc: entered a material agreement",
@@ -1043,6 +1012,44 @@
      ],
      "note": "",
      "size": 1200000.0
+    },
+    {
+     "title": "NeuroSense Therapeutics Ltd.: registered a follow-on offering (F-1)",
+     "key": {
+      "org": "NeuroSense",
+      "what": "registered an offering (F-1)",
+      "acr": "NRSN",
+      "extra": "financing",
+      "cond": ""
+     },
+     "url": "https://www.sec.gov/Archives/edgar/data/1875091/000121390026126046/0001213900-26-126046-index.htm",
+     "cite": "0001213900-26-126046",
+     "facts": [
+      "NeuroSense Therapeutics Ltd.",
+      "F-1",
+      "filed 2026-12-02"
+     ],
+     "note": "",
+     "size": 0.0
+    },
+    {
+     "title": "Purple Biotech Ltd.: registered a follow-on offering (F-1)",
+     "key": {
+      "org": "Purple Biotech",
+      "what": "registered an offering (F-1)",
+      "acr": "PPBT",
+      "extra": "financing",
+      "cond": ""
+     },
+     "url": "https://www.sec.gov/Archives/edgar/data/1614744/000121390026125631/0001213900-26-125631-index.htm",
+     "cite": "0001213900-26-125631",
+     "facts": [
+      "Purple Biotech Ltd.",
+      "F-1",
+      "filed 2026-12-02"
+     ],
+     "note": "",
+     "size": 0.0
     }
    ]
   },

@@ -45,7 +45,8 @@
    "lead": "Approved",
    "org": "Dr Reddys Labs",
    "what": "Pemetrexed For Injection",
-   "cond": "pemetrexed"
+   "cond": "pemetrexed",
+   "kind": "new formulation or manufacturer"
   },
   {
    "lead": "Stopped",
@@ -70,7 +71,7 @@
   {
    "lead": "SEC",
    "org": "Biohaven",
-   "what": "licensing",
+   "what": "amended a licensing agreement",
    "acr": "BHVN",
    "extra": "licensing",
    "cond": "$1.0B float"
