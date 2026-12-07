@@ -959,6 +959,11 @@ def _week_body(brief: dict) -> list[str]:
             for it in sec["items"]:
                 facts = " · ".join(html.escape(f) for f in it["facts"])
                 note = f'<div class="note">{html.escape(it["note"])}</div>' if it.get("note") else ""
+                d = it.get("deal") or {}
+                if d.get("by"):
+                    terms = " · ".join(x for x in (f"Acquired by {d['by']}", d.get("value") and f"{d['value']} deal",
+                                                   d.get("per_share")) if x)
+                    note += f'<div class="note">{html.escape(terms)} (from the filing)</div>'
                 ctx = context_notes(key, it)
                 if ctx:
                     note += f'<div class="ctx">{html.escape(" · ".join(ctx))}</div>'
@@ -1261,7 +1266,11 @@ def latest_summary(brief: dict) -> dict:
                          ("Approved", "approvals", 4), ("Stopped", "stopped", 2),
                          ("SEC", "sec", 2)):
         for i in items(key, n):
-            k = i.get("key") or {"what": _short(i["title"], 60)}
+            k = dict(i.get("key") or {"what": _short(i["title"], 60)})
+            d = i.get("deal") or {}
+            if d.get("by"):                    # the deal, not the acquired company's float
+                k["what"], k["cond"] = ((f"acquired for {d['value']}", f"by {d['by']}") if d.get("value")
+                                        else (f"acquired by {d['by']}", ""))
             slides.append({"lead": lead, **{f: v for f, v in k.items() if v}})
     return {"end": brief["end"], "label": week_label(brief), "url": f"{brief['end']}.html",
             "slides": slides}

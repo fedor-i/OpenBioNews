@@ -4026,8 +4026,13 @@ function feedBrief(latest, week){
   const ppl=it=>{ const f=(it.facts||[]).find(x=>/participants$/.test(x)); return f?+f.replace(/\D/g,""):null; };
   const row=it=>{ const k=it.key||{}, p=ppl(it), ap=(it.facts||[]).find(x=>/^approved /.test(x)),
       fl=(it.facts||[]).find(x=>/^filed /.test(x));
-    return {id:it.cite, org:k.org||(it.facts||[])[0]||"", what:k.what||it.title,
-      cond:k.acr?(k.cond?`${k.cond} (${k.acr})`:k.acr):k.cond,
+    const d=it.deal||{};                    // a company that was bought: the deal, not its float
+    // the value first, so a narrow box cuts the buyer's name, never the number
+    const cond=d.by?(d.value?`by ${d.by}`:(k.acr||""))
+      :[k.acr?(k.cond?`${k.cond} (${k.acr})`:k.acr):k.cond, k.kind].filter(Boolean).join(" · ");
+    return {id:it.cite, org:k.org||(it.facts||[])[0]||"",
+      what:d.by?(d.value?`acquired for ${d.value}`:`acquired by ${d.by}`):(k.what||it.title),
+      cond,
       n: p!=null?fmtN(p):(ap?fmtD(ap.slice(9)):(fl?fmtD(fl.slice(6)):""))}; };
   const cat=`This week's brief <span class="when">· ${fbEsc(label)}</span>`;
   const slides=[{kind:"week", cat, href, tiles,
