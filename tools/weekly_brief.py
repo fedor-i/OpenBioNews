@@ -51,6 +51,10 @@ from openbionews.httputil import HTTPJSONError, get_json  # noqa: E402
 
 OUT = ROOT / "docs" / "brief"
 SITE = "https://fedor-i.github.io/OpenBioNews/"
+# The LinkedIn newsletter that carries the brief each Monday. Subscribing is where
+# readers become a weekly audience, so every place the brief appears asks for it,
+# with this link where one is shown (empty: the ask is made without a link).
+NEWSLETTER = os.environ.get("OPENBIONEWS_NEWSLETTER", "")
 CT_API = "https://clinicaltrials.gov/api/v2/studies"
 APPROVALS_API = "https://api.fda.gov/drug/drugsfda.json"
 RECALLS_API = "https://api.fda.gov/drug/enforcement.json"
@@ -987,11 +991,22 @@ def cite_html(item: dict) -> str:
     return cite
 
 
+def subscribe_text() -> str:
+    """The one-line ask for a subscription, used in the post, the edition and the pages."""
+    return ("New issue every Monday. Subscribe to the newsletter to get it in your inbox"
+            + (f": {NEWSLETTER}" if NEWSLETTER else "."))
+
+
+def _subscribe_link() -> str:
+    return (f' · <a href="{html.escape(NEWSLETTER)}">Get it every Monday on LinkedIn</a>'
+            if NEWSLETTER else "")
+
+
 def _footer(brief: dict) -> str:
     return (f"<footer>Built automatically from ClinicalTrials.gov, openFDA, the Federal "
             f"Register and SEC EDGAR on {html.escape(brief['generated_at'][:10])}. Nothing here is "
             f"editorialised; check the linked record before relying on an item. Not investment "
-            f'or medical advice. · <a href="{SITE}">OpenBioNews</a> (free, open source)</footer>')
+            f'or medical advice. · <a href="{SITE}">OpenBioNews</a> (free, open source){_subscribe_link()}</footer>')
 
 
 def _description(brief: dict) -> str:
@@ -1126,6 +1141,7 @@ def render_linkedin(brief: dict) -> str:
     if ok("recalls"):
         lines.append(f"• {_n(secs['recalls']['total'], 'Class I drug recall', 'Class I drug recalls')}")
     lines += ["", f"Every item links to its official record: {SITE}brief/{brief['end']}.html", "",
+              subscribe_text(), "",
               "Built automatically from ClinicalTrials.gov, openFDA, the Federal Register and SEC EDGAR "
               "with OpenBioNews (free, open source). Check the record before relying on an item.",
               "", "#biotech #pharma #clinicaltrials #FDA #competitiveintelligence"]
@@ -1233,6 +1249,10 @@ def render_edition(brief: dict, per_section: int = 3) -> str:
                f'assistants (MCP), so they cite these records instead of guessing. Nothing here is '
                f'made up; check the linked record before relying on an item. Not investment '
                f'or medical advice.</p>')
+    sub = (f'<a href="{esc(NEWSLETTER)}">subscribe to the newsletter</a>' if NEWSLETTER
+           else "subscribe to the newsletter")
+    art.insert(len(art) - 1, f"<h2>Get it every Monday</h2><p>A new issue every Monday, records "
+                             f"only, each linked to its source: {sub} to get it in your inbox.</p>")
     title = f"This week in biopharma records: {label}"
     titles = edition_titles(brief)
     body = (f'<p class="sub"><b>For the author:</b> LinkedIn → your newsletter → <b>Create new edition</b>. '
@@ -1272,8 +1292,11 @@ def latest_summary(brief: dict) -> dict:
                 k["what"], k["cond"] = ((f"acquired for {d['value']}", f"by {d['by']}") if d.get("value")
                                         else (f"acquired by {d['by']}", ""))
             slides.append({"lead": lead, **{f: v for f, v in k.items() if v}})
-    return {"end": brief["end"], "label": week_label(brief), "url": f"{brief['end']}.html",
-            "slides": slides}
+    out = {"end": brief["end"], "label": week_label(brief), "url": f"{brief['end']}.html",
+           "slides": slides}
+    if NEWSLETTER:
+        out["newsletter"] = NEWSLETTER
+    return out
 
 
 def render_sitemap(briefs: list[dict]) -> str:

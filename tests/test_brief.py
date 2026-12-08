@@ -258,6 +258,27 @@ def test_linkedin_draft_is_plain_facts_with_correct_plurals():
     assert f"brief/{END}.html" in draft
 
 
+def test_every_place_the_brief_appears_asks_for_a_subscription():
+    brief = _collect()
+    old = wb.NEWSLETTER
+    try:
+        wb.NEWSLETTER = ""          # no link known: the ask is still made, with no dead link
+        assert "Subscribe to the newsletter to get it in your inbox." in wb.render_linkedin(brief)
+        assert "Get it every Monday" in wb.render_edition(brief)
+        assert "on LinkedIn</a>" not in wb.render_week(brief)
+        assert "newsletter" not in wb.latest_summary(brief)
+        url = "https://www.linkedin.com/newsletters/example-1"
+        wb.NEWSLETTER = url
+        draft = wb.render_linkedin(brief)
+        assert f"get it in your inbox: {url}" in draft
+        assert draft.index(url) < draft.index("#biotech")
+        assert f'<a href="{url}">subscribe to the newsletter</a>' in wb.render_edition(brief)
+        assert f'<a href="{url}">Get it every Monday on LinkedIn</a>' in wb.render_week(brief)
+        assert wb.latest_summary(brief)["newsletter"] == url
+    finally:
+        wb.NEWSLETTER = old
+
+
 def test_sitemap_and_feed_carry_the_share_images():
     brief = _collect()
     import json

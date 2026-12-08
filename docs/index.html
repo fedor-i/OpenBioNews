@@ -529,7 +529,7 @@
 <header>
   <button class="toggle" id="themeBtn" title="Toggle light/dark">◐ theme</button>
   <h1 class="brand"><span class="mk"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="hdr-in"><circle cx="50" cy="50" r="42"/></clipPath></defs><circle cx="50" cy="50" r="48" style="fill:var(--accent)"/><g clip-path="url(#hdr-in)"><path d="M35 10.77 A42 42 0 0 0 35 89.23 Z" style="fill:var(--bg)"/><path d="M63.882 4.603 A18 18 0 0 0 60.118 40.406 Z" style="fill:var(--bg)"/><clipPath id="hdr-bowl"><rect x="44" y="44" width="54" height="54"/></clipPath><circle cx="61.907" cy="67.411" r="26.907" fill="#C45335" clip-path="url(#hdr-bowl)"/></g></svg>OpenBioNews</span>
-    <small>Track competitors' trials, FDA actions and SEC filings in official records. Every item is cited to its source. Free, no login, nothing tracked.</small>
+    <small>Track competitors' trials, FDA actions and SEC filings in official records. Every item is cited to its source. Free, no login, nothing tracked. <a id="nlLink" hidden>Get the weekly brief on LinkedIn</a></small>
   </h1>
 </header>
 
@@ -4291,6 +4291,7 @@ async function loadCarousel(){
   const P3="AREA[Phase]PHASE3", IND=" AND AREA[LeadSponsorClass]INDUSTRY";
   const jobs=[
     async()=>{ const latest=await getJson("brief/latest.json");
+      const nl=$("nlLink"); if(nl&&/^https:\/\/(www\.)?linkedin\.com\//.test(latest.newsletter||"")){ nl.href=latest.newsletter; nl.hidden=false; }
       return feedBrief(latest, await getJson(`brief/data/${latest.end}.json`)); },
     async()=>feedStopped((await ctPages({"filter.overallStatus":"TERMINATED",
       "filter.advanced":`${P3} AND AREA[LastUpdatePostDate]RANGE[${daysAgoISO(30)},MAX]`,

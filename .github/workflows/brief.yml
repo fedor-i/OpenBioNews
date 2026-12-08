@@ -62,6 +62,10 @@ jobs:
     if: needs.plan.outputs.build == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      # The LinkedIn newsletter's page (repository variable NEWSLETTER_URL), linked from
+      # the post draft, the edition and the pages. Unset: they still ask, without a link.
+      OPENBIONEWS_NEWSLETTER: ${{ vars.NEWSLETTER_URL }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
