@@ -698,6 +698,35 @@ def test_deal_terms_when_the_buyer_comes_first_and_the_value_is_in_the_signing_r
         wb._fetch_text, wb.time.sleep = orig, sleep
 
 
+def test_a_dropped_sec_connection_is_retried():
+    import urllib.request
+    calls = []
+
+    class Page:
+        def __enter__(self): return self
+        def __exit__(self, *a): pass
+        def read(self): return b"ok"
+
+    def flaky(req, timeout):
+        calls.append(req.full_url)
+        if len(calls) < 3:
+            raise ConnectionResetError("tunnel closed")
+        return Page()
+    orig, sleep = urllib.request.urlopen, wb.time.sleep
+    try:
+        urllib.request.urlopen, wb.time.sleep = flaky, (lambda s: None)
+        assert wb._fetch_text("https://www.sec.gov/x", "ua") == "ok" and len(calls) == 3
+        calls.clear()
+        urllib.request.urlopen = lambda req, timeout: (_ for _ in ()).throw(ConnectionResetError("down"))
+        try:
+            wb._fetch_text("https://www.sec.gov/x", "ua")
+            raise AssertionError("should give up after three tries")
+        except ConnectionResetError:
+            pass
+    finally:
+        urllib.request.urlopen, wb.time.sleep = orig, sleep
+
+
 def test_deal_filings_are_read_for_what_they_really_are():
     index = ('<a href="/ix?doc=/Archives/edgar/data/1/0001/d8k.htm">d8k.htm</a>'
              '<a href="/Archives/edgar/data/1/0001/ex10-1.htm">ex</a><a href="/Archives/edgar/data/1/0001/0001-index.htm">i</a>')

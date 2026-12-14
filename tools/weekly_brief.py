@@ -35,6 +35,7 @@ import html
 import json
 import os
 import re
+import urllib.error
 import urllib.request
 import sys
 import time
@@ -505,10 +506,22 @@ def deal_terms(texts: list[str]) -> dict:
     return out
 
 
-def _fetch_text(url: str, ua: str) -> str:
+def _fetch_text(url: str, ua: str, tries: int = 3) -> str:
+    """A page from SEC. A dropped connection is retried: one lost read cost a week's
+    lead story its buyer and deal value (Dec 2026)."""
     req = urllib.request.Request(url, headers={"User-Agent": ua})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return r.read().decode("utf-8", "ignore")
+    for attempt in range(tries):
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return r.read().decode("utf-8", "ignore")
+        except urllib.error.HTTPError as exc:
+            if exc.code not in (429, 500, 502, 503, 504) or attempt == tries - 1:
+                raise
+        except (urllib.error.URLError, OSError):
+            if attempt == tries - 1:
+                raise
+        time.sleep(2 * (attempt + 1))
+    raise OSError(f"no response from {url}")
 
 
 def filing_docs(index: str) -> list[str]:
