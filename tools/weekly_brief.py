@@ -287,7 +287,9 @@ def collect_approvals(start: date, end: date) -> dict:
             generic = ", ".join(a.get("name", "") for a in products[0].get("active_ingredients", []) or [])
         sub = orig[0]
         late = sub["submission_status_date"] < week8
-        kind = APPROVAL_TYPES.get((sub.get("submission_class_code") or "").upper(), "")
+        # FDA's chemical types describe NDAs; on a BLA openFDA's code is often blank or
+        # wrong (a biosimilar read as "new active ingredient"), so BLAs get no type.
+        kind = "" if appno.startswith("BLA") else APPROVAL_TYPES.get((sub.get("submission_class_code") or "").upper(), "")
         facts = [app.get("sponsor_name", "").title(),
                  generic.lower() if generic else "",
                  kind,
@@ -1181,7 +1183,8 @@ def render_linkedin(brief: dict) -> str:
                         else f"\n   – {i['title']} ({i['facts'][0]})" for i in prio)
         late = sum(1 for i in a["items"] if i.get("late"))
         lines.append(f"• {_n(a['total'], 'original FDA approval', 'original FDA approvals')} (NDA/BLA)"
-                     + (f", {late} of them from earlier weeks, newly in FDA's records" if late else "")
+                     + ((", all from earlier weeks, newly in FDA's records" if late == a["total"]
+                         else f", {late} of them from earlier weeks, newly in FDA's records") if late else "")
                      + (f", {len(prio)} with priority review:{named}" if prio else ""))
     if ok("sec"):
         lines.append(f"• {_n(secs['sec']['total'], 'biopharma SEC filing', 'biopharma SEC filings')}"
