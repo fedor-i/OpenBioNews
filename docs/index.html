@@ -3893,7 +3893,15 @@ function keyDrug(names){
     if(n && !out.some(o=>o.toLowerCase()===n.toLowerCase())) out.push(n);
   }
   // A vaccine after a non-vaccine drug is a vaccine-response sub-study, not the treatment.
-  const vac=/\bvaccines?\b/i, kept=out.length && !vac.test(out[0]) ? [out[0], ...out.slice(1).filter(n=>!vac.test(n))] : out;
+  const vac=/\bvaccines?\b/i;
+  let kept=out.length && !vac.test(out[0]) ? [out[0], ...out.slice(1).filter(n=>!vac.test(n))] : out;
+  // Doses of one drug are one drug: "Secukinumab 300 mg" + "Secukinumab 150 mg" -> "Secukinumab".
+  if(kept.length>1){
+    const [a,b]=kept.slice(0,2).map(n=>n.replace(/\s*,\s*/g," , ").trim().split(/\s+/));
+    let k=0; while(k<Math.min(a.length,b.length) && a[k].toLowerCase()===b[k].toLowerCase()) k++;
+    const lead=a.slice(0,k).join(" ").replace(/[\s,-]+$/,"");
+    if(k && lead.length>3 && /\d/.test(a.slice(k).join(" ")) && /\d/.test(b.slice(k).join(" "))) kept=[lead, ...kept.slice(2)];
+  }
   return kept.slice(0,2).join(" + ");
 }
 // A drug named only after the title's "versus" (or "compared with") is the comparator:

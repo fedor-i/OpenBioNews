@@ -686,6 +686,12 @@ def test_head_to_head_trials_name_the_comparator():
     # AbbVie's zumilokibart program lists a Tdap vaccine for a vaccine-response sub-study.
     assert wb.key_drug(["Zumilokibart", "Placebo", "Tdap Vaccine"]) == "Zumilokibart"
     assert wb.key_drug(["C. difficile adjuvanted vaccine", "Placebo"]) == "C. difficile adjuvanted vaccine"
+    assert wb.key_drug(["Secukinumab 300 mg", "Secukinumab 150 mg", "Placebo"]) == "Secukinumab"
+    assert wb.key_drug(["Pelacarsen", "Inclisiran"]) == "Pelacarsen + Inclisiran"
+    assert wb._one_drug(["Albipagrastim alfa , 24 hours after chemotherapy", "Albipagrastim alfa, 48 hours after chemotherapy"]) == ["Albipagrastim alfa"]
+    co = ["co-administration of cefepime and nacubactam", "co-administration of aztreonam and nacubactam"]
+    assert wb._one_drug(co) == co
+    assert wb.short_org("Eli Lilly and Company") == "Eli Lilly"
 
 
 def test_continuations_across_sections_and_drug_name_variants():

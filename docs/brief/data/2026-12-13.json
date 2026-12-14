@@ -585,7 +585,7 @@
     {
      "title": "A Study of Retatrutide (LY3437943) Once Weekly in Participants Who Have Obesity or Overweight and Osteoarthritis of the Knee",
      "key": {
-      "org": "Eli Lilly and Company",
+      "org": "Eli Lilly",
       "what": "Retatrutide",
       "cond": "Obesity",
       "acr": "TRIUMPH-4"
@@ -603,7 +603,7 @@
      "title": "Phase III Study of Efficacy and Safety of Secukinumab Versus Placebo, in Combination With Glucocorticoid Taper Regimen, in Patients With Polymyalgia Rheumatica (PMR)",
      "key": {
       "org": "Novartis",
-      "what": "Secukinumab 300 mg + Secukinumab 150 mg",
+      "what": "Secukinumab",
       "cond": "Polymyalgia Rheumatica",
       "acr": "REPLENISH"
      },
@@ -619,7 +619,7 @@
     {
      "title": "A Study of Orforglipron for the Maintenance of Body Weight Reduction in Participants Who Have Obesity or Overweight With Weight-Related Comorbidities (ATTAIN-MAINTAIN)",
      "key": {
-      "org": "Eli Lilly and Company",
+      "org": "Eli Lilly",
       "what": "Orforglipron",
       "cond": "Obesity",
       "acr": ""
@@ -653,7 +653,7 @@
     {
      "title": "Ixekizumab Concomitantly Administered With Tirzepatide in Adults With Psoriatic Arthritis and Obesity or Overweight",
      "key": {
-      "org": "Eli Lilly and Company",
+      "org": "Eli Lilly",
       "what": "Ixekizumab + Tirzepatide",
       "cond": "Psoriatic Arthritis",
       "acr": "TOGETHER-PsA"

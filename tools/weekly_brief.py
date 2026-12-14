@@ -143,6 +143,7 @@ def short_org(name: str) -> str:
     """"Janssen Research & Development, LLC" -> "Janssen"."""
     full = (name or "").strip()
     head = re.split(r",| - |\s+[Aa]n?\s+(?=[A-Z])", full)[0]     # "…, LLC", "… - a GSK company", "… A Sanofi Co"
+    head = re.sub(r"\s+(?:and|&)\s+Company\b", "", head, flags=re.I)       # "Eli Lilly and Company", as on the site
     short = re.sub(r"[\s&-]+$", "", re.sub(r"\s+", " ", _ORG_NOISE.sub("", head))).strip()
     return short or full
 
@@ -158,7 +159,24 @@ def key_drug(names) -> str:
             n = _DOSE_FORM.sub("", n).strip()
         if n and n.lower() not in (o.lower() for o in out):
             out.append(n)
-    return " + ".join(_no_vaccine_substudy(out)[:2])
+    return " + ".join(_one_drug(_no_vaccine_substudy(out))[:2])
+
+
+def _one_drug(names: list) -> list:
+    """Doses of one drug are one drug: ["Secukinumab 300 mg", "Secukinumab 150 mg"] ->
+    ["Secukinumab"]. Only when the names share their opening words and differ only in a
+    dose or timing (with a number); "co-administration of cefepime and nacubactam" and
+    "... of aztreonam and nacubactam" stay two."""
+    if len(names) < 2:
+        return names
+    a, b = (re.sub(r"\s*,\s*", " , ", n).split() for n in names[:2])
+    k = 0
+    while k < min(len(a), len(b)) and a[k].lower() == b[k].lower():
+        k += 1
+    lead = " ".join(a[:k]).rstrip(" ,-")
+    if k and len(lead) > 3 and re.search(r"\d", " ".join(a[k:])) and re.search(r"\d", " ".join(b[k:])):
+        return [lead] + names[2:]
+    return names
 
 
 def _no_vaccine_substudy(names: list) -> list:
