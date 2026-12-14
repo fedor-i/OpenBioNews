@@ -612,6 +612,38 @@ def test_acquired_company_shows_the_deal_not_its_float():
     assert wb.deal_terms(["no merger terms here"]) == {}
 
 
+def test_deal_terms_when_the_buyer_comes_first_and_the_value_is_in_the_signing_release():
+    # Organon's closing 8-K names the buyer before the company and gives no deal value;
+    # the value is in the press release of the 8-K that announced the merger.
+    closing = ("Introductory Note On December 11, 2026 (the “ Closing Date ”), Sun Pharmaceutical Holdings USA, "
+               "Inc., a Delaware corporation (“ Parent ”), and/or its affiliates completed the previously announced "
+               "acquisition of Organon & Co., a Delaware corporation (the “ Company ”), pursuant to the Agreement "
+               "and Plan of Merger ... was converted into the right to receive $14.00 per share in cash, without "
+               "interest ... filed as Exhibit 2.1 to the Company’s Current Report on Form 8-K filed on April 27, 2026")
+    signing = ("Sun Pharma will acquire all outstanding shares of Organon for US$14.00 per share in an all-cash "
+               "transaction with an enterprise valuation of US$ 11.75 billion.")
+    assert wb.deal_terms([closing]) == {"by": "Sun Pharmaceutical Holdings USA", "per_share": "$14.00 per share in cash"}
+    assert wb.deal_terms([signing]) == {"value": "$11.75B"}
+    pages = {
+        "/submissions/CIK0001821825.json": '{"filings": {"recent": {"form": ["8-K", "8-K", "DEFA14A"], '
+            '"filingDate": ["2026-12-11", "2026-04-27", "2026-04-27"], '
+            '"accessionNumber": ["0001-26-2", "0001-26-1", "0001-26-0"], "items": ["2.01,5.01", "1.01,5.02", ""]}}}',
+        "/000126002/0001-26-2-index.htm": '<a href="/ix?doc=/Archives/edgar/data/1821825/000126002/c8k.htm">',
+        "/000126002/c8k.htm": closing,
+        "/0001261/0001-26-1-index.htm": '<a href="/Archives/edgar/data/1821825/0001261/ex991.htm">',
+        "/0001261/ex991.htm": signing,
+    }
+    orig, sleep = wb._fetch_text, wb.time.sleep
+    try:
+        wb._fetch_text = lambda url, ua: next(v for k, v in pages.items() if url.endswith(k))
+        wb.time.sleep = lambda s: None
+        item = {"url": "https://www.sec.gov/Archives/edgar/data/1821825/000126002/0001-26-2-index.htm"}
+        assert wb.acquisition_terms(item, "ua") == {"by": "Sun Pharmaceutical Holdings USA", "value": "$11.75B",
+                                                    "per_share": "$14.00 per share in cash"}
+    finally:
+        wb._fetch_text, wb.time.sleep = orig, sleep
+
+
 def test_deal_filings_are_read_for_what_they_really_are():
     index = ('<a href="/ix?doc=/Archives/edgar/data/1/0001/d8k.htm">d8k.htm</a>'
              '<a href="/Archives/edgar/data/1/0001/ex10-1.htm">ex</a><a href="/Archives/edgar/data/1/0001/0001-index.htm">i</a>')

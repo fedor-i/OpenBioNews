@@ -458,11 +458,18 @@ def _text(page: str) -> str:
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", page)))
 
 
-DEAL_PARENT = re.compile(r"\(the\s*[“\"]\s*Company\s*[”\"]\s*\),\s*(.+?),\s+an?\s+[^()]{3,90}?\(\s*(?:the\s*)?[“\"]\s*Parent\s*[”\"]")
-DEAL_VALUE = re.compile(r"(?:enterprise value|equity value|transaction value|aggregate (?:purchase price|consideration)|valued at)"
+# The buyer, as the merger 8-K defines it: "..., Merck KGaA, Darmstadt, Germany, a German
+# corporation (“Parent”)". The name runs from the previous parenthesis (the end of
+# another definition) to ", a/an <kind of entity> (“Parent”)", and may contain commas.
+DEAL_PARENT = re.compile(r"\),\s*([^()]{2,120}?),\s+an?\s+[^()]{3,90}?\(\s*(?:the\s*)?[“\"]\s*Parent\s*[”\"]")
+DEAL_VALUE = re.compile(r"(?:enterprise valu(?:e|ation)|\bEV\b|equity value|transaction value|"
+                        r"aggregate (?:purchase price|consideration)|valued at)"
                         r"[^.$€]{0,40}?(?:US)?\$\s?([\d.,]+)\s*(billion|million)", re.I)
 DEAL_HEAD = re.compile(r"(?:US)?\$\s?([\d.,]+)\s*(billion|million)\s+acquisition", re.I)
 DEAL_PER_SHARE = re.compile(r"right to receive \$\s?([\d.,]+)\s+(?:per share\s+)?in cash", re.I)
+# A closing 8-K points back to the one that announced the deal: "Exhibit 2.1 to the
+# Company's Current Report on Form 8-K filed on April 27, 2026".
+DEAL_SIGNED_8K = re.compile(r"Form 8-K filed (?:with the SEC )?on ([A-Z][a-z]+ \d{1,2}, \d{4})")
 
 
 def deal_terms(texts: list[str]) -> dict:
@@ -471,10 +478,11 @@ def deal_terms(texts: list[str]) -> dict:
     out = {}
     for t in texts:
         if "by" not in out and (m := DEAL_PARENT.search(t)):
-            out["by"] = m.group(1).strip()
+            out["by"] = re.sub(r",?\s+(?:Inc|LLC|Ltd|Limited|Corp|Corporation|plc|N\.V|B\.V|S\.A|SE|AG|GmbH)\.?$",
+                               "", m.group(1).strip())
         if "value" not in out and (m := DEAL_VALUE.search(t) or DEAL_HEAD.search(t)):
-            n = float(m.group(1).replace(",", ""))
-            out["value"] = money(n * (1e9 if m.group(2).lower() == "billion" else 1e6))
+            n = float(m.group(1).replace(",", ""))     # as stated: "US$ 11.75 billion" stays $11.75B
+            out["value"] = f"${n:g}{'B' if m.group(2).lower() == 'billion' else 'M'}"
         if "per_share" not in out and (m := DEAL_PER_SHARE.search(t)):
             out["per_share"] = f"${float(m.group(1).replace(',', '')):.2f} per share in cash"
     return out
@@ -559,9 +567,37 @@ def acquisition_terms(item: dict, ua: str) -> dict:
         for d in docs:
             time.sleep(0.2)                                              # SEC's fair-access limit
             texts.append(_text(_fetch_text("https://www.sec.gov" + d, ua)))
-        return deal_terms(texts)
+        terms = deal_terms(texts)
+        if "value" not in terms:      # the closing release may not restate it; the signing one does
+            terms = {**deal_terms(_signing_texts(item, texts, ua)), **terms}
+        return terms
     except Exception:  # noqa: BLE001 - the terms are extra; the record stands without them
         return {}
+
+
+def _signing_texts(item: dict, texts: list[str], ua: str) -> list[str]:
+    """The text of the 8-K (and its press release) that announced a merger, found from
+    the date the closing 8-K cites for it. [] when it can't be found."""
+    m = next((m for t in texts for m in [DEAL_SIGNED_8K.search(t)] if m), None)
+    cik = re.search(r"/edgar/data/(\d+)/", item.get("url", ""))
+    if not (m and cik):
+        return []
+    filed = datetime.strptime(m.group(1), "%B %d, %Y").date().isoformat()
+    time.sleep(0.2)
+    recent = json.loads(_fetch_text(f"https://data.sec.gov/submissions/CIK{int(cik.group(1)):010d}.json",
+                                    ua))["filings"]["recent"]
+    acc = next((a for f, d, a, it in zip(recent["form"], recent["filingDate"], recent["accessionNumber"],
+                                         recent["items"]) if f == "8-K" and d == filed and "1.01" in it), "")
+    if not acc:
+        return []
+    time.sleep(0.2)
+    index = _fetch_text(f"https://www.sec.gov/Archives/edgar/data/{int(cik.group(1))}/"
+                        f"{acc.replace('-', '')}/{acc}-index.htm", ua)
+    out = []
+    for d in filing_docs(index)[:4]:
+        time.sleep(0.2)
+        out.append(_text(_fetch_text("https://www.sec.gov" + d, ua)))
+    return out
 
 
 def _public_float(cik: str, ua: str) -> float:
