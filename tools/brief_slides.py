@@ -82,7 +82,8 @@ def significant(part: str, item: dict) -> bool:
 # not count as that reason.
 NEGATED = re.compile(r"(?:un)?related to safety|not (?:a )?safety[- ]related|not related to safety|"
                      r"no (?:new )?(?:safety )?concerns?(?: identified)?|not due to (?:safety|efficacy)|"
-                     r"(?:with )?no (?:new )?safety (?:signals?|issues?|concerns?)", re.I)
+                     r"(?:with )?no (?:new )?safety (?:signals?|issues?|concerns?)|"
+                     r"fully (?:enrolled|recruited|accrued)|(?:enrollment|enrolment|recruitment) (?:was )?completed?", re.I)
 
 
 def affirmed(note: str) -> str:
@@ -93,6 +94,9 @@ def affirmed(note: str) -> str:
 REASONS = [
     (re.compile(r"not enrolled any|no (?:patients|participants) (?:were )?enrolled", re.I),
      lambda m, t: "no patients enrolled"),
+    (re.compile(r"\b(?:LTE|long[- ]term extension|extension)\b[^.]{0,40}?terminated[^.]{0,30}?"
+                r"(?:based on|after|following|due to) the (?:primary|main) results", re.I),
+     lambda m, t: "extension stopped after the primary results"),
     (re.compile(r"(\w+) extension was terminated", re.I),
      lambda m, t: f"{m.group(1)} extension stopped early"
      + ("; main study completed" if re.search(r"finished|completed|as planned", t, re.I) else "")),
@@ -381,6 +385,23 @@ li .r{{font:500 32px 'IBM Plex Mono'}}
 </body></html>"""
 
 
+def approvals_note(appr: list, all_prio: bool, prio: int) -> str:
+    """The approvals slide's subtitle; says so when approvals reached FDA's records late."""
+    note = "all under priority review" if all_prio else f"{prio} under priority review" if prio else "new drugs first"
+    late = [i for i in appr if i.get("late")]
+    if late:
+        days = sorted({re.sub(r"^approved \d{4}-(\d\d)-(\d\d)$", r"\1-\2", f) for i in late
+                       for f in i.get("facts", []) if f.startswith("approved ")})
+        span = ""
+        if days:
+            fmt = lambda md: f"{wb.date(2000, int(md[:2]), int(md[3:])):%b} {int(md[3:])}"  # noqa: E731
+            span = fmt(days[0]) if len(days) == 1 else f"{fmt(days[0])}–{int(days[-1][3:])}" \
+                if days[0][:2] == days[-1][:2] else f"{fmt(days[0])}–{fmt(days[-1])}"
+        who = "all" if len(late) == len(appr) else f"{len(late)}"
+        note = f"{who} approved {span}, published by FDA after the last issue" if span else note
+    return note
+
+
 def slides(brief: dict) -> list[tuple[str, str]]:
     """[(part, html)] for the video and PDF: the opening slide, then one slide for each
     section that has records this week (an unavailable or empty section gets none)."""
@@ -399,7 +420,7 @@ def slides(brief: dict) -> list[tuple[str, str]]:
         ("stopped", "Phase 3 trials stopped", items("stopped"), total("stopped"),
          "by enrolment, with the stated reason", ()),
         ("approvals", "FDA approvals", appr, total("approvals"),
-         "all under priority review" if all_prio else f"{prio} under priority review" if prio else "by date",
+         approvals_note(appr, all_prio, prio),
          ("priority review",) if all_prio else ()),
         ("sec", "SEC: M&A filings", ma, len(ma), "largest companies first · ticker · public float", ()),
         ("sec_more", "Licensing, IPOs & other SEC filings", more, len(more),

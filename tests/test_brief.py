@@ -235,6 +235,10 @@ def test_approvals_published_late_are_caught_the_next_week():
     earlier = [{"sections": {"approvals": {"items": [{"cite": "NDA300002"}]}}}]
     wb.drop_repeats(brief, earlier)                          # last week's issue already had it
     assert {i["cite"] for i in sec["items"]} == {"NDA300001", "BLA300004"} and sec["total"] == 2
+    import brief_slides as bs
+    late = [{"late": True, "facts": ["approved 2026-12-03"]}, {"late": True, "facts": ["approved 2026-12-04"]}]
+    assert bs.approvals_note(late, False, 0) == "all approved Dec 3–4, published by FDA after the last issue"
+    assert bs.approvals_note([{"facts": ["approved 2026-12-09"]}], False, 0) == "new drugs first"
 
 
 def test_stopped_trials_must_have_a_recently_verified_status():
@@ -411,6 +415,11 @@ def test_stop_reasons_and_drug_names_are_shortened_faithfully():
     assert bs.tidy_drug("Pelacarsen + Inclisiran") == "Pelacarsen + Inclisiran"
     # A reason the sponsor rules out is not the reason, and is not highlighted.
     assert bs.short_reason("Terminated: Sponsor decision, unrelated to safety") == "sponsor decision"
+    # Theravance, Dec 2026: "fully enrolled" is not an enrolment problem.
+    assert bs.short_reason("Terminated: The study was fully enrolled, but the LTE Period of the study was "
+                           "terminated early based on the primary results of the randomized withdrawal "
+                           "Period of the study which completed previously.") == "extension stopped after the primary results"
+    assert bs.short_reason("Terminated: Enrollment completed; sponsor decision") == "sponsor decision"
     assert not bs.significant("stopped", {"note": "Terminated: Sponsor decision, unrelated to safety"})
     alexion = ("Terminated: discontinued following an IDMC recommendation after a planned interim futility "
                "analysis. The decision was not safety-related, with no new concerns identified.")

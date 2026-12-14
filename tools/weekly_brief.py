@@ -130,7 +130,7 @@ def last_full_week(today: date) -> tuple[date, date]:
 _ORG_NOISE = re.compile(
     r"\b(Inc|LLC|L\.L\.C|Ltd|Limited|Co|Corp|Corporation|GmbH|AG|SA|S\.A|plc|Pharmaceuticals?|"
     r"Pharma|Biosciences|Biotherapeutics|Therapeutics|Biopharma(ceuticals)?|"
-    r"Research (&|and) Development)\b\.?", re.I)
+    r"Research (&|and) Development|USA)\b\.?", re.I)
 _NOT_A_DRUG = re.compile(r"placebo|sham|vehicle|standard of care|usual care|best supportive|"
                          r"\bcontrol\b|^intervention\s*\d|^arm\b", re.I)
 _DOSE_FORM = re.compile(r"\s+(oral|tablets?|capsules?|injection|injectable|solution|"
@@ -315,12 +315,13 @@ def collect_approvals(start: date, end: date) -> dict:
                       "cite": appno, "facts": [f for f in facts if f],
                       "note": "Approved before this week; reached FDA's records after the last issue." if late else "",
                       **({"late": True} if late else {})})
-    # Priority reviews first; then established sponsors (more applications at FDA) ahead
+    # Priority reviews first, then new molecular entities; then established sponsors (more applications at FDA) ahead
     # of one-product companies, so a short list (a slide fits three) shows the names a
     # reader knows; then by name.
     for it in items:
         it["sponsor_apps"] = _sponsor_apps(it.pop("_sponsor", ""))
-    items.sort(key=lambda i: ("priority review" not in i["facts"], -i["sponsor_apps"], i["title"]))
+    items.sort(key=lambda i: ("priority review" not in i["facts"], i["key"]["kind"] != "new molecular entity",
+                              -i["sponsor_apps"], i["title"]))
     return {"total": len(items), "items": items}
 
 
