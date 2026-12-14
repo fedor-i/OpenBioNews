@@ -1,80 +1,100 @@
 {
- "end": "2026-12-06",
- "label": "Nov 30–Dec 6, 2026",
- "url": "2026-12-06.html",
+ "end": "2026-12-13",
+ "label": "Dec 7–13, 2026",
+ "url": "2026-12-13.html",
  "slides": [
   {
-   "text": "12 new Phase 3 trials"
+   "text": "30 new Phase 3 trials"
   },
   {
-   "text": "9 Phase 3 trials with results"
+   "text": "13 Phase 3 trials with results"
   },
   {
-   "text": "1 FDA approval"
+   "text": "7 FDA approvals"
   },
   {
    "text": "0 Class I recalls"
   },
   {
    "lead": "New Phase 3",
-   "org": "Innovent Biopharmaceutical Technology (Hangzhou)",
-   "what": "IBI343 + gemcitabine",
-   "cond": "Pancreatic Cancer"
+   "org": "AbbVie",
+   "what": "Zumilokibart + Tdap Vaccine",
+   "cond": "Atopic Dermatitis"
   },
   {
    "lead": "New Phase 3",
-   "org": "EMS",
-   "what": "DEP117 + Desloratadine",
-   "cond": "Persistent Allergic Rhinitis",
-   "acr": "ATINS"
+   "org": "Innovent Biopharmaceutical Technology (Hangzhou)",
+   "what": "IBI354 + T-DM1",
+   "cond": "HER2-positive Breast Cancer"
   },
   {
    "lead": "Results",
-   "org": "Merck Sharp & Dohme",
-   "what": "Pembrolizumab + Enfortumab vedotin",
-   "cond": "Bladder Cancer",
-   "acr": "KEYNOTE-B15"
+   "org": "DBV Technologies",
+   "what": "DBV712",
+   "cond": "Peanut Allergy",
+   "acr": "VITESSE"
   },
   {
    "lead": "Results",
-   "org": "Braintree Laboratories",
-   "what": "BLI5100",
-   "cond": "Non-erosive Reflux Disease"
+   "org": "AstraZeneca",
+   "what": "Ceralasertib + Durvalumab",
+   "cond": "Advanced or Metastatic Non-Small Cell Lung Cancer",
+   "acr": "LATIFY"
+  },
+  {
+   "lead": "Approved",
+   "org": "Deciphera Pharms",
+   "what": "Velexbru",
+   "cond": "tirabrutinib",
+   "kind": "new molecular entity"
   },
   {
    "lead": "Approved",
    "org": "Dr Reddys Labs",
-   "what": "Pemetrexed For Injection",
-   "cond": "pemetrexed",
-   "kind": "new formulation or manufacturer"
+   "what": "Sybdensi",
+   "cond": "denosumab-bcfi"
+  },
+  {
+   "lead": "Approved",
+   "org": "Celltrion",
+   "what": "Eydenzelt",
+   "cond": "aflibercept-boav"
+  },
+  {
+   "lead": "Approved",
+   "org": "Alvotech",
+   "what": "Gomosdi",
+   "cond": "golimumab-akft"
   },
   {
    "lead": "Stopped",
-   "org": "Novartis",
-   "what": "Pelacarsen",
-   "cond": "Cardiovascular Disease and Lipoprotein(a)"
+   "org": "Novo Nordisk A/S",
+   "what": "Ziltivekimab",
+   "cond": "Heart Failure",
+   "acr": "HERMES"
   },
   {
    "lead": "Stopped",
-   "org": "Otsuka Development & Commercialization",
-   "what": "SEP-363856",
-   "cond": "Schizophrenia"
+   "org": "Theravance",
+   "what": "Ampreloxetine",
+   "cond": "Symptomatic Neurogenic Orthostatic Hypotension",
+   "acr": "CYPRESS"
   },
   {
    "lead": "SEC",
-   "org": "Bio-Techne",
-   "what": "acquired for $11.3B",
-   "acr": "TECH",
+   "org": "Organon",
+   "what": "acquired for $11.75B",
+   "acr": "OGN",
    "extra": "M&A",
-   "cond": "by Merck KGaA, Darmstadt, Germany"
+   "cond": "by Sun Pharmaceutical Holdings USA"
   },
   {
    "lead": "SEC",
-   "org": "Biohaven",
-   "what": "amended a licensing agreement",
-   "acr": "BHVN",
+   "org": "Cytokinetics",
+   "what": "licensing",
+   "acr": "CYTK",
    "extra": "licensing",
-   "cond": "$1.0B float"
+   "cond": "$2.5B float"
   }
  ]
 }
