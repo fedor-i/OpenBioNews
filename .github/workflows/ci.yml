@@ -29,7 +29,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        # macos-15, not macos-latest: macos-latest became the macOS 26 image in late 2026
+        # and its jobs often got no runner within GitHub's queue limit and were cancelled.
+        os: [ubuntu-latest, macos-15, windows-latest]
         python-version: ["3.9", "3.11", "3.12"]
         # ubuntu-latest is Ubuntu 26.04, which has no Python 3.9 build; test 3.9 on
         # Linux with the previous LTS while the package still supports it.
@@ -38,7 +40,7 @@ jobs:
         exclude:
           - os: ubuntu-latest
             python-version: "3.9"
-          - os: macos-latest
+          - os: macos-15
             python-version: "3.11"
         include:
           - os: ubuntu-24.04
