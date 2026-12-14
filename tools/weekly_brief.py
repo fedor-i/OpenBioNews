@@ -55,7 +55,8 @@ SITE = "https://fedor-i.github.io/OpenBioNews/"
 # The LinkedIn newsletter that carries the brief each Monday. Subscribing is where
 # readers become a weekly audience, so every place the brief appears asks for it,
 # with this link where one is shown (empty: the ask is made without a link).
-NEWSLETTER = os.environ.get("OPENBIONEWS_NEWSLETTER", "")
+NEWSLETTER = (os.environ.get("OPENBIONEWS_NEWSLETTER")    # empty (an unset repo variable) -> default
+              or "https://www.linkedin.com/newsletters/this-week-in-biopharma-records-7531562838427885568/")
 CT_API = "https://clinicaltrials.gov/api/v2/studies"
 APPROVALS_API = "https://api.fda.gov/drug/drugsfda.json"
 RECALLS_API = "https://api.fda.gov/drug/enforcement.json"

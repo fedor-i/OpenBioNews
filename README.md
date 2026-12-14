@@ -19,7 +19,7 @@ ClinicalTrials.gov, the FDA, the Federal Register, PubMed and SEC EDGAR, in four
 | | |
 |---|---|
 | 🌐 **[Website](https://fedor-i.github.io/OpenBioNews/)** | Filter trials, recalls, approvals, shortages and filings in your browser. No install, no login, nothing tracked. |
-| 📰 **[Weekly brief](https://fedor-i.github.io/OpenBioNews/brief/)** ([RSS](https://fedor-i.github.io/OpenBioNews/brief/feed.xml)) | Every Monday: new industry Phase 3 trials, results posted, trials stopped (with the stated reason), FDA approvals, Class I recalls, and SEC deal and IPO filings. |
+| 📰 **[Weekly brief](https://fedor-i.github.io/OpenBioNews/brief/)** ([RSS](https://fedor-i.github.io/OpenBioNews/brief/feed.xml), [LinkedIn newsletter](https://www.linkedin.com/newsletters/this-week-in-biopharma-records-7531562838427885568/)) | Every Monday: new industry Phase 3 trials, results posted, trials stopped (with the stated reason), FDA approvals, Class I recalls, and SEC deal and IPO filings. |
 | 🤖 **[MCP server](#use-it-from-an-ai-assistant-mcp)** | Your AI assistant pulls the records with their source links instead of guessing. 10 read-only tools, no API keys. |
 | 🖥️ **[Daily brief for your watch list](#quick-start)** | Runs on your machine for the companies, drugs and conditions you follow; email optional. |
 

@@ -65,8 +65,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      # The LinkedIn newsletter's page (repository variable NEWSLETTER_URL), linked from
-      # the post draft, the edition and the pages. Unset: they still ask, without a link.
+      # The LinkedIn newsletter's page, linked from the post draft, the edition and the
+      # pages. The default is in tools/weekly_brief.py; the repository variable
+      # NEWSLETTER_URL overrides it.
       OPENBIONEWS_NEWSLETTER: ${{ vars.NEWSLETTER_URL }}
     steps:
       - uses: actions/checkout@v4
