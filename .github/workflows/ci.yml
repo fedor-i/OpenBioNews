@@ -13,10 +13,9 @@ on:
 permissions:
   contents: read
 
-# A newer push to the same branch supersedes a run still in progress. Several pushes in
-# a few minutes each queued three macOS jobs; GitHub's free plan runs five macOS jobs
-# at a time and cancelled the ones that waited too long, so main showed red for no
-# code reason (Dec 7, 8 and 14, 2026).
+# A newer push to the same branch supersedes a run still in progress, so pushes in
+# quick succession don't queue macOS jobs behind each other; queued macOS jobs that
+# waited too long were cancelled and main showed red for no code reason (Dec 2026).
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
@@ -35,10 +34,13 @@ jobs:
         python-version: ["3.9", "3.11", "3.12"]
         # ubuntu-latest is Ubuntu 26.04, which has no Python 3.9 build; test 3.9 on
         # Linux with the previous LTS while the package still supports it.
-        # macOS runs the oldest and newest Python only (3.11 is covered on Linux and
-        # Windows): two macOS jobs per push instead of three.
+        # macOS runs one job, the newest Python (3.9 and 3.11 are covered on Linux and
+        # Windows): GitHub gave this repo one macOS runner at a time in Dec 2026, and a
+        # second macOS job waited out the queue limit and was cancelled.
         exclude:
           - os: ubuntu-latest
+            python-version: "3.9"
+          - os: macos-15
             python-version: "3.9"
           - os: macos-15
             python-version: "3.11"
