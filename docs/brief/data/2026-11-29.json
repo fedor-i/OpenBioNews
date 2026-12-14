@@ -111,7 +111,7 @@
     {
      "title": "A Trial of Bocunebart in Adults With Chronic Migraine Who Have Not Been Helped Enough by Previous Preventive Migraine Medications",
      "key": {
-      "org": "H. Lundbeck A/S",
+      "org": "H. Lundbeck",
       "what": "Bocunebart",
       "cond": "Migraine",
       "acr": ""
@@ -128,7 +128,7 @@
     {
      "title": "A Long-term Trial of Bocunebart in Adults With Chronic Migraine Where All Participants Receive Bocunebart",
      "key": {
-      "org": "H. Lundbeck A/S",
+      "org": "H. Lundbeck",
       "what": "Bocunebart",
       "cond": "Migraine",
       "acr": ""
@@ -804,7 +804,12 @@
       "filed 2026-11-24"
      ],
      "note": "",
-     "size": 21100000000.0
+     "size": 21100000000.0,
+     "terms": {
+      "per_share": "$175.00 per share in cash",
+      "by": "Sanofi",
+      "value": "$41B"
+     }
     },
     {
      "title": "Ultragenyx Pharmaceutical Inc.: completed an acquisition or sale",

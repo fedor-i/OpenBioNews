@@ -102,6 +102,11 @@ jobs:
       - name: Show the LinkedIn draft
         run: |
           {
+            echo "## Post that shares the newsletter edition (add your own asides)"
+            echo '```'
+            python tools/weekly_brief.py --share
+            echo '```'
+            echo
             echo "## LinkedIn draft (review before posting)"
             echo '```'
             cat linkedin.txt

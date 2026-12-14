@@ -10,6 +10,7 @@ Runs with pytest (``pytest``) or directly (``python tests/test_brief.py``).
 
 from __future__ import annotations
 
+import re
 import sys
 import tempfile
 import xml.dom.minidom
@@ -598,19 +599,6 @@ def test_weeks_before_the_sec_section_still_render():
     assert "Not part of the brief yet that week." in page and "unavailable" not in page.split("<section")[0]
 
 
-if __name__ == "__main__":
-    failed = 0
-    for name, fn in sorted(globals().items()):
-        if name.startswith("test_") and callable(fn):
-            try:
-                fn()
-                print(f"  ok   {name}")
-            except AssertionError as exc:
-                failed += 1
-                print(f"  FAIL {name}: {exc}")
-    print("all passed" if not failed else f"{failed} failed")
-    sys.exit(1 if failed else 0)
-
 
 def test_continuations_and_same_week_repeats_are_noted():
     def trial(cite, org, what, n=100, why=""):
@@ -679,6 +667,44 @@ CASES_VERSUS = [
 ]
 
 
+def test_share_post_for_the_newsletter_edition():
+    # Issue #4, as the author shared it: the deal, the biggest stop, the follow-up.
+    brief = {"start": "2026-12-07", "end": "2026-12-13", "generated_at": "2026-12-14T00:00:00Z", "sections": {
+        "sec": {"total": 2, "items": [
+            {"cite": "S1", "url": "u1", "title": "Organon & Co.: was acquired", "size": 2.5e9, "facts": ["Organon & Co.", "8-K Item 2.01"],
+             "key": {"org": "Organon", "what": "was acquired", "extra": "M&A"},
+             "deal": {"by": "Sun Pharmaceutical Holdings USA", "value": "$11.75B", "per_share": "$14.00 per share in cash"}}]},
+        "stopped": {"total": 1, "items": [
+            {"cite": "NCT05636176", "url": "u2", "title": "HERMES", "facts": ["Novo Nordisk A/S", "4,874 participants", "Heart Failure"],
+             "key": {"org": "Novo Nordisk", "what": "Ziltivekimab"}, "note": "Terminated: No longer looking for participants."}]},
+        "new_trials": {"total": 1, "items": [
+            {"cite": "NCT07987382", "url": "u3", "title": "OLE of TPIP", "facts": ["Insmed Incorporated", "344 participants"],
+             "key": {"org": "Insmed", "what": "Treprostinil Palmitil Inhalation Powder"},
+             "related": [{"kind": "sec", "week": "2026-11-23", "cite": "A1", "label": "signed a merger or acquisition agreement",
+                          "date": "2026-11-24", "org": "Insmed", "terms": {"by": "Sanofi", "per_share": "$175.00 per share in cash"}}]}]}}}
+    text = wb.render_share(brief, 4)
+    assert text.splitlines()[0] == "New issue #4 is here:"
+    assert "Sun Pharmaceutical paid $14 a share for Organon ($11.75B deal)." in text
+    assert "Novo Nordisk ended a 4,874-patient trial and gave no reason." in text
+    assert ("Insmed, which agreed to be acquired by Sanofi for $175 a share (SEC filing, Nov 24), "
+            "registered a new treprostinil palmitil Phase 3.") in text
+    assert text.endswith("records, each linked to its source.") and "—" not in text
+    brief["sections"]["stopped"]["items"][0]["note"] = "Terminated: The study was terminated early for futility"
+    assert "Novo Nordisk ended a 4,874-patient trial (futility)." in wb.render_share(brief, 4)
+    assert '<pre id="share"' in wb.render_edition(wb.with_all_sections(brief), issue=4)
+
+
+def test_signed_deal_terms_only_when_the_filer_is_bought():
+    orig = wb.acquisition_terms
+    try:
+        wb.acquisition_terms = lambda item, ua: {"by": "Sanofi", "per_share": "$175.00 per share in cash"}
+        assert wb.signed_terms({"key": {"org": "Insmed"}}, "ua") == {"by": "Sanofi", "per_share": "$175.00 per share in cash"}
+        wb.acquisition_terms = lambda item, ua: {"by": "Artiva Biotherapeutics", "per_share": "$1.00 per share in cash"}
+        assert wb.signed_terms({"key": {"org": "Artiva"}}, "ua") == {}      # the filer is the buyer
+    finally:
+        wb.acquisition_terms = orig
+
+
 def test_head_to_head_trials_name_the_comparator():
     for what, title, want in CASES_VERSUS:
         assert wb.versus(what, title) == want, (what, title)
@@ -692,6 +718,7 @@ def test_head_to_head_trials_name_the_comparator():
     co = ["co-administration of cefepime and nacubactam", "co-administration of aztreonam and nacubactam"]
     assert wb._one_drug(co) == co
     assert wb.short_org("Eli Lilly and Company") == "Eli Lilly"
+    assert wb.short_org("Novo Nordisk A/S") == "Novo Nordisk" and wb.short_org("Insmed Incorporated") == "Insmed"
 
 
 def test_continuations_across_sections_and_drug_name_variants():
@@ -723,7 +750,11 @@ def test_continuations_across_sections_and_drug_name_variants():
     wb.mark_context(dec7, [nov16, nov23])
     notes = {i["cite"]: wb.context_notes(k, i) for k, s in dec7["sections"].items() for i in s["items"]}
     assert notes["NCT2"] == ["2nd new Risvutatug Rezetecan Phase 3 since Nov 16"]
-    assert notes["NCT3"] == ["Insmed signed a merger or acquisition agreement on Nov 24 (SEC)"]
+    assert notes["NCT3"] == ["Insmed signed a merger or acquisition agreement (SEC filing, Nov 24)"]
+    nov23["sections"]["sec"]["items"][0]["terms"] = {"by": "Sanofi", "per_share": "$175.00 per share in cash"}
+    wb.mark_context(dec7, [nov16, nov23])
+    assert wb.context_notes("new_trials", dec7["sections"]["new_trials"]["items"][1]) == [
+        "Insmed agreed to be acquired by Sanofi for $175 a share (SEC filing, Nov 24)"]
     assert notes["NCT4"] == [] and notes["NCT5"] == ["2nd new Maridebart cafraglutide Phase 3 this week"]
     assert notes["NCT6"] == ["venglustat approved as Infilbray on Nov 18"]
     assert notes["NCT7"] == []
@@ -816,3 +847,24 @@ def test_a_listed_company_registering_shares_is_not_an_ipo():
         wb._fetch_text = orig
     item = {"key": {"what": "registered an offering (F-1)", "extra": "financing"}, "facts": ["NeuroSense", "F-1"]}
     assert wb.sec_label(item) == "registered an offering (F-1)"
+
+def test_every_test_runs_in_ci():
+    """CI runs this file directly; a test defined below the runner block never runs there
+    (30 of 40 ran until Dec 14, 2026)."""
+    src = Path(__file__).read_text("utf-8")
+    after = src[src.index('if __name__ == "__main__":'):]
+    assert not re.findall(r"^def test_", after, re.M)
+
+
+if __name__ == "__main__":
+    failed = 0
+    for name, fn in sorted(globals().items()):
+        if name.startswith("test_") and callable(fn):
+            try:
+                fn()
+                print(f"  ok   {name}")
+            except Exception as exc:  # noqa: BLE001 - an error fails the test, not the run
+                failed += 1
+                print(f"  FAIL {name}: {exc}")
+    print("all passed" if not failed else f"{failed} failed")
+    sys.exit(1 if failed else 0)

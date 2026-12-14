@@ -130,7 +130,7 @@ def last_full_week(today: date) -> tuple[date, date]:
 # company, drug, condition, acronym. docs/index.html builds the same key words for
 # its live tiles; keep the two in step.
 _ORG_NOISE = re.compile(
-    r"\b(Inc|LLC|L\.L\.C|Ltd|Limited|Co|Corp|Corporation|GmbH|AG|SA|S\.A|plc|Pharmaceuticals?|"
+    r"\b(Inc|Incorporated|LLC|L\.L\.C|Ltd|Limited|Co|Corp|Corporation|GmbH|AG|A/S|SA|S\.A|plc|Pharmaceuticals?|"
     r"Pharma|Biosciences|Biotherapeutics|Therapeutics|Biopharma(ceuticals)?|"
     r"Research (&|and) Development|USA)\b\.?", re.I)
 _NOT_A_DRUG = re.compile(r"placebo|sham|vehicle|standard of care|usual care|best supportive|"
@@ -654,6 +654,18 @@ def acquisition_terms(item: dict, ua: str) -> dict:
         return {}
 
 
+def signed_terms(item: dict, ua: str) -> dict:
+    """For a company that signed a merger agreement: the buyer and price when the filer
+    is the one being bought (Insmed's 8-K names Sanofi as "Parent" and $175.00 a share
+    in cash). {} when the filer is the buyer or the terms can't be read. Kept apart
+    from ``deal``, which is for acquisitions that have closed."""
+    terms = acquisition_terms(item, ua)
+    org = _org1(item)
+    if not terms.get("by") or (org and terms["by"].lower().startswith(org)):
+        return {}
+    return {k: v for k, v in terms.items() if k in ("by", "per_share", "value")}
+
+
 def _signing_texts(item: dict, texts: list[str], ua: str) -> list[str]:
     """The text of the 8-K (and its press release) that announced a merger, found from
     the date the closing 8-K cites for it. [] when it can't be found."""
@@ -806,6 +818,10 @@ def collect_sec(start: date, end: date) -> dict:
             terms = acquisition_terms(it, ua)      # the buyer and the deal's value, as filed
             if terms:
                 it["deal"] = terms
+        elif it["key"].get("extra") == "M&A" and it["size"] >= 1e9 and "2.01" not in it["facts"][1]:
+            agreed = signed_terms(it, ua)          # Insmed: to be acquired by Sanofi, $175.00 a share
+            if agreed:
+                it["terms"] = agreed
         sec_key(it)
     rank = {"M&A": 0, "licensing": 0, "IPO": 1, "": 2, "financing": 3}   # deals together, by size
     items.sort(key=lambda i: next((f for f in i["facts"] if f.startswith("filed ")), ""), reverse=True)
@@ -951,7 +967,8 @@ def mark_context(brief: dict, earlier: list[dict]) -> dict:
                         rel.append({"kind": "sec", "week": b["start"], "cite": j.get("cite"),
                                     "label": j.get("title", "").split(": ", 1)[-1],
                                     "date": next((f[6:] for f in j.get("facts", []) if f.startswith("filed ")), ""),
-                                    "org": (j.get("key") or {}).get("org", "")})
+                                    "org": (j.get("key") or {}).get("org", ""),
+                                    **({"terms": j["terms"]} if j.get("terms") else {})})
             if rel:
                 it["related"] = rel[:2]
             else:
@@ -989,6 +1006,15 @@ def _ordinal(n: int) -> str:
     return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
 
 
+def _agreed(r: dict) -> str:
+    """"agreed to be acquired by Sanofi for $175 a share", or the filing's own label."""
+    t = r.get("terms") or {}
+    if not t.get("by"):
+        return r["label"]
+    price = re.sub(r"\.00\b", "", re.sub(r"\s*per share in cash$", " a share", t.get("per_share") or ""))
+    return f"agreed to be acquired by {_buyer(t['by'])}" + (f" for {price}" if price else "")
+
+
 def context_notes(key: str, item: dict) -> list[str]:
     """Plain-language notes for a record's links to other records, e.g.
     ["3rd pelacarsen trial stopped since Nov 23", "also posted results this week"]."""
@@ -1016,8 +1042,8 @@ def context_notes(key: str, item: dict) -> list[str]:
             out.append(f"{name} approved as {r['brand']} on {md(r['date'])}" if r.get("date")
                        else f"{name} approved as {r['brand']}")
         elif r["kind"] == "sec":
-            out.append(f"{r['org']} {r['label']} on {md(r['date'])} (SEC)" if r.get("date")
-                       else f"{r['org']} {r['label']} (SEC)")
+            out.append(f"{r['org']} {_agreed(r)} (SEC filing, {md(r['date'])})" if r.get("date")
+                       else f"{r['org']} {_agreed(r)} (SEC filing)")
         else:
             out.append({"new_trials": f"a new {name} Phase 3 listed week of {md(r['week'])}",
                         "results": f"{name} Phase 3 results posted week of {md(r['week'])}",
@@ -1420,7 +1446,96 @@ def highlights(brief: dict) -> list[tuple[str, str]]:
     return out
 
 
-def render_edition(brief: dict, per_section: int = 3) -> str:
+_NO_REASON = re.compile(r"^(?:|terminated|withdrawn|suspended|n/?a|none|other|"
+                        r"no longer looking for participants)\.?$", re.I)
+
+
+def _md(iso: str) -> str:
+    d = date.fromisoformat(iso)
+    return f"{d:%b} {d.day}"
+
+
+def _buyer(name: str) -> str:
+    """"Sun Pharmaceutical Holdings USA" -> "Sun Pharmaceutical": the acquiring vehicle's
+    holding-company words, not the buyer readers know."""
+    return re.sub(r",?\s+Holdings(?:\s+(?:USA|US|America|Inc\.?))?$", "", name or "").strip()
+
+
+def share_highlights(brief: dict) -> list[str]:
+    """Up to three facts for the short post that shares a newsletter edition, in the
+    order a reader cares about: the week's completed acquisition, the largest stopped
+    trial (saying so when the record gives no reason), and the strongest follow-up from
+    an earlier issue. Facts only; the author adds the asides."""
+    secs = with_all_sections(brief)["sections"]
+    items = lambda k: [] if "error" in secs[k] else secs[k].get("items") or []  # noqa: E731
+    out = []
+    deals = sorted((i for i in items("sec") if (i.get("deal") or {}).get("by")),
+                   key=lambda i: -(i.get("size") or 0))
+    if deals:
+        d, org = deals[0]["deal"], (deals[0].get("key") or {}).get("org") or deals[0]["facts"][0]
+        price = re.sub(r"\.00\b", "", re.sub(r"\s*per share in cash$", " a share", d.get("per_share") or ""))
+        if price:
+            out.append(f"{_buyer(d['by'])} paid {price} for {org}" + (f" ({d['value']} deal)." if d.get("value") else "."))
+        else:
+            out.append(f"{_buyer(d['by'])} completed its {d.get('value', '')} acquisition of {org}.".replace("  ", " "))
+    stopped = items("stopped")
+    if stopped:
+        it = stopped[0]                                   # largest by enrolment
+        org = (it.get("key") or {}).get("org") or it["facts"][0]
+        n = next((f.split()[0] for f in it["facts"] if f.endswith(" participants")), "")
+        size = f"{n}-patient " if n else ""
+        why = (it.get("note") or "").split(":", 1)[1].strip() if ":" in (it.get("note") or "") else ""
+        status = (it.get("note") or "").split(":", 1)[0].strip().lower() or "stopped"
+        verb = {"terminated": "ended", "withdrawn": "withdrew", "suspended": "paused"}.get(status, "stopped")
+        if _NO_REASON.match(why):
+            out.append(f"{org} {verb} a {size}trial and gave no reason.")
+        else:
+            import brief_slides as bs                      # noqa: PLC0415 - brief_slides imports this module
+            out.append(f"{org} {verb} a {size}trial ({bs.short_reason(it['note'])}).")
+    follow = None
+    for rank in ("sec", "approvals", "thread"):
+        for key in ("new_trials", "results", "stopped", "approvals"):
+            for it in items(key):
+                rel = [r for r in it.get("related") or [] if r["kind"] == rank]
+                th = it.get("thread")
+                if rel or (rank == "thread" and th and not th.get("this_week")):
+                    follow = (key, it, rel[0] if rel else None)
+                    break
+            if follow:
+                break
+        if follow:
+            break
+    if follow:
+        key, it, r = follow
+        org = (it.get("key") or {}).get("org", "")
+        drug = _drug(it) or (it.get("key") or {}).get("cond", "")
+        words = [w for w in drug.split() if w.lower() not in _DRUG_NOISE]
+        drug = " ".join(w.lower() if w.isalpha() and w.istitle() else w for w in words) or drug
+        did = {"new_trials": f"registered a new {drug} Phase 3", "results": f"posted Phase 3 results for {drug}",
+               "stopped": f"stopped a {drug} trial", "approvals": f"won FDA approval for {it.get('title', '')}"}[key]
+        if r and r["kind"] == "sec":
+            when = f" (SEC filing, {_md(r['date'])})" if r.get("date") else ""
+            out.append(f"{org}, which {_agreed(r)}{when}, {did}.")
+        elif r and r["kind"] == "approvals":
+            when = f" on {_md(r['date'])}" if r.get("date") else ""
+            out.append(f"{org} {did}, after its approval as {r['brand']}{when}.")
+        else:
+            out.append(f"{org} {did}: its {_ordinal(it['thread']['n'])} since {_md(it['thread']['since'])}.")
+    return out
+
+
+def render_share(brief: dict, issue: int | None = None) -> str:
+    """The short post that shares a newsletter edition on LinkedIn: the issue, three
+    facts with room for the author's asides, and where the records are."""
+    head = f"New issue #{issue} is here:" if issue else "New issue is here:"
+    lines = [head, ""]
+    for h in share_highlights(brief):
+        lines += [h, ""]
+    lines.append(f"All {distinct_records(brief)} records, each linked to its source.")
+    return "\n".join(lines)
+
+
+def render_edition(brief: dict, per_section: int = 3, issue: int | None = None) -> str:
     """The week as a LinkedIn newsletter edition: a page with the article (title,
     the week in numbers, the top records per section with links, and where to read
     the rest) and a button that copies it with its formatting, ready to paste into
@@ -1468,6 +1583,8 @@ def render_edition(brief: dict, per_section: int = 3) -> str:
             f'body. Attach the video or PDF from the weekly run in the post that shares it.</p>'
             f'<p><b>Title</b> (pick one):</p><ol>' + "".join(f"<li>{esc(t)}</li>" for t in titles) + "</ol>"
             f'<p><b>Cover image:</b> <a href="cards/{brief["end"]}.png">cards/{brief["end"]}.png</a></p>'
+            f'<p><b>Post text</b> (shares the edition; add your own asides):</p>'
+            f'<pre id="share" style="white-space:pre-wrap">{esc(render_share(brief, issue))}</pre>'
             f'<p><button id="copy" type="button">Copy article</button> <span id="ok"></span></p>'
             f'<section id="article">{"".join(art)}</section>'
             "<script>document.getElementById('copy').onclick=async()=>{const a=document.getElementById('article');"
@@ -1532,7 +1649,7 @@ def write_site(out: Path, sitemap: Path | None = None) -> list[dict]:
         "utf-8")
     (out / "feed.xml").write_text(render_feed(briefs, cards), "utf-8")
     if briefs:   # the newest week as a LinkedIn newsletter edition, ready to paste
-        (out / f"{briefs[0]['end']}-edition.html").write_text(render_edition(briefs[0]), "utf-8")
+        (out / f"{briefs[0]['end']}-edition.html").write_text(render_edition(briefs[0], issue=len(briefs)), "utf-8")
     if sitemap:
         sitemap.write_text(render_sitemap(briefs), "utf-8")
     if briefs:
@@ -1546,9 +1663,15 @@ def main(argv=None) -> int:
     ap.add_argument("--end", help="the Sunday the week ends on (YYYY-MM-DD)")
     ap.add_argument("--render-only", action="store_true", help="rebuild pages from data/*.json")
     ap.add_argument("--out", default=str(OUT))
+    ap.add_argument("--share", action="store_true",
+                    help="print the post that shares the newest edition, and stop")
     args = ap.parse_args(argv)
     out = Path(args.out)
     (out / "data").mkdir(parents=True, exist_ok=True)
+    if args.share:
+        weeks = sorted((out / "data").glob("*.json"))
+        print(render_share(with_all_sections(json.loads(weeks[-1].read_text("utf-8"))), len(weeks)))
+        return 0
 
     if not args.render_only:
         if args.end:

@@ -307,7 +307,7 @@
     {
      "title": "An Open-Label Extension (OLE) Study of Treprostinil Palmitil Inhalation Powder (TPIP) for Treatment of Pulmonary Arterial Hypertension (PAH)",
      "key": {
-      "org": "Insmed Incorporated",
+      "org": "Insmed",
       "what": "Treprostinil Palmitil Inhalation Powder",
       "cond": "Pulmonary Arterial Hypertension",
       "acr": ""
@@ -327,7 +327,12 @@
        "cite": "0001140361-26-045364",
        "label": "signed a merger or acquisition agreement",
        "date": "2026-11-24",
-       "org": "Insmed"
+       "org": "Insmed",
+       "terms": {
+        "per_share": "$175.00 per share in cash",
+        "by": "Sanofi",
+        "value": "$41B"
+       }
       }
      ]
     },
@@ -474,7 +479,7 @@
     {
      "title": "A Study to Investigate the Efficacy and Safety of Zaltenibart Compared With C5 Inhibitor (Eculizumab or Ravulizumab) in Adult Participants With PNH Who Have an Inadequate Response to C5 Inhibitor Treatment",
      "key": {
-      "org": "Novo Nordisk A/S",
+      "org": "Novo Nordisk",
       "what": "Zaltenibart vs C5 Inhibitor",
       "cond": "Paroxysmal Nocturnal Hemoglobinuria",
       "acr": "ZETA-PNH-2"
@@ -789,7 +794,7 @@
     {
      "title": "A Research Study to Look at How Ziltivekimab Works Compared to Placebo in People With Heart Failure and Inflammation",
      "key": {
-      "org": "Novo Nordisk A/S",
+      "org": "Novo Nordisk",
       "what": "Ziltivekimab",
       "cond": "Heart Failure",
       "acr": "HERMES"
