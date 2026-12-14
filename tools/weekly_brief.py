@@ -207,8 +207,12 @@ def collect_trials(start: date, end: date) -> dict:
     for key, adv in [
         ("new_trials", f"{INDUSTRY_P3} AND AREA[StudyFirstPostDate]{rng}"),
         ("results", f"{INDUSTRY_P3} AND AREA[ResultsFirstPostDate]{rng}"),
+        # A stopped trial's record can be edited years later (a new sponsor, a fixed
+        # typo) without the status changing; a status the sponsor last verified more
+        # than six months ago didn't change this week.
         ("stopped", f"{INDUSTRY_P3} AND AREA[OverallStatus](TERMINATED OR SUSPENDED OR "
-                    f"WITHDRAWN) AND AREA[LastUpdatePostDate]{rng}"),
+                    f"WITHDRAWN) AND AREA[LastUpdatePostDate]{rng} AND "
+                    f"AREA[StatusVerifiedDate]RANGE[{start - timedelta(days=183)},MAX]"),
     ]:
         try:
             total, items = _ct(adv)

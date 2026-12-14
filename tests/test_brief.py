@@ -237,6 +237,21 @@ def test_approvals_published_late_are_caught_the_next_week():
     assert {i["cite"] for i in sec["items"]} == {"NDA300001", "BLA300004"} and sec["total"] == 2
 
 
+def test_stopped_trials_must_have_a_recently_verified_status():
+    # Monopar's two ALXN1840 trials stopped in 2023 (status verified 2024) and were
+    # listed in Dec 2026 only because a new sponsor edited the records.
+    seen = []
+    orig = wb.get_json
+    try:
+        wb.get_json = lambda url, params=None, **kw: seen.append((params or {}).get("filter.advanced", "")) or {"studies": []}
+        wb.collect_trials(START, END)
+    finally:
+        wb.get_json = orig
+    stopped = next(q for q in seen if "TERMINATED" in q)
+    assert "AREA[StatusVerifiedDate]RANGE[2026-05-17,MAX]" in stopped
+    assert not any("StatusVerifiedDate" in q for q in seen if "TERMINATED" not in q)
+
+
 def test_trial_sections_and_stopped_reason():
     secs = _collect()["sections"]
     assert [i["cite"] for i in secs["new_trials"]["items"]] == ["NCT1", "NCT2"]
