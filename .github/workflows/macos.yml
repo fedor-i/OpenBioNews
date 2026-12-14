@@ -1,0 +1,51 @@
+name: CI (macOS)
+
+# The test suite on macOS, apart from the main CI: GitHub's macOS runners were often
+# unavailable to this repo in Dec 2026 (jobs waited out the queue limit and were
+# cancelled), and that turned the main CI red with nothing wrong in the code. Here a
+# missing runner only marks this workflow.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 6 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-macos-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: test (macos-15, py3.12)
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Byte-compile all modules
+        run: python -m compileall -q openbionews
+      - name: Run the test suite (standard library only)
+        run: python tests/test_pipeline.py
+      - name: Guard the hosted Insights analytics (standard library only)
+        run: python tests/test_web_insights.py
+      - name: Run the MCP server tool tests (standard library only)
+        run: python tests/test_mcp.py
+      - name: Weekly brief filters and rendering (standard library only)
+        run: python tests/test_brief.py
+      - name: Check the MCP and website rankings agree (shared spec, needs Node)
+        env:
+          OBN_REQUIRE_NODE: "1"
+        run: python tests/test_ranking_parity.py
+      - name: Verify the package installs and the CLI runs
+        run: |
+          pip install .
+          openbionews --version
+          openbionews run --demo --quiet --stdout

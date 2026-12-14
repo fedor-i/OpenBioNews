@@ -13,9 +13,7 @@ on:
 permissions:
   contents: read
 
-# A newer push to the same branch supersedes a run still in progress, so pushes in
-# quick succession don't queue macOS jobs behind each other; queued macOS jobs that
-# waited too long were cancelled and main showed red for no code reason (Dec 2026).
+# A newer push to the same branch supersedes a run still in progress.
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
@@ -28,22 +26,15 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # macos-15, not macos-latest: macos-latest became the macOS 26 image in late 2026
-        # and its jobs often got no runner within GitHub's queue limit and were cancelled.
-        os: [ubuntu-latest, macos-15, windows-latest]
+        # macOS runs in its own workflow (macos.yml): GitHub's macOS runners were often
+        # unavailable to this repo in Dec 2026 and a cancelled macOS job turned CI red.
+        os: [ubuntu-latest, windows-latest]
         python-version: ["3.9", "3.11", "3.12"]
         # ubuntu-latest is Ubuntu 26.04, which has no Python 3.9 build; test 3.9 on
         # Linux with the previous LTS while the package still supports it.
-        # macOS runs one job, the newest Python (3.9 and 3.11 are covered on Linux and
-        # Windows): GitHub gave this repo one macOS runner at a time in Dec 2026, and a
-        # second macOS job waited out the queue limit and was cancelled.
         exclude:
           - os: ubuntu-latest
             python-version: "3.9"
-          - os: macos-15
-            python-version: "3.9"
-          - os: macos-15
-            python-version: "3.11"
         include:
           - os: ubuntu-24.04
             python-version: "3.9"
