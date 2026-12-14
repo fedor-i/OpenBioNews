@@ -3894,6 +3894,19 @@ function keyDrug(names){
   }
   return out.slice(0,2).join(" + ");
 }
+// A drug named only after the title's "versus" (or "compared with") is the comparator:
+// "Risvutatug Rezetecan + Docetaxel" -> "Risvutatug Rezetecan vs Docetaxel" (same rule
+// as versus() in tools/weekly_brief.py).
+function versusDrug(what, title){
+  const parts=(what||"").split(" + "), m=/\b(?:versus|vs\.?|compared (?:with|to))\s/i.exec(title||"");
+  if(parts.length<2 || !m) return what;
+  const before=title.slice(0,m.index).toLowerCase(), after=title.slice(m.index+m[0].length).toLowerCase();
+  for(let k=1;k<parts.length;k++){
+    const w=(parts[k].toLowerCase().match(/[a-z0-9][a-z0-9-]{2,}/g)||[])[0];
+    if(w && after.includes(w) && !before.includes(w)) return parts.slice(0,k).join(" + ")+" vs "+parts.slice(k).join(" + ");
+  }
+  return what;
+}
 function keyCond(c){
   c=(c||"").trim(); const m=/^([^,()]+), ([^,()]+)$/.exec(c);
   return m && m[2].split(" ").length<=2 ? `${m[2]} ${m[1]}` : c;
@@ -3991,7 +4004,8 @@ const statusHTML=counts=>`<ul class="facts" aria-label="Status mix">`+counts.map
 function trialRec(st){
   const ps=st.protocolSection||{};
   const acr=dig(ps,"identificationModule","acronym")||"";
-  const drug=keyDrug((dig(ps,"armsInterventionsModule","interventions")||[]).map(i=>i.name));
+  const drug=versusDrug(keyDrug((dig(ps,"armsInterventionsModule","interventions")||[]).map(i=>i.name)),
+                       dig(ps,"identificationModule","briefTitle")||"");
   const en=dig(ps,"designModule","enrollmentInfo")||{};
   return {
     id:dig(ps,"identificationModule","nctId"),

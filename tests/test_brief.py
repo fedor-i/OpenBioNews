@@ -667,6 +667,24 @@ def test_acquired_company_shows_the_deal_not_its_float():
     assert wb.deal_terms(["no merger terms here"]) == {}
 
 
+CASES_VERSUS = [
+    ("Risvutatug Rezetecan + Docetaxel", "EMBOLD Prostate-304: A Study of Risvutatug Rezetecan Versus Docetaxel in Participants",
+     "Risvutatug Rezetecan vs Docetaxel"),
+    ("IBI354 + T-DM1", "A Clinical Study Comparing IBI354 Versus Trastuzumab Emtansine (T-DM1) as Adjuvant Therapy", "IBI354 vs T-DM1"),
+    ("Enicepatide + Semaglutide", "Effects of Enicepatide Versus Semaglutide in Participants With Type 2 Diabetes",
+     "Enicepatide vs Semaglutide"),
+    ("Ceralasertib + Durvalumab", "Ceralasertib Plus Durvalumab Versus Docetaxel in NSCLC", "Ceralasertib + Durvalumab"),
+    ("Zaltenibart + C5 Inhibitor", "Zaltenibart Compared With C5 Inhibitor Treatment in PNH", "Zaltenibart vs C5 Inhibitor"),
+    ("Pelacarsen + Inclisiran", "Lp(a) Lowering Study of Pelacarsen (TQJ230) With Background Inclisiran", "Pelacarsen + Inclisiran"),
+]
+
+
+def test_head_to_head_trials_name_the_comparator():
+    for what, title, want in CASES_VERSUS:
+        assert wb.versus(what, title) == want, (what, title)
+    assert wb._drug({"key": {"what": "Risvutatug Rezetecan vs Docetaxel"}}) == "Risvutatug Rezetecan"
+
+
 def test_continuations_across_sections_and_drug_name_variants():
     # Issue #4 (Dec 7-13) against issues #1-#3: GSK named risvutatug rezetecan "Ris-Rez" in
     # one record; Sanofi's venglustat was approved as Infilbray before its Phase 3 results;

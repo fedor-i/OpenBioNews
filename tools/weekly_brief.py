@@ -161,6 +161,26 @@ def key_drug(names) -> str:
     return " + ".join(out[:2])
 
 
+_VERSUS = re.compile(r"\b(?:versus|vs\.?|compared (?:with|to))\s", re.I)
+
+
+def versus(what: str, title: str) -> str:
+    """Mark a comparator: "Risvutatug Rezetecan + Docetaxel" in "... Risvutatug Rezetecan
+    Versus Docetaxel ..." is a head-to-head trial, not a combination, so it reads
+    "Risvutatug Rezetecan vs Docetaxel". The title decides: a drug named only after
+    its "versus" (or "compared with") is the comparator."""
+    parts = what.split(" + ")
+    m = _VERSUS.search(title or "")
+    if len(parts) < 2 or not m:
+        return what
+    before, after = title[:m.start()].lower(), title[m.end():].lower()
+    for k in range(1, len(parts)):
+        words = re.findall(r"[a-z0-9][a-z0-9-]{2,}", parts[k].lower())
+        if words and words[0] in after and words[0] not in before:
+            return " + ".join(parts[:k]) + " vs " + " + ".join(parts[k:])
+    return what
+
+
 def key_cond(cond: str) -> str:
     """Index-style "Depressive Disorder, Major" -> "Major Depressive Disorder"."""
     m = re.fullmatch(r"([^,()]+), ([^,()]+)", (cond or "").strip())
@@ -192,7 +212,8 @@ def _ct(adv: str) -> tuple[int, list[dict]]:
                  ps.get("armsInterventionsModule", {}).get("interventions", []) or []]
         items.append({
             "title": ident.get("briefTitle", nct),
-            "key": {"org": short_org(facts[0]), "what": key_drug(drugs) or ident.get("acronym", ""),
+            "key": {"org": short_org(facts[0]),
+                    "what": versus(key_drug(drugs), ident.get("briefTitle", "")) or ident.get("acronym", ""),
                     "cond": key_cond(conditions[0]) if conditions else "",
                     "acr": ident.get("acronym", "")},
             "url": f"https://clinicaltrials.gov/study/{nct}",
@@ -791,7 +812,7 @@ THREADS = ("new_trials", "results", "stopped", "approvals", "sec")
 
 def _drug(item: dict) -> str:
     """The lead drug of a record ("Pelacarsen + Inclisiran" -> "Pelacarsen")."""
-    return ((item.get("key") or {}).get("what") or "").split(" + ")[0].strip()
+    return re.split(r" \+ | vs ", (item.get("key") or {}).get("what") or "")[0].strip()
 
 
 # Words in a drug field that aren't the drug's name.

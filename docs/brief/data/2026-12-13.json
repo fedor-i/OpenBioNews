@@ -27,7 +27,7 @@
      "title": "A Clinical Study Comparing IBI354 Versus Trastuzumab Emtansine (T-DM1) as Postoperative Adjuvant Therapy in HER2-positive Breast Cancer Patients With Residual Invasive Disease After Neoadjuvant Therapy",
      "key": {
       "org": "Innovent Biopharmaceutical Technology (Hangzhou)",
-      "what": "IBI354 + T-DM1",
+      "what": "IBI354 vs T-DM1",
       "cond": "HER2-positive Breast Cancer",
       "acr": ""
      },
@@ -78,7 +78,7 @@
      "title": "EMBOLD Prostate-304: A Study of Risvutatug Rezetecan Versus Docetaxel in Participants With Metastatic, Chemo-naïve Androgen Pathway Modulator-resistant Prostate Cancer (Previously Known as mCRPC)",
      "key": {
       "org": "GlaxoSmithKline",
-      "what": "Risvutatug Rezetecan + Docetaxel",
+      "what": "Risvutatug Rezetecan vs Docetaxel",
       "cond": "Prostate Neoplasms",
       "acr": ""
      },
@@ -99,7 +99,7 @@
      "title": "A Clinical Study to Evaluate the Effects of Enicepatide Versus Semaglutide in Participants With Type 2 Diabetes and Inadequate Blood Sugar Control on Insulin and/or Oral Glucose-Lowering Medications",
      "key": {
       "org": "Hoffmann-La Roche",
-      "what": "Enicepatide + Semaglutide",
+      "what": "Enicepatide vs Semaglutide",
       "cond": "Type 2 Diabetes Mellitus",
       "acr": "ENI-SPIRE-3"
      },
@@ -133,7 +133,7 @@
      "title": "A Study of Ivonescimab Versus Durvalumab Following Concurrent Chemoradiation Therapy in Patients With Unresectable Stage III Non-Small Cell Lung Cancer (HARMONi-10)",
      "key": {
       "org": "Summit",
-      "what": "Ivonescimab + Durvalumab",
+      "what": "Ivonescimab vs Durvalumab",
       "cond": "Unresectable Non-small Cell Lung Cancer (NSCLC)",
       "acr": "HARMONi-10"
      },
@@ -167,7 +167,7 @@
      "title": "A Phase 3 Study of HS-20117-2 Plus mFOLFOX6 Versus Cetuximab Plus mFOLFOX6 as First-Line Treatment in Participants With Unresectable or Metastatic RAS/BRAF Wild-Type Colorectal Cancer",
      "key": {
       "org": "Hansoh BioMedical R&D Company",
-      "what": "HS-20117-2 combination with mFOLFOX6 + Cetuximab combination with mFOLFOX6",
+      "what": "HS-20117-2 combination with mFOLFOX6 vs Cetuximab combination with mFOLFOX6",
       "cond": "Colorectal Cancer (CRC)",
       "acr": ""
      },
@@ -235,7 +235,7 @@
      "title": "A Study to Evaluate INCA033989 Versus Best Available Therapy in Participants With Myelofibrosis and a CALR Mutation Previously Treated With JAK Inhibitors",
      "key": {
       "org": "Incyte",
-      "what": "INCA033989 + Best Available Treatment",
+      "what": "INCA033989 vs Best Available Treatment",
       "cond": "Myelofibrosis",
       "acr": "EXCALIBUR-MF2"
      },
@@ -369,7 +369,7 @@
      "title": "A Phase III Clinical Study of Subcutaneous vs Intravenous HS-20117 Combined With Aumolertinib as First-line Treatment in Participants With EGFR-Sensitive Mutations, Locally Advanced or Metastatic Non-Squamous Non-Small Cell Lung Cancer",
      "key": {
       "org": "Hansoh BioMedical R&D Company",
-      "what": "HS-20117-2 + HS-20117",
+      "what": "HS-20117-2 vs HS-20117",
       "cond": "Non-Squamous Non-Small Cell Lung Cancer (NSCLC)",
       "acr": ""
      },
@@ -475,7 +475,7 @@
      "title": "A Study to Investigate the Efficacy and Safety of Zaltenibart Compared With C5 Inhibitor (Eculizumab or Ravulizumab) in Adult Participants With PNH Who Have an Inadequate Response to C5 Inhibitor Treatment",
      "key": {
       "org": "Novo Nordisk A/S",
-      "what": "Zaltenibart + C5 Inhibitor",
+      "what": "Zaltenibart vs C5 Inhibitor",
       "cond": "Paroxysmal Nocturnal Hemoglobinuria",
       "acr": "ZETA-PNH-2"
      },

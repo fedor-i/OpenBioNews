@@ -667,6 +667,22 @@ def test_page_script_parses_on_older_safari():
     hits = re.findall(r".{0,40}\(\?<[=!].{0,20}", js)
     assert not hits, f"regex lookbehind breaks Safari < 16.4: {hits[:2]}"
 
+def test_site_marks_comparators_like_the_brief():
+    """versusDrug() on the site gives the same names as versus() in the weekly brief."""
+    import shutil, subprocess, sys as _sys
+    node = shutil.which("node")
+    if not node:
+        print("  skip (no node)"); return
+    _sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+    _sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import json as _json
+    from test_brief import CASES_VERSUS
+    js = SRC[SRC.index("function versusDrug("):]
+    js = js[:js.index("\nfunction ", 10)]
+    prog = js + "\nconst cases=" + _json.dumps([[w, t] for w, t, _ in CASES_VERSUS]) + \
+        ";console.log(JSON.stringify(cases.map(([w,t])=>versusDrug(w,t))));"
+    out = _json.loads(subprocess.run([node, "-e", prog], capture_output=True, text=True, check=True).stdout)
+    assert out == [want for _, _, want in CASES_VERSUS]
 
 if __name__ == "__main__":
     failures = 0

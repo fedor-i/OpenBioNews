@@ -163,7 +163,7 @@
      "title": "A Study to Investigate the Efficacy and Safety of Zaltenibart Compared With C5 Inhibitor Ravulizumab in Adult Participants With PNH Who Are naïve to Complement-inhibitor Treatment",
      "key": {
       "org": "Novo Nordisk A/S",
-      "what": "Zaltenibart + Ravulizumab",
+      "what": "Zaltenibart vs Ravulizumab",
       "cond": "Paroxysmal Nocturnal Hemoglobinuria",
       "acr": "ZETA-PNH-1"
      },
@@ -197,7 +197,7 @@
      "title": "PRO-252 Versus Krytantek Ofteno® PF in Participants With Primary Open-Angle Glaucoma and/or Ocular Hypertension",
      "key": {
       "org": "Laboratorios Sophia de C.V.",
-      "what": "PRO-252 + Krytantek Ofteno® PF",
+      "what": "PRO-252 vs Krytantek Ofteno® PF",
       "cond": "Glaucoma Open-Angle",
       "acr": ""
      },
@@ -551,7 +551,7 @@
      "title": "Study of Formoterol 6 mcg/Fluticasone 125 mcg by Eurofarma Laboratórios S.A. Versus Alenia® 6 mcg/200 mcg in Patients With Asthma (FORASMA)",
      "key": {
       "org": "Eurofarma Laboratorios",
-      "what": "N0783 + Alenia®",
+      "what": "N0783 vs Alenia®",
       "cond": "Moderate Asthma",
       "acr": "FORASMA"
      },
