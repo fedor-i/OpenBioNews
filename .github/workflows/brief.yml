@@ -5,9 +5,11 @@ name: Weekly brief
 # to review and edit before posting. The page itself is records only, each linked to
 # its official source, so it's published without a manual step.
 on:
-  # GitHub starts scheduled runs late on busy days (10-12 h on this repo) and sometimes
-  # drops them, so there are three tries; the first to run builds the week and the
-  # others see it's published and stop.
+  # GitHub starts scheduled runs late (9-17 h on this repo in Dec 2026) and sometimes
+  # not at all, so there are three tries; the first to run builds the week and the
+  # others see it's published and stop. If none has run by Monday morning, the week is
+  # built with the same steps outside Actions and pushed (as on Dec 14, 2026); these
+  # runs then find it published and do nothing.
   schedule:
     - cron: "23 1 * * 1"        # Mondays, 01:23 UTC
     - cron: "41 7 * * 1"        # Mondays, 07:41 UTC
