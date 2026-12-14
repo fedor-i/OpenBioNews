@@ -688,6 +688,8 @@ def test_share_post_for_the_newsletter_edition():
     assert "Novo Nordisk ended a 4,874-patient trial and gave no reason." in text
     assert ("Insmed, which agreed to be acquired by Sanofi for $175 a share (SEC filing, Nov 24), "
             "registered a new treprostinil palmitil Phase 3.") in text
+    brief["sections"]["new_trials"]["items"][0]["title"] = "An Open-Label Extension (OLE) Study of TPIP for PAH"
+    assert "registered a long-term extension of its treprostinil palmitil Phase 3." in wb.render_share(brief, 4)
     assert text.endswith("records, each linked to its source.") and "—" not in text
     brief["sections"]["stopped"]["items"][0]["note"] = "Terminated: The study was terminated early for futility"
     assert "Novo Nordisk ended a 4,874-patient trial (futility)." in wb.render_share(brief, 4)

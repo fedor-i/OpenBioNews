@@ -1511,7 +1511,10 @@ def share_highlights(brief: dict) -> list[str]:
         drug = _drug(it) or (it.get("key") or {}).get("cond", "")
         words = [w for w in drug.split() if w.lower() not in _DRUG_NOISE]
         drug = " ".join(w.lower() if w.isalpha() and w.istitle() else w for w in words) or drug
-        did = {"new_trials": f"registered a new {drug} Phase 3", "results": f"posted Phase 3 results for {drug}",
+        ext = re.search(r"\bextension\b|\bOLE\b|roll-?over", it.get("title", ""), re.I)
+        did = {"new_trials": (f"registered a long-term extension of its {drug} Phase 3" if ext
+                              else f"registered a new {drug} Phase 3"),
+               "results": f"posted Phase 3 results for {drug}",
                "stopped": f"stopped a {drug} trial", "approvals": f"won FDA approval for {it.get('title', '')}"}[key]
         if r and r["kind"] == "sec":
             when = f" (SEC filing, {_md(r['date'])})" if r.get("date") else ""
