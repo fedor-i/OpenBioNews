@@ -250,8 +250,15 @@ APPROVAL_TYPES = {"TYPE 1": "new molecular entity", "TYPE 2": "new active ingred
                   "TYPE 9": "new indication, not to be marketed", "TYPE 10": "new indication, marketed separately"}
 
 
+# openFDA publishes approvals a few days late, so a week's brief misses those from its
+# last days. Each brief also looks back this far and lists approvals that reached the
+# records since (drop_repeats leaves out the ones an earlier issue already listed).
+APPROVALS_LOOKBACK = timedelta(days=14)
+
+
 def collect_approvals(start: date, end: date) -> dict:
-    s8, e8 = start.strftime("%Y%m%d"), end.strftime("%Y%m%d")
+    week8 = start.strftime("%Y%m%d")
+    s8, e8 = (start - APPROVALS_LOOKBACK).strftime("%Y%m%d"), end.strftime("%Y%m%d")
     search = (f'submissions.submission_type:"ORIG"+AND+submissions.submission_status:"AP"'
               f"+AND+submissions.submission_status_date:[{s8}+TO+{e8}]")
     try:
@@ -279,6 +286,7 @@ def collect_approvals(start: date, end: date) -> dict:
         if not generic:
             generic = ", ".join(a.get("name", "") for a in products[0].get("active_ingredients", []) or [])
         sub = orig[0]
+        late = sub["submission_status_date"] < week8
         kind = APPROVAL_TYPES.get((sub.get("submission_class_code") or "").upper(), "")
         facts = [app.get("sponsor_name", "").title(),
                  generic.lower() if generic else "",
@@ -298,7 +306,9 @@ def collect_approvals(start: date, end: date) -> dict:
                       # Drugs@FDA can take weeks to publish a new approval's page; the
                       # openFDA record this came from always exists.
                       "source_url": _appl_url(appno),
-                      "cite": appno, "facts": [f for f in facts if f], "note": ""})
+                      "cite": appno, "facts": [f for f in facts if f],
+                      "note": "Approved before this week; reached FDA's records after the last issue." if late else "",
+                      **({"late": True} if late else {})})
     # Priority reviews first; then established sponsors (more applications at FDA) ahead
     # of one-product companies, so a short list (a slide fits three) shows the names a
     # reader knows; then by name.
@@ -1169,7 +1179,9 @@ def render_linkedin(brief: dict) -> str:
         prio = [i for i in a["items"] if "priority review" in i["facts"]]
         named = "".join(f"\n   – {i['title']} ({i['facts'][1]}, {i['facts'][0]})" if len(i["facts"]) > 2
                         else f"\n   – {i['title']} ({i['facts'][0]})" for i in prio)
+        late = sum(1 for i in a["items"] if i.get("late"))
         lines.append(f"• {_n(a['total'], 'original FDA approval', 'original FDA approvals')} (NDA/BLA)"
+                     + (f", {late} of them from earlier weeks, newly in FDA's records" if late else "")
                      + (f", {len(prio)} with priority review:{named}" if prio else ""))
     if ok("sec"):
         lines.append(f"• {_n(secs['sec']['total'], 'biopharma SEC filing', 'biopharma SEC filings')}"

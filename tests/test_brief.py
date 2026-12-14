@@ -207,6 +207,33 @@ def test_approvals_keep_only_original_branded_approvals_in_the_week():
     assert items[1]["title"] == "NDA200003"                 # no brand: the number, not "Nda200003"
 
 
+def test_approvals_published_late_are_caught_the_next_week():
+    # openFDA lags a few days: an approval from last Thursday appears only after last
+    # week's brief ran. This week's brief lists it, marked, unless an issue already did.
+    app = lambda no, d: {"application_number": no, "sponsor_name": "ACME", "products": [{"brand_name": "X" + no[-1]}],
+                         "submissions": [{"submission_type": "ORIG", "submission_status": "AP",
+                                          "submission_status_date": d}]}
+    payload = {"results": [app("NDA300001", "20261118"), app("NDA300002", "20261112"), app("NDA300003", "20261030")]}
+    orig, apps = wb.get_json, wb._sponsor_apps
+    try:
+        wb.get_json = lambda url, **kw: payload
+        wb._sponsor_apps = lambda sponsor: 1
+        sec = wb.collect_approvals(START, END)
+    finally:
+        wb.get_json, wb._sponsor_apps = orig, apps
+    by = {i["cite"]: i for i in sec["items"]}
+    assert set(by) == {"NDA300001", "NDA300002"}            # 14 days back, not further
+    assert "late" not in by["NDA300001"] and by["NDA300002"]["late"]
+    assert "reached FDA's records after the last issue" in by["NDA300002"]["note"]
+    brief = {"start": str(START), "end": str(END), "generated_at": "2026-11-30T00:00:00Z",
+             "sections": {"approvals": sec}}
+    draft = wb.render_linkedin(wb.with_all_sections(brief))
+    assert "2 original FDA approvals (NDA/BLA), 1 of them from earlier weeks, newly in FDA's records" in draft
+    earlier = [{"sections": {"approvals": {"items": [{"cite": "NDA300002"}]}}}]
+    wb.drop_repeats(brief, earlier)                          # last week's issue already had it
+    assert [i["cite"] for i in sec["items"]] == ["NDA300001"] and sec["total"] == 1
+
+
 def test_trial_sections_and_stopped_reason():
     secs = _collect()["sections"]
     assert [i["cite"] for i in secs["new_trials"]["items"]] == ["NCT1", "NCT2"]
