@@ -140,7 +140,12 @@
       "600 participants",
       "Migraine"
      ],
-     "note": ""
+     "note": "",
+     "thread": {
+      "n": 2,
+      "since": "2026-11-23",
+      "this_week": true
+     }
     },
     {
      "title": "A Phase 3 Study of Rezpegaldesleukin (NKTR-358) in the Treatment of Patients ≥ 12 Years of Age With Moderate-to-Severe Atopic Dermatitis Previously Treated With Biologic and/or Oral JAK Inhibitor Therapy (ZENITH AD-3)",
@@ -602,7 +607,12 @@
       "246 participants",
       "Atherosclerotic Cardiovascular Disease (ASCVD)"
      ],
-     "note": "Terminated: Study terminated by sponsor following the outcome of the Lp(a)HORIZON study (NCT04023552), which did not meet its primary endpoint"
+     "note": "Terminated: Study terminated by sponsor following the outcome of the Lp(a)HORIZON study (NCT04023552), which did not meet its primary endpoint",
+     "thread": {
+      "n": 2,
+      "since": "2026-11-23",
+      "this_week": true
+     }
     },
     {
      "title": "A Study of Aticaprant 10 mg as Adjunctive Therapy in Adult Participants With Major Depressive Disorder (MDD) With Moderate-to-severe Anhedonia and Inadequate Response to Current Antidepressant Therapy and Long-term Extension Treatment With Aticaprant",
@@ -676,7 +686,12 @@
       "4 participants",
       "Adolescent Lupus Nephritis, Pediatric Lupus Nephritis"
      ],
-     "note": "Terminated: Sponsor decision (not related to safety)"
+     "note": "Terminated: Sponsor decision (not related to safety)",
+     "thread": {
+      "n": 2,
+      "since": "2026-11-23",
+      "this_week": true
+     }
     }
    ]
   },

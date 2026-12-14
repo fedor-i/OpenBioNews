@@ -335,7 +335,12 @@
      "note": "",
      "also": [
       "stopped"
-     ]
+     ],
+     "thread": {
+      "n": 2,
+      "since": "2026-11-30",
+      "this_week": true
+     }
     },
     {
      "title": "A Study to Find Out if ASP5354 Can Clearly Help Show the Ureter During Surgery in People With or Without Kidney Disease",
@@ -954,7 +959,12 @@
       "filed 2026-11-30"
      ],
      "note": "",
-     "size": 21600000.0
+     "size": 21600000.0,
+     "thread": {
+      "n": 2,
+      "since": "2026-11-30",
+      "this_week": true
+     }
     },
     {
      "title": "IGC Pharma, Inc.: signed a financing agreement",

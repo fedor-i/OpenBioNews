@@ -641,8 +641,9 @@ def test_continuations_and_same_week_repeats_are_noted():
     import brief_slides as bs
     page = dict(bs.slides(wk2))["stopped"]
     assert ">3rd since Nov 23<" in page and ">also posted results<" in page
-    wb.mark_context(wk1, [])                                 # a first week has no threads
-    assert not any("thread" in i for i in wk1["sections"]["stopped"]["items"])
+    wb.mark_context(wk1, [])                                 # a repeat within the week is noted as such
+    first, second = wk1["sections"]["stopped"]["items"]
+    assert "thread" not in first and wb.context_notes("stopped", second) == ["2nd pelacarsen trial stopped this week"]
 
 
 def test_acquired_company_shows_the_deal_not_its_float():
@@ -664,6 +665,44 @@ def test_acquired_company_shows_the_deal_not_its_float():
                                    "$73.00 per share in cash")
     assert "$9.1B" not in right
     assert wb.deal_terms(["no merger terms here"]) == {}
+
+
+def test_continuations_across_sections_and_drug_name_variants():
+    # Issue #4 (Dec 7-13) against issues #1-#3: GSK named risvutatug rezetecan "Ris-Rez" in
+    # one record; Sanofi's venglustat was approved as Infilbray before its Phase 3 results;
+    # Insmed, which signed a merger agreement, registered a new Phase 3; Amgen registered
+    # two MariTide trials in one week. A shared salt ("chloride") is not a shared drug.
+    def trial(cite, org, what, title=None, cond=""):
+        return {"cite": cite, "url": cite, "title": title or what, "key": {"org": org, "what": what, "cond": cond},
+                "facts": [org, "100 participants"], "note": ""}
+    nov16 = {"start": "2026-11-16", "end": "2026-11-22", "sections": {
+        "new_trials": {"items": [trial("NCT1", "GlaxoSmithKline", "Ris-Rez + Atezolizumab",
+                                       "A Study of Risvutatug Rezetecan in Combination With Atezolizumab")]},
+        "approvals": {"items": [{"cite": "NDA221144", "title": "Infilbray", "facts": ["Genzyme", "venglustat", "approved 2026-11-18"],
+                                 "key": {"org": "Genzyme", "what": "Infilbray", "cond": "venglustat"}},
+                                {"cite": "NDA215783", "title": "Phenylephrine", "facts": ["Inforlife", "approved 2026-11-16"],
+                                 "key": {"org": "Inforlife", "what": "Phenylephrine Hydrochloride In Sodium Chloride",
+                                         "cond": "phenylephrine hydrochloride in sodium chloride"}}]}}}
+    nov23 = {"start": "2026-11-23", "end": "2026-11-29", "sections": {
+        "sec": {"items": [{"cite": "A1", "title": "Insmed Inc: signed a merger or acquisition agreement",
+                           "facts": ["Insmed Inc", "8-K Item 1.01", "filed 2026-11-24"], "key": {"org": "Insmed", "what": "M&A", "extra": "M&A"}}]}}}
+    dec7 = {"start": "2026-12-07", "end": "2026-12-13", "sections": {
+        "new_trials": {"items": [trial("NCT2", "GlaxoSmithKline", "Risvutatug Rezetecan + Docetaxel"),
+                                 trial("NCT3", "Insmed Incorporated", "Treprostinil Palmitil Inhalation Powder"),
+                                 trial("NCT4", "Amgen", "Maridebart cafraglutide"),
+                                 trial("NCT5", "Amgen", "Maridebart cafraglutide")]},
+        "results": {"items": [trial("NCT6", "Sanofi", "Venglustat + imiglucerase"),
+                              trial("NCT7", "Astellas", "Pudexacianinium chloride")]}}}
+    wb.mark_context(dec7, [nov16, nov23])
+    notes = {i["cite"]: wb.context_notes(k, i) for k, s in dec7["sections"].items() for i in s["items"]}
+    assert notes["NCT2"] == ["2nd new Risvutatug Rezetecan Phase 3 since Nov 16"]
+    assert notes["NCT3"] == ["Insmed signed a merger or acquisition agreement on Nov 24 (SEC)"]
+    assert notes["NCT4"] == [] and notes["NCT5"] == ["2nd new Maridebart cafraglutide Phase 3 this week"]
+    assert notes["NCT6"] == ["venglustat approved as Infilbray on Nov 18"]
+    assert notes["NCT7"] == []
+    import brief_slides as bs
+    assert bs.tags("results", dec7["sections"]["results"]["items"][0]) == ["approved Nov 18"]
+    assert bs.tags("new_trials", dec7["sections"]["new_trials"]["items"][3]) == ["2nd this week"]
 
 
 def test_deal_terms_when_the_buyer_comes_first_and_the_value_is_in_the_signing_release():

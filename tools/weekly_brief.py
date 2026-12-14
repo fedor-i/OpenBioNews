@@ -794,6 +794,41 @@ def _drug(item: dict) -> str:
     return ((item.get("key") or {}).get("what") or "").split(" + ")[0].strip()
 
 
+# Words in a drug field that aren't the drug's name.
+_DRUG_NOISE = {"placebo", "injection", "tablet", "tablets", "inhalation", "powder", "vaccine", "standard",
+               "therapy", "treatment", "combination", "subcutaneous", "intravenous", "solution", "capsule",
+               "capsules", "matching", "control", "chemotherapy", "background", "inhibitor", "inhibitors",
+               # salts and vehicles: "pudexacianinium chloride" is not "phenylephrine ... chloride"
+               "chloride", "hydrochloride", "sodium", "potassium", "calcium", "magnesium", "acetate",
+               "sulfate", "phosphate", "citrate", "maleate", "mesylate", "tartrate", "succinate",
+               "bromide", "fumarate", "besylate", "dextrose", "saline", "water", "extended", "release"}
+
+
+def _lead_names(key: str, item: dict) -> set:
+    """The lead drug's name words: "Risvutatug Rezetecan + Docetaxel" -> {risvutatug,
+    rezetecan}; for an approval, its generic name ("venglustat", "denosumab-bcfi")."""
+    k = item.get("key") or {}
+    text = k.get("cond", "") if key == "approvals" else _drug(item)
+    return {w for w in re.findall(r"[a-z][a-z0-9]{5,}", text.lower()) if w not in _DRUG_NOISE}
+
+
+def _org1(item: dict) -> str:
+    return (re.findall(r"[a-z0-9]+", ((item.get("key") or {}).get("org") or "").lower()) or [""])[0]
+
+
+def _same_drug(key: str, it: dict, key2: str, other: dict) -> bool:
+    """Whether two records are about the same drug. Names can differ between records
+    ("Ris-Rez" in one, "Risvutatug Rezetecan" in another), so a lead drug that one
+    record names in full and the other only in its title counts, for the same company."""
+    a, b = _lead_names(key, it), _lead_names(key2, other)
+    if a & b:
+        return True
+    if _org1(it) and _org1(it) == _org1(other):
+        return bool((a and all(w in (other.get("title") or "").lower() for w in a))
+                    or (b and all(w in (it.get("title") or "").lower() for w in b)))
+    return False
+
+
 def _thread(key: str, item: dict) -> tuple | None:
     """What makes two records the same story: the company for SEC filings, the company
     and lead drug otherwise. None when the record has no usable names."""
@@ -810,28 +845,69 @@ def mark_context(brief: dict, earlier: list[dict]) -> dict:
     """Note, on each record, how it connects to the rest of the brief:
 
     * ``thread``: the same company and drug (the same company, for SEC filings) in the
-      same section of an earlier issue, e.g. a third pelacarsen trial stopped in two
-      weeks. {"n": how many so far including this one, "since": the first week's start}.
+      same section of an earlier issue or earlier in this one, e.g. a third pelacarsen
+      trial stopped in two weeks. {"n": how many so far including this one, "since": the first week's start}.
     * ``also``: the same trial in another section this week (it posted results and was
       stopped in the same week).
 
     Records are never dropped here; drop_repeats handles exact repeats."""
     weeks = sorted(earlier, key=lambda b: b["end"])
     secs = brief["sections"]
+
+    def same_story(key, a, b):
+        ta, tb = _thread(key, a), _thread(key, b)
+        if ta is None or tb is None:
+            return False
+        return ta == tb or (key != "sec" and ta[1] == tb[1] and _same_drug(key, a, key, b))
+
     for key in THREADS:
-        seen_now: dict = {}
-        for it in secs.get(key, {}).get("items") or []:
-            th = _thread(key, it)
-            if th is None:
+        items = secs.get(key, {}).get("items") or []
+        for pos, it in enumerate(items):
+            if _thread(key, it) is None:
                 continue
             before = [(b["start"], i.get("cite")) for b in weeks
-                      for i in (b.get("sections", {}).get(key, {}).get("items") or []) if _thread(key, i) == th]
-            n = len(before) + seen_now.get(th, 0) + 1
-            seen_now[th] = seen_now.get(th, 0) + 1
-            if before:
-                it["thread"] = {"n": n, "since": before[0][0]}
+                      for i in (b.get("sections", {}).get(key, {}).get("items") or []) if same_story(key, it, i)]
+            n = len(before) + sum(1 for i in items[:pos] if same_story(key, it, i)) + 1
+            if n > 1:      # an earlier issue, or earlier in this week (Amgen's two MariTide trials)
+                it["thread"] = ({"n": n, "since": before[0][0]} if before
+                                else {"n": n, "since": brief["start"], "this_week": True})
             else:
                 it.pop("thread", None)
+    # Links to other sections of earlier issues: the same drug approved, registered,
+    # reported or stopped before (Sanofi's venglustat approved as Infilbray, then its
+    # Phase 3 results), or a sponsor that filed a merger agreement (Insmed).
+    drugs = ("new_trials", "results", "stopped", "approvals")
+    for key in drugs:
+        for it in secs.get(key, {}).get("items") or []:
+            rel, seen = [], set()
+            for b in reversed(weeks):                      # newest first
+                bsecs = b.get("sections", {})
+                for k2 in drugs:
+                    if k2 == key:
+                        continue
+                    for j in bsecs.get(k2, {}).get("items") or []:
+                        if (j.get("cite"), k2) in seen or not _same_drug(key, it, k2, j):
+                            continue
+                        if "approvals" not in (key, k2) and _org1(it) != _org1(j):
+                            continue
+                        seen.add((j.get("cite"), k2))
+                        r = {"kind": k2, "week": b["start"], "cite": j.get("cite")}
+                        if k2 == "approvals":
+                            r["brand"] = (j.get("key") or {}).get("what") or j.get("title", "")
+                            r["date"] = next((f[9:] for f in j.get("facts", []) if f.startswith("approved ")), "")
+                        rel.append(r)
+                for j in bsecs.get("sec", {}).get("items") or []:
+                    if ((j.get("key") or {}).get("extra") == "M&A" and _org1(it) and _org1(it) == _org1(j)
+                            and (j.get("cite"), "sec") not in seen):
+                        seen.add((j.get("cite"), "sec"))
+                        rel.append({"kind": "sec", "week": b["start"], "cite": j.get("cite"),
+                                    "label": j.get("title", "").split(": ", 1)[-1],
+                                    "date": next((f[6:] for f in j.get("facts", []) if f.startswith("filed ")), ""),
+                                    "org": (j.get("key") or {}).get("org", "")})
+            if rel:
+                it["related"] = rel[:2]
+            else:
+                it.pop("related", None)
     where: dict = {}
     for key in ("new_trials", "results", "stopped"):
         for it in secs.get(key, {}).get("items") or []:
@@ -872,7 +948,7 @@ def context_notes(key: str, item: dict) -> list[str]:
     th = item.get("thread")
     if th:
         d = date.fromisoformat(th["since"])
-        since = f"since {d:%b} {d.day}"
+        since = "this week" if th.get("this_week") else f"since {d:%b} {d.day}"
         drug = _drug(item)
         drug = drug if not drug.istitle() or " " in drug or "-" in drug or any(c.isdigit() for c in drug) else drug.lower()
         org = (item.get("key") or {}).get("org", "")
@@ -884,6 +960,20 @@ def context_notes(key: str, item: dict) -> list[str]:
     for other in item.get("also") or []:
         out.append({"new_trials": "also new this week", "results": "also posted results this week",
                     "stopped": "also stopped this week"}[other])
+    name = _drug(item) if key != "approvals" else (item.get("key") or {}).get("cond", "")
+    name = name.lower() if name.istitle() and " " not in name else name
+    for r in item.get("related") or []:
+        md = lambda iso: f"{date.fromisoformat(iso):%b} {date.fromisoformat(iso).day}"  # noqa: E731
+        if r["kind"] == "approvals":
+            out.append(f"{name} approved as {r['brand']} on {md(r['date'])}" if r.get("date")
+                       else f"{name} approved as {r['brand']}")
+        elif r["kind"] == "sec":
+            out.append(f"{r['org']} {r['label']} on {md(r['date'])} (SEC)" if r.get("date")
+                       else f"{r['org']} {r['label']} (SEC)")
+        else:
+            out.append({"new_trials": f"a new {name} Phase 3 listed week of {md(r['week'])}",
+                        "results": f"{name} Phase 3 results posted week of {md(r['week'])}",
+                        "stopped": f"a {name} trial stopped week of {md(r['week'])}"}[r["kind"]])
     return out
 
 

@@ -151,9 +151,14 @@ def tags(part: str, item: dict) -> list[str]:
     th = item.get("thread")
     if th:
         d = dt.date.fromisoformat(th["since"])
-        out.append(f"{wb._ordinal(th['n'])} since {d:%b} {d.day}")
+        out.append(f"{wb._ordinal(th['n'])} this week" if th.get("this_week") else f"{wb._ordinal(th['n'])} since {d:%b} {d.day}")
     out += [{"new_trials": "also new", "results": "also posted results", "stopped": "also stopped"}[o]
             for o in item.get("also") or [] if key != o]
+    for r in (item.get("related") or [])[:1]:          # one tag: the slide has little room
+        when = _date(r.get("date") or r["week"])
+        out.append({"approvals": f"approved {when}", "sec": f"M&A filing {when}",
+                    "new_trials": f"new Phase 3 {when}", "results": f"results {when}",
+                    "stopped": f"stopped {when}"}[r["kind"]])
     return out
 
 
