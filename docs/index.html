@@ -3892,7 +3892,9 @@ function keyDrug(names){
     while(/\s+(oral|tablets?|capsules?|injection|injectable|solution|suspension|usp|for)$/i.test(n)) n=n.replace(/\s+\S+$/,"").trim();
     if(n && !out.some(o=>o.toLowerCase()===n.toLowerCase())) out.push(n);
   }
-  return out.slice(0,2).join(" + ");
+  // A vaccine after a non-vaccine drug is a vaccine-response sub-study, not the treatment.
+  const vac=/\bvaccines?\b/i, kept=out.length && !vac.test(out[0]) ? [out[0], ...out.slice(1).filter(n=>!vac.test(n))] : out;
+  return kept.slice(0,2).join(" + ");
 }
 // A drug named only after the title's "versus" (or "compared with") is the comparator:
 // "Risvutatug Rezetecan + Docetaxel" -> "Risvutatug Rezetecan vs Docetaxel" (same rule

@@ -158,7 +158,16 @@ def key_drug(names) -> str:
             n = _DOSE_FORM.sub("", n).strip()
         if n and n.lower() not in (o.lower() for o in out):
             out.append(n)
-    return " + ".join(out[:2])
+    return " + ".join(_no_vaccine_substudy(out)[:2])
+
+
+def _no_vaccine_substudy(names: list) -> list:
+    """A vaccine listed after a drug that isn't one is a vaccine-response sub-study
+    (AbbVie's zumilokibart program lists a Tdap vaccine), not part of the treatment."""
+    vac = re.compile(r"\bvaccines?\b", re.I)
+    if names and not vac.search(names[0]):
+        return [names[0]] + [n for n in names[1:] if not vac.search(n)]
+    return names
 
 
 _VERSUS = re.compile(r"\b(?:versus|vs\.?|compared (?:with|to))\s", re.I)

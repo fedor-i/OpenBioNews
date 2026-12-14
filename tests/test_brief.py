@@ -683,6 +683,9 @@ def test_head_to_head_trials_name_the_comparator():
     for what, title, want in CASES_VERSUS:
         assert wb.versus(what, title) == want, (what, title)
     assert wb._drug({"key": {"what": "Risvutatug Rezetecan vs Docetaxel"}}) == "Risvutatug Rezetecan"
+    # AbbVie's zumilokibart program lists a Tdap vaccine for a vaccine-response sub-study.
+    assert wb.key_drug(["Zumilokibart", "Placebo", "Tdap Vaccine"]) == "Zumilokibart"
+    assert wb.key_drug(["C. difficile adjuvanted vaccine", "Placebo"]) == "C. difficile adjuvanted vaccine"
 
 
 def test_continuations_across_sections_and_drug_name_variants():
