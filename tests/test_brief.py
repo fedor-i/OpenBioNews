@@ -678,7 +678,7 @@ def test_share_post_for_the_newsletter_edition():
             {"cite": "NCT05636176", "url": "u2", "title": "HERMES", "facts": ["Novo Nordisk A/S", "4,874 participants", "Heart Failure"],
              "key": {"org": "Novo Nordisk", "what": "Ziltivekimab"}, "note": "Terminated: No longer looking for participants."}]},
         "new_trials": {"total": 1, "items": [
-            {"cite": "NCT07987382", "url": "u3", "title": "OLE of TPIP", "facts": ["Insmed Incorporated", "344 participants"],
+            {"cite": "NCT07987382", "url": "u3", "title": "A Phase 3 Study of TPIP in PAH", "facts": ["Insmed Incorporated", "344 participants"],
              "key": {"org": "Insmed", "what": "Treprostinil Palmitil Inhalation Powder"},
              "related": [{"kind": "sec", "week": "2026-11-23", "cite": "A1", "label": "signed a merger or acquisition agreement",
                           "date": "2026-11-24", "org": "Insmed", "terms": {"by": "Sanofi", "per_share": "$175.00 per share in cash"}}]}]}}}
