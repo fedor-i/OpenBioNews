@@ -987,6 +987,14 @@ def mark_context(brief: dict, earlier: list[dict]) -> dict:
     return brief
 
 
+def distinct_overlap(brief: dict) -> int:
+    """Trials counted in two sections this week (results and stopped, say)."""
+    secs = with_all_sections(brief)["sections"]
+    total = sum(secs[k].get("total", 0) for k in ("new_trials", "results", "stopped", "approvals", "recalls", "sec")
+                if "error" not in secs[k])
+    return total - distinct_records(brief)
+
+
 def distinct_records(brief: dict) -> int:
     """The week's records counted once each: the six counts' sum, less the trials that
     appear in two sections in the same week."""
@@ -1347,8 +1355,10 @@ def render_linkedin(brief: dict) -> str:
         return "".join(f"\n   – {key_line(i)}" + (f" ({'; '.join(context_notes(key, i))})" if context_notes(key, i) else "")
                        for i in secs[key]["items"][:n])
 
+    dup = distinct_overlap(brief)
     lines = [f"This week in biopharma records ({label}): {distinct_records(brief)} records, each linked "
-             "to its official source", ""]
+             "to its official source" + (f" ({_n(dup, 'trial is', 'trials are')} in two lists below, counted once)"
+                                         if dup else ""), ""]
     if ok("new_trials"):
         t = secs["new_trials"]
         lines.append(f"• {_n(t['total'], 'new industry Phase 3 trial', 'new industry Phase 3 trials')}"
@@ -1568,8 +1578,10 @@ def render_edition(brief: dict, per_section: int = 3, issue: int | None = None) 
         more = (f'<p>Plus {sec["total"] - per_section} more in <a href="{page_url}#{key}">the full brief</a>.</p>'
                 if sec["total"] > per_section else "")
         art.append(f"<ul>{''.join(rows)}</ul>{more}")
-    art.append(f'<h2>Read the full week</h2><p>All {sum(s.get("total", 0) for s in secs.values() if "error" not in s)} '
-               f'items with their sources: <a href="{page_url}">{page_url}</a></p>'
+    notices = 0 if "error" in secs.get("fda_notices", {"error": 1}) else secs["fda_notices"].get("total", 0)
+    art.append(f'<h2>Read the full week</h2><p>All {distinct_records(brief)} records'
+               + (f', plus {_n(notices, "FDA notice", "FDA notices")} from the Federal Register,' if notices else "")
+               + f' with their sources: <a href="{page_url}">{page_url}</a></p>'
                f'<p>Built automatically from ClinicalTrials.gov, openFDA, the Federal Register and SEC EDGAR with '
                f'<a href="{SITE}">OpenBioNews</a>, free and open source. It also works inside AI '
                f'assistants (MCP), so they cite these records instead of guessing. Nothing here is '

@@ -260,6 +260,16 @@ def week_total(brief: dict) -> int:
     return wb.distinct_records(brief)
 
 
+def overlap_note(brief: dict) -> str:
+    """Why the tiles add up to more than the total: a trial that posted results and was
+    stopped in the same week is in two tiles and counted once (Dec 7-13, 2026: the
+    tiles add to 87, the week has 86 records)."""
+    n = wb.distinct_overlap(brief)
+    if not n:
+        return ""
+    return "1 trial is in two tiles, counted once" if n == 1 else f"{n} trials are in two tiles, counted once"
+
+
 def highlights(brief: dict, approvals: int = 1) -> list[tuple[str, str, dict]]:
     """(tag, part, record) for the opening slide and the share images: the largest new
     trial, the largest company in an M&A filing, an approval (priority review first)
@@ -368,6 +378,7 @@ body{{background-color:{AUB};{grid_aubergine(36)}color:{IVORY};display:grid;grid
 .L{{display:flex;flex-direction:column}}
 .num{{font:600 {numeral_size(total, 560)}px/.8 Jost;letter-spacing:-.05em;margin-top:auto}}
 .R{{display:flex;flex-direction:column;min-width:0}}
+.dup{{font:500 24px/1.3 'IBM Plex Mono';color:{LIL_TEXT};margin:-14px 0 18px}}
 .k{{display:grid;grid-template-columns:repeat(3,1fr);border-top:3px solid {IVORY}}}
 .k div{{padding:18px 20px 18px 0;border-bottom:1.5px solid rgba(244,241,232,.35)}}
 .k b{{display:block;font:600 150px/.9 Jost;letter-spacing:-.04em}}
@@ -385,7 +396,7 @@ li .r{{font:500 32px 'IBM Plex Mono'}}
 .nav .next{{color:{LIL_TEXT}}} .nav .next b{{color:{IVORY}}}
 </style></head><body>
 <div class="L">{wordmark(42, "w-week")}<div class="when">{esc(wb.week_label(brief))}</div>
-<div class="num">{total:,}</div><div class="lab">biopharma records this week</div><div class="url">{SITE_LABEL}</div></div>
+<div class="num">{total:,}</div><div class="lab">biopharma records this week</div>{_dup(brief)}<div class="url">{SITE_LABEL}</div></div>
 <div class="R"><div class="k">{_count_cells(brief)}</div><ul>{''.join(picks)}</ul>{_nav(order, "week")}</div>
 </body></html>"""
 
@@ -443,6 +454,11 @@ def slides(brief: dict) -> list[tuple[str, str]]:
 SIZES = {"card": (1200, 630), "post": (1080, 1350)}
 
 
+def _dup(brief: dict) -> str:
+    note = overlap_note(brief)
+    return f'<div class="dup">{esc(note)}</div>' if note else ""
+
+
 def card_html(brief: dict, kind: str = "card") -> str:
     """The link-preview card ("card") or the portrait post image ("post")."""
     w, h = SIZES[kind]
@@ -455,8 +471,10 @@ def card_html(brief: dict, kind: str = "card") -> str:
     total = week_total(brief)
     head = (f'{wordmark(36 if post else 27, "w-" + kind)}'
             f'<div class="num">{total:,}</div><div class="lab">biopharma records this week</div>'
-            f'<div class="when">{esc(wb.week_label(brief))}</div>'
-            + ("" if post else f'<div class="url">{SITE_LABEL}</div>'))
+            + (f'<div class="when">{esc(wb.week_label(brief))}'
+               + (f'<br><span class="dupi">{esc(overlap_note(brief))}</span>' if overlap_note(brief) else "")
+               + '</div>' if post else
+               f'<div class="when">{esc(wb.week_label(brief))}</div>{_dup(brief)}<div class="url">{SITE_LABEL}</div>'))
     if post:
         layout = f"""body{{display:flex;flex-direction:column}}
 .L{{background-color:{AUB};{grid_aubergine(27)}color:{IVORY};padding:48px 56px 40px;display:grid;
@@ -465,6 +483,7 @@ def card_html(brief: dict, kind: str = "card") -> str:
 .num{{grid-row:2/4;align-self:end;font:600 {numeral_size(total, 470, 330)}px/.8 Jost;letter-spacing:-.05em}}
 .lab{{grid-column:2;grid-row:2;align-self:end;font:600 58px/1.05 Jost;letter-spacing:-.015em}}
 .when{{grid-column:2;grid-row:3;margin-top:16px;font:500 28px 'IBM Plex Mono';color:{LIL_TEXT}}}
+.dupi{{display:inline-block;margin-top:8px;font-size:21px}}
 .R{{{grid_paper(27)}flex:1;padding:40px 56px 36px 64px;display:flex;flex-direction:column}}
 .g b{{font-size:104px}} .g span{{font-size:24px}} .g div{{padding:14px 10px 16px 0}}
 ul{{margin-top:10px}} li{{grid-template-columns:200px minmax(0,1fr) auto;padding:16px 0}}
@@ -477,6 +496,7 @@ li .t{{font-size:18px}} li .o{{font-size:31px;white-space:normal;display:-webkit
 .num{{font:600 {numeral_size(total, 300, 230)}px/.8 Jost;letter-spacing:-.05em;margin-top:auto}}
 .lab{{font:600 40px/1.05 Jost;letter-spacing:-.015em;margin-top:14px}}
 .when{{margin:16px 0 auto;font:500 21px 'IBM Plex Mono';color:{LIL_TEXT}}}
+.when:has(+ .dup){{margin-bottom:0}} .dup{{margin:10px 0 auto;font:500 17px/1.3 'IBM Plex Mono';color:{LIL_TEXT}}}
 .R{{{grid_paper(22)}padding:30px 34px 22px 40px;display:flex;flex-direction:column;min-width:0}}
 .g b{{font-size:72px}} .g span{{font-size:17px}} .g div{{padding:10px 8px 10px 0}}
 li{{grid-template-columns:150px minmax(0,1fr) auto}}

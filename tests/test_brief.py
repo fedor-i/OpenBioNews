@@ -600,6 +600,11 @@ def test_weeks_before_the_sec_section_still_render():
 
 
 
+def bs_overlap(brief):
+    import brief_slides as bs
+    return bs.overlap_note(brief)
+
+
 def test_continuations_and_same_week_repeats_are_noted():
     def trial(cite, org, what, n=100, why=""):
         return {"cite": cite, "url": f"https://clinicaltrials.gov/study/{cite}", "title": what,
@@ -624,6 +629,10 @@ def test_continuations_and_same_week_repeats_are_noted():
     assert wb.context_notes("results", s["results"]["items"][0]) == ["also stopped this week"]
     assert wb.context_notes("sec", s["sec"]["items"][0]) == ["2nd filing from ImmunityBio since Nov 23"]
     assert wb.distinct_records(wk2) == 3                     # 1 + 2 + 1 SEC, less the trial counted twice
+    assert wb.distinct_overlap(wk2) == 1
+    assert bs_overlap(wk2) == "1 trial is in two tiles, counted once"   # the tiles add to 4, the total says 3
+    assert "(1 trial is in two lists below, counted once)" in wb.render_linkedin(wk2).splitlines()[0]
+    assert "All 3 records with their sources" in wb.render_edition(wk2)
     assert "3 records" in wb.render_linkedin(wk2).splitlines()[0]
     assert "(3rd pelacarsen trial stopped since Nov 23)" in wb.render_linkedin(wk2)
     import brief_slides as bs
