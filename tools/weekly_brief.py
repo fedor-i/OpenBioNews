@@ -530,12 +530,12 @@ def _text(page: str) -> str:
 # The buyer, as the merger 8-K defines it: "..., Merck KGaA, Darmstadt, Germany, a German
 # corporation (“Parent”)". The name runs from the previous parenthesis (the end of
 # another definition) to ", a/an <kind of entity> (“Parent”)", and may contain commas.
-DEAL_PARENT = re.compile(r"\),\s*([^()]{2,120}?),\s+an?\s+[^()]{3,90}?\(\s*(?:the\s*)?[“\"]\s*Parent\s*[”\"]")
+DEAL_PARENT = re.compile(r"\)\s*,?\s*([^()]{2,120}?),\s+an?\s+[^()]{3,90}?\(\s*(?:the\s*)?[“\"]\s*Parent\s*[”\"]")
 DEAL_VALUE = re.compile(r"(?:enterprise valu(?:e|ation)|\bEV\b|equity value|transaction value|"
                         r"aggregate (?:purchase price|consideration)|valued at)"
                         r"[^.$€]{0,40}?(?:US)?\$\s?([\d.,]+)\s*(billion|million)", re.I)
 DEAL_HEAD = re.compile(r"(?:US)?\$\s?([\d.,]+)\s*(billion|million)\s+acquisition", re.I)
-DEAL_PER_SHARE = re.compile(r"right to receive \$\s?([\d.,]+)\s+(?:per share\s+)?in cash|"
+DEAL_PER_SHARE = re.compile(r"right to receive (?:\([A-Za-z]\)\s*)?\$\s?([\d.,]+)\s+(?:per share\s+)?in cash|"
                             r"at a price of \$\s?([\d.,]+) per [Ss]hare,? net to the (?:seller|holder) in cash", re.I)
 # A closing 8-K points back to the one that announced the deal: "Exhibit 2.1 to the
 # Company's Current Report on Form 8-K filed on April 27, 2026".
@@ -549,8 +549,8 @@ def deal_terms(texts: list[str]) -> dict:
     for t in texts:
         if "by" not in out and (m := DEAL_PARENT.search(t)):
             name = re.split(r"\b(?:with|among|between|by)\s+", m.group(1))[-1]   # "dated as of Nov 16, 2026, with Rosemont ..."
-            out["by"] = re.sub(r",?\s+(?:Inc|LLC|Ltd|Limited|Corp|Corporation|plc|N\.V|B\.V|S\.A|SE|AG|GmbH)\.?$",
-                               "", name.strip())
+            out["by"] = _buyer(re.sub(r",?\s+(?:Inc|LLC|Ltd|Limited|Corp|Corporation|plc|N\.V|B\.V|S\.A|SE|AG|GmbH)\.?$",
+                                      "", name.strip()))
         if "value" not in out and (m := DEAL_VALUE.search(t) or DEAL_HEAD.search(t)):
             n = float(m.group(1).replace(",", ""))     # as stated: "US$ 11.75 billion" stays $11.75B
             out["value"] = f"${n:g}{'B' if m.group(2).lower() == 'billion' else 'M'}"
@@ -605,7 +605,8 @@ def deal_nature(text: str) -> str:
 
 _VOUCHER = re.compile(r"priority review voucher", re.I)
 _MONEY = re.compile(r"\$\s?([\d.,]+)\s*(million|billion)", re.I)
-_ACQUIREE = re.compile(r"Merger Sub[”\"]?\s*\)?\s*(?:will|shall) merge with and into ([A-Z][^,(“\"]{1,80}?)\s*(?:,|\(|\bwith\b)")
+_ACQUIREE = re.compile(r"Merger Sub(?: I)?[”\"]?\s*\)?\s*(will merge|shall merge|merged) with and into "
+                       r"([A-Z][^,(“\"]{1,80}?)\s*(?:,|\(|\bwith\b)")
 
 
 def deal_kind(text: str, company: str) -> tuple[str, str]:
@@ -613,8 +614,8 @@ def deal_kind(text: str, company: str) -> tuple[str, str]:
     "sold a priority review voucher for $210M") for Arrowhead's sale of its PRV, or
     ("acquire", "agreed to acquire Neurelis") when the filer's merger sub merges into
     another company (Harmony). ("", "") otherwise."""
-    i = text.find("Item 1.01")
-    head = text[i:i + 3000] if i >= 0 else text[:3000]
+    i = min((j for j in (text.find("Item 1.01"), text.find("Item 2.01")) if j >= 0), default=0)
+    head = text[i:i + 3000]
     if _VOUCHER.search(head[:800]):
         verb = "sold" if re.search(r"\bsell\b|\bsale\b", head[:800], re.I) else "bought"
         m = _MONEY.search(head)
@@ -622,10 +623,16 @@ def deal_kind(text: str, company: str) -> tuple[str, str]:
         return "voucher", f"{verb} a priority review voucher{price}"
     m = _ACQUIREE.search(head)
     if m:
-        target = m.group(1).strip()
+        target = m.group(2).strip()
         if company and not target.lower().startswith(company.lower()) and target.lower() not in ("the company", "company"):
-            return "acquire", f"agreed to acquire {target}"
+            return "acquire", (f"acquired {target}" if m.group(1) == "merged" else f"agreed to acquire {target}")
     return "", ""
+
+
+def credit_amendment(text: str) -> bool:
+    """Item 1.01 amends a credit or loan agreement (ANI's, to allow an acquisition)."""
+    i = text.find("Item 1.01")
+    return bool(re.search(r"amend\w*[^.]{0,80}\b(?:credit|loan|financing) agreement", text[i:i + 600] if i >= 0 else "", re.I))
 
 
 def refine_deal(item: dict, ua: str) -> None:
@@ -652,13 +659,43 @@ def refine_deal(item: dict, ua: str) -> None:
             item["title"] = f"{item['facts'][0]}: {label}"
         return
     noun = {"M&A": "M&A", "licensing": "licensing", "financing": "financing"}.get(k.get("extra", ""), "material")
-    if nature == "settlement":
+    if nature == "amendment" and credit_amendment(text):
+        k["what"], k["extra"] = "amended its credit agreement", "financing"
+    elif nature == "settlement":
         k["what"], k["extra"] = "settlement agreement", ""
     elif nature == "amendment":
         k["what"] = f"amended {'an' if noun[0] in 'AEIOUaeiouM' else 'a'} {noun} agreement"   # "an M&A'
     else:
         return
     item["title"] = f"{item['facts'][0]}: {k['what']}"
+
+
+_OUTSIDE = re.compile(r"\b(?:cannabis|marijuana|hemp|dispensar(?:y|ies)|mining)\b", re.I)
+
+
+def completed_deal(item: dict, ua: str) -> None:
+    """Item 2.01 on its own says only "completed an acquisition or sale": read which
+    (Scholar Rock sold its priority review voucher to BioNTech; Jupiter acquired Vibes),
+    and mark deals outside biopharma (Vireo Growth's cannabis merger) to drop."""
+    try:
+        docs = filing_docs(_fetch_text(item["url"], ua))
+        text, release = "", ""
+        if docs:
+            time.sleep(0.2)
+            text = _text(_fetch_text("https://www.sec.gov" + docs[0], ua))
+        pr = next((d for d in docs[1:] if re.search(r"ex-?99", d, re.I)), "")
+        if pr:
+            time.sleep(0.2)
+            release = _text(_fetch_text("https://www.sec.gov" + pr, ua))
+    except Exception:  # noqa: BLE001
+        return
+    if len(_OUTSIDE.findall(text + " " + release)) >= 2:      # "a leading vertically integrated cannabis company"
+        item["drop"] = True
+        return
+    kind, label = deal_kind(text, _org1(item))
+    if kind:
+        item["key"]["what"], item["key"]["extra"] = label, ("M&A" if kind == "acquire" else "")
+        item["title"] = f"{item['facts'][0]}: {label}"
 
 
 def spac_merger(item: dict, ua: str) -> None:
@@ -791,7 +828,7 @@ def sec_label(item: dict) -> str:
     if "2.01" in nums and "1.01" not in nums:
         return "completed an acquisition or sale"
     if (k.get("what") or "").startswith(("amended", "settlement", "sold a priority", "bought a priority",
-                                         "agreed to acquire")):
+                                         "agreed to acquire", "acquired ")):
         return k["what"]
     if k.get("extra") in ("M&A", "licensing", "financing"):
         return k["extra"]
@@ -870,6 +907,8 @@ def collect_sec(start: date, end: date) -> dict:
             refine_deal(it, ua)
         if "5.06" in it["facts"][1] and "2.01" in it["facts"][1]:
             spac_merger(it, ua)
+        elif "2.01" in it["facts"][1] and not re.search(r"3\.01|5\.01|5\.06", it["facts"][1]):
+            completed_deal(it, ua)
         if (it["key"].get("what") or "").lower().startswith("was acquired"):
             terms = acquisition_terms(it, ua)      # the buyer and the deal's value, as filed
             if terms:
@@ -879,6 +918,7 @@ def collect_sec(start: date, end: date) -> dict:
             if agreed:
                 it["terms"] = agreed
         sec_key(it)
+    items = [it for it in items if not it.pop("drop", False)]          # e.g. a cannabis merger
     rank = {"M&A": 0, "licensing": 0, "IPO": 1, "": 2, "financing": 3}   # deals together, by size
     items.sort(key=lambda i: next((f for f in i["facts"] if f.startswith("filed ")), ""), reverse=True)
     items.sort(key=lambda i: (rank.get(i["key"].get("extra", ""), 3), -i["size"]))
@@ -1524,7 +1564,7 @@ def _md(iso: str) -> str:
 def _buyer(name: str) -> str:
     """"Sun Pharmaceutical Holdings USA" -> "Sun Pharmaceutical": the acquiring vehicle's
     holding-company words, not the buyer readers know."""
-    return re.sub(r",?\s+Holdings(?:\s+(?:USA|US|America|Inc\.?))?$", "", name or "").strip()
+    return re.sub(r",?\s+(?:Finance\s+(?:and|&)\s+)?Holdings(?:\s+(?:USA|US|America|Inc\.?))?$", "", name or "").strip()
 
 
 def share_highlights(brief: dict) -> list[str]:
@@ -1535,15 +1575,20 @@ def share_highlights(brief: dict) -> list[str]:
     secs = with_all_sections(brief)["sections"]
     items = lambda k: [] if "error" in secs[k] else secs[k].get("items") or []  # noqa: E731
     out = []
-    deals = sorted((i for i in items("sec") if (i.get("deal") or {}).get("by")),
+    # The week's biggest deal, closed or signed (AstraZeneca agreeing to buy Rhythm
+    # outranks Rosemont closing on Aytu), by the size of the company bought.
+    deals = sorted((i for i in items("sec") if (i.get("deal") or i.get("terms") or {}).get("by")),
                    key=lambda i: -(i.get("size") or 0))
     if deals:
-        d, org = deals[0]["deal"], (deals[0].get("key") or {}).get("org") or deals[0]["facts"][0]
+        closed = bool(deals[0].get("deal"))
+        d, org = (deals[0].get("deal") or deals[0]["terms"]), (deals[0].get("key") or {}).get("org") or deals[0]["facts"][0]
         price = re.sub(r"\.00\b", "", re.sub(r"\s*per share in cash$", " a share", d.get("per_share") or ""))
-        if price:
-            out.append(f"{_buyer(d['by'])} paid {price} for {org}" + (f" ({d['value']} deal)." if d.get("value") else "."))
+        value = f" ({d['value']} deal)." if d.get("value") else "."
+        if closed:
+            out.append(f"{_buyer(d['by'])} paid {price} for {org}{value}" if price
+                       else f"{_buyer(d['by'])} completed its {d.get('value', '')} acquisition of {org}.".replace("  ", " "))
         else:
-            out.append(f"{_buyer(d['by'])} completed its {d.get('value', '')} acquisition of {org}.".replace("  ", " "))
+            out.append(f"{_buyer(d['by'])} agreed to buy {org}" + (f" for {price}" if price else "") + value)
     stopped = items("stopped")
     if stopped:
         it = stopped[0]                                   # largest by enrolment

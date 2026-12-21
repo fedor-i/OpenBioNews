@@ -703,6 +703,11 @@ def test_share_post_for_the_newsletter_edition():
     brief["sections"]["stopped"]["items"][0]["note"] = "Terminated: The study was terminated early for futility"
     assert "Novo Nordisk ended a 4,874-patient trial (futility)." in wb.render_share(brief, 4)
     assert '<pre id="share"' in wb.render_edition(wb.with_all_sections(brief), issue=4)
+    brief["sections"]["sec"]["items"].append(
+        {"cite": "S2", "url": "u4", "title": "Rhythm: signed a merger or acquisition agreement", "size": 3.8e9,
+         "facts": ["Rhythm", "8-K Item 1.01"], "key": {"org": "Rhythm", "what": "M&A", "extra": "M&A"},
+         "terms": {"by": "AstraZeneca", "value": "$10.1B", "per_share": "$128.00 per share in cash"}})
+    assert "AstraZeneca agreed to buy Rhythm for $128 a share ($10.1B deal)." in wb.render_share(brief, 5)
 
 
 def test_signed_deal_terms_only_when_the_filer_is_bought():
@@ -722,7 +727,11 @@ def test_deal_filings_dec_14_20():
             "Merger (the “Merger Agreement”), dated as of November 16, 2026, with Rosemont Pharmaceuticals Holdings, "
             "Inc., a Delaware corporation (“Parent”), and RoseApollo Merger Sub ... at a price of $2.70 per Share, net "
             "to the seller in cash, without interest")
-    assert wb.deal_terms([aytu]) == {"by": "Rosemont Pharmaceuticals Holdings", "per_share": "$2.70 per share in cash"}
+    assert wb.deal_terms([aytu]) == {"by": "Rosemont Pharmaceuticals", "per_share": "$2.70 per share in cash"}
+    rhythm = ("Rhythm Pharmaceuticals, Inc., a Delaware corporation (the “Company” or “Rhythm”), entered into an Agreement "
+              "and Plan of Merger (the “Merger Agreement”) with AstraZeneca Finance and Holdings Inc., a Delaware corporation "
+              "(“Parent”), and Etoile Merger Sub ... the right to receive (A) $128.00 in cash per share (the “Closing Amount”)")
+    assert wb.deal_terms([rhythm]) == {"by": "AstraZeneca", "per_share": "$128.00 per share in cash"}
     # Arrowhead sold a priority review voucher: not M&A.
     arrowhead = ("Item 1.01. Entry into a Material Definitive Agreement. On December 11, 2026, Arrowhead "
                  "Pharmaceuticals, Inc. (the “Company”) entered into an Asset Purchase Agreement with a third-party "
@@ -743,6 +752,19 @@ def test_deal_filings_dec_14_20():
     assert wb.sec_label({"key": {"what": "sold a priority review voucher for $210M"},
                          "facts": ["Arrowhead", "8-K Item 1.01"]}) == "sold a priority review voucher for $210M"
     assert wb.short_org("Immutep S.A.S.") == "Immutep"
+    # ANI amended its credit agreement (to allow an acquisition): not an M&A amendment.
+    ani = ("Item 1.01 Entry into a Material Definitive Agreement On December 11, 2026, ANI Pharmaceuticals, Inc. entered "
+           "into Amendment No. 1 to Credit Agreement, which amends that certain Credit Agreement ... to permit the "
+           "Company's acquisition of all of the outstanding shares of Egetis Therapeutics AB")
+    assert wb.deal_nature(ani) == "amendment" and wb.credit_amendment(ani)
+    # Item 2.01 alone: Scholar Rock sold its voucher; Jupiter acquired Vibes; Vireo is a cannabis company.
+    scholar = ("Item 2.01 Completion of Acquisition or Disposition of Assets. On December 8, 2026, the Company completed "
+               "the sale of its Rare Pediatric Disease Priority Review Voucher to BioNTech US Inc. ... received $205 million in cash")
+    assert wb.deal_kind(scholar, "scholar") == ("voucher", "sold a priority review voucher for $205M")
+    jupiter = ("Item 1.01 ... Merger Sub I merged with and into Vibes, with Vibes surviving and becoming a wholly owned "
+               "subsidiary of the Company")
+    assert wb.deal_kind(jupiter, "jupiter") == ("acquire", "acquired Vibes")
+    assert len(wb._OUTSIDE.findall("Vireo, a leading vertically integrated cannabis company ... cannabis retailer")) >= 2
 
 
 def test_head_to_head_trials_name_the_comparator():
@@ -813,7 +835,7 @@ def test_deal_terms_when_the_buyer_comes_first_and_the_value_is_in_the_signing_r
                "interest ... filed as Exhibit 2.1 to the Company’s Current Report on Form 8-K filed on April 27, 2026")
     signing = ("Sun Pharma will acquire all outstanding shares of Organon for US$14.00 per share in an all-cash "
                "transaction with an enterprise valuation of US$ 11.75 billion.")
-    assert wb.deal_terms([closing]) == {"by": "Sun Pharmaceutical Holdings USA", "per_share": "$14.00 per share in cash"}
+    assert wb.deal_terms([closing]) == {"by": "Sun Pharmaceutical", "per_share": "$14.00 per share in cash"}
     assert wb.deal_terms([signing]) == {"value": "$11.75B"}
     pages = {
         "/submissions/CIK0001821825.json": '{"filings": {"recent": {"form": ["8-K", "8-K", "DEFA14A"], '
@@ -829,7 +851,7 @@ def test_deal_terms_when_the_buyer_comes_first_and_the_value_is_in_the_signing_r
         wb._fetch_text = lambda url, ua: next(v for k, v in pages.items() if url.endswith(k))
         wb.time.sleep = lambda s: None
         item = {"url": "https://www.sec.gov/Archives/edgar/data/1821825/000126002/0001-26-2-index.htm"}
-        assert wb.acquisition_terms(item, "ua") == {"by": "Sun Pharmaceutical Holdings USA", "value": "$11.75B",
+        assert wb.acquisition_terms(item, "ua") == {"by": "Sun Pharmaceutical", "value": "$11.75B",
                                                     "per_share": "$14.00 per share in cash"}
     finally:
         wb._fetch_text, wb.time.sleep = orig, sleep
