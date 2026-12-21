@@ -694,14 +694,14 @@ def test_share_post_for_the_newsletter_edition():
     text = wb.render_share(brief, 4)
     assert text.splitlines()[0] == "New issue #4 is here:"
     assert "Sun Pharmaceutical paid $14 a share for Organon ($11.75B deal)." in text
-    assert "Novo Nordisk ended a 4,874-patient trial and gave no reason." in text
+    assert "Novo Nordisk ended its 4,874-patient ziltivekimab trial and gave no reason." in text
     assert ("Insmed, which agreed to be acquired by Sanofi for $175 a share (SEC filing, Nov 24), "
             "registered a new treprostinil palmitil Phase 3.") in text
     brief["sections"]["new_trials"]["items"][0]["title"] = "An Open-Label Extension (OLE) Study of TPIP for PAH"
     assert "registered a long-term extension of its treprostinil palmitil Phase 3." in wb.render_share(brief, 4)
     assert text.endswith("records, each linked to its source.") and "—" not in text
     brief["sections"]["stopped"]["items"][0]["note"] = "Terminated: The study was terminated early for futility"
-    assert "Novo Nordisk ended a 4,874-patient trial (futility)." in wb.render_share(brief, 4)
+    assert "Novo Nordisk ended its 4,874-patient ziltivekimab trial (futility)." in wb.render_share(brief, 4)
     assert '<pre id="share"' in wb.render_edition(wb.with_all_sections(brief), issue=4)
     brief["sections"]["sec"]["items"].append(
         {"cite": "S2", "url": "u4", "title": "Rhythm: signed a merger or acquisition agreement", "size": 3.8e9,

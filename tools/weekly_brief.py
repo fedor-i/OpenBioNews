@@ -1662,11 +1662,14 @@ def share_highlights(brief: dict) -> list[str]:
         why = (it.get("note") or "").split(":", 1)[1].strip() if ":" in (it.get("note") or "") else ""
         status = (it.get("note") or "").split(":", 1)[0].strip().lower() or "stopped"
         verb = {"terminated": "ended", "withdrawn": "withdrew", "suspended": "paused"}.get(status, "stopped")
+        lead = _drug(it)
+        lead = (lead.lower() if lead.istitle() else lead) if lead and len(lead) <= 30 else ""
+        what = f"its {size}{lead} trial" if lead else f"a {size}trial"
         if _NO_REASON.match(why):
-            out.append(f"{org} {verb} a {size}trial and gave no reason.")
+            out.append(f"{org} {verb} {what} and gave no reason.")
         else:
             import brief_slides as bs                      # noqa: PLC0415 - brief_slides imports this module
-            out.append(f"{org} {verb} a {size}trial ({bs.short_reason(it['note'])}).")
+            out.append(f"{org} {verb} {what} ({bs.short_reason(it['note'])}).")
     follow = None
     for rank in ("sec", "approvals", "thread"):
         for key in ("new_trials", "results", "stopped", "approvals"):
