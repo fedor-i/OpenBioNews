@@ -716,6 +716,35 @@ def test_signed_deal_terms_only_when_the_filer_is_bought():
         wb.acquisition_terms = orig
 
 
+def test_deal_filings_dec_14_20():
+    # Aytu's buyer follows "dated as of ..., with"; a tender offer states its price differently.
+    aytu = ("Aytu BioPharma, Inc., a Delaware corporation (the “Company”), entered into an Agreement and Plan of "
+            "Merger (the “Merger Agreement”), dated as of November 16, 2026, with Rosemont Pharmaceuticals Holdings, "
+            "Inc., a Delaware corporation (“Parent”), and RoseApollo Merger Sub ... at a price of $2.70 per Share, net "
+            "to the seller in cash, without interest")
+    assert wb.deal_terms([aytu]) == {"by": "Rosemont Pharmaceuticals Holdings", "per_share": "$2.70 per share in cash"}
+    # Arrowhead sold a priority review voucher: not M&A.
+    arrowhead = ("Item 1.01. Entry into a Material Definitive Agreement. On December 11, 2026, Arrowhead "
+                 "Pharmaceuticals, Inc. (the “Company”) entered into an Asset Purchase Agreement with a third-party "
+                 "purchaser, pursuant to which the Company agreed to sell a Rare Pediatric Disease Priority Review "
+                 "Voucher (the “PRV”) to the Buyer. ... the Buyer agreed to pay the Company $210.0 million, payable in cash")
+    assert wb.deal_kind(arrowhead, "arrowhead") == ("voucher", "sold a priority review voucher for $210M")
+    # Harmony's merger sub merges into Neurelis: Harmony is the buyer.
+    harmony = ("Item 1.01. On December 15, 2026, Harmony Biosciences Holdings, Inc. (the “Company”), and HBHI Merger "
+               "Sub, Inc. (“Merger Sub”), entered into an Agreement and Plan of Merger with Neurelis, Inc. ... Merger Sub "
+               "will merge with and into Neurelis, with Neurelis continuing as the surviving corporation")
+    assert wb.deal_kind(harmony, "harmony") == ("acquire", "agreed to acquire Neurelis")
+    assert wb.deal_kind("Item 1.01. Merger Sub will merge with and into the Company, with the Company surviving", "acme") == ("", "")
+    # A SPAC merger delists the shell (3.01) but the filer went public (5.06).
+    talawar = {"key": {}, "facts": ["Talawar Tx Inc", "8-K Item 1.01, 2.01, 3.01, 5.01, 5.06"]}
+    assert wb.sec_label(talawar) == "completed a reverse merger"
+    talawar["key"]["what"] = "went public via a SPAC merger"
+    assert wb.sec_label(talawar) == "went public via a SPAC merger"
+    assert wb.sec_label({"key": {"what": "sold a priority review voucher for $210M"},
+                         "facts": ["Arrowhead", "8-K Item 1.01"]}) == "sold a priority review voucher for $210M"
+    assert wb.short_org("Immutep S.A.S.") == "Immutep"
+
+
 def test_head_to_head_trials_name_the_comparator():
     for what, title, want in CASES_VERSUS:
         assert wb.versus(what, title) == want, (what, title)

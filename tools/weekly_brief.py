@@ -130,7 +130,7 @@ def last_full_week(today: date) -> tuple[date, date]:
 # company, drug, condition, acronym. docs/index.html builds the same key words for
 # its live tiles; keep the two in step.
 _ORG_NOISE = re.compile(
-    r"\b(Inc|Incorporated|LLC|L\.L\.C|Ltd|Limited|Co|Corp|Corporation|GmbH|AG|A/S|SA|S\.A|plc|Pharmaceuticals?|"
+    r"\b(Inc|Incorporated|LLC|L\.L\.C|Ltd|Limited|Co|Corp|Corporation|GmbH|AG|A/S|S\.A\.S|SAS|SA|S\.A|plc|Pharmaceuticals?|"
     r"Pharma|Biosciences|Biotherapeutics|Therapeutics|Biopharma(ceuticals)?|"
     r"Research (&|and) Development|USA)\b\.?", re.I)
 _NOT_A_DRUG = re.compile(r"placebo|sham|vehicle|standard of care|usual care|best supportive|"
@@ -494,8 +494,10 @@ def parse_sec_hits(hits: list[dict], kind: str, deal_types: dict | None = None) 
             raw = set(src.get("items") or [])
             if "2.01" in items and raw & {"3.01", "5.06", "5.01"}:
                 taken_over = True
-                what = ("was acquired (completed merger)" if "3.01" in raw else
-                        "completed a reverse merger" if "5.06" in raw else "completed a merger; control changed")
+                # 5.06 first: a SPAC or shell merger also delists the old shell (3.01), but the
+                # filer went public, it wasn't bought (Talawar Tx and JATT II, Dec 2026).
+                what = ("completed a reverse merger" if "5.06" in raw else
+                        "was acquired (completed merger)" if "3.01" in raw else "completed a merger; control changed")
                 dtype = "M&A"
                 detail = "8-K Item " + ", ".join(sorted(set(items) | (raw & {"3.01", "5.01", "5.06"})))
         else:
@@ -533,7 +535,8 @@ DEAL_VALUE = re.compile(r"(?:enterprise valu(?:e|ation)|\bEV\b|equity value|tran
                         r"aggregate (?:purchase price|consideration)|valued at)"
                         r"[^.$€]{0,40}?(?:US)?\$\s?([\d.,]+)\s*(billion|million)", re.I)
 DEAL_HEAD = re.compile(r"(?:US)?\$\s?([\d.,]+)\s*(billion|million)\s+acquisition", re.I)
-DEAL_PER_SHARE = re.compile(r"right to receive \$\s?([\d.,]+)\s+(?:per share\s+)?in cash", re.I)
+DEAL_PER_SHARE = re.compile(r"right to receive \$\s?([\d.,]+)\s+(?:per share\s+)?in cash|"
+                            r"at a price of \$\s?([\d.,]+) per [Ss]hare,? net to the (?:seller|holder) in cash", re.I)
 # A closing 8-K points back to the one that announced the deal: "Exhibit 2.1 to the
 # Company's Current Report on Form 8-K filed on April 27, 2026".
 DEAL_SIGNED_8K = re.compile(r"Form 8-K filed (?:with the SEC )?on ([A-Z][a-z]+ \d{1,2}, \d{4})")
@@ -545,13 +548,14 @@ def deal_terms(texts: list[str]) -> dict:
     out = {}
     for t in texts:
         if "by" not in out and (m := DEAL_PARENT.search(t)):
+            name = re.split(r"\b(?:with|among|between|by)\s+", m.group(1))[-1]   # "dated as of Nov 16, 2026, with Rosemont ..."
             out["by"] = re.sub(r",?\s+(?:Inc|LLC|Ltd|Limited|Corp|Corporation|plc|N\.V|B\.V|S\.A|SE|AG|GmbH)\.?$",
-                               "", m.group(1).strip())
+                               "", name.strip())
         if "value" not in out and (m := DEAL_VALUE.search(t) or DEAL_HEAD.search(t)):
             n = float(m.group(1).replace(",", ""))     # as stated: "US$ 11.75 billion" stays $11.75B
             out["value"] = f"${n:g}{'B' if m.group(2).lower() == 'billion' else 'M'}"
         if "per_share" not in out and (m := DEAL_PER_SHARE.search(t)):
-            out["per_share"] = f"${float(m.group(1).replace(',', '')):.2f} per share in cash"
+            out["per_share"] = f"${float((m.group(1) or m.group(2)).replace(',', '')):.2f} per share in cash"
     return out
 
 
@@ -599,6 +603,31 @@ def deal_nature(text: str) -> str:
     return ""
 
 
+_VOUCHER = re.compile(r"priority review voucher", re.I)
+_MONEY = re.compile(r"\$\s?([\d.,]+)\s*(million|billion)", re.I)
+_ACQUIREE = re.compile(r"Merger Sub[”\"]?\s*\)?\s*(?:will|shall) merge with and into ([A-Z][^,(“\"]{1,80}?)\s*(?:,|\(|\bwith\b)")
+
+
+def deal_kind(text: str, company: str) -> tuple[str, str]:
+    """What a deal 8-K's Item 1.01 does when the phrase search can't tell: ("voucher",
+    "sold a priority review voucher for $210M") for Arrowhead's sale of its PRV, or
+    ("acquire", "agreed to acquire Neurelis") when the filer's merger sub merges into
+    another company (Harmony). ("", "") otherwise."""
+    i = text.find("Item 1.01")
+    head = text[i:i + 3000] if i >= 0 else text[:3000]
+    if _VOUCHER.search(head[:800]):
+        verb = "sold" if re.search(r"\bsell\b|\bsale\b", head[:800], re.I) else "bought"
+        m = _MONEY.search(head)
+        price = f" for ${float(m.group(1).replace(',', '')):g}{'B' if m.group(2).lower() == 'billion' else 'M'}" if m else ""
+        return "voucher", f"{verb} a priority review voucher{price}"
+    m = _ACQUIREE.search(head)
+    if m:
+        target = m.group(1).strip()
+        if company and not target.lower().startswith(company.lower()) and target.lower() not in ("the company", "company"):
+            return "acquire", f"agreed to acquire {target}"
+    return "", ""
+
+
 def refine_deal(item: dict, ua: str) -> None:
     """Read a deal filing's 8-K and relabel it when Item 1.01 is a settlement or an
     amendment of an earlier agreement rather than a new deal. Leaves it as is when the
@@ -608,10 +637,20 @@ def refine_deal(item: dict, ua: str) -> None:
         if not doc:
             return
         time.sleep(0.2)
-        nature = deal_nature(_text(_fetch_text("https://www.sec.gov" + doc, ua)))
+        text = _text(_fetch_text("https://www.sec.gov" + doc, ua))
+        nature = deal_nature(text)
     except Exception:  # noqa: BLE001 - keep the phrase-search label
         return
     k = item["key"]
+    if not nature:
+        kind, label = deal_kind(text, _org1(item))
+        if kind == "voucher":
+            k["what"], k["extra"] = label, ""
+        elif kind == "acquire":
+            k["what"], k["extra"] = label, "M&A"
+        if kind:
+            item["title"] = f"{item['facts'][0]}: {label}"
+        return
     noun = {"M&A": "M&A", "licensing": "licensing", "financing": "financing"}.get(k.get("extra", ""), "material")
     if nature == "settlement":
         k["what"], k["extra"] = "settlement agreement", ""
@@ -620,6 +659,20 @@ def refine_deal(item: dict, ua: str) -> None:
     else:
         return
     item["title"] = f"{item['facts'][0]}: {k['what']}"
+
+
+def spac_merger(item: dict, ua: str) -> None:
+    """A reverse merger with a blank-check company (Talawar Tx and JATT II Acquisition
+    Corp.) reads "went public via a SPAC merger"."""
+    try:
+        doc = next(iter(filing_docs(_fetch_text(item["url"], ua))), "")
+        time.sleep(0.2)
+        text = _text(_fetch_text("https://www.sec.gov" + doc, ua))[:6000] if doc else ""
+    except Exception:  # noqa: BLE001
+        return
+    if re.search(r"Business Combination Agreement|Acquisition Corp\.?\b|special purpose acquisition", text, re.I):
+        item["key"]["what"] = "went public via a SPAC merger"
+        item["title"] = f"{item['facts'][0]}: went public via a SPAC merger"
 
 
 def already_public(item: dict, ua: str) -> bool | None:
@@ -729,15 +782,16 @@ def sec_label(item: dict) -> str:
     if not form.startswith("8-K"):
         return f"IPO filing, {form}" if form else "IPO filing"
     nums = re.findall(r"\d\.\d\d", form)
+    if "2.01" in nums and "5.06" in nums:
+        return k["what"] if (k.get("what") or "").startswith("went public") else "completed a reverse merger"
     if "2.01" in nums and "3.01" in nums:
         return "was acquired"
-    if "2.01" in nums and "5.06" in nums:
-        return "completed a reverse merger"
     if "2.01" in nums and "5.01" in nums:
         return "merger, control changed"
     if "2.01" in nums and "1.01" not in nums:
         return "completed an acquisition or sale"
-    if (k.get("what") or "").startswith(("amended", "settlement")):
+    if (k.get("what") or "").startswith(("amended", "settlement", "sold a priority", "bought a priority",
+                                         "agreed to acquire")):
         return k["what"]
     if k.get("extra") in ("M&A", "licensing", "financing"):
         return k["extra"]
@@ -814,6 +868,8 @@ def collect_sec(start: date, end: date) -> dict:
             it["title"] = f"{it['facts'][0]}: registered a follow-on offering ({form})"
         if it["key"].get("extra") in ("M&A", "licensing") and "2.01" not in it["facts"][1]:
             refine_deal(it, ua)
+        if "5.06" in it["facts"][1] and "2.01" in it["facts"][1]:
+            spac_merger(it, ua)
         if (it["key"].get("what") or "").lower().startswith("was acquired"):
             terms = acquisition_terms(it, ua)      # the buyer and the deal's value, as filed
             if terms:
