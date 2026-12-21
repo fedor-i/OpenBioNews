@@ -760,6 +760,16 @@ def test_deal_filings_dec_14_20():
     assert wb.short_org("Immutep S.A.S.") == "Immutep"
     assert wb.short_org("Harmony Biosciences Holdings, Inc.") == "Harmony"
     assert wb.short_org("Hoffmann-La Roche") == "Roche"
+    assert wb.short_org("Novartis Pharms Corp") == "Novartis"           # openFDA's abbreviation
+    # Fulcrum merged with private Slate Medicines and took its name (Items 2.01, 5.01).
+    fulcrum = ("Slate Medicines, Inc., a Delaware corporation (formerly known as Fulcrum Therapeutics, Inc.) ... "
+               "consummated the previously announced business combination ... First Merger Sub merged with and into "
+               "Slate ... In connection with the completion of the Merger, Fulcrum changed its name to “Slate Medicines, "
+               "Inc.” (the “Company Name Change”).")
+    assert wb.reverse_merger(fulcrum) == "Slate Medicines"
+    assert wb.reverse_merger("The Company changed its name to “Acme Bio, Inc.” effective today.") == ""
+    assert wb.sec_label({"key": {"what": "reverse merger; now Slate Medicines"},
+                         "facts": ["Fulcrum", "8-K Item 1.01, 2.01, 5.01"]}) == "reverse merger; now Slate Medicines"
     assert wb.key_drug(["LTG-001", "Treatment arm 2: OXY/APAP 5 mg/325 mg", "Placebo"]) == "LTG-001 + OXY/APAP 5 mg/325 mg"
     assert wb.sec_label({"key": {"what": "sold a priority review voucher for $205M"},
                          "facts": ["Scholar Rock", "8-K Item 2.01"]}) == "sold a priority review voucher for $205M"

@@ -3879,7 +3879,7 @@ const FBQ=new URLSearchParams(location.search);   // ?s=N pins slide N, ?paused 
 function shortOrg(name){
   const full=(name||"").trim();
   const s=full.split(/,| - |\s+[Aa]n?\s+(?=[A-Z])/)[0]
-    .replace(/\b(Inc|Incorporated|LLC|L\.L\.C|Ltd|Limited|Co|Corp|Corporation|Holdings?|GmbH|AG|A\/S|S\.A\.S|SAS|SA|S\.A|plc|Pharmaceuticals?|Pharma|Biosciences|Biotherapeutics|Therapeutics|Biopharma(ceuticals)?|Research (&|and) Development)\b\.?/gi,"")
+    .replace(/\b(Inc|Incorporated|LLC|L\.L\.C|Ltd|Limited|Co|Corp|Corporation|Holdings?|GmbH|AG|A\/S|S\.A\.S|SAS|SA|S\.A|plc|Pharmaceuticals?|Pharms|Pharma|Biosciences|Biotherapeutics|Therapeutics|Biopharma(ceuticals)?|Research (&|and) Development)\b\.?/gi,"")
     .replace(/\s+(and|&)\s+Company\b/i,"").replace(/^(?:F\.\s*)?Hoffmann-La Roche\b/,"Roche")
     .replace(/\s+/g," ").replace(/[\s&-]+$/,"").trim();
   return s||full;

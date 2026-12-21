@@ -130,7 +130,7 @@ def last_full_week(today: date) -> tuple[date, date]:
 # company, drug, condition, acronym. docs/index.html builds the same key words for
 # its live tiles; keep the two in step.
 _ORG_NOISE = re.compile(
-    r"\b(Inc|Incorporated|LLC|L\.L\.C|Ltd|Limited|Co|Corp|Corporation|Holdings?|GmbH|AG|A/S|S\.A\.S|SAS|SA|S\.A|plc|Pharmaceuticals?|"
+    r"\b(Inc|Incorporated|LLC|L\.L\.C|Ltd|Limited|Co|Corp|Corporation|Holdings?|GmbH|AG|A/S|S\.A\.S|SAS|SA|S\.A|plc|Pharmaceuticals?|Pharms|"
     r"Pharma|Biosciences|Biotherapeutics|Therapeutics|Biopharma(ceuticals)?|"
     r"Research (&|and) Development|USA)\b\.?", re.I)
 _NOT_A_DRUG = re.compile(r"placebo|sham|vehicle|standard of care|usual care|best supportive|"
@@ -707,12 +707,27 @@ def spac_merger(item: dict, ua: str) -> None:
     try:
         doc = next(iter(filing_docs(_fetch_text(item["url"], ua))), "")
         time.sleep(0.2)
-        text = _text(_fetch_text("https://www.sec.gov" + doc, ua))[:6000] if doc else ""
+        text = _text(_fetch_text("https://www.sec.gov" + doc, ua))[:20000] if doc else ""
     except Exception:  # noqa: BLE001
         return
-    if re.search(r"Business Combination Agreement|Acquisition Corp\.?\b|special purpose acquisition", text, re.I):
+    if "5.06" in item["facts"][1] and re.search(
+            r"Business Combination Agreement|Acquisition Corp\.?\b|special purpose acquisition", text[:6000], re.I):
         item["key"]["what"] = "went public via a SPAC merger"
         item["title"] = f"{item['facts'][0]}: went public via a SPAC merger"
+        return
+    renamed = reverse_merger(text)
+    if renamed:
+        item["key"]["what"] = f"reverse merger; now {renamed}"
+        item["title"] = f"{item['facts'][0]}: completed a reverse merger, renamed {renamed}"
+
+
+def reverse_merger(text: str) -> str:
+    """A public company that merges with a private one and takes its name (Fulcrum
+    Therapeutics became Slate Medicines, Dec 2026): the new name, else ""."""
+    m = re.search(r"changed its name to\s*[“\"]([^”\"]{2,80})[”\"]", text)
+    if not (m and re.search(r"\bmerge[sd]? with and into\b|business combination", text, re.I)):
+        return ""
+    return short_org(m.group(1))
 
 
 def already_public(item: dict, ua: str) -> bool | None:
@@ -820,7 +835,7 @@ def sec_label(item: dict) -> str:
     if (k.get("what") or "").startswith("registered an offering"):
         return k["what"]
     if (k.get("what") or "").startswith(("sold a priority", "bought a priority", "agreed to acquire", "acquired ",
-                                         "went public", "amended its credit")):
+                                         "went public", "amended its credit", "reverse merger")):
         return k["what"]        # read from the filing itself, more exact than the item numbers
     if not form.startswith("8-K"):
         return f"IPO filing, {form}" if form else "IPO filing"
@@ -912,8 +927,8 @@ def collect_sec(start: date, end: date) -> dict:
             it["title"] = f"{it['facts'][0]}: registered a follow-on offering ({form})"
         if it["key"].get("extra") in ("M&A", "licensing") and "2.01" not in it["facts"][1]:
             refine_deal(it, ua)
-        if "5.06" in it["facts"][1] and "2.01" in it["facts"][1]:
-            spac_merger(it, ua)
+        if "2.01" in it["facts"][1] and re.search(r"5\.0[16]", it["facts"][1]):
+            spac_merger(it, ua)         # a SPAC merger, or a reverse merger under the private company's name
         elif "2.01" in it["facts"][1] and not re.search(r"3\.01|5\.01|5\.06", it["facts"][1]):
             completed_deal(it, ua)
         if (it["key"].get("what") or "").lower().startswith("was acquired"):
