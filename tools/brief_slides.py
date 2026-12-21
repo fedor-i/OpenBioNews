@@ -156,6 +156,8 @@ def tags(part: str, item: dict) -> list[str]:
             for o in item.get("also") or [] if key != o]
     for r in (item.get("related") or [])[:1]:          # one tag: the slide has little room
         when = _date(r.get("date") or r["week"])
+        if r.get("role") == "buyer":
+            continue                                    # the buyer's past is for the brief, not the tag
         out.append({"approvals": f"approved {when}", "sec": f"M&A filing {when}",
                     "new_trials": f"new Phase 3 {when}", "results": f"results {when}",
                     "stopped": f"stopped {when}"}[r["kind"]])

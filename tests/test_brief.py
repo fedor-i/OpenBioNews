@@ -839,6 +839,34 @@ def test_continuations_across_sections_and_drug_name_variants():
     assert bs.tags("new_trials", dec7["sections"]["new_trials"]["items"][3]) == ["2nd this week"]
 
 
+def test_deals_link_back_to_the_companies_earlier_records():
+    # Issue #5: AstraZeneca agreed to buy Rhythm, whose bivamelagon Phase 3 was new in
+    # issue #4; Rosemont closed on Aytu after its Arayhu approval. Merck KGaA is not Merck & Co.
+    dec7 = {"start": "2026-12-07", "end": "2026-12-13", "sections": {
+        "new_trials": {"items": [{"cite": "NCT1", "title": "Bivamelagon in HO", "facts": ["Rhythm Pharmaceuticals"],
+                                  "key": {"org": "Rhythm", "what": "Bivamelagon"}},
+                                 {"cite": "NCT2", "title": "Pembrolizumab", "facts": ["Merck Sharp & Dohme LLC"],
+                                  "key": {"org": "Merck Sharp & Dohme", "what": "Pembrolizumab"}}]},
+        "approvals": {"items": [{"cite": "NDA221259", "title": "Arayhu", "facts": ["Rosemont Pharms", "atomoxetine", "approved 2026-12-04"],
+                                 "key": {"org": "Rosemont Pharms", "what": "Arayhu", "cond": "atomoxetine"}}]}}}
+    dec14 = {"start": "2026-12-14", "end": "2026-12-20", "sections": {"sec": {"items": [
+        {"cite": "S1", "title": "Rhythm: M&A", "facts": ["Rhythm", "8-K Item 1.01"],
+         "key": {"org": "Rhythm", "what": "M&A", "extra": "M&A"}, "terms": {"by": "AstraZeneca"}},
+        {"cite": "S2", "title": "Aytu: was acquired", "facts": ["Aytu", "8-K Item 2.01, 3.01"],
+         "key": {"org": "Aytu", "what": "was acquired", "extra": "M&A"}, "deal": {"by": "Rosemont Pharmaceuticals"}},
+        {"cite": "S3", "title": "Bio-Techne: was acquired", "facts": ["Bio-Techne", "8-K Item 2.01, 3.01"],
+         "key": {"org": "Bio-Techne", "what": "was acquired", "extra": "M&A"}, "deal": {"by": "Merck KGaA, Darmstadt, Germany"}}]}}}
+    wb.mark_context(dec14, [dec7])
+    notes = [wb.context_notes("sec", i) for i in dec14["sections"]["sec"]["items"]]
+    assert notes[0] == ["Rhythm registered a new bivamelagon Phase 3 week of Dec 7"]
+    assert notes[1] == ["Rosemont Pharmaceuticals won FDA approval for Arayhu on Dec 4"]
+    assert notes[2] == []                                       # Merck KGaA's deal, not Merck & Co.'s trial
+    stopped = {"kind": "stopped", "week": "2026-11-30", "cite": "N"}
+    item = {"key": {"org": "Abcuro", "what": "Ulviprubart"}, "related": [stopped]}
+    assert wb.context_notes("new_trials", item) == ["an ulviprubart trial stopped week of Nov 30"]
+    assert wb.key_drug(["KVD900 600 mg", "Drug: KVD900 300 mg", "Placebo"]) == "KVD900"
+
+
 def test_deal_terms_when_the_buyer_comes_first_and_the_value_is_in_the_signing_release():
     # Organon's closing 8-K names the buyer before the company and gives no deal value;
     # the value is in the press release of the 8-K that announced the merger.

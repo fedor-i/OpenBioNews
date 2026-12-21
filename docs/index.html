@@ -3888,7 +3888,7 @@ function keyDrug(names){
   const out=[];
   for(let n of names||[]){
     if(!n || /placebo|sham|vehicle|standard of care|usual care|best supportive|\bcontrol\b|^intervention\s*\d|^arm\b/i.test(n)) continue;
-    n=n.replace(/\([^)]*\)/g,"").replace(/（[^）]*）/g,"").trim().replace(/^(?:treatment\s+)?arm\s*\w{1,3}\s*:\s*/i,"");
+    n=n.replace(/\([^)]*\)/g,"").replace(/（[^）]*）/g,"").trim().replace(/^(?:treatment\s+)?arm\s*\w{1,3}\s*:\s*/i,"").replace(/^(?:Drug|Biological|Device|Other|Combination Product)\s*:\s*/,"");
     while(/\s+(oral|tablets?|capsules?|injection|injectable|solution|suspension|usp|for)$/i.test(n)) n=n.replace(/\s+\S+$/,"").trim();
     if(n && !out.some(o=>o.toLowerCase()===n.toLowerCase())) out.push(n);
   }

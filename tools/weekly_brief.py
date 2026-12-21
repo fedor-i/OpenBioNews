@@ -157,6 +157,7 @@ def key_drug(names) -> str:
             continue
         n = re.sub(r"\([^)]*\)", "", n).strip()
         n = re.sub(r"^(?:treatment\s+)?arm\s*\w{1,3}\s*:\s*", "", n, flags=re.I)   # "Treatment arm 2: OXY/APAP"
+        n = re.sub(r"^(?:Drug|Biological|Device|Other|Combination Product)\s*:\s*", "", n)   # "Drug: KVD900 300 mg"
         while _DOSE_FORM.search(n):
             n = _DOSE_FORM.sub("", n).strip()
         if n and n.lower() not in (o.lower() for o in out):
@@ -978,6 +979,9 @@ def _lead_names(key: str, item: dict) -> set:
     return {w for w in re.findall(r"[a-z][a-z0-9]{5,}", text.lower()) if w not in _DRUG_NOISE}
 
 
+_AMBIGUOUS = {"merck"}       # first words that name more than one company
+
+
 def _org1(item: dict) -> str:
     return (re.findall(r"[a-z0-9]+", ((item.get("key") or {}).get("org") or "").lower()) or [""])[0]
 
@@ -1064,6 +1068,7 @@ def mark_context(brief: dict, earlier: list[dict]) -> dict:
                         rel.append(r)
                 for j in bsecs.get("sec", {}).get("items") or []:
                     if ((j.get("key") or {}).get("extra") == "M&A" and _org1(it) and _org1(it) == _org1(j)
+                            and _org1(it) not in _AMBIGUOUS
                             and (j.get("cite"), "sec") not in seen):
                         seen.add((j.get("cite"), "sec"))
                         rel.append({"kind": "sec", "week": b["start"], "cite": j.get("cite"),
@@ -1075,6 +1080,40 @@ def mark_context(brief: dict, earlier: list[dict]) -> dict:
                 it["related"] = rel[:2]
             else:
                 it.pop("related", None)
+    # A deal links back to what the bought company and the buyer did in earlier issues:
+    # Rhythm's bivamelagon Phase 3 (week of Dec 7) before AstraZeneca agreed to buy it;
+    # Rosemont's Arayhu approval before it closed on Aytu.
+    for it in secs.get("sec", {}).get("items") or []:
+        d = it.get("deal") or it.get("terms") or {}
+        if (it.get("key") or {}).get("extra") != "M&A" and not d:
+            continue
+        who = [("target", _org1(it), (it.get("key") or {}).get("org", ""))]
+        if d.get("by"):
+            buyer = (re.findall(r"[a-z0-9]+", d["by"].lower()) or [""])[0]
+            who.append(("buyer", buyer, d["by"]))
+        rel, seen = [], set()
+        for role, org, name in who:
+            # "merck" is two companies (Merck KGaA bought Bio-Techne; Merck & Co. runs trials).
+            if not org or org in _AMBIGUOUS:
+                continue
+            for b in reversed(weeks):
+                # A big buyer's trials are its everyday business; its approvals are news
+                # (Rosemont's Arayhu before it closed on Aytu).
+                for k2 in (("approvals",) if role == "buyer" else drugs):
+                    for j in b.get("sections", {}).get(k2, {}).get("items") or []:
+                        if _org1(j) != org or (j.get("cite"), k2) in seen:
+                            continue
+                        seen.add((j.get("cite"), k2))
+                        r = {"kind": k2, "week": b["start"], "cite": j.get("cite"), "role": role, "org": name,
+                             "drug": (j.get("key") or {}).get("cond", "") if k2 == "approvals" else _drug(j)}
+                        if k2 == "approvals":
+                            r["brand"] = (j.get("key") or {}).get("what") or j.get("title", "")
+                            r["date"] = next((f[9:] for f in j.get("facts", []) if f.startswith("approved ")), "")
+                        rel.append(r)
+        if rel:
+            it["related"] = rel[:2]
+        else:
+            it.pop("related", None)
     where: dict = {}
     for key in ("new_trials", "results", "stopped"):
         for it in secs.get(key, {}).get("items") or []:
@@ -1116,6 +1155,11 @@ def _ordinal(n: int) -> str:
     return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
 
 
+def _a(word: str) -> str:
+    """"a" or "an" before a drug name: "an ulviprubart trial"."""
+    return "an" if word[:1].lower() in "aeiou" else "a"
+
+
 def _agreed(r: dict) -> str:
     """"agreed to be acquired by Sanofi for $175 a share", or the filing's own label."""
     t = r.get("terms") or {}
@@ -1148,6 +1192,19 @@ def context_notes(key: str, item: dict) -> list[str]:
     name = name.lower() if name.istitle() and " " not in name else name
     for r in item.get("related") or []:
         md = lambda iso: f"{date.fromisoformat(iso):%b} {date.fromisoformat(iso).day}"  # noqa: E731
+        if r.get("role"):        # a deal's back-link: what the bought company or the buyer did before
+            drug = r.get("drug") or ""
+            drug = drug.lower() if drug.istitle() and " " not in drug else drug
+            if r["kind"] == "approvals":
+                out.append(f"{r['org']} won FDA approval for {r.get('brand', drug)}"
+                           + (f" on {md(r['date'])}" if r.get("date") else ""))
+            elif r["kind"] == "new_trials":
+                out.append(f"{r['org']} registered a new {drug} Phase 3 week of {md(r['week'])}")
+            elif r["kind"] == "results":
+                out.append(f"{r['org']} posted {drug} Phase 3 results week of {md(r['week'])}")
+            else:
+                out.append(f"{r['org']} stopped {_a(drug)} {drug} trial week of {md(r['week'])}")
+            continue
         if r["kind"] == "approvals":
             out.append(f"{name} approved as {r['brand']} on {md(r['date'])}" if r.get("date")
                        else f"{name} approved as {r['brand']}")
@@ -1157,7 +1214,7 @@ def context_notes(key: str, item: dict) -> list[str]:
         else:
             out.append({"new_trials": f"a new {name} Phase 3 listed week of {md(r['week'])}",
                         "results": f"{name} Phase 3 results posted week of {md(r['week'])}",
-                        "stopped": f"a {name} trial stopped week of {md(r['week'])}"}[r["kind"]])
+                        "stopped": f"{_a(name)} {name} trial stopped week of {md(r['week'])}"}[r["kind"]])
     return out
 
 
