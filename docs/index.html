@@ -3880,7 +3880,7 @@ function shortOrg(name){
   const full=(name||"").trim();
   const s=full.split(/,| - |\s+[Aa]n?\s+(?=[A-Z])/)[0]
     .replace(/\b(Inc|Incorporated|LLC|L\.L\.C|Ltd|Limited|Co|Corp|Corporation|Holdings?|GmbH|AG|A\/S|S\.A\.S|SAS|SA|S\.A|plc|Pharmaceuticals?|Pharma|Biosciences|Biotherapeutics|Therapeutics|Biopharma(ceuticals)?|Research (&|and) Development)\b\.?/gi,"")
-    .replace(/\s+(and|&)\s+Company\b/i,"")
+    .replace(/\s+(and|&)\s+Company\b/i,"").replace(/^(?:F\.\s*)?Hoffmann-La Roche\b/,"Roche")
     .replace(/\s+/g," ").replace(/[\s&-]+$/,"").trim();
   return s||full;
 }
@@ -3888,7 +3888,7 @@ function keyDrug(names){
   const out=[];
   for(let n of names||[]){
     if(!n || /placebo|sham|vehicle|standard of care|usual care|best supportive|\bcontrol\b|^intervention\s*\d|^arm\b/i.test(n)) continue;
-    n=n.replace(/\([^)]*\)/g,"").replace(/（[^）]*）/g,"").trim();
+    n=n.replace(/\([^)]*\)/g,"").replace(/（[^）]*）/g,"").trim().replace(/^(?:treatment\s+)?arm\s*\w{1,3}\s*:\s*/i,"");
     while(/\s+(oral|tablets?|capsules?|injection|injectable|solution|suspension|usp|for)$/i.test(n)) n=n.replace(/\s+\S+$/,"").trim();
     if(n && !out.some(o=>o.toLowerCase()===n.toLowerCase())) out.push(n);
   }

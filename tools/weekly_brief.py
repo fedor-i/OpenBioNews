@@ -144,6 +144,7 @@ def short_org(name: str) -> str:
     full = (name or "").strip()
     head = re.split(r",| - |\s+[Aa]n?\s+(?=[A-Z])", full)[0]     # "…, LLC", "… - a GSK company", "… A Sanofi Co"
     head = re.sub(r"\s+(?:and|&)\s+Company\b", "", head, flags=re.I)       # "Eli Lilly and Company", as on the site
+    head = re.sub(r"^(?:F\.\s*)?Hoffmann-La Roche\b", "Roche", head)          # the registry's name for Roche
     short = re.sub(r"[\s&-]+$", "", re.sub(r"\s+", " ", _ORG_NOISE.sub("", head))).strip()
     return short or full
 
@@ -155,6 +156,7 @@ def key_drug(names) -> str:
         if not n or _NOT_A_DRUG.search(n):
             continue
         n = re.sub(r"\([^)]*\)", "", n).strip()
+        n = re.sub(r"^(?:treatment\s+)?arm\s*\w{1,3}\s*:\s*", "", n, flags=re.I)   # "Treatment arm 2: OXY/APAP"
         while _DOSE_FORM.search(n):
             n = _DOSE_FORM.sub("", n).strip()
         if n and n.lower() not in (o.lower() for o in out):

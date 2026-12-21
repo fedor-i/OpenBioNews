@@ -759,6 +759,8 @@ def test_deal_filings_dec_14_20():
                          "facts": ["Arrowhead", "8-K Item 1.01"]}) == "sold a priority review voucher for $210M"
     assert wb.short_org("Immutep S.A.S.") == "Immutep"
     assert wb.short_org("Harmony Biosciences Holdings, Inc.") == "Harmony"
+    assert wb.short_org("Hoffmann-La Roche") == "Roche"
+    assert wb.key_drug(["LTG-001", "Treatment arm 2: OXY/APAP 5 mg/325 mg", "Placebo"]) == "LTG-001 + OXY/APAP 5 mg/325 mg"
     assert wb.sec_label({"key": {"what": "sold a priority review voucher for $205M"},
                          "facts": ["Scholar Rock", "8-K Item 2.01"]}) == "sold a priority review voucher for $205M"
     signed = {"key": {"org": "Rhythm", "what": "M&A", "extra": "M&A"}, "facts": ["Rhythm", "8-K Item 1.01"],
