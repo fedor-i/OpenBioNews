@@ -708,6 +708,12 @@ def test_share_post_for_the_newsletter_edition():
          "facts": ["Rhythm", "8-K Item 1.01"], "key": {"org": "Rhythm", "what": "M&A", "extra": "M&A"},
          "terms": {"by": "AstraZeneca", "value": "$10.1B", "per_share": "$128.00 per share in cash"}})
     assert "AstraZeneca agreed to buy Rhythm for $128 a share ($10.1B deal)." in wb.render_share(brief, 5)
+    def enic(cite, n):
+        return {"cite": cite, "url": cite, "title": "Enicepatide", "facts": ["Hoffmann-La Roche", "100 participants"],
+                "key": {"org": "Roche", "what": "Enicepatide"}, "thread": {"n": n, "since": "2026-12-07"}}
+    week5 = {"start": "2026-12-14", "end": "2026-12-20", "generated_at": "x", "sections": {
+        "new_trials": {"total": 2, "items": [enic("N1", 2), enic("N2", 3)]}}}
+    assert "Roche registered 2 more enicepatide Phase 3s: 3 since Dec 7." in wb.render_share(week5, 5)
 
 
 def test_signed_deal_terms_only_when_the_filer_is_bought():
@@ -752,6 +758,12 @@ def test_deal_filings_dec_14_20():
     assert wb.sec_label({"key": {"what": "sold a priority review voucher for $210M"},
                          "facts": ["Arrowhead", "8-K Item 1.01"]}) == "sold a priority review voucher for $210M"
     assert wb.short_org("Immutep S.A.S.") == "Immutep"
+    assert wb.short_org("Harmony Biosciences Holdings, Inc.") == "Harmony"
+    assert wb.sec_label({"key": {"what": "sold a priority review voucher for $205M"},
+                         "facts": ["Scholar Rock", "8-K Item 2.01"]}) == "sold a priority review voucher for $205M"
+    signed = {"key": {"org": "Rhythm", "what": "M&A", "extra": "M&A"}, "facts": ["Rhythm", "8-K Item 1.01"],
+              "terms": {"by": "AstraZeneca", "value": "$10.1B"}}
+    assert wb.sec_line(signed) == "Rhythm (to be acquired by AstraZeneca, $10.1B deal)"
     # ANI amended its credit agreement (to allow an acquisition): not an M&A amendment.
     ani = ("Item 1.01 Entry into a Material Definitive Agreement On December 11, 2026, ANI Pharmaceuticals, Inc. entered "
            "into Amendment No. 1 to Credit Agreement, which amends that certain Credit Agreement ... to permit the "

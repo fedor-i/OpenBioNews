@@ -130,7 +130,7 @@ def last_full_week(today: date) -> tuple[date, date]:
 # company, drug, condition, acronym. docs/index.html builds the same key words for
 # its live tiles; keep the two in step.
 _ORG_NOISE = re.compile(
-    r"\b(Inc|Incorporated|LLC|L\.L\.C|Ltd|Limited|Co|Corp|Corporation|GmbH|AG|A/S|S\.A\.S|SAS|SA|S\.A|plc|Pharmaceuticals?|"
+    r"\b(Inc|Incorporated|LLC|L\.L\.C|Ltd|Limited|Co|Corp|Corporation|Holdings?|GmbH|AG|A/S|S\.A\.S|SAS|SA|S\.A|plc|Pharmaceuticals?|"
     r"Pharma|Biosciences|Biotherapeutics|Therapeutics|Biopharma(ceuticals)?|"
     r"Research (&|and) Development|USA)\b\.?", re.I)
 _NOT_A_DRUG = re.compile(r"placebo|sham|vehicle|standard of care|usual care|best supportive|"
@@ -816,6 +816,9 @@ def sec_label(item: dict) -> str:
     form = facts[1] if len(facts) > 1 else ""
     if (k.get("what") or "").startswith("registered an offering"):
         return k["what"]
+    if (k.get("what") or "").startswith(("sold a priority", "bought a priority", "agreed to acquire", "acquired ",
+                                         "went public", "amended its credit")):
+        return k["what"]        # read from the filing itself, more exact than the item numbers
     if not form.startswith("8-K"):
         return f"IPO filing, {form}" if form else "IPO filing"
     nums = re.findall(r"\d\.\d\d", form)
@@ -848,9 +851,10 @@ def sec_line(item: dict) -> str:
     """"Insmed (M&A, $21.1B float)"; for a company that was bought, the deal instead:
     "Bio-Techne (acquired by Merck KGaA, Darmstadt, Germany, $11.3B deal)"."""
     k = item.get("key") or {}
-    d = item.get("deal") or {}
+    d = item.get("deal") or item.get("terms") or {}
     if d.get("by"):
-        inner = ", ".join(x for x in (f"acquired by {d['by']}", d.get("value") and f"{d['value']} deal") if x)
+        how = "acquired by" if item.get("deal") else "to be acquired by"
+        inner = ", ".join(x for x in (f"{how} {d['by']}", d.get("value") and f"{d['value']} deal") if x)
         return f"{k.get('org') or item['facts'][0]} ({inner})"
     inner = ", ".join(x for x in (k.get("what") or sec_label(item), k.get("cond")) if x)
     return f"{k.get('org') or item['facts'][0]} ({inner})"
@@ -1298,9 +1302,10 @@ def _week_body(brief: dict) -> list[str]:
             for it in sec["items"]:
                 facts = " · ".join(html.escape(f) for f in it["facts"])
                 note = f'<div class="note">{html.escape(it["note"])}</div>' if it.get("note") else ""
-                d = it.get("deal") or {}
+                d = it.get("deal") or it.get("terms") or {}
                 if d.get("by"):
-                    terms = " · ".join(x for x in (f"Acquired by {d['by']}", d.get("value") and f"{d['value']} deal",
+                    lead = f"Acquired by {d['by']}" if it.get("deal") else f"To be acquired by {d['by']}"
+                    terms = " · ".join(x for x in (lead, d.get("value") and f"{d['value']} deal",
                                                    d.get("per_share")) if x)
                     note += f'<div class="note">{html.escape(terms)} (from the filing)</div>'
                 ctx = context_notes(key, it)
@@ -1634,7 +1639,13 @@ def share_highlights(brief: dict) -> list[str]:
             when = f" on {_md(r['date'])}" if r.get("date") else ""
             out.append(f"{org} {did}, after its approval as {r['brand']}{when}.")
         else:
-            out.append(f"{org} {did}: its {_ordinal(it['thread']['n'])} since {_md(it['thread']['since'])}.")
+            same = [i for i in items(key) if i.get("thread") and (i.get("key") or {}).get("org") == org
+                    and _drug(i) == _drug(it)]
+            if key == "new_trials" and len(same) > 1:
+                last = max(i["thread"]["n"] for i in same)
+                out.append(f"{org} registered {len(same)} more {drug} Phase 3s: {last} since {_md(it['thread']['since'])}.")
+            else:
+                out.append(f"{org} {did}: its {_ordinal(it['thread']['n'])} since {_md(it['thread']['since'])}.")
     return out
 
 
@@ -1728,10 +1739,12 @@ def latest_summary(brief: dict) -> dict:
                          ("SEC", "sec", 2)):
         for i in items(key, n):
             k = dict(i.get("key") or {"what": _short(i["title"], 60)})
-            d = i.get("deal") or {}
+            d = i.get("deal") or i.get("terms") or {}
             if d.get("by"):                    # the deal, not the acquired company's float
-                k["what"], k["cond"] = ((f"acquired for {d['value']}", f"by {d['by']}") if d.get("value")
-                                        else (f"acquired by {d['by']}", ""))
+                done = bool(i.get("deal"))
+                k["what"], k["cond"] = (((f"acquired for {d['value']}" if done else f"to be acquired for {d['value']}"),
+                                         f"by {d['by']}") if d.get("value")
+                                        else ((f"acquired by {d['by']}" if done else f"to be acquired by {d['by']}"), ""))
             slides.append({"lead": lead, **{f: v for f, v in k.items() if v}})
     out = {"end": brief["end"], "label": week_label(brief), "url": f"{brief['end']}.html",
            "slides": slides}

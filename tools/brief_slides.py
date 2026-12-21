@@ -181,9 +181,9 @@ def fields(part: str, item: dict, drop: tuple[str, ...] = ()) -> tuple[str, str,
     elif part in ("sec", "sec_more"):
         right = " · ".join(x for x in (k.get("acr"), k.get("cond", "").replace(" float", "")) if x)
         cond = ""
-        d = item.get("deal") or {}
-        if d.get("by"):                    # a company that was bought: show the deal, not its float
-            what = f"acquired by {d['by']}"
+        d = item.get("deal") or item.get("terms") or {}
+        if d.get("by"):                    # a company that was bought (or agreed to be): the deal, not its float
+            what = f"acquired by {d['by']}" if item.get("deal") else f"to be acquired by {d['by']}"
             right = " · ".join(x for x in (k.get("acr"), d.get("value") and f"{d['value']} deal") if x)
             cond = d.get("per_share", "")
     return org, what, cond, right

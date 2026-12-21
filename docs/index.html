@@ -3879,7 +3879,7 @@ const FBQ=new URLSearchParams(location.search);   // ?s=N pins slide N, ?paused 
 function shortOrg(name){
   const full=(name||"").trim();
   const s=full.split(/,| - |\s+[Aa]n?\s+(?=[A-Z])/)[0]
-    .replace(/\b(Inc|Incorporated|LLC|L\.L\.C|Ltd|Limited|Co|Corp|Corporation|GmbH|AG|A\/S|S\.A\.S|SAS|SA|S\.A|plc|Pharmaceuticals?|Pharma|Biosciences|Biotherapeutics|Therapeutics|Biopharma(ceuticals)?|Research (&|and) Development)\b\.?/gi,"")
+    .replace(/\b(Inc|Incorporated|LLC|L\.L\.C|Ltd|Limited|Co|Corp|Corporation|Holdings?|GmbH|AG|A\/S|S\.A\.S|SAS|SA|S\.A|plc|Pharmaceuticals?|Pharma|Biosciences|Biotherapeutics|Therapeutics|Biopharma(ceuticals)?|Research (&|and) Development)\b\.?/gi,"")
     .replace(/\s+(and|&)\s+Company\b/i,"")
     .replace(/\s+/g," ").replace(/[\s&-]+$/,"").trim();
   return s||full;
@@ -4050,12 +4050,12 @@ function feedBrief(latest, week){
   const ppl=it=>{ const f=(it.facts||[]).find(x=>/participants$/.test(x)); return f?+f.replace(/\D/g,""):null; };
   const row=it=>{ const k=it.key||{}, p=ppl(it), ap=(it.facts||[]).find(x=>/^approved /.test(x)),
       fl=(it.facts||[]).find(x=>/^filed /.test(x));
-    const d=it.deal||{};                    // a company that was bought: the deal, not its float
+    const d=it.deal||it.terms||{}, how=it.deal?"acquired":"to be acquired";  // bought (or agreed to be): the deal, not its float
     // the value first, so a narrow box cuts the buyer's name, never the number
     const cond=d.by?(d.value?`by ${d.by}`:(k.acr||""))
       :[k.acr?(k.cond?`${k.cond} (${k.acr})`:k.acr):k.cond, k.kind].filter(Boolean).join(" · ");
     return {id:it.cite, org:k.org||(it.facts||[])[0]||"",
-      what:d.by?(d.value?`acquired for ${d.value}`:`acquired by ${d.by}`):(k.what||it.title),
+      what:d.by?(d.value?`${how} for ${d.value}`:`${how} by ${d.by}`):(k.what||it.title),
       cond,
       n: p!=null?fmtN(p):(ap?fmtD(ap.slice(9)):(fl?fmtD(fl.slice(6)):""))}; };
   const cat=`This week's brief <span class="when">· ${fbEsc(label)}</span>`;
