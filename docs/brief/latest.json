@@ -1,100 +1,96 @@
 {
- "end": "2026-12-13",
- "label": "Dec 7–13, 2026",
- "url": "2026-12-13.html",
+ "end": "2026-12-20",
+ "label": "Dec 14–20, 2026",
+ "url": "2026-12-20.html",
  "slides": [
   {
-   "text": "30 new Phase 3 trials"
+   "text": "29 new Phase 3 trials"
   },
   {
-   "text": "13 Phase 3 trials with results"
+   "text": "18 Phase 3 trials with results"
   },
   {
-   "text": "7 FDA approvals"
+   "text": "3 FDA approvals"
   },
   {
    "text": "0 Class I recalls"
   },
   {
    "lead": "New Phase 3",
-   "org": "AbbVie",
-   "what": "Zumilokibart",
-   "cond": "Atopic Dermatitis"
+   "org": "Hoffmann-La Roche",
+   "what": "Enicepatide",
+   "cond": "Overweight",
+   "acr": "Enith-rEF"
   },
   {
    "lead": "New Phase 3",
-   "org": "Innovent Biopharmaceutical Technology (Hangzhou)",
-   "what": "IBI354 vs T-DM1",
-   "cond": "HER2-positive Breast Cancer"
+   "org": "Xeris",
+   "what": "XP-8121 + Synthroid",
+   "cond": "Hypothyroidism Primary",
+   "acr": "Cornerstone"
   },
   {
    "lead": "Results",
-   "org": "DBV Technologies",
-   "what": "DBV712",
-   "cond": "Peanut Allergy",
-   "acr": "VITESSE"
+   "org": "Hoffmann-La Roche",
+   "what": "Lebrikizumab",
+   "cond": "Asthma"
   },
   {
    "lead": "Results",
-   "org": "AstraZeneca",
-   "what": "Ceralasertib + Durvalumab",
-   "cond": "Advanced or Metastatic Non-Small Cell Lung Cancer",
-   "acr": "LATIFY"
+   "org": "Sanofi",
+   "what": "Tolebrutinib",
+   "cond": "Primary Progressive Multiple Sclerosis",
+   "acr": "PERSEUS"
   },
   {
    "lead": "Approved",
-   "org": "Deciphera Pharms",
-   "what": "Velexbru",
-   "cond": "tirabrutinib",
-   "kind": "new molecular entity"
+   "org": "Novartis Pharms",
+   "what": "Khondaya",
+   "cond": "ianalumab-bdux",
+   "extra": "priority review"
   },
   {
    "lead": "Approved",
-   "org": "Dr Reddys Labs",
-   "what": "Sybdensi",
-   "cond": "denosumab-bcfi"
+   "org": "Saol International Development",
+   "what": "Kindosys",
+   "cond": "sodium dichloroacetate",
+   "extra": "priority review",
+   "kind": "new formulation or manufacturer"
   },
   {
    "lead": "Approved",
-   "org": "Celltrion",
-   "what": "Eydenzelt",
-   "cond": "aflibercept-boav"
-  },
-  {
-   "lead": "Approved",
-   "org": "Alvotech",
-   "what": "Gomosdi",
-   "cond": "golimumab-akft"
+   "org": "Qilu",
+   "what": "Nylaspeg",
+   "cond": "pegfilgrastim"
   },
   {
    "lead": "Stopped",
-   "org": "Novo Nordisk",
-   "what": "Ziltivekimab",
-   "cond": "Heart Failure",
-   "acr": "HERMES"
+   "org": "Immutep S.",
+   "what": "eftilagimod alfa + carboplatin plus paclitaxel",
+   "cond": "Advanced/Metastatic Non-Small Cell Lung Cancer (NSCLC)"
   },
   {
    "lead": "Stopped",
-   "org": "Theravance",
-   "what": "Ampreloxetine",
-   "cond": "Symptomatic Neurogenic Orthostatic Hypotension",
-   "acr": "CYPRESS"
+   "org": "Sanofi Pasteur",
+   "what": "RSVt vaccine + Diphtheria, tetanus, pertussis, poliomyelitis , Haemophilus influenzae type b, and hepatitis B vaccine",
+   "cond": "RSV Immunization",
+   "acr": "CORAL"
   },
   {
    "lead": "SEC",
-   "org": "Organon",
-   "what": "acquired for $11.75B",
-   "acr": "OGN",
+   "org": "Arrowhead",
+   "what": "M&A",
+   "acr": "ARWR",
    "extra": "M&A",
-   "cond": "by Sun Pharmaceutical Holdings USA"
+   "cond": "$7.4B float"
   },
   {
    "lead": "SEC",
-   "org": "Cytokinetics",
+   "org": "Harmony Holdings",
    "what": "licensing",
-   "acr": "CYTK",
+   "acr": "HRMY",
    "extra": "licensing",
-   "cond": "$2.5B float"
+   "cond": "$1.3B float"
   }
  ],
  "newsletter": "https://www.linkedin.com/newsletters/this-week-in-biopharma-records-7531562838427885568/"
