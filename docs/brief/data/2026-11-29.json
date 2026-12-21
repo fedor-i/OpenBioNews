@@ -561,7 +561,7 @@
     {
      "title": "A Study to Evaluate Astegolimab in Participants With Chronic Obstructive Pulmonary Disease",
      "key": {
-      "org": "Hoffmann-La Roche",
+      "org": "Roche",
       "what": "Astegolimab",
       "cond": "Chronic Obstructive Pulmonary Disease (COPD)",
       "acr": "ARNASA"
@@ -852,7 +852,7 @@
     {
      "title": "Vesicor Therapeutics Holdings, Inc.: signed a merger or acquisition agreement; completed an acquisition or sale",
      "key": {
-      "org": "Vesicor Holdings",
+      "org": "Vesicor",
       "what": "M&A",
       "acr": "BKHA",
       "extra": "M&A",
@@ -890,7 +890,7 @@
     {
      "title": "Vyome Holdings, Inc: signed a merger or acquisition agreement; completed an acquisition or sale",
      "key": {
-      "org": "Vyome Holdings",
+      "org": "Vyome",
       "what": "M&A",
       "acr": "HIND",
       "extra": "M&A",

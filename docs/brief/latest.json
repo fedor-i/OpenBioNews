@@ -17,7 +17,7 @@
   },
   {
    "lead": "New Phase 3",
-   "org": "Hoffmann-La Roche",
+   "org": "Roche",
    "what": "Enicepatide",
    "cond": "Overweight",
    "acr": "Enith-rEF"
@@ -31,7 +31,7 @@
   },
   {
    "lead": "Results",
-   "org": "Hoffmann-La Roche",
+   "org": "Roche",
    "what": "Lebrikizumab",
    "cond": "Asthma"
   },
@@ -44,7 +44,7 @@
   },
   {
    "lead": "Approved",
-   "org": "Novartis Pharms",
+   "org": "Novartis",
    "what": "Khondaya",
    "cond": "ianalumab-bdux",
    "extra": "priority review"
@@ -65,7 +65,7 @@
   },
   {
    "lead": "Stopped",
-   "org": "Immutep S.",
+   "org": "Immutep",
    "what": "eftilagimod alfa + carboplatin plus paclitaxel",
    "cond": "Advanced/Metastatic Non-Small Cell Lung Cancer (NSCLC)"
   },
@@ -78,18 +78,18 @@
   },
   {
    "lead": "SEC",
-   "org": "Arrowhead",
-   "what": "M&A",
-   "acr": "ARWR",
+   "org": "Rhythm",
+   "what": "to be acquired for $10.1B",
+   "acr": "RYTM",
    "extra": "M&A",
-   "cond": "$7.4B float"
+   "cond": "by AstraZeneca"
   },
   {
    "lead": "SEC",
-   "org": "Harmony Holdings",
-   "what": "licensing",
+   "org": "Harmony",
+   "what": "agreed to acquire Neurelis",
    "acr": "HRMY",
-   "extra": "licensing",
+   "extra": "M&A",
    "cond": "$1.3B float"
   }
  ],

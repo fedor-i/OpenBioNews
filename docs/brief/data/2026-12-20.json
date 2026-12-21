@@ -1,7 +1,7 @@
 {
  "start": "2026-12-14",
  "end": "2026-12-20",
- "generated_at": "2026-12-21T07:21:58Z",
+ "generated_at": "2026-12-21T10:29:42Z",
  "sections": {
   "new_trials": {
    "total": 29,
@@ -9,7 +9,7 @@
     {
      "title": "A Clinical Study Testing Enicepatide in Participants Living With Overweight or Obesity and Heart Failure With Reduced Ejection Fraction",
      "key": {
-      "org": "Hoffmann-La Roche",
+      "org": "Roche",
       "what": "Enicepatide",
       "cond": "Overweight",
       "acr": "Enith-rEF"
@@ -48,7 +48,7 @@
      "title": "Phase 3 Placebo-controlled Bunionectomy Pain Trial",
      "key": {
       "org": "Latigo",
-      "what": "LTG-001 + Treatment arm 2: OXY/APAP 5 mg/325 mg",
+      "what": "LTG-001 + OXY/APAP 5 mg/325 mg",
       "cond": "Postoperative Acute Pain",
       "acr": ""
      },
@@ -115,7 +115,7 @@
     {
      "title": "A Clinical Study to Evaluate the Effects of Enicepatide in Participants With Type 2 Diabetes and Inadequate Glycemic Control on Insulin With or Without Oral Glucose-Lowering Medications",
      "key": {
-      "org": "Hoffmann-La Roche",
+      "org": "Roche",
       "what": "Enicepatide",
       "cond": "Type 2 Diabetes Mellitus",
       "acr": "ENI-SPIRE-4"
@@ -221,7 +221,7 @@
     {
      "title": "A Clinical Study to Evaluate the Effects of Enicepatide in Participants With Type 2 Diabetes and Inadequate Glycemic Control With Diet and Exercise Alone",
      "key": {
-      "org": "Hoffmann-La Roche",
+      "org": "Roche",
       "what": "Enicepatide",
       "cond": "Type 2 Diabetes Mellitus",
       "acr": "ENI-SPIRE-1"
@@ -531,7 +531,7 @@
     {
      "title": "A Study of Lebrikizumab in Participants With Uncontrolled Asthma on Inhaled Corticosteroids and a Second Controller Medication",
      "key": {
-      "org": "Hoffmann-La Roche",
+      "org": "Roche",
       "what": "Lebrikizumab",
       "cond": "Asthma",
       "acr": ""
@@ -831,7 +831,7 @@
      "title": "PK Subtrial in Adolescent Patients With HAE Type I or II Participating in the KVD900-302 Trial",
      "key": {
       "org": "KalVista",
-      "what": "KVD900 600 mg + Drug: KVD900 300 mg",
+      "what": "KVD900",
       "cond": "Hereditary Angioedema",
       "acr": ""
      },
@@ -857,7 +857,7 @@
     {
      "title": "Study of Eftilagimod Alfa (Efti) in Combination With Pembrolizumab and Chemotherapy Versus Placebo in Combination With Pembrolizumab and Chemotherapy in Participants With Metastatic Non-Small Cell Lung Cancer (NSCLC) (TACTI-004)",
      "key": {
-      "org": "Immutep S.",
+      "org": "Immutep",
       "what": "eftilagimod alfa + carboplatin plus paclitaxel",
       "cond": "Advanced/Metastatic Non-Small Cell Lung Cancer (NSCLC)",
       "acr": ""
@@ -937,7 +937,7 @@
     {
      "title": "Khondaya",
      "key": {
-      "org": "Novartis Pharms",
+      "org": "Novartis",
       "what": "Khondaya",
       "cond": "ianalumab-bdux",
       "extra": "priority review",
@@ -1002,34 +1002,49 @@
    "repeats_left_out": 8
   },
   "sec": {
-   "total": 36,
+   "total": 37,
    "items": [
     {
-     "title": "Arrowhead Pharmaceuticals, Inc.: signed a merger or acquisition agreement",
+     "title": "Rhythm Pharmaceuticals, Inc.: signed a merger or acquisition agreement",
      "key": {
-      "org": "Arrowhead",
+      "org": "Rhythm",
       "what": "M&A",
-      "acr": "ARWR",
+      "acr": "RYTM",
       "extra": "M&A",
-      "cond": "$7.4B float"
+      "cond": "$3.8B float"
      },
-     "url": "https://www.sec.gov/Archives/edgar/data/879407/000087940726000086/0000879407-26-000086-index.htm",
-     "cite": "0000879407-26-000086",
+     "url": "https://www.sec.gov/Archives/edgar/data/1649904/000110465926137100/0001104659-26-137100-index.htm",
+     "cite": "0001104659-26-137100",
      "facts": [
-      "Arrowhead Pharmaceuticals, Inc.",
+      "Rhythm Pharmaceuticals, Inc.",
       "8-K Item 1.01",
-      "filed 2026-12-14"
+      "filed 2026-12-15"
      ],
      "note": "",
-     "size": 7400000000.0
+     "size": 3800000000.0,
+     "terms": {
+      "by": "AstraZeneca",
+      "per_share": "$128.00 per share in cash",
+      "value": "$10.1B"
+     },
+     "related": [
+      {
+       "kind": "new_trials",
+       "week": "2026-12-07",
+       "cite": "NCT07989774",
+       "role": "target",
+       "org": "Rhythm",
+       "drug": "Bivamelagon"
+      }
+     ]
     },
     {
-     "title": "Harmony Biosciences Holdings, Inc.: signed a licensing or collaboration agreement",
+     "title": "Harmony Biosciences Holdings, Inc.: agreed to acquire Neurelis",
      "key": {
-      "org": "Harmony Holdings",
-      "what": "licensing",
+      "org": "Harmony",
+      "what": "agreed to acquire Neurelis",
       "acr": "HRMY",
-      "extra": "licensing",
+      "extra": "M&A",
       "cond": "$1.3B float"
      },
      "url": "https://www.sec.gov/Archives/edgar/data/1802665/000110465926137591/0001104659-26-137591-index.htm",
@@ -1086,10 +1101,10 @@
      }
     },
     {
-     "title": "Fulcrum Therapeutics, Inc.: completed a merger; control changed",
+     "title": "Fulcrum Therapeutics, Inc.: completed a reverse merger, renamed Slate Medicines",
      "key": {
       "org": "Fulcrum",
-      "what": "merger, control changed",
+      "what": "reverse merger; now Slate Medicines",
       "acr": "FULC",
       "extra": "M&A",
       "cond": "$0.30B float"
@@ -1199,16 +1214,29 @@
      "note": "",
      "size": 23965607.0,
      "deal": {
-      "by": "dated as of November 16, 2026, with Rosemont Pharmaceuticals Holdings"
-     }
+      "by": "Rosemont Pharmaceuticals",
+      "per_share": "$2.70 per share in cash"
+     },
+     "related": [
+      {
+       "kind": "approvals",
+       "week": "2026-12-07",
+       "cite": "NDA221259",
+       "role": "buyer",
+       "org": "Rosemont Pharmaceuticals",
+       "drug": "atomoxetine",
+       "brand": "Arayhu",
+       "date": "2026-12-04"
+      }
+     ]
     },
     {
-     "title": "Jupiter Neurosciences, Inc.: signed a licensing or collaboration agreement; ended an agreement; completed an acquisition or sale",
+     "title": "Jupiter Neurosciences, Inc.: acquired Vibes",
      "key": {
       "org": "Jupiter Neurosciences",
-      "what": "licensing",
+      "what": "acquired Vibes",
       "acr": "JUNS",
-      "extra": "licensing",
+      "extra": "M&A",
       "cond": "$20M float"
      },
      "url": "https://www.sec.gov/Archives/edgar/data/1679628/000149315226057454/0001493152-26-057454-index.htm",
@@ -1298,10 +1326,10 @@
      "size": 0.0
     },
     {
-     "title": "Talawar Tx Inc.: was acquired (completed merger)",
+     "title": "Talawar Tx Inc.: went public via a SPAC merger",
      "key": {
       "org": "Talawar Tx",
-      "what": "was acquired",
+      "what": "went public via a SPAC merger",
       "acr": "TLWR",
       "extra": "M&A",
       "cond": ""
@@ -1314,10 +1342,7 @@
       "filed 2026-12-14"
      ],
      "note": "",
-     "size": 0.0,
-     "deal": {
-      "value": "$120M"
-     }
+     "size": 0.0
     },
     {
      "title": "Diagonal Therapeutics, Inc.: filed to go public (S-1)",
@@ -1356,6 +1381,44 @@
      ],
      "note": "",
      "size": 0.0
+    },
+    {
+     "title": "Arrowhead Pharmaceuticals, Inc.: sold a priority review voucher for $210M",
+     "key": {
+      "org": "Arrowhead",
+      "what": "sold a priority review voucher for $210M",
+      "acr": "ARWR",
+      "extra": "",
+      "cond": "$7.4B float"
+     },
+     "url": "https://www.sec.gov/Archives/edgar/data/879407/000087940726000086/0000879407-26-000086-index.htm",
+     "cite": "0000879407-26-000086",
+     "facts": [
+      "Arrowhead Pharmaceuticals, Inc.",
+      "8-K Item 1.01",
+      "filed 2026-12-14"
+     ],
+     "note": "",
+     "size": 7400000000.0
+    },
+    {
+     "title": "Scholar Rock Holding Corp: sold a priority review voucher for $205M",
+     "key": {
+      "org": "Scholar Rock",
+      "what": "sold a priority review voucher for $205M",
+      "acr": "SRRK",
+      "extra": "",
+      "cond": "$2.6B float"
+     },
+     "url": "https://www.sec.gov/Archives/edgar/data/1727196/000119312526496036/0001193125-26-496036-index.htm",
+     "cite": "0001193125-26-496036",
+     "facts": [
+      "Scholar Rock Holding Corp",
+      "8-K Item 2.01",
+      "filed 2026-12-14"
+     ],
+     "note": "",
+     "size": 2600000000.0
     },
     {
      "title": "Eledon Pharmaceuticals, Inc.: entered a material agreement",
@@ -1467,29 +1530,10 @@
      }
     },
     {
-     "title": "Rhythm Pharmaceuticals, Inc.: signed a financing agreement",
-     "key": {
-      "org": "Rhythm",
-      "what": "financing",
-      "acr": "RYTM",
-      "extra": "financing",
-      "cond": "$3.8B float"
-     },
-     "url": "https://www.sec.gov/Archives/edgar/data/1649904/000110465926137100/0001104659-26-137100-index.htm",
-     "cite": "0001104659-26-137100",
-     "facts": [
-      "Rhythm Pharmaceuticals, Inc.",
-      "8-K Item 1.01",
-      "filed 2026-12-15"
-     ],
-     "note": "",
-     "size": 3800000000.0
-    },
-    {
-     "title": "Ani Pharmaceuticals Inc: signed a financing agreement; ended an agreement",
+     "title": "Ani Pharmaceuticals Inc: amended its credit agreement",
      "key": {
       "org": "Ani",
-      "what": "financing",
+      "what": "amended its credit agreement",
       "acr": "ANIP",
       "extra": "financing",
       "cond": "$1.3B float"
@@ -1653,7 +1697,7 @@
     {
      "title": "Cero Therapeutics Holdings, Inc.: signed a financing agreement; ended an agreement; completed an acquisition or sale",
      "key": {
-      "org": "Cero Holdings",
+      "org": "Cero",
       "what": "financing",
       "acr": "CERO",
       "extra": "financing",
@@ -1718,7 +1762,7 @@
     {
      "title": "Ctt Pharmaceutical Holdings, Inc.: signed a financing agreement",
      "key": {
-      "org": "Ctt Holdings",
+      "org": "Ctt",
       "what": "financing",
       "acr": "CTTH",
       "extra": "financing",

@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0"><channel><title>OpenBioNews weekly brief</title><link>https://fedor-i.github.io/OpenBioNews/brief/</link><description>This week in biopharma records, fully cited.</description><item><title>This week in biopharma records: Dec 14–20, 2026</title><link>https://fedor-i.github.io/OpenBioNews/brief/2026-12-20.html</link><guid isPermaLink="true">https://fedor-i.github.io/OpenBioNews/brief/2026-12-20.html</guid><pubDate>Mon, 21 Dec 2026 07:21:58 +0000</pubDate><description>This week in biopharma records (Dec 14–20, 2026): 88 records, each linked to its official source (2 trials are in two lists below, counted once)
+<rss version="2.0"><channel><title>OpenBioNews weekly brief</title><link>https://fedor-i.github.io/OpenBioNews/brief/</link><description>This week in biopharma records, fully cited.</description><item><title>This week in biopharma records: Dec 14–20, 2026</title><link>https://fedor-i.github.io/OpenBioNews/brief/2026-12-20.html</link><guid isPermaLink="true">https://fedor-i.github.io/OpenBioNews/brief/2026-12-20.html</guid><pubDate>Mon, 21 Dec 2026 10:29:42 +0000</pubDate><description>This week in biopharma records (Dec 14–20, 2026): 89 records, each linked to its official source (2 trials are in two lists below, counted once)
 
 • 29 new industry Phase 3 trials, largest first:
-   – Hoffmann-La Roche: Enicepatide · Overweight (Enith-rEF) (2nd new enicepatide Phase 3 since Dec 7)
+   – Roche: Enicepatide · Overweight (Enith-rEF) (2nd new enicepatide Phase 3 since Dec 7)
    – Xeris: XP-8121 + Synthroid · Hypothyroidism Primary (Cornerstone)
 • 18 industry Phase 3 trials posted results
-   – Hoffmann-La Roche: Lebrikizumab · Asthma
+   – Roche: Lebrikizumab · Asthma
    – Sanofi: Tolebrutinib · Primary Progressive Multiple Sclerosis (PERSEUS)
 • 4 industry Phase 3 trials marked terminated, suspended or withdrawn
-   – Immutep S.: eftilagimod alfa + carboplatin plus paclitaxel · Advanced/Metastatic Non-Small Cell Lung Cancer (NSCLC)
+   – Immutep: eftilagimod alfa + carboplatin plus paclitaxel · Advanced/Metastatic Non-Small Cell Lung Cancer (NSCLC)
    – Sanofi Pasteur: RSVt vaccine + Diphtheria, tetanus, pertussis, poliomyelitis , Haemophilus influenzae type b, and hepatitis B vaccine · RSV Immunization (CORAL) (also posted results this week)
 • 3 original FDA approvals (NDA/BLA), 1 of them from earlier weeks, newly in FDA's records, 2 with priority review:
    – Khondaya (ianalumab-bdux, Novartis Pharms Corp)
    – Kindosys (sodium dichloroacetate, Saol International Development Limited)
-• 36 biopharma SEC filings on deals or IPOs
-   – Arrowhead (M&amp;A, $7.4B float)
-   – Harmony Holdings (licensing, $1.3B float)
+• 37 biopharma SEC filings on deals or IPOs
+   – Rhythm (to be acquired by AstraZeneca, $10.1B deal) (Rhythm registered a new bivamelagon Phase 3 week of Dec 7)
+   – Harmony (agreed to acquire Neurelis, $1.3B float)
 • 0 Class I drug recalls
 
 Every item links to its official record: https://fedor-i.github.io/OpenBioNews/brief/2026-12-20.html
@@ -24,7 +24,7 @@ New issue every Monday. Subscribe to the newsletter to get it in your inbox: htt
 
 Built automatically from ClinicalTrials.gov, openFDA, the Federal Register and SEC EDGAR with OpenBioNews (free, open source). Check the record before relying on an item.
 
-#biotech #pharma #clinicaltrials #FDA #competitiveintelligence</description><enclosure url="https://fedor-i.github.io/OpenBioNews/brief/cards/2026-12-20-post.png" type="image/png" length="183103"/></item><item><title>This week in biopharma records: Dec 7–13, 2026</title><link>https://fedor-i.github.io/OpenBioNews/brief/2026-12-13.html</link><guid isPermaLink="true">https://fedor-i.github.io/OpenBioNews/brief/2026-12-13.html</guid><pubDate>Mon, 14 Dec 2026 15:26:06 +0000</pubDate><description>This week in biopharma records (Dec 7–13, 2026): 86 records, each linked to its official source (1 trial is in two lists below, counted once)
+#biotech #pharma #clinicaltrials #FDA #competitiveintelligence</description><enclosure url="https://fedor-i.github.io/OpenBioNews/brief/cards/2026-12-20-post.png" type="image/png" length="200611"/></item><item><title>This week in biopharma records: Dec 7–13, 2026</title><link>https://fedor-i.github.io/OpenBioNews/brief/2026-12-13.html</link><guid isPermaLink="true">https://fedor-i.github.io/OpenBioNews/brief/2026-12-13.html</guid><pubDate>Mon, 14 Dec 2026 15:26:06 +0000</pubDate><description>This week in biopharma records (Dec 7–13, 2026): 86 records, each linked to its official source (1 trial is in two lists below, counted once)
 
 • 30 new industry Phase 3 trials, largest first:
    – AbbVie: Zumilokibart · Atopic Dermatitis
@@ -80,14 +80,14 @@ Built automatically from ClinicalTrials.gov, openFDA, the Federal Register and S
    – Teikoku Seiyaku: Esflurbiprofen Topical System · Contusions (2nd Esflurbiprofen Topical System Phase 3 result since Nov 16)
 • 8 industry Phase 3 trials marked terminated, suspended or withdrawn
    – Janssen: ExPEC9V · Invasive Extraintestinal Pathogenic Escherichia Coli Disease (IED) Prevention
-   – Hoffmann-La Roche: Astegolimab · Chronic Obstructive Pulmonary Disease (COPD) (ARNASA)
+   – Roche: Astegolimab · Chronic Obstructive Pulmonary Disease (COPD) (ARNASA)
 • 4 original FDA approvals (NDA/BLA), 4 with priority review:
    – Wilserdly (giredestrant, Genentech Inc)
    – Bacfenssi (doxycycline hyclate, Polypid Ltd)
    – Ekitna (bezuclastinib, Cogent Biosciences Inc)
    – Welgemda (ribitol, Ml Bio Solutions Inc)
 • 19 biopharma SEC filings on deals or IPOs
-   – Insmed (M&amp;A, $21.1B float)
+   – Insmed (to be acquired by Sanofi, $41B deal)
    – Ultragenyx (completed an acquisition, $3.4B float)
 • 0 Class I drug recalls
 
@@ -101,7 +101,7 @@ Built automatically from ClinicalTrials.gov, openFDA, the Federal Register and S
 
 • 23 new industry Phase 3 trials, largest first:
    – Novartis: Pacibekitug · Myocardial Infarction (PINNACLE-MI)
-   – Hoffmann-La Roche: Fenebrutinib · Multiple Sclerosis
+   – Roche: Fenebrutinib · Multiple Sclerosis
 • 14 industry Phase 3 trials posted results
    – Bayer: Asundexian · Prevention of Ischemic Stroke (OCEANIC-STROKE)
    – GlaxoSmithKline: Bepirovirsen · Chronic Hepatitis B

@@ -98,7 +98,7 @@
     {
      "title": "A Clinical Study to Evaluate the Effects of Enicepatide Versus Semaglutide in Participants With Type 2 Diabetes and Inadequate Blood Sugar Control on Insulin and/or Oral Glucose-Lowering Medications",
      "key": {
-      "org": "Hoffmann-La Roche",
+      "org": "Roche",
       "what": "Enicepatide vs Semaglutide",
       "cond": "Type 2 Diabetes Mellitus",
       "acr": "ENI-SPIRE-3"
@@ -868,7 +868,7 @@
     {
      "title": "Velexbru",
      "key": {
-      "org": "Deciphera Pharms",
+      "org": "Deciphera",
       "what": "Velexbru",
       "cond": "tirabrutinib",
       "extra": "",
@@ -1000,7 +1000,7 @@
     {
      "title": "Arayhu",
      "key": {
-      "org": "Rosemont Pharms",
+      "org": "Rosemont",
       "what": "Arayhu",
       "cond": "atomoxetine",
       "extra": "",
@@ -1109,7 +1109,7 @@
     {
      "title": "Rani Therapeutics Holdings, Inc.: signed a licensing or collaboration agreement",
      "key": {
-      "org": "Rani Holdings",
+      "org": "Rani",
       "what": "licensing",
       "acr": "RANI",
       "extra": "licensing",
@@ -1147,7 +1147,7 @@
     {
      "title": "Alx Oncology Holdings Inc: signed a licensing or collaboration agreement",
      "key": {
-      "org": "Alx Oncology Holdings",
+      "org": "Alx Oncology",
       "what": "licensing",
       "acr": "ALXO",
       "extra": "licensing",
@@ -1299,7 +1299,7 @@
     {
      "title": "Vesicor Therapeutics Holdings, Inc.: entered a material agreement",
      "key": {
-      "org": "Vesicor Holdings",
+      "org": "Vesicor",
       "what": "material agreement",
       "acr": "VESI",
       "extra": "",
@@ -1322,7 +1322,7 @@
     {
      "title": "Scilex Holding Co: entered a material agreement",
      "key": {
-      "org": "Scilex Holding",
+      "org": "Scilex",
       "what": "material agreement",
       "acr": "SCLX",
       "extra": "",
@@ -1360,7 +1360,7 @@
     {
      "title": "Aspire-Lakewood Holdings, Inc.: entered a material agreement",
      "key": {
-      "org": "Aspire-Lakewood Holdings",
+      "org": "Aspire-Lakewood",
       "what": "material agreement",
       "acr": "ASBP",
       "extra": "",
