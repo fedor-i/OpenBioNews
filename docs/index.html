@@ -3879,10 +3879,12 @@ const FBQ=new URLSearchParams(location.search);   // ?s=N pins slide N, ?paused 
 function shortOrg(name){
   const full=(name||"").trim();
   const s=full.split(/,| - |\s+[Aa]n?\s+(?=[A-Z])/)[0]
-    .replace(/\b(Inc|Incorporated|LLC|L\.L\.C|Ltd|Limited|Co|Corp|Corporation|Holdings?|GmbH|AG|A\/S|S\.A\.S|SAS|SA|S\.A|plc|Pharmaceuticals?|Pharms|Pharma|Biosciences|Biotherapeutics|Therapeutics|Biopharma(ceuticals)?|Research (&|and) Development)\b\.?/gi,"")
+    .replace(/\b(Inc|Incorporated|LLC|L\.L\.C|Ltd|Limited|Co|Corp|Corporation|Holdings?|GmbH|AG|A\/S|S\.A\.S|SAS|SA|S\.A|plc|Pharmaceuticals?|Pharms|Pharma|Pharm|Theraps?|Therap|AB|Healthcare|Biosciences|Biotherapeutics|Therapeutics|Biopharma(ceuticals)?|Research (&|and) Development)\b\.?/gi,"")
     .replace(/\s+(and|&)\s+Company\b/i,"").replace(/^(?:F\.\s*)?Hoffmann-La Roche\b/,"Roche")
-    .replace(/\s+/g," ").replace(/[\s&-]+$/,"").trim();
-  return s||full;
+    .replace(/\s+/g," ").replace(/[\s&-]+$/,"").trim().replace(/(?:\s+(?:and|&))+$/i,"");
+  const CASE={"glaxosmithkline":"GlaxoSmithKline","abbvie":"AbbVie","emd serono":"EMD Serono","ml bio":"ML Bio",
+    "beone medicines usa":"BeOne Medicines","beone medicines":"BeOne Medicines","beone":"BeOne","biontech":"BioNTech","ucb":"UCB","msd":"MSD","astrazeneca":"AstraZeneca"};  // FDA's names, title-cased
+  return CASE[s.toLowerCase()]||s||full;
 }
 function keyDrug(names){
   const out=[];

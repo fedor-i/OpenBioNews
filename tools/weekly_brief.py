@@ -131,12 +131,17 @@ def last_full_week(today: date) -> tuple[date, date]:
 # its live tiles; keep the two in step.
 _ORG_NOISE = re.compile(
     r"\b(Inc|Incorporated|LLC|L\.L\.C|Ltd|Limited|Co|Corp|Corporation|Holdings?|GmbH|AG|A/S|S\.A\.S|SAS|SA|S\.A|plc|Pharmaceuticals?|Pharms|"
-    r"Pharma|Biosciences|Biotherapeutics|Therapeutics|Biopharma(ceuticals)?|"
+    r"Pharma|Pharm|Theraps?|Therap|AB|Healthcare|Biosciences|Biotherapeutics|Therapeutics|Biopharma(ceuticals)?|"
     r"Research (&|and) Development|USA)\b\.?", re.I)
 _NOT_A_DRUG = re.compile(r"placebo|sham|vehicle|standard of care|usual care|best supportive|"
                          r"\bcontrol\b|^intervention\s*\d|^arm\b", re.I)
 _DOSE_FORM = re.compile(r"\s+(oral|tablets?|capsules?|injection|injectable|solution|"
                         r"suspension|usp|for)$", re.I)
+
+
+# openFDA spells sponsors in capitals, and title case undoes their own spelling.
+_ORG_CASE = {"glaxosmithkline": "GlaxoSmithKline", "abbvie": "AbbVie", "emd serono": "EMD Serono", "ml bio": "ML Bio",
+             "beone medicines": "BeOne Medicines", "beone": "BeOne", "biontech": "BioNTech", "ucb": "UCB", "msd": "MSD", "astrazeneca": "AstraZeneca"}
 
 
 def short_org(name: str) -> str:
@@ -146,6 +151,8 @@ def short_org(name: str) -> str:
     head = re.sub(r"\s+(?:and|&)\s+Company\b", "", head, flags=re.I)       # "Eli Lilly and Company", as on the site
     head = re.sub(r"^(?:F\.\s*)?Hoffmann-La Roche\b", "Roche", head)          # the registry's name for Roche
     short = re.sub(r"[\s&-]+$", "", re.sub(r"\s+", " ", _ORG_NOISE.sub("", head))).strip()
+    short = re.sub(r"(?:\s+(?:and|&))+$", "", short, flags=re.I)        # FDA's "Eli Lilly And Co"
+    short = _ORG_CASE.get(short.lower(), short)                           # FDA's names, title-cased
     return short or full
 
 
@@ -1441,9 +1448,9 @@ def render_week(brief: dict, card: bool = False) -> str:
                  image=f"{SITE}brief/cards/{brief['end']}.png" if card else "")
 
 
-def render_index(briefs: list[dict], card: bool = False) -> str:
+def render_index(briefs: list[dict], card: bool = False, years: tuple = ()) -> str:
     """The brief's front page: the latest week in full, then every week. ``card``: the
-    latest week has a share image."""
+    latest week has a share image. ``years``: years with a review page (tools/year_review.py)."""
     rows = "".join(
         f'<li><a href="{b["end"]}.html">{html.escape(week_label(b))}</a>'
         f'<div class="facts">' + html.escape(" · ".join(x for x in (stat(b["sections"], k) for k, _, _ in SECTIONS) if x))
@@ -1460,7 +1467,8 @@ def render_index(briefs: list[dict], card: bool = False) -> str:
     parts = [f'<a class="brand" href="{SITE}"><img src="{SITE}brand/favicon.svg" alt="">OpenBioNews</a>',
              "<h1>This week in biopharma records</h1>",
              f'<p class="sub"><b>{html.escape(week_label(latest))}</b> · {intro} '
-             f'<a href="feed.xml">RSS</a> · <a href="{latest["end"]}.html">link to this week</a></p>',
+             f'<a href="feed.xml">RSS</a> · <a href="{latest["end"]}.html">link to this week</a>'
+             + "".join(f' · <a href="{y}.html">{y} in review</a>' for y in sorted(years, reverse=True)) + "</p>",
              *_week_body(latest),
              f'<section id="weeks"><h2>All weeks</h2><ol class="weeks">{rows}</ol></section>',
              _footer(latest)]
@@ -1830,9 +1838,11 @@ def latest_summary(brief: dict) -> dict:
     return out
 
 
-def render_sitemap(briefs: list[dict]) -> str:
-    """The site's pages for search engines: the app, the brief index and every week."""
+def render_sitemap(briefs: list[dict], years: tuple = ()) -> str:
+    """The site's pages for search engines: the app, the brief index, every week and
+    every year in review."""
     urls = [(SITE, ""), (f"{SITE}brief/", briefs[0]["generated_at"][:10] if briefs else "")]
+    urls += [(f"{SITE}brief/{y}.html", "") for y in sorted(years, reverse=True)]
     urls += [(f"{SITE}brief/{b['end']}.html", b["generated_at"][:10]) for b in briefs]
     rows = "".join(f"<url><loc>{html.escape(u)}</loc>" + (f"<lastmod>{d}</lastmod>" if d else "") + "</url>"
                    for u, d in urls)
@@ -1845,19 +1855,20 @@ def write_site(out: Path, sitemap: Path | None = None) -> list[dict]:
     (the site root); main() passes docs/sitemap.xml for the published site."""
     briefs = sorted((with_all_sections(json.loads(p.read_text("utf-8"))) for p in (out / "data").glob("*.json")),
                     key=lambda b: b["end"], reverse=True)
+    years = tuple(p.stem for p in (out / "year").glob("[0-9][0-9][0-9][0-9].json") if (out / f"{p.stem}.html").exists())
     cards = {b["end"]: (out / "cards" / f"{b['end']}-post.png").stat().st_size for b in briefs
              if (out / "cards" / f"{b['end']}-post.png").exists()}
     for b in briefs:
         (out / f"{b['end']}.html").write_text(
             render_week(b, card=(out / "cards" / f"{b['end']}.png").exists()), "utf-8")
     (out / "index.html").write_text(
-        render_index(briefs, card=bool(briefs) and (out / "cards" / f"{briefs[0]['end']}.png").exists()),
+        render_index(briefs, card=bool(briefs) and (out / "cards" / f"{briefs[0]['end']}.png").exists(), years=years),
         "utf-8")
     (out / "feed.xml").write_text(render_feed(briefs, cards), "utf-8")
     if briefs:   # the newest week as a LinkedIn newsletter edition, ready to paste
         (out / f"{briefs[0]['end']}-edition.html").write_text(render_edition(briefs[0], issue=len(briefs)), "utf-8")
     if sitemap:
-        sitemap.write_text(render_sitemap(briefs), "utf-8")
+        sitemap.write_text(render_sitemap(briefs, years), "utf-8")
     if briefs:
         (out / "latest.json").write_text(json.dumps(latest_summary(briefs[0]), indent=1,
                                                     ensure_ascii=False), "utf-8")

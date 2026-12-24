@@ -1,0 +1,682 @@
+#!/usr/bin/env python3
+"""The year in biopharma records: a holiday edition of the weekly brief.
+
+Counts and lists for one calendar year (to a given day), each compared with the same
+days of the year before, from the same public records as the weekly brief:
+
+* ClinicalTrials.gov: industry Phase 3 trials registered, with results posted, and
+  terminated (a recorded end date in the year);
+* openFDA (Drugs@FDA): novel approvals, FDA's chemical "Type 1" on an original NDA or
+  BLA (CDER only; vaccines and gene therapies are approved by CBER and aren't there);
+* SEC EDGAR: biopharma companies that agreed to be bought, with the buyer and the
+  deal's value as their own 8-Ks state them.
+
+    python tools/year_review.py --year 2026 --end 2026-12-20           # collect, then render
+    python tools/year_review.py --year 2026 --render-only              # pages from docs/brief/year/2026.json
+
+Writes docs/brief/year/<year>.json, docs/brief/<year>.html (the review) and
+docs/brief/<year>-edition.html (the newsletter edition, for the author).
+"""
+from __future__ import annotations
+
+import argparse
+import collections
+import html
+import json
+import os
+import re
+import sys
+import time
+from datetime import date, datetime, timezone
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import weekly_brief as wb  # noqa: E402
+
+OUT = Path(__file__).resolve().parent.parent / "docs" / "brief"
+CT_YEAR_FIELDS = ("NCTId,BriefTitle,LeadSponsorName,EnrollmentCount,OverallStatus,Condition,WhyStopped,"
+                  "Acronym,InterventionName,StudyFirstPostDate,ResultsFirstPostDate,CompletionDate")
+
+# Therapy areas, by words in a trial's conditions and title; first match wins, so a
+# trial of a heart drug in diabetics counts once. Rough by design, and the same rule
+# for both years.
+AREAS = [
+    ("Obesity & metabolic", r"obes|overweight|weight|diabet|glyc|insulin|MASH|NASH|steatohep|lipid|cholester|"
+                            r"hypertrigly"),
+    ("Cancer", r"cancer|carcinom|tumou?r|lymphom|leuka?emi|myelom|melanom|sarcom|neoplas|glioblastom|NSCLC|"
+               r"oncolog|metasta|myelodysplas"),
+    ("Immunology & skin", r"psoria|atopic|dermatit|lupus|arthritis|crohn|colitis|bowel|hidradenit|urticari|"
+                          r"alopecia|vitiligo|sj[öo]gren|spondyl|eczema|myasthen|asthma|COPD|eosinophil"),
+    ("Heart & kidney", r"heart|cardi|hypertens|atrial|stroke|coronary|kidney|renal|IgA nephro|thrombo|vascular|"
+                       r"aortic|amyloid"),
+    ("Brain & nerves", r"alzheimer|parkinson|schizo|depress|bipolar|epilep|seizure|migraine|sclerosis|neuro|"
+                       r"\bpain\b|dementia|autism|ADHD|insomnia|spinal muscular|\bALS\b"),
+    ("Infection & vaccines", r"vaccin|infect|HIV|hepatitis|influenza|RSV|COVID|SARS|pneumococc|meningococc|"
+                             r"bacteri|viral|virus|fung|malaria|tubercul|herpes|zoster|rabies"),
+]
+OBESITY = re.compile(r"obes|overweight", re.I)
+
+# Why a Phase 3 was terminated, from the sponsor's stated reason.
+STOP_BUCKETS = ["efficacy or futility", "business or sponsor decision", "safety", "enrolment", "other",
+                "no reason given"]
+_EFFICACY = re.compile(r"futil|efficacy|did not (?:meet|achieve|improve|show|demonstrate)|primary endpoint|"
+                       r"lack of (?:benefit|effect)|no (?:clinical )?benefit|missed|fail(?:ed|s)? to|negative results|"
+                       r"unlikely to (?:meet|demonstrate)|top-line results", re.I)
+# Reasons a sponsor rules out ("not related to safety or efficacy concerns", "no safety
+# concern", "recruitment was not stopped due to safety issues") don't count as stated.
+_NOT_SAFETY = re.compile(r"(?:not (?:\w+ )?(?:related to|due to|driven by|based on|because of|a result of)|unrelated to|"
+                         r"\bnor\b)[^.;]{0,40}?\b(?:safety|efficacy)"
+                         r"(?:[^.;]{0,20}?\b(?:concerns?|issues?|reasons?|signals?|findings?)\b)?"
+                         r"|\bno (?:new |unexpected )?(?:safety|efficacy) (?:concerns?|issues?|signals?)", re.I)
+_NO_REASON = re.compile(r"^\s*(?:no longer looking for participants\.?)?\s*$", re.I)
+
+
+def area(conditions: list[str], title: str) -> str:
+    text = " ".join(conditions) + " " + title
+    return next((name for name, pat in AREAS if re.search(pat, text, re.I)), "Other")
+
+
+def stop_bucket(why: str) -> str:
+    """"The study stopped due to futility" -> "efficacy or futility". Negated reasons
+    ("not related to safety", "no safety concerns") don't count."""
+    if _NO_REASON.match(why or ""):
+        return "no reason given"
+    plain = _NOT_SAFETY.sub(" ", why)
+    if _EFFICACY.search(plain):
+        return "efficacy or futility"
+    if re.search(r"safety (?:concern|issue|signal|finding|reason|risk|event|data showed)s?|(?:due to|for|because of) "
+                 r"(?:a )?safety|adverse|toxicit|benefit[- ](?:and[- ])?risk", plain, re.I):
+        return "safety"
+    if re.search(r"business|strateg|portfolio|commercial|priorit|sponsor(?:'s)? decision|company decision|"
+                 r"funding|financial|development (?:was )?discontinued|cease further development|program", plain, re.I):
+        return "business or sponsor decision"
+    if re.search(r"enrol|recruit|accrual|number of patients", plain, re.I):
+        return "enrolment"
+    return "other"
+
+
+def pct(now: int, before: int) -> str:
+    """+22%, -19%; "" when there's nothing to compare with."""
+    if not before:
+        return ""
+    return f"{(now - before) / before:+.0%}".replace("-", "−")
+
+
+# --------------------------------------------------------------------------- #
+# ClinicalTrials.gov
+# --------------------------------------------------------------------------- #
+def _ct_all(adv: str) -> list[dict]:
+    studies, token = [], None
+    while True:
+        params = {"filter.advanced": adv, "fields": CT_YEAR_FIELDS, "pageSize": 1000}
+        if token:
+            params["pageToken"] = token
+        page = wb.get_json(wb.CT_API, params=params)
+        studies += page.get("studies", [])
+        token = page.get("nextPageToken")
+        if not token:
+            return studies
+        time.sleep(0.3)
+
+
+def trial_record(study: dict) -> dict:
+    ps = study.get("protocolSection", {})
+    ident, status = ps.get("identificationModule", {}), ps.get("statusModule", {})
+    nct, title = ident.get("nctId", ""), ident.get("briefTitle", "")
+    sponsor = ps.get("sponsorCollaboratorsModule", {}).get("leadSponsor", {}).get("name", "")
+    n = ps.get("designModule", {}).get("enrollmentInfo", {}).get("count") or 0
+    conds = ps.get("conditionsModule", {}).get("conditions", []) or []
+    drugs = [i.get("name", "") for i in ps.get("armsInterventionsModule", {}).get("interventions", []) or []]
+    why = status.get("whyStopped") or ""
+    facts = [sponsor] + ([f"{n:,} participants"] if n else []) + ([", ".join(conds[:2])] if conds else [])
+    return {"title": title, "url": f"https://clinicaltrials.gov/study/{nct}", "cite": nct, "facts": facts,
+            "key": {"org": wb.short_org(sponsor), "what": wb.versus(wb.key_drug(drugs), title) or ident.get("acronym", ""),
+                    "cond": wb.key_cond(conds[0]) if conds else "", "acr": ident.get("acronym", "")},
+            "n": n, "area": area(conds, title), "obesity": bool(OBESITY.search(" ".join(conds) + " " + title)),
+            "first": status.get("studyFirstPostDateStruct", {}).get("date", ""),
+            "results": status.get("resultsFirstPostDateStruct", {}).get("date", ""),
+            "note": why, "stop": stop_bucket(why) if status.get("overallStatus") == "TERMINATED" else ""}
+
+
+def trials_summary(new: list[dict], new_prev: list[dict], results: list[dict], results_prev_total: int,
+                   stopped: list[dict], stopped_prev: list[dict], top: int = 8) -> dict:
+    def biggest(items, n=top):
+        return [{k: v for k, v in it.items() if k not in ("area", "obesity", "stop")}
+                for it in sorted(items, key=lambda i: -i["n"])[:n]]
+    sponsors = collections.Counter(it["key"]["org"] for it in new)
+    sponsors_prev = collections.Counter(it["key"]["org"] for it in new_prev)
+    areas = collections.Counter(it["area"] for it in new)
+    areas_prev = collections.Counter(it["area"] for it in new_prev)
+    ob, ob_prev = [i for i in new if i["obesity"]], [i for i in new_prev if i["obesity"]]
+    ob_sponsors = collections.Counter(it["key"]["org"] for it in ob)
+    return {
+        "new": {"total": len(new), "prev": len(new_prev),
+                "by_month": dict(sorted(collections.Counter(i["first"][:7] for i in new).items())),
+                "areas": [[a, areas[a], areas_prev[a]] for a, _ in AREAS + [("Other", "")]],
+                "sponsors": [[s, c, sponsors_prev[s]] for s, c in sponsors.most_common(10)],
+                "largest": biggest(new)},
+        "results": {"total": len(results), "prev": results_prev_total, "largest": biggest(results)},
+        "stopped": {"total": len(stopped), "prev": len(stopped_prev),
+                    "reasons": [[b, sum(i["stop"] == b for i in stopped), sum(i["stop"] == b for i in stopped_prev)]
+                                for b in STOP_BUCKETS],
+                    "largest": biggest(stopped),
+                    # the failures, not the paperwork: a study closed because its question was answered elsewhere
+                    "largest_failed": biggest([i for i in stopped if i["stop"] in ("efficacy or futility", "no reason given")]),
+                    "by_sponsor": [[s, c] for s, c in collections.Counter(i["key"]["org"] for i in stopped).most_common(5)]},
+        "obesity": {"total": len(ob), "prev": len(ob_prev),
+                    "participants": sum(i["n"] for i in ob), "participants_prev": sum(i["n"] for i in ob_prev),
+                    "sponsors": [[s, c, collections.Counter(i["key"]["org"] for i in ob_prev)[s]]
+                                 for s, c in ob_sponsors.most_common(6)],
+                    "largest": biggest(ob, 5)},
+    }
+
+
+def collect_trials(year: int, end: date) -> dict:
+    p3, span = wb.INDUSTRY_P3, lambda y: f"RANGE[{y}-01-01,{y}-{end:%m-%d}]"
+    get = lambda adv: [trial_record(s) for s in _ct_all(adv)]  # noqa: E731
+    new, new_prev = get(f"{p3} AND AREA[StudyFirstPostDate]{span(year)}"), get(f"{p3} AND AREA[StudyFirstPostDate]{span(year - 1)}")
+    results = get(f"{p3} AND AREA[ResultsFirstPostDate]{span(year)}")
+    prev = wb.get_json(wb.CT_API, params={"filter.advanced": f"{p3} AND AREA[ResultsFirstPostDate]{span(year - 1)}",
+                                          "fields": "NCTId", "pageSize": 1, "countTotal": "true"})
+    term = lambda y: get(f"{p3} AND AREA[OverallStatus]TERMINATED AND AREA[CompletionDate]{span(y)}")  # noqa: E731
+    return trials_summary(new, new_prev, results, int(prev.get("totalCount") or 0), term(year), term(year - 1))
+
+
+# --------------------------------------------------------------------------- #
+# openFDA
+# --------------------------------------------------------------------------- #
+def _fda_all(year: int, end: date) -> list[dict]:
+    out, skip = [], 0
+    s8, e8 = f"{year}0101", f"{year}{end:%m%d}"
+    search = (f'submissions.submission_type:"ORIG"+AND+submissions.submission_status:"AP"'
+              f"+AND+submissions.submission_status_date:[{s8}+TO+{e8}]")
+    while True:
+        page = wb.get_json(wb.APPROVALS_API, raw_query=f"search={search}&limit=1000&skip={skip}", not_found_ok=True)
+        out += page.get("results", []) or []
+        total = ((page.get("meta") or {}).get("results") or {}).get("total", 0)
+        skip += 1000
+        if skip >= total or not page.get("results"):
+            return out
+        time.sleep(0.5)
+
+
+def novel_approvals(apps: list[dict], year: int, end: date) -> list[dict]:
+    """Original NDAs and BLAs FDA classed "Type 1" (a new molecular entity), approved in
+    the span; one per active ingredient (giredestrant came as two NDAs, two salts)."""
+    s8, e8 = f"{year}0101", f"{year}{end:%m%d}"
+    rows, seen = [], set()
+    for app in apps:
+        appno = app.get("application_number", "")
+        if not appno.startswith(("NDA", "BLA")):
+            continue
+        orig = [s for s in app.get("submissions", []) or [] if s.get("submission_type") == "ORIG"
+                and s.get("submission_status") == "AP" and s8 <= s.get("submission_status_date", "") <= e8]
+        if not orig or (orig[0].get("submission_class_code") or "").upper() != "TYPE 1":
+            continue
+        sub, of = orig[0], app.get("openfda", {}) or {}
+        product = (app.get("products") or [{}])[0]
+        brand = (of.get("brand_name") or [product.get("brand_name") or appno])[0]
+        generic = ((of.get("generic_name") or [""])[0] or
+                   ", ".join(a.get("name", "") for a in product.get("active_ingredients", []) or [])).lower()
+        d = sub["submission_status_date"]
+        rows.append({"title": brand.title() if brand.isupper() else brand, "url": wb.daf_url(appno),
+                     "source_url": wb._appl_url(appno), "cite": appno,
+                     "facts": [app.get("sponsor_name", "").title(), generic,
+                               *(["priority review"] if (sub.get("review_priority") or "").upper() == "PRIORITY" else []),
+                               *(["orphan drug"] if any(p.get("code") == "Orphan" for p in sub.get("submission_property_type") or []) else []),
+                               f"approved {d[:4]}-{d[4:6]}-{d[6:]}"],
+                     "key": {"org": wb.short_org(app.get("sponsor_name", "").title()), "what": brand.title() if brand.isupper() else brand,
+                             "cond": generic},
+                     "date": f"{d[:4]}-{d[4:6]}-{d[6:]}"})
+    rows.sort(key=lambda r: r["date"])
+    out = []
+    for r in rows:
+        base = re.sub(r"\s+(?:tartrate|hydrochloride|mesylate|sodium|potassium)$", "", r["key"]["cond"])
+        if base in seen:
+            continue
+        seen.add(base)
+        out.append(r)
+    return out
+
+
+def collect_approvals(year: int, end: date) -> dict:
+    now, prev = novel_approvals(_fda_all(year, end), year, end), novel_approvals(_fda_all(year - 1, end), year - 1, end)
+    for r in now:            # how established the sponsor is (applications at FDA): the edition leads with known names
+        r["sponsor_apps"] = wb._sponsor_apps(r["facts"][0].upper())
+    return {"total": len(now), "prev": len(prev),
+            "priority": sum("priority review" in r["facts"] for r in now),
+            "orphan": sum("orphan drug" in r["facts"] for r in now),
+            "prev_priority": sum("priority review" in r["facts"] for r in prev),
+            "by_month": dict(sorted(collections.Counter(r["date"][:7] for r in now).items())),
+            "items": now}
+
+
+# --------------------------------------------------------------------------- #
+# SEC EDGAR
+# --------------------------------------------------------------------------- #
+DEAL_SEARCHES = ['"Agreement and Plan of Merger" "per share in cash"',
+                 '"Agreement and Plan of Merger" "in cash, without interest"',
+                 '"Agreement and Plan of Merger" "tender offer"',
+                 '"Agreement and Plan of Merger" "contingent value right"',
+                 '"completion of acquisition or disposition of assets" "Merger Sub"']
+
+
+def deal_value(text: str) -> float:
+    """"$10.1B" -> 10.1e9; 0 when there's no number."""
+    m = re.search(r"\$\s*([\d.,]+)\s*(B|M|billion|million)?", text or "", re.I)
+    if not m:
+        return 0.0
+    v = float(m.group(1).replace(",", ""))
+    return v * (1e9 if (m.group(2) or "").lower().startswith("b") else 1e6 if m.group(2) else 1)
+
+
+def clean_buyer(by: str) -> str:
+    """"the Company, Chiesi Farmaceutici S.p.A." -> "Chiesi Farmaceutici S.p.A."."""
+    by = re.sub(r"^(?:the\s+)?Company,\s*(?:and\s+)?", "", by.strip(), flags=re.I)
+    return wb._buyer(by)
+
+
+def deals_from_items(items: list[dict]) -> list[dict]:
+    """One row per company bought: the buyer, the value and per-share price as its
+    filings state them, when it signed (first 8-K) and whether it closed (Item 2.01)."""
+    by_co: dict[str, list[dict]] = collections.defaultdict(list)
+    for it in items:
+        t = it.get("terms_raw") or {}
+        by = clean_buyer(t.get("by") or "")
+        org = wb._org1(it)
+        squash = lambda x: re.sub(r"\W", "", x.lower())  # noqa: E731 - "B OUNDLESS B IO" is Boundless Bio
+        if not by or (org and squash(by).startswith(squash(org))):
+            continue                                        # the filer is the buyer, or no buyer read
+        by_co[it["facts"][0]].append({**it, "_by": by})
+    rows = []
+    for company, its in by_co.items():
+        filed = lambda i: next((f[6:] for f in i["facts"] if f.startswith("filed ")), "")  # noqa: E731
+        its.sort(key=filed)
+        closed = next((i for i in its if "2.01" in i["facts"][1]), None)
+        terms = {}
+        for i in its:                                       # the signing filing's terms first, then the rest
+            terms = {**(i.get("terms_raw") or {}), **terms}
+        value = deal_value(terms.get("value", ""))
+        main = its[0]
+        rows.append({"title": f"{company}: {'acquired' if closed else 'to be acquired'} by {its[0]['_by']}",
+                     "url": main["url"], "cite": main["cite"], "facts": [company, *main["facts"][1:]],
+                     "key": {"org": wb.short_org(company), "what": its[0]["_by"], "acr": main["key"].get("acr", "")},
+                     "by": its[0]["_by"], "value": terms.get("value", ""), "usd": value,
+                     "per_share": terms.get("per_share", ""), "signed": filed(main),
+                     "closed": filed(closed) if closed else "", "closed_url": closed["url"] if closed else ""})
+    rows.sort(key=lambda r: -r["usd"])
+    return rows
+
+
+def collect_deals(year: int, end: date, ua: str) -> dict:
+    hits: dict[str, dict] = {}
+    for q in DEAL_SEARCHES:
+        for s, e in [(f"{year}-01-01", f"{year}-04-30"), (f"{year}-05-01", f"{year}-08-31"),
+                     (f"{year}-09-01", str(end))]:
+            try:
+                found = wb._efts({"q": q, "forms": "8-K", "dateRange": "custom", "startdt": s, "enddt": e}, ua)
+            except wb.HTTPJSONError:
+                continue
+            for h in found:
+                hits.setdefault((h.get("_id") or "").partition(":")[0], h)
+            time.sleep(0.5)
+    items = wb.parse_sec_hits(list(hits.values()), "deal", {})
+    for it in items:
+        it["terms_raw"] = wb.acquisition_terms(it, ua)
+        it.pop("cik", None)
+    rows = deals_from_items(items)
+    return {"total": len(rows), "billion": sum(r["usd"] >= 1e9 for r in rows), "items": rows}
+
+
+# --------------------------------------------------------------------------- #
+# The year's issues of the weekly brief
+# --------------------------------------------------------------------------- #
+def issues_summary(data_dir: Path, year: int) -> dict:
+    weeks = [json.loads(f.read_text("utf-8")) for f in sorted(data_dir.glob(f"{year}-*.json"))]
+    return {"count": len(weeks), "records": sum(wb.distinct_records(b) for b in weeks),
+            "weeks": [{"end": b["end"], "label": wb.week_label(b), "records": wb.distinct_records(b)} for b in weeks]}
+
+
+# --------------------------------------------------------------------------- #
+# Rendering
+# --------------------------------------------------------------------------- #
+def _span(data: dict) -> str:
+    e = date.fromisoformat(data["end"])
+    return f"Jan 1–{e:%b} {e.day}, {data['year']}"
+
+
+def headline_numbers(data: dict) -> list[tuple[str, str, str]]:
+    """(number, what, compared with last year), the order the review shows them."""
+    t, a, d = data["trials"], data["approvals"], data["deals"]
+    prev = data["year"] - 1
+    return [(f"{t['new']['total']:,}", "new industry Phase 3 trials", f"{t['new']['prev']:,} in {prev}"),
+            (f"{t['results']['total']:,}", "Phase 3 trials posted results", f"{t['results']['prev']:,} in {prev}"),
+            (f"{a['total']}", "novel drugs approved by FDA", f"{a['prev']} in {prev}"),
+            (f"{t['stopped']['total']}", "Phase 3 trials terminated", f"{t['stopped']['prev']} in {prev}"),
+            (f"{d['billion']}", "biopharma companies agreed to be bought for $1B or more", "")]
+
+
+def _trial_li(it: dict, extra: str = "") -> str:
+    esc = html.escape
+    facts = " · ".join(esc(f) for f in it["facts"])
+    return (f'<li><a href="{esc(it["url"])}"><strong>{esc(wb.key_line(it))}</strong></a>'
+            f'<div class="facts">{facts} · {wb.cite_html(it)}{esc(extra)}</div></li>')
+
+
+def _deal_li(r: dict) -> str:
+    esc = html.escape
+    terms = " · ".join(x for x in (r["value"] and f"{r['value']} deal" or "no total value stated", r["per_share"],
+                                   f"announced {wb._md(r['signed'])}" if r["signed"] else "",
+                                   f"closed {wb._md(r['closed'])}" if r["closed"] else "") if x)
+    return (f'<li><a href="{esc(r["url"])}"><strong>{esc(r["key"]["org"])}, '
+            f'{"acquired" if r["closed"] else "to be acquired"} by {esc(r["by"])}</strong></a>'
+            f'<div class="facts">{esc(terms)} · {esc(r["cite"])}</div></li>')
+
+
+def _vs(now: int, before: int, prev_year: int) -> str:
+    return f"{now:,} ({before:,} in {prev_year}, {pct(now, before)})" if before else f"{now:,}"
+
+
+def sections(data: dict) -> list[tuple[str, str, str, list[str], list[str]]]:
+    """(id, heading, explanation, list items as HTML, the items the edition shows) for
+    the review page and the newsletter edition."""
+    esc, y, prev = html.escape, data["year"], data["year"] - 1
+    t, a, d, ob = data["trials"], data["approvals"], data["deals"], data["trials"]["obesity"]
+    out = []
+    known = sorted(a["items"], key=lambda r: -r.get("sponsor_apps", 0))[:8]
+    edition_picks = {"approvals": [_trial_li(it) for it in sorted(known, key=lambda r: r["date"])]}
+    areas = [f"<li><strong>{esc(n)}</strong>: {_vs(c, p, prev)}</li>" for n, c, p in t["new"]["areas"] if n != "Other"]
+    out.append(("areas", "Where the new Phase 3 trials went",
+                f"Industry-sponsored Phase 3 trials first registered on ClinicalTrials.gov, {_span(data)}, "
+                f"by therapy area (from the conditions and title; each trial counted once).", areas))
+    out.append(("obesity", "Obesity",
+                f"{ob['total']} new Phase 3 obesity trials ({ob['prev']} in {prev}), planning to enrol "
+                f"{ob['participants']:,} people ({ob['participants_prev']:,} in {prev}). Most active sponsors:",
+                [f"<li><strong>{esc(s)}</strong>: {c} ({p} in {prev})</li>" for s, c, p in ob["sponsors"]]
+                + [_trial_li(it) for it in ob["largest"][:3]]
+                + [_trial_li(it) for it in a["items"] if re.search(r"glipron|glutide|cagrilintide", it["key"]["cond"])]))
+    out.append(("sponsors", "Busiest Phase 3 sponsors", f"New industry Phase 3 trials by lead sponsor, {y} vs {prev}.",
+                [f"<li><strong>{esc(s)}</strong>: {c} ({p} in {prev})</li>" for s, c, p in t["new"]["sponsors"]]))
+    out.append(("largest", "Largest new Phase 3 trials", "By planned enrolment.",
+                [_trial_li(it) for it in t["new"]["largest"]]))
+    out.append(("approvals", "FDA's novel approvals",
+                f"{a['total']} new molecular entities and new biologics ({a['prev']} in {prev}); {a['priority']} had "
+                f"priority review and {a['orphan']} an orphan designation. CDER approvals as published in openFDA "
+                f"by {data['generated_at'][:10]}; vaccines and gene therapies (CBER) aren't included.",
+                [_trial_li(it) for it in a["items"]]))
+    deals = [_deal_li(r) for r in d["items"] if r["usd"] >= 1e9]
+    deals += [_deal_li(r) + "" for r in d.get("unstated", [])]
+    before = d.get("closed_signed_before", [])
+    out.append(("deals", "Biggest deals",
+                f"US-listed biopharma companies that agreed in {y} to be bought for $1B or more upfront: "
+                f"{d['billion']}, by the value their own 8-K filings state"
+                + (f", plus {len(d.get('unstated', []))} whose filings state no total" if d.get("unstated") else "")
+                + (f". Closed in {y} but agreed in {prev}: "
+                   + "; ".join(f"{r['org']} ({r['by']}, {r['value']})" for r in before) if before else "") + ".",
+                deals))
+    reasons = [f"<li><strong>{esc(b)}</strong>: {c} ({p} in {prev})</li>" for b, c, p in t["stopped"]["reasons"] if c or p]
+    out.append(("stopped", "Phase 3 trials terminated",
+                f"{t['stopped']['total']} industry Phase 3 trials terminated with an end date in {y} "
+                f"({t['stopped']['prev']} in {prev}), by the reason the sponsor gave"
+                + (f"; most by one sponsor: {t['stopped']['by_sponsor'][0][0]}, {t['stopped']['by_sponsor'][0][1]}"
+                   if t["stopped"].get("by_sponsor") else "") + ". The largest stopped for efficacy, futility or "
+                "no stated reason:",
+                reasons + [_trial_li(it, f" · {wb._short(it['note'], 140)}" if it.get("note") else "")
+                           for it in t["stopped"].get("largest_failed", t["stopped"]["largest"])[:6]]))
+    out.append(("results", "Largest Phase 3 results posted", f"{t['results']['total']} industry Phase 3 trials posted "
+                f"results ({t['results']['prev']} in {prev}). The largest:",
+                [_trial_li(it) for it in t["results"]["largest"][:6]]))
+    pick = {"largest": 5, "deals": 8, "results": 4}
+    full = []
+    for sid, head, what, lis in out:
+        if sid in edition_picks:
+            ed = edition_picks[sid]
+        elif sid == "stopped":
+            ed = lis[:len(reasons)] + lis[len(reasons):len(reasons) + 4]
+        else:
+            ed = lis[:pick.get(sid, len(lis))]
+        full.append((sid, head, what, lis, ed))
+    return full
+
+
+def _method() -> str:
+    return ("<p class=\"what\">How these were counted: ClinicalTrials.gov industry-sponsored Phase 3 (Phase 2/3 "
+            "included) by first-posted date, results first-posted date, and terminated trials by their recorded "
+            "end date; openFDA original NDAs and BLAs that FDA classed Type 1, one per active ingredient; SEC "
+            "EDGAR full-text search of 8-K merger filings by pharmaceutical, biological and diagnostic companies "
+            "(SIC 2834-2836), with the buyer and value read from each filing. Each count uses the same rule "
+            "for both years. Records change: a trial can be registered late or its status updated.</p>")
+
+
+def render_page(data: dict) -> str:
+    esc, y = html.escape, data["year"]
+    nums = "".join(f"<li><b>{esc(n)}</b> {esc(w)}" + (f" ({esc(c)})" if c else "") + "</li>"
+                   for n, w, c in headline_numbers(data))
+    parts = [f'<a class="brand" href="{wb.SITE}"><img src="{wb.SITE}brand/favicon.svg" alt="">OpenBioNews</a>',
+             f"<h1>{y} in biopharma records</h1>",
+             f'<p class="sub">{esc(_span(data))}, compared with the same days of {y - 1} · every item links to its '
+             f'official record · <a href="./">the weekly brief</a></p>', f'<ul class="stats">{nums}</ul>']
+    for sid, head, what, lis, _ in sections(data):
+        parts.append(f'<section id="{sid}"><h2>{esc(head)}</h2><p class="what">{esc(what)}</p>'
+                     f'<{"ol" if sid in ("largest", "approvals", "deals", "results") else "ul"}>{"".join(lis)}'
+                     f'</{"ol" if sid in ("largest", "approvals", "deals", "results") else "ul"}></section>')
+    iss = data["issues"]
+    weeks = "".join(f'<li><a href="{w["end"]}.html">{esc(w["label"])}</a>: {w["records"]} records</li>'
+                    for w in iss["weeks"])
+    parts.append(f'<section id="issues"><h2>This year in the weekly brief</h2><p class="what">{iss["count"]} '
+                 f'issues, {iss["records"]:,} records.</p><ul>{weeks}</ul></section>')
+    parts.append(_method())
+    parts.append(f"<footer>Built from ClinicalTrials.gov, openFDA and SEC EDGAR on {esc(data['generated_at'][:10])}. "
+                 f"Nothing here is editorialised; check the linked record before relying on an item. Not investment "
+                 f'or medical advice. · <a href="{wb.SITE}">OpenBioNews</a> (free, open source){wb._subscribe_link()}</footer>')
+    desc = "; ".join(f"{n} {w}" for n, w, _ in headline_numbers(data)[:4]) + ". Every item linked to its record."
+    return wb._page(f"{y} in biopharma records", "".join(parts), f"{_span(data)}: {desc}",
+                    url=f"{wb.SITE}brief/{y}.html", image=f"{wb.SITE}brief/cards/{y}.png")
+
+
+def share_lines(data: dict) -> list[str]:
+    """The post that shares the edition: the year's records in a few plain lines."""
+    t, a, d, ob, prev = data["trials"], data["approvals"], data["deals"], data["trials"]["obesity"], data["year"] - 1
+    lines = [f"Companies registered {t['new']['total']:,} new Phase 3 trials, {pct(t['new']['total'], t['new']['prev'])} "
+             f"on {prev}. Obesity trials went from {ob['prev']} to {ob['total']}."]
+    lines.append(f"FDA approved {a['total']} novel drugs ({a['prev']} in {prev}).")
+    top = next((r for r in d["items"] if r["usd"] >= 1e9), None)
+    if top:
+        lines.append(f"{d['billion']} biopharma companies agreed to be bought for $1B or more; the biggest, "
+                     f"{top['key']['org']}, by {wb._buyer(top['by'])} ({top['value']}).")
+    eff = next((c for b, c, _ in t["stopped"]["reasons"] if b == "efficacy or futility"), 0)
+    eff_prev = next((p for b, _, p in t["stopped"]["reasons"] if b == "efficacy or futility"), 0)
+    lines.append(f"{eff} Phase 3s were ended for efficacy or futility ({eff_prev} in {prev}).")
+    return lines
+
+
+def render_share(data: dict) -> str:
+    y = data["year"]
+    return "\n\n".join([f"{y} in biopharma records, a holiday edition:", *share_lines(data),
+                        "Every number links to its source."])
+
+
+def render_edition(data: dict, per_section: int = 5) -> str:
+    esc, y = html.escape, data["year"]
+    page_url = f"{wb.SITE}brief/{y}.html"
+    nums = "".join(f"<li><strong>{esc(n)}</strong> {esc(w)}" + (f" ({esc(c)})" if c else "") + "</li>"
+                   for n, w, c in headline_numbers(data))
+    art = [f"<p>{esc(_span(data))} in official records, compared with the same days of {y - 1}: what was "
+           f"registered, reported, stopped, approved and bought. Every item links to the record itself.</p>",
+           f"<h2>The year in numbers</h2><ul>{nums}</ul>"]
+    for sid, head, what, lis, ed in sections(data):
+        more = (f'<p>More in <a href="{page_url}#{sid}">the full review</a>.</p>' if len(lis) > len(ed) else "")
+        if sid == "approvals":
+            what += " Some of them, by date:"
+        art.append(f"<h2>{esc(head)}</h2><p>{esc(what)}</p><ul>{''.join(ed)}</ul>{more}")
+    sub = f'<a href="{esc(wb.NEWSLETTER)}">subscribe to the newsletter</a>' if wb.NEWSLETTER else "subscribe to the newsletter"
+    art.append(f"<h2>Thank you for reading</h2><p>{data['issues']['count']} weekly issues so far, "
+               f"{data['issues']['records']:,} records. A new issue every Monday, records only, each linked to its "
+               f"source: {sub} to get it in your inbox.</p>")
+    art.append(f'<p>The full review, with every approval and the method: <a href="{page_url}">{page_url}</a></p>'
+               f'<p>Built from ClinicalTrials.gov, openFDA and SEC EDGAR with <a href="{wb.SITE}">OpenBioNews</a>, '
+               f"free and open source. Nothing here is made up; check the linked record before relying on an item. "
+               f"Not investment or medical advice.</p>")
+    titles = edition_titles(data)
+    body = ('<p class="sub"><b>For the author:</b> LinkedIn → your newsletter → <b>Create new edition</b>. '
+            'Upload the cover image, paste the title, then click <b>Copy article</b> and paste into the body.</p>'
+            '<p><b>Title</b> (pick one):</p><ol>' + "".join(f"<li>{esc(t)}</li>" for t in titles) + "</ol>"
+            f'<p><b>Cover image:</b> <a href="cards/{y}.png">cards/{y}.png</a></p>'
+            f'<p><b>Post text</b> (shares the edition; add your own asides):</p>'
+            f'<pre id="share" style="white-space:pre-wrap">{esc(render_share(data))}</pre>'
+            f'<p><button id="copy" type="button">Copy article</button> <span id="ok"></span></p>'
+            f'<section id="article">{"".join(art)}</section>'
+            "<script>document.getElementById('copy').onclick=async()=>{const a=document.getElementById('article');"
+            "try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([a.innerHTML],{type:'text/html'}),"
+            "'text/plain':new Blob([a.innerText],{type:'text/plain'})})]);document.getElementById('ok').textContent='Copied.'}"
+            "catch(e){const r=document.createRange();r.selectNodeContents(a);const s=getSelection();s.removeAllRanges();"
+            "s.addRange(r);document.getElementById('ok').textContent='Selected: press Ctrl/Cmd+C.'}}</script>")
+    page = wb._page(f"{y} in biopharma records", body, f"{_span(data)} in official records.")
+    return page.replace("<head>", '<head><meta name="robots" content="noindex">', 1)
+
+
+def edition_titles(data: dict) -> list[str]:
+    t, a, ob, y = data["trials"], data["approvals"], data["trials"]["obesity"], data["year"]
+    top = next((r for r in data["deals"]["items"] if r["usd"] >= 1e9), None)
+    first = f"{y} in biopharma records: {t['new']['total']:,} Phase 3 starts, {a['total']} new drugs"
+    return [first + (f", a {top['value'].split()[0]} deal" if top else ""),
+            f"The year obesity Phase 3s went from {ob['prev']} to {ob['total']}",
+            f"{y}, by the records"]
+
+
+# --------------------------------------------------------------------------- #
+# Share images: the edition's cover (1200x630) and a portrait post image (1080x1350)
+# --------------------------------------------------------------------------- #
+def card_numbers(data: dict) -> list[tuple[str, str, str]]:
+    """(number, what, last year) for the six cells of the images."""
+    t, a, d, ob, prev = data["trials"], data["approvals"], data["deals"], data["trials"]["obesity"], data["year"] - 1
+    eff = next(((c, p) for b, c, p in t["stopped"]["reasons"] if b == "efficacy or futility"), (0, 0))
+    return [(f"{t['new']['total']:,}", "New Phase 3 trials", f"{t['new']['prev']:,} in {prev}"),
+            (f"{ob['total']}", "of them in obesity", f"{ob['prev']} in {prev}"),
+            (f"{a['total']}", "Novel FDA approvals", f"{a['prev']} in {prev}"),
+            (f"{t['results']['total']}", "Phase 3 results posted", f"{t['results']['prev']} in {prev}"),
+            (f"{eff[0]}", "Phase 3s ended for efficacy or futility", f"{eff[1]} in {prev}"),
+            (f"{d['billion']}", "$1B+ biopharma buyouts agreed", "SEC filings")]
+
+
+def card_rows(data: dict) -> list[tuple[str, str, str, str]]:
+    """(tag, name, detail, figure) for the image's named records."""
+    t, d = data["trials"], data["deals"]
+    rows = []
+    top = next((r for r in d["items"] if r["usd"] >= 1e9), None)
+    if top:
+        rows.append(("Biggest deal", top["key"]["org"], f"to {top['by']}", top["value"]))
+    big = t["new"]["largest"][0] if t["new"]["largest"] else None
+    if big:
+        rows.append(("Largest trial", big["key"]["org"], big["key"]["what"].split(" + ")[0], f"n = {big['n']:,}"))
+    if t["new"]["sponsors"]:
+        s, c, p = t["new"]["sponsors"][0]
+        rows.append(("Busiest sponsor", s, f"{c} new Phase 3s", f"{p} in {data['year'] - 1}"))
+    return rows
+
+
+def card_html(data: dict, kind: str = "card") -> str:
+    import brief_slides as bs  # noqa: PLC0415 - only the images need the design module
+    esc, post = html.escape, kind == "post"
+    w, h = (1080, 1350) if post else (1200, 630)
+    cells = "".join(f"<div><b>{esc(n)}</b><span>{esc(what)}</span><em>{esc(prev)}</em></div>"
+                    for n, what, prev in card_numbers(data))
+    rows = "".join(f'<li><span class="t">{esc(tag)}</span><span class="o">{esc(name)} <i>{esc(detail)}</i></span>'
+                   f'<span class="r">{esc(fig)}</span></li>' for tag, name, detail, fig in card_rows(data))
+    wm = (f'<div class="wm">{bs.brand.mark_svg(46 if post else 40, body=bs.IVORY, hole=bs.AUB, uid="yr")}'
+          f"OpenBioNews</div>")
+    head = (f'{wm}<div class="yr">{data["year"]}</div><div class="in">in biopharma records</div>'
+            f'<div class="when">{esc(_span(data))} · vs {data["year"] - 1}</div>')
+    layout = (f"""body{{display:flex;flex-direction:column}}
+.L{{background-color:{bs.AUB};{bs.grid_aubergine(24)}color:{bs.IVORY};padding:56px 64px 44px;height:500px;display:flex;flex-direction:column}}
+.wm{{font-size:40px}} .yr{{margin-top:auto;font:600 210px/.8 Jost;letter-spacing:-.04em}}
+.in{{margin-top:22px;font:600 56px/1 Jost;letter-spacing:-.02em}} .when{{margin-top:18px;font:500 24px 'IBM Plex Mono';color:{bs.LIL_TEXT}}}
+.R{{{bs.grid_paper(24)}flex:1;padding:40px 64px 34px;display:flex;flex-direction:column}}
+.g b{{font-size:84px}} .g span{{font-size:22px}} .g em{{font-size:18px}} .g div{{padding:14px 10px 16px 0}}
+li{{grid-template-columns:200px minmax(0,1fr) auto}} li .t{{font-size:16px}} li .o{{font-size:28px}} li .o i{{font-size:22px}} li .r{{font-size:22px}}
+.foot{{font-size:18px}}""" if post else f"""body{{display:grid;grid-template-columns:400px 1fr}}
+.L{{background-color:{bs.AUB};{bs.grid_aubergine(22)}color:{bs.IVORY};padding:40px 36px 34px;display:flex;flex-direction:column}}
+.wm{{font-size:32px}} .yr{{margin-top:auto;font:600 150px/.8 Jost;letter-spacing:-.04em}}
+.in{{margin-top:16px;font:600 40px/1.02 Jost;letter-spacing:-.02em}} .when{{margin-top:16px;font:500 18px 'IBM Plex Mono';color:{bs.LIL_TEXT}}}
+.R{{{bs.grid_paper(22)}padding:30px 36px 22px 40px;display:flex;flex-direction:column;min-width:0}}
+.g b{{font-size:56px}} .g span{{font-size:16px}} .g em{{font-size:14px}} .g div{{padding:9px 8px 10px 0}}
+li{{grid-template-columns:150px minmax(0,1fr) auto}} li .t{{font-size:13px}} li .o{{font-size:21px}} li .o i{{font-size:17px}} li .r{{font-size:17px}}
+.foot{{font-size:14px;white-space:nowrap}}""")
+    return f"""<!doctype html><html><head><meta charset="utf-8">{bs.FONTS}<style>
+*{{margin:0;padding:0;box-sizing:border-box}}
+html,body{{width:{w}px;height:{h}px;overflow:hidden}}
+body{{font-family:"IBM Plex Sans",sans-serif;color:{bs.INK};background:{bs.PAPER}}}
+.wm{{display:inline-flex;align-items:center;gap:.4em;font-family:Jost;font-weight:700;letter-spacing:-.015em;line-height:1}}
+.g{{display:grid;grid-template-columns:repeat(3,1fr);border-top:3px solid {bs.INK}}}
+.g div{{border-bottom:1.5px solid {bs.HAIR}}}
+.g b{{display:block;font-family:Jost;font-weight:600;line-height:.95;letter-spacing:-.03em}}
+.g span{{display:block;line-height:1.2;color:{bs.INK};margin-top:4px}}
+.g em{{display:block;font-family:'IBM Plex Mono';font-style:normal;color:{bs.MUTED};margin-top:3px}}
+ul{{list-style:none;flex:1;display:flex;flex-direction:column}}
+li{{flex:1;display:grid;column-gap:12px;align-items:center;border-bottom:1.5px solid {bs.HAIR}}}
+li .t{{font-family:'IBM Plex Mono';font-weight:500;color:{bs.VER_TEXT};text-transform:uppercase}}
+li .o{{font-family:Jost;font-weight:600;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}}
+li .o i{{font-family:'IBM Plex Sans';font-weight:400;font-style:normal;color:{bs.MUTED}}}
+li .r{{font-family:'IBM Plex Mono';font-weight:500;white-space:nowrap}}
+.foot{{margin-top:12px;font-family:'IBM Plex Mono';font-weight:500;color:{bs.MUTED};line-height:1.45}}
+.foot b{{color:{bs.INK};font-weight:500}}
+{layout}
+</style></head><body>
+<div class="L">{head}</div>
+<div class="R"><div class="g">{cells}</div><ul>{rows}</ul>
+<div class="foot">{"Every number from the records: ClinicalTrials.gov · openFDA · SEC EDGAR<br>" if post
+else "Records: ClinicalTrials.gov · openFDA · SEC EDGAR · "}<b>{bs.SITE_LABEL}</b></div></div>
+</body></html>"""
+
+
+def render_cards(data: dict, out_dir: Path) -> list[Path]:
+    import brief_card  # noqa: PLC0415
+    out_dir.mkdir(parents=True, exist_ok=True)
+    paths = []
+    for kind, suffix, (w, h) in (("card", "", (1200, 630)), ("post", "-post", (1080, 1350))):
+        path = out_dir / f"{data['year']}{suffix}.png"
+        if brief_card.render_page(card_html(data, kind), path, w, h):
+            paths.append(path)
+    return paths
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--year", type=int, default=date.today().year)
+    ap.add_argument("--end", help="the last day counted (YYYY-MM-DD); default Dec 31")
+    ap.add_argument("--render-only", action="store_true", help="pages from docs/brief/year/<year>.json")
+    ap.add_argument("--deals", help="read the deals from this JSON instead of searching EDGAR")
+    ap.add_argument("--share", action="store_true", help="print the post that shares the edition")
+    ap.add_argument("--cards", action="store_true", help="also render the share images (needs Playwright)")
+    ap.add_argument("--out", default=str(OUT))
+    args = ap.parse_args(argv)
+    out = Path(args.out)
+    path = out / "year" / f"{args.year}.json"
+    if not args.render_only and not args.share:
+        end = date.fromisoformat(args.end) if args.end else date(args.year, 12, 31)
+        ua = os.environ.get("OPENBIONEWS_EDGAR_UA", "")
+        if not args.deals and "@" not in ua:
+            print("SEC needs a contact email: set OPENBIONEWS_EDGAR_UA", file=sys.stderr)
+            return 2
+        data = {"year": args.year, "end": str(end),
+                "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "trials": collect_trials(args.year, end), "approvals": collect_approvals(args.year, end),
+                "deals": (json.loads(Path(args.deals).read_text("utf-8")) if args.deals
+                          else collect_deals(args.year, end, ua)),
+                "issues": issues_summary(out / "data", args.year)}
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(data, indent=1, ensure_ascii=False), "utf-8")
+    data = json.loads(path.read_text("utf-8"))
+    if args.share:
+        print(render_share(data))
+        return 0
+    (out / f"{args.year}.html").write_text(render_page(data), "utf-8")
+    (out / f"{args.year}-edition.html").write_text(render_edition(data), "utf-8")
+    print(out / f"{args.year}.html")
+    if args.cards:
+        render_cards(data, out / "cards")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

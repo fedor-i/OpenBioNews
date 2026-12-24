@@ -962,6 +962,64 @@ def test_a_listed_company_registering_shares_is_not_an_ipo():
     item = {"key": {"what": "registered an offering (F-1)", "extra": "financing"}, "facts": ["NeuroSense", "F-1"]}
     assert wb.sec_label(item) == "registered an offering (F-1)"
 
+def test_year_review_counts_reasons_and_deals():
+    import year_review as yr
+    # Negated reasons don't count: "not related to safety" is no safety stop.
+    assert yr.stop_bucket("The study stopped due to futility") == "efficacy or futility"
+    assert yr.stop_bucket("Sponsor decision, unrelated to safety") == "business or sponsor decision"
+    assert yr.stop_bucket("Lack of Efficacy, no safety concern.") == "efficacy or futility"
+    assert yr.stop_bucket("Business reasons and not based on any safety concerns.") == "business or sponsor decision"
+    assert yr.stop_bucket("The required number of patients cannot be reached. Recruitment was not stopped due to "
+                          "safety issues. Follow-up was completed including safety monitoring.") == "enrolment"
+    assert yr.stop_bucket("the sponsor determined that the long-term safety of F/TAF had been demonstrated") == "other"
+    assert yr.stop_bucket("No longer looking for participants.") == "no reason given"
+    assert yr.stop_bucket("Strategic decision not related to safety or efficacy concerns for X.") == \
+        "business or sponsor decision"
+    assert yr.stop_bucket("The Sponsor decided to terminate the study after it did not meet the primary efficacy "
+                          "endpoint at final analysis. The safety profile was consistent") == "efficacy or futility"
+    assert yr.stop_bucket("Due to negative results from phase 3 SKYLINE and SKYWAY studies and unrelated to "
+                          "patient safety") == "efficacy or futility"
+    assert yr.stop_bucket("Study terminated following the outcome of the Lp(a)HORIZON study, which did not meet "
+                          "its primary endpoint") == "efficacy or futility"
+    assert yr.area(["Obesity"], "A Study of Enicepatide") == "Obesity & metabolic"
+    assert yr.area(["Non-Small Cell Lung Cancer"], "") == "Cancer"
+    assert yr.pct(1240, 1018) == "+22%" and yr.pct(536, 665) == "−19%" and yr.pct(3, 0) == ""
+    assert yr.deal_value("$10.1B") == 10.1e9 and yr.deal_value("$929M") == 929e6 and yr.deal_value("") == 0
+    assert yr.clean_buyer("the Company, Chiesi Farmaceutici S.p.A.") == "Chiesi Farmaceutici S.p.A."
+    # openFDA's sponsor names, title-cased: abbreviations and capitals undone.
+    assert [wb.short_org(n) for n in ("Eli Lilly And Co", "Sentynl Theraps Inc", "Corcept Therap", "Immedica Pharma Ab",
+                                      "Glaxosmithkline", "Alexion Pharm", "Abbvie Inc")] == \
+        ["Eli Lilly", "Sentynl", "Corcept", "Immedica", "GlaxoSmithKline", "Alexion", "AbbVie"]
+    # One row per company bought; the filer that is itself the buyer is left out.
+    items = [{"facts": ["Rhythm Pharmaceuticals, Inc.", "8-K Item 1.01", "filed 2026-12-15"], "url": "u1", "cite": "c1",
+              "key": {"org": "Rhythm", "acr": "RYTM"}, "terms_raw": {"by": "AstraZeneca", "value": "$10.1B",
+                                                                     "per_share": "$128.00 per share in cash"}},
+             {"facts": ["Zymeworks Inc.", "8-K Item 1.01", "filed 2026-06-29"], "url": "u2", "cite": "c2",
+              "key": {"org": "Zymeworks"}, "terms_raw": {"by": "Zymeworks", "value": "$929M"}}]
+    rows = yr.deals_from_items(items)
+    assert [(r["key"]["org"], r["by"], r["usd"], r["closed"]) for r in rows] == [("Rhythm", "AstraZeneca", 10.1e9, "")]
+    # Novel approvals: Type 1 only, one per active ingredient (two giredestrant NDAs).
+    def app(no, brand, generic, cls, d):
+        return {"application_number": no, "sponsor_name": "GENENTECH INC", "openfda": {"brand_name": [brand],
+                "generic_name": [generic]}, "submissions": [{"submission_type": "ORIG", "submission_status": "AP",
+                "submission_status_date": d, "submission_class_code": cls, "review_priority": "PRIORITY"}]}
+    from datetime import date as _d
+    got = yr.novel_approvals([app("NDA220791", "WILSERDLY", "GIREDESTRANT", "TYPE 1", "20261116"),
+                              app("NDA221325", "WILSERDLY", "GIREDESTRANT TARTRATE", "TYPE 1", "20261123"),
+                              app("BLA761518", "NYLASPEG", "PEGFILGRASTIM", "", "20261215"),
+                              app("ANDA1", "X", "X", "TYPE 1", "20261201")], 2026, _d(2026, 12, 20))
+    assert [(r["title"], r["cite"]) for r in got] == [("Wilserdly", "NDA220791")]
+
+
+def test_year_review_is_linked_from_the_brief():
+    brief = {"start": "2026-12-14", "end": "2026-12-20", "generated_at": "2026-12-21T10:00:00Z",
+             "sections": {"new_trials": {"total": 0, "items": []}}}
+    brief = wb.with_all_sections(brief)
+    assert '<a href="2026.html">2026 in review</a>' in wb.render_index([brief], years=("2026",))
+    assert "brief/2026.html" in wb.render_sitemap([brief], ("2026",))
+    assert "in review" not in wb.render_index([brief])
+
+
 def test_every_test_runs_in_ci():
     """CI runs this file directly; a test defined below the runner block never runs there
     (30 of 40 ran until Dec 14, 2026)."""
