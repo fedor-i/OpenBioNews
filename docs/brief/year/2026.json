@@ -1,0 +1,2585 @@
+{
+ "year": 2026,
+ "end": "2026-12-20",
+ "generated_at": "2026-12-24T19:30:24Z",
+ "trials": {
+  "new": {
+   "total": 1240,
+   "prev": 1018,
+   "by_month": {
+    "2026-01": 102,
+    "2026-02": 101,
+    "2026-03": 117,
+    "2026-04": 81,
+    "2026-05": 85,
+    "2026-06": 118,
+    "2026-07": 121,
+    "2026-08": 135,
+    "2026-09": 108,
+    "2026-10": 97,
+    "2026-11": 104,
+    "2026-12": 71
+   },
+   "areas": [
+    [
+     "Obesity & metabolic",
+     178,
+     114
+    ],
+    [
+     "Cancer",
+     317,
+     248
+    ],
+    [
+     "Immunology & skin",
+     132,
+     122
+    ],
+    [
+     "Heart & kidney",
+     105,
+     82
+    ],
+    [
+     "Brain & nerves",
+     98,
+     115
+    ],
+    [
+     "Infection & vaccines",
+     93,
+     78
+    ],
+    [
+     "Other",
+     317,
+     259
+    ]
+   ],
+   "sponsors": [
+    [
+     "AstraZeneca",
+     40,
+     20
+    ],
+    [
+     "Pfizer",
+     39,
+     20
+    ],
+    [
+     "GlaxoSmithKline",
+     32,
+     17
+    ],
+    [
+     "Novo Nordisk",
+     30,
+     9
+    ],
+    [
+     "Roche",
+     23,
+     12
+    ],
+    [
+     "Merck Sharp & Dohme",
+     22,
+     17
+    ],
+    [
+     "Novartis",
+     19,
+     15
+    ],
+    [
+     "Eli Lilly",
+     18,
+     30
+    ],
+    [
+     "Qilu",
+     17,
+     16
+    ],
+    [
+     "AbbVie",
+     16,
+     14
+    ]
+   ],
+   "largest": [
+    {
+     "title": "A Study on the Efficacy of a Vaccine Against Influenza in Adults ≥65 Years of Age",
+     "url": "https://clinicaltrials.gov/study/NCT07805707",
+     "cite": "NCT07805707",
+     "facts": [
+      "GlaxoSmithKline",
+      "57,000 participants",
+      "Influenza, Human"
+     ],
+     "key": {
+      "org": "GlaxoSmithKline",
+      "what": "mRNA Seasonal Flu vaccine + Licensed Influenza Vaccine",
+      "cond": "Human Influenza",
+      "acr": "DUET-006"
+     },
+     "n": 57000,
+     "first": "2026-09-04",
+     "results": "",
+     "note": ""
+    },
+    {
+     "title": "A Study to Evaluate Efficacy, Immunogenicity and Safety of a Recombinant Respiratory Syncytial Virus Vaccine in Older Adults Aged 60 Years and Older",
+     "url": "https://clinicaltrials.gov/study/NCT07908654",
+     "cite": "NCT07908654",
+     "facts": [
+      "Guangzhou Patronus Biotech Co., Ltd.",
+      "25,000 participants",
+      "Respiratory Syncytial Virus (RSV), Respiratory Syncytial Virus (RSV) Infection"
+     ],
+     "key": {
+      "org": "Guangzhou Patronus Biotech",
+      "what": "LYB005",
+      "cond": "Respiratory Syncytial Virus (RSV)",
+      "acr": ""
+     },
+     "n": 25000,
+     "first": "2026-11-02",
+     "results": "",
+     "note": ""
+    },
+    {
+     "title": "Phase III Clinical Trial of Lyophilized Herpes Zoster mRNA Vaccine in Adults Aged 40 Years or Above",
+     "url": "https://clinicaltrials.gov/study/NCT07817108",
+     "cite": "NCT07817108",
+     "facts": [
+      "Suzhou Abogen Biosciences Co., Ltd.",
+      "18,000 participants",
+      "Varicella-zoster Virus"
+     ],
+     "key": {
+      "org": "Suzhou Abogen",
+      "what": "ABO1108",
+      "cond": "Varicella-zoster Virus",
+      "acr": ""
+     },
+     "n": 18000,
+     "first": "2026-09-14",
+     "results": "",
+     "note": ""
+    },
+    {
+     "title": "A Study on the Impact of Recombinant Zoster Vaccine on Major Adverse Cardiovascular Events in Adults >=50 Years of Age With Established Cardiovascular Disease or With >=2 Cardiovascular Risk Factors",
+     "url": "https://clinicaltrials.gov/study/NCT07872046",
+     "cite": "NCT07872046",
+     "facts": [
+      "GlaxoSmithKline",
+      "16,390 participants",
+      "Cardiovascular Disease"
+     ],
+     "key": {
+      "org": "GlaxoSmithKline",
+      "what": "RZV vaccine",
+      "cond": "Cardiovascular Disease",
+      "acr": ""
+     },
+     "n": 16390,
+     "first": "2026-10-13",
+     "results": "",
+     "note": ""
+    },
+    {
+     "title": "Stroke and Systemic Embolism Prevention in Adult Participants With Atrial Fibrillation",
+     "url": "https://clinicaltrials.gov/study/NCT07626411",
+     "cite": "NCT07626411",
+     "facts": [
+      "Regeneron Pharmaceuticals",
+      "15,364 participants",
+      "Atrial Fibrillation (AF)"
+     ],
+     "key": {
+      "org": "Regeneron",
+      "what": "REGN7508 + Apixaban",
+      "cond": "Atrial Fibrillation (AF)",
+      "acr": "ROXI-EVEREST"
+     },
+     "n": 15364,
+     "first": "2026-06-04",
+     "results": "",
+     "note": ""
+    },
+    {
+     "title": "A Study to Assess the Effect of Pacibekitug on Major Cardiovascular Events in Patients After a Myocardial Infarction",
+     "url": "https://clinicaltrials.gov/study/NCT07938411",
+     "cite": "NCT07938411",
+     "facts": [
+      "Novartis Pharmaceuticals",
+      "10,000 participants",
+      "Myocardial Infarction"
+     ],
+     "key": {
+      "org": "Novartis",
+      "what": "Pacibekitug",
+      "cond": "Myocardial Infarction",
+      "acr": "PINNACLE-MI"
+     },
+     "n": 10000,
+     "first": "2026-11-16",
+     "results": "",
+     "note": ""
+    },
+    {
+     "title": "Study to Assess the Effect of Fixed Dose Combination (FDC) Laroprovstat/Rosuvastatin on Major Adverse Cardiovascular Events in Patients Hospitalised With Acute Myocardial Infarction (reAZURE-AMI)",
+     "url": "https://clinicaltrials.gov/study/NCT07956039",
+     "cite": "NCT07956039",
+     "facts": [
+      "AstraZeneca",
+      "10,000 participants",
+      "Acute Myocardial Infarction, Hypercholesterolaemia"
+     ],
+     "key": {
+      "org": "AstraZeneca",
+      "what": "Laroprovstat/Rosuvastatin",
+      "cond": "Acute Myocardial Infarction",
+      "acr": "reAZURE-AMI"
+     },
+     "n": 10000,
+     "first": "2026-11-24",
+     "results": "",
+     "note": ""
+    },
+    {
+     "title": "A Phase III Study To Evaluate the Efficacy And Safety Of HRS9531 In Participants With Atherosclerotic Cardiovascular Disease",
+     "url": "https://clinicaltrials.gov/study/NCT07551492",
+     "cite": "NCT07551492",
+     "facts": [
+      "Fujian Shengdi Pharmaceutical Co., Ltd.",
+      "9,262 participants",
+      "Atherosclerotic Cardiovascular Disease"
+     ],
+     "key": {
+      "org": "Fujian Shengdi",
+      "what": "HRS9531",
+      "cond": "Atherosclerotic Cardiovascular Disease",
+      "acr": ""
+     },
+     "n": 9262,
+     "first": "2026-04-24",
+     "results": "",
+     "note": ""
+    }
+   ]
+  },
+  "results": {
+   "total": 536,
+   "prev": 665,
+   "largest": [
+    {
+     "title": "Study to Describe the Safety, Tolerability, Immunogenicity, and Efficacy of RNA Vaccine Candidates Against COVID-19 in Healthy Individuals",
+     "url": "https://clinicaltrials.gov/study/NCT04368728",
+     "cite": "NCT04368728",
+     "facts": [
+      "BioNTech SE",
+      "46,969 participants",
+      "SARS-CoV-2 Infection, COVID-19"
+     ],
+     "key": {
+      "org": "BioNTech SE",
+      "what": "BNT162b1 + BNT162b2",
+      "cond": "SARS-CoV-2 Infection",
+      "acr": ""
+     },
+     "n": 46969,
+     "first": "2020-04-30",
+     "results": "2026-03-25",
+     "note": ""
+    },
+    {
+     "title": "A Study of mRNA-1010 Compared With a Licensed Influenza Vaccine in Adults ≥50 Years of Age",
+     "url": "https://clinicaltrials.gov/study/NCT06602024",
+     "cite": "NCT06602024",
+     "facts": [
+      "ModernaTX, Inc.",
+      "40,805 participants",
+      "Seasonal Influenza"
+     ],
+     "key": {
+      "org": "ModernaTX",
+      "what": "mRNA-1010 + Fluarix®",
+      "cond": "Seasonal Influenza",
+      "acr": ""
+     },
+     "n": 40805,
+     "first": "2024-09-19",
+     "results": "2026-09-16",
+     "note": ""
+    },
+    {
+     "title": "A Study to Evaluate the Safety and Efficacy of mRNA-1345 Vaccine Targeting Respiratory Syncytial Virus (RSV) in Adults ≥60 Years of Age",
+     "url": "https://clinicaltrials.gov/study/NCT05127434",
+     "cite": "NCT05127434",
+     "facts": [
+      "ModernaTX, Inc.",
+      "36,814 participants",
+      "Respiratory Syncytial Virus"
+     ],
+     "key": {
+      "org": "ModernaTX",
+      "what": "mRNA-1345",
+      "cond": "Respiratory Syncytial Virus",
+      "acr": ""
+     },
+     "n": 36814,
+     "first": "2021-11-19",
+     "results": "2026-09-29",
+     "note": ""
+    },
+    {
+     "title": "Study of Monovalent and Bivalent Recombinant Protein Vaccines Against COVID-19 in Adults 18 Years of Age and Older",
+     "url": "https://clinicaltrials.gov/study/NCT04904549",
+     "cite": "NCT04904549",
+     "facts": [
+      "Sanofi Pasteur, a Sanofi Company",
+      "23,670 participants",
+      "COVID-19"
+     ],
+     "key": {
+      "org": "Sanofi Pasteur",
+      "what": "SARS-CoV-2 adjuvanted recombinant protein vaccine + SARS-CoV-2 adjuvanted recombinant protein vaccine   >= 4 months after last vaccination",
+      "cond": "COVID-19",
+      "acr": "VAT00008"
+     },
+     "n": 23670,
+     "first": "2021-05-27",
+     "results": "2026-06-03",
+     "note": "The study was terminated as per Sponsor decision"
+    },
+    {
+     "title": "A Study of Vaccination With 9-valent Extraintestinal Pathogenic Escherichia Coli Vaccine (ExPEC9V) in the Prevention of Invasive Extraintestinal Pathogenic Escherichia Coli Disease in Adults Aged 60 Years And Older With a History of Urinary Tract Infection in the Past 2 Years",
+     "url": "https://clinicaltrials.gov/study/NCT04899336",
+     "cite": "NCT04899336",
+     "facts": [
+      "Janssen Research & Development, LLC",
+      "17,797 participants",
+      "Invasive Extraintestinal Pathogenic Escherichia Coli Disease (IED) Prevention"
+     ],
+     "key": {
+      "org": "Janssen",
+      "what": "ExPEC9V",
+      "cond": "Invasive Extraintestinal Pathogenic Escherichia Coli Disease (IED) Prevention",
+      "acr": ""
+     },
+     "n": 17797,
+     "first": "2021-05-24",
+     "results": "2026-09-28",
+     "note": "The study was terminated early for futility following a pre-planned interim analysis that did not demonstrate sufficient efficacy on the primary endpoint."
+    },
+    {
+     "title": "A Study of mRNA-1283 Injection Compared With mRNA-1273 Injection in Participants ≥12 Years of Age to Prevent COVID-19",
+     "url": "https://clinicaltrials.gov/study/NCT05815498",
+     "cite": "NCT05815498",
+     "facts": [
+      "ModernaTX, Inc.",
+      "13,553 participants",
+      "COVID-19"
+     ],
+     "key": {
+      "org": "ModernaTX",
+      "what": "mRNA-1283.222 vs mRNA-1273.222",
+      "cond": "COVID-19",
+      "acr": "NextCOVE"
+     },
+     "n": 13553,
+     "first": "2023-04-18",
+     "results": "2026-05-01",
+     "note": ""
+    },
+    {
+     "title": "A Study of Tirzepatide (LY3298176) Compared With Dulaglutide on Major Cardiovascular Events in Participants With Type 2 Diabetes",
+     "url": "https://clinicaltrials.gov/study/NCT04255433",
+     "cite": "NCT04255433",
+     "facts": [
+      "Eli Lilly and Company",
+      "13,299 participants",
+      "Type 2 Diabetes Mellitus"
+     ],
+     "key": {
+      "org": "Eli Lilly",
+      "what": "Tirzepatide vs Dulaglutide",
+      "cond": "Type 2 Diabetes Mellitus",
+      "acr": "SURPASS-CVOT"
+     },
+     "n": 13299,
+     "first": "2020-02-05",
+     "results": "2026-07-08",
+     "note": ""
+    },
+    {
+     "title": "A Study to Test Asundexian for Preventing a Stroke Caused by a Clot in Participants After an Acute Ischemic Stroke or After a High-risk Transient Ischemic Attack, a So-called Mini Stroke",
+     "url": "https://clinicaltrials.gov/study/NCT05686070",
+     "cite": "NCT05686070",
+     "facts": [
+      "Bayer",
+      "12,327 participants",
+      "Prevention of Ischemic Stroke, Acute Non-cardioembolic Ischemic Stroke"
+     ],
+     "key": {
+      "org": "Bayer",
+      "what": "Asundexian",
+      "cond": "Prevention of Ischemic Stroke",
+      "acr": "OCEANIC-STROKE"
+     },
+     "n": 12327,
+     "first": "2023-01-17",
+     "results": "2026-11-20",
+     "note": ""
+    }
+   ]
+  },
+  "stopped": {
+   "total": 78,
+   "prev": 98,
+   "reasons": [
+    [
+     "efficacy or futility",
+     29,
+     17
+    ],
+    [
+     "business or sponsor decision",
+     39,
+     45
+    ],
+    [
+     "safety",
+     1,
+     5
+    ],
+    [
+     "enrolment",
+     3,
+     10
+    ],
+    [
+     "other",
+     5,
+     16
+    ],
+    [
+     "no reason given",
+     1,
+     5
+    ]
+   ],
+   "largest": [
+    {
+     "title": "Study to Evaluate the Safety and Efficacy of Emtricitabine and Tenofovir Alafenamide (F/TAF) Fixed-Dose Combination Once Daily for Pre-Exposure Prophylaxis in Men and Transgender Women Who Have Sex With Men and Are At Risk of HIV-1 Infection",
+     "url": "https://clinicaltrials.gov/study/NCT02842086",
+     "cite": "NCT02842086",
+     "facts": [
+      "Gilead Sciences",
+      "5,399 participants",
+      "Pre-Exposure Prophylaxis of HIV-1 Infection"
+     ],
+     "key": {
+      "org": "Gilead Sciences",
+      "what": "F/TAF + F/TDF",
+      "cond": "Pre-Exposure Prophylaxis of HIV-1 Infection",
+      "acr": "DISCOVER"
+     },
+     "n": 5399,
+     "first": "2016-07-22",
+     "results": "2020-03-17",
+     "note": "Following review of accumulated safety data from DISCOVER and real-world use of F/TAF, the sponsor determined that the long-term safety of F/TAF had been demonstrated and no further safety monitoring within the study was required."
+    },
+    {
+     "title": "A Research Study to Look at How Ziltivekimab Works Compared to Placebo in People With Heart Failure and Inflammation",
+     "url": "https://clinicaltrials.gov/study/NCT05636176",
+     "cite": "NCT05636176",
+     "facts": [
+      "Novo Nordisk A/S",
+      "4,874 participants",
+      "Heart Failure"
+     ],
+     "key": {
+      "org": "Novo Nordisk",
+      "what": "Ziltivekimab",
+      "cond": "Heart Failure",
+      "acr": "HERMES"
+     },
+     "n": 4874,
+     "first": "2022-12-05",
+     "results": "",
+     "note": "No longer looking for participants."
+    },
+    {
+     "title": "An Open Label Extension (OLE) Study (Following Completion of CTQJ230A12301) to Evaluate Long-term Safety and Tolerability of Pelacarsen (TQJ230)",
+     "url": "https://clinicaltrials.gov/study/NCT07517263",
+     "cite": "NCT07517263",
+     "facts": [
+      "Novartis Pharmaceuticals",
+      "4,309 participants",
+      "Cardiovascular Disease and Lipoprotein(a)"
+     ],
+     "key": {
+      "org": "Novartis",
+      "what": "Pelacarsen",
+      "cond": "Cardiovascular Disease and Lipoprotein(a)",
+      "acr": ""
+     },
+     "n": 4309,
+     "first": "2026-04-08",
+     "results": "",
+     "note": "Study terminated by sponsor following the outcome of the Lp(a)HORIZON study (NCT04023552), which did not meet its primary endpoint"
+    },
+    {
+     "title": "A Study to Assess Long-term Safety, Tolerability, and Efficacy of Rocatinlimab in Adult and Adolescent Participants With Moderate-to-severe Atopic Dermatitis (AD)",
+     "url": "https://clinicaltrials.gov/study/NCT05882877",
+     "cite": "NCT05882877",
+     "facts": [
+      "Amgen",
+      "2,621 participants",
+      "Atopic Dermatitis"
+     ],
+     "key": {
+      "org": "Amgen",
+      "what": "Rocatinlimab",
+      "cond": "Atopic Dermatitis",
+      "acr": "ROCKET-ASCEND"
+     },
+     "n": 2621,
+     "first": "2023-05-31",
+     "results": "",
+     "note": "Sponsor Decision"
+    },
+    {
+     "title": "A Study to Evaluate Astegolimab in Participants With Chronic Obstructive Pulmonary Disease",
+     "url": "https://clinicaltrials.gov/study/NCT05595642",
+     "cite": "NCT05595642",
+     "facts": [
+      "Hoffmann-La Roche",
+      "1,380 participants",
+      "Chronic Obstructive Pulmonary Disease (COPD)"
+     ],
+     "key": {
+      "org": "Roche",
+      "what": "Astegolimab",
+      "cond": "Chronic Obstructive Pulmonary Disease (COPD)",
+      "acr": "ARNASA"
+     },
+     "n": 1380,
+     "first": "2022-10-27",
+     "results": "2026-10-28",
+     "note": "The global population finished the study and was analyzed as planned. The Japan extension was terminated early due to reassessment of the program."
+    },
+    {
+     "title": "Coformulation of Pembrolizumab/Vibostolimab (MK-7684A) Versus Pembrolizumab (MK-3475) Monotherapy for Programmed Cell Death 1 Ligand 1 (PD-L1) Positive Metastatic Non-Small Cell Lung Cancer (MK-7684A-003, KEYVIBE-003)",
+     "url": "https://clinicaltrials.gov/study/NCT04738487",
+     "cite": "NCT04738487",
+     "facts": [
+      "Merck Sharp & Dohme LLC",
+      "1,264 participants",
+      "Lung Neoplasms, Non-Small-Cell Lung Carcinoma"
+     ],
+     "key": {
+      "org": "Merck Sharp & Dohme",
+      "what": "Pembrolizumab/Vibostolimab + Pembrolizumab",
+      "cond": "Lung Neoplasms",
+      "acr": ""
+     },
+     "n": 1264,
+     "first": "2021-02-04",
+     "results": "2025-08-26",
+     "note": "Business Reasons"
+    },
+    {
+     "title": "Efficacy and Safety of Pembrolizumab (MK-3475) Plus Enzalutamide Plus Androgen Deprivation Therapy (ADT) Versus Placebo Plus Enzalutamide Plus ADT in Participants With Metastatic Hormone-Sensitive Prostate Cancer (mHSPC) (MK-3475-991/KEYNOTE-991)",
+     "url": "https://clinicaltrials.gov/study/NCT04191096",
+     "cite": "NCT04191096",
+     "facts": [
+      "Merck Sharp & Dohme LLC",
+      "1,251 participants",
+      "Metastatic Hormone-Sensitive Prostate Cancer"
+     ],
+     "key": {
+      "org": "Merck Sharp & Dohme",
+      "what": "Pembrolizumab + Enzalutamide",
+      "cond": "Metastatic Hormone-Sensitive Prostate Cancer",
+      "acr": ""
+     },
+     "n": 1251,
+     "first": "2019-12-09",
+     "results": "2023-11-18",
+     "note": "The study stopped due to futility"
+    },
+    {
+     "title": "Study of Pembrolizumab (MK-3475) Plus Enzalutamide Versus Placebo Plus Enzalutamide in Participants With Metastatic Castration-resistant Prostate Cancer (mCRPC) (MK-3475-641/KEYNOTE-641)",
+     "url": "https://clinicaltrials.gov/study/NCT03834493",
+     "cite": "NCT03834493",
+     "facts": [
+      "Merck Sharp & Dohme LLC",
+      "1,244 participants",
+      "Prostatic Neoplasms"
+     ],
+     "key": {
+      "org": "Merck Sharp & Dohme",
+      "what": "Pembrolizumab + Enzalutamide",
+      "cond": "Prostatic Neoplasms",
+      "acr": ""
+     },
+     "n": 1244,
+     "first": "2019-02-08",
+     "results": "2023-12-20",
+     "note": "The study stopped due to futility"
+    }
+   ],
+   "largest_failed": [
+    {
+     "title": "A Research Study to Look at How Ziltivekimab Works Compared to Placebo in People With Heart Failure and Inflammation",
+     "url": "https://clinicaltrials.gov/study/NCT05636176",
+     "cite": "NCT05636176",
+     "facts": [
+      "Novo Nordisk A/S",
+      "4,874 participants",
+      "Heart Failure"
+     ],
+     "key": {
+      "org": "Novo Nordisk",
+      "what": "Ziltivekimab",
+      "cond": "Heart Failure",
+      "acr": "HERMES"
+     },
+     "n": 4874,
+     "first": "2022-12-05",
+     "results": "",
+     "note": "No longer looking for participants."
+    },
+    {
+     "title": "An Open Label Extension (OLE) Study (Following Completion of CTQJ230A12301) to Evaluate Long-term Safety and Tolerability of Pelacarsen (TQJ230)",
+     "url": "https://clinicaltrials.gov/study/NCT07517263",
+     "cite": "NCT07517263",
+     "facts": [
+      "Novartis Pharmaceuticals",
+      "4,309 participants",
+      "Cardiovascular Disease and Lipoprotein(a)"
+     ],
+     "key": {
+      "org": "Novartis",
+      "what": "Pelacarsen",
+      "cond": "Cardiovascular Disease and Lipoprotein(a)",
+      "acr": ""
+     },
+     "n": 4309,
+     "first": "2026-04-08",
+     "results": "",
+     "note": "Study terminated by sponsor following the outcome of the Lp(a)HORIZON study (NCT04023552), which did not meet its primary endpoint"
+    },
+    {
+     "title": "Efficacy and Safety of Pembrolizumab (MK-3475) Plus Enzalutamide Plus Androgen Deprivation Therapy (ADT) Versus Placebo Plus Enzalutamide Plus ADT in Participants With Metastatic Hormone-Sensitive Prostate Cancer (mHSPC) (MK-3475-991/KEYNOTE-991)",
+     "url": "https://clinicaltrials.gov/study/NCT04191096",
+     "cite": "NCT04191096",
+     "facts": [
+      "Merck Sharp & Dohme LLC",
+      "1,251 participants",
+      "Metastatic Hormone-Sensitive Prostate Cancer"
+     ],
+     "key": {
+      "org": "Merck Sharp & Dohme",
+      "what": "Pembrolizumab + Enzalutamide",
+      "cond": "Metastatic Hormone-Sensitive Prostate Cancer",
+      "acr": ""
+     },
+     "n": 1251,
+     "first": "2019-12-09",
+     "results": "2023-11-18",
+     "note": "The study stopped due to futility"
+    },
+    {
+     "title": "Study of Pembrolizumab (MK-3475) Plus Enzalutamide Versus Placebo Plus Enzalutamide in Participants With Metastatic Castration-resistant Prostate Cancer (mCRPC) (MK-3475-641/KEYNOTE-641)",
+     "url": "https://clinicaltrials.gov/study/NCT03834493",
+     "cite": "NCT03834493",
+     "facts": [
+      "Merck Sharp & Dohme LLC",
+      "1,244 participants",
+      "Prostatic Neoplasms"
+     ],
+     "key": {
+      "org": "Merck Sharp & Dohme",
+      "what": "Pembrolizumab + Enzalutamide",
+      "cond": "Prostatic Neoplasms",
+      "acr": ""
+     },
+     "n": 1244,
+     "first": "2019-02-08",
+     "results": "2023-12-20",
+     "note": "The study stopped due to futility"
+    },
+    {
+     "title": "Study to Assess the Safety and Effectiveness of NMRA-335140-501",
+     "url": "https://clinicaltrials.gov/study/NCT06029439",
+     "cite": "NCT06029439",
+     "facts": [
+      "Neumora Therapeutics, Inc.",
+      "904 participants",
+      "Major Depressive Disorder"
+     ],
+     "key": {
+      "org": "Neumora",
+      "what": "NMRA-335140",
+      "cond": "Major Depressive Disorder",
+      "acr": ""
+     },
+     "n": 904,
+     "first": "2023-09-08",
+     "results": "",
+     "note": "NMRA-335140 did not achieve the primary endpoint across three randomized controlled trials. Program discontinued due to lack of efficacy in MDD."
+    },
+    {
+     "title": "Study of Pembrolizumab/Vibostolimab Coformulation (MK-7684A) in Combination With Chemotherapy Versus Pembrolizumab Plus Chemotherapy in Participants With Metastatic Non-Small Cell Lung Cancer (MK-7684A-007/KEYVIBE-007)",
+     "url": "https://clinicaltrials.gov/study/NCT05226598",
+     "cite": "NCT05226598",
+     "facts": [
+      "Merck Sharp & Dohme LLC",
+      "739 participants",
+      "Metastatic Non-Small Cell Lung Cancer"
+     ],
+     "key": {
+      "org": "Merck Sharp & Dohme",
+      "what": "Pembrolizumab/Vibostolimab + Carboplatin",
+      "cond": "Metastatic Non-Small Cell Lung Cancer",
+      "acr": ""
+     },
+     "n": 739,
+     "first": "2022-02-07",
+     "results": "2025-11-13",
+     "note": "MK-7684A-007 was terminated early due to futility. A non-submission CSR, not intended to support any registration, was issued; therefore, an abbreviated CSR was generated."
+    },
+    {
+     "title": "Study of Efficacy and Safety of Pembrolizumab Plus Platinum-based Doublet Chemotherapy With or Without Canakinumab in Previously Untreated Locally Advanced or Metastatic Non-squamous and Squamous NSCLC Subjects",
+     "url": "https://clinicaltrials.gov/study/NCT03631199",
+     "cite": "NCT03631199",
+     "facts": [
+      "Novartis Pharmaceuticals",
+      "673 participants",
+      "Non-small Cell Lung Cancer"
+     ],
+     "key": {
+      "org": "Novartis",
+      "what": "canakinumab + pembrolizumab",
+      "cond": "Non-small Cell Lung Cancer",
+      "acr": "CANOPY-1"
+     },
+     "n": 673,
+     "first": "2018-08-15",
+     "results": "2024-10-08",
+     "note": "Results of primary analysis showed addition of canakinumab to combination treatment did not improve tumor response or overall survival; the decision to stop the trial was not due to safety concerns"
+    },
+    {
+     "title": "A Study of Ociperlimab With Tislelizumab Compared to Pembrolizumab in Participants With Untreated Lung Cancer",
+     "url": "https://clinicaltrials.gov/study/NCT04746924",
+     "cite": "NCT04746924",
+     "facts": [
+      "BeiGene",
+      "669 participants",
+      "Non-small Cell Lung Cancer, NSCLC"
+     ],
+     "key": {
+      "org": "BeiGene",
+      "what": "Tislelizumab + Ociperlimab",
+      "cond": "Non-small Cell Lung Cancer",
+      "acr": ""
+     },
+     "n": 669,
+     "first": "2021-02-10",
+     "results": "2026-05-12",
+     "note": "This decision was conducted by the sponsor based on lack of efficacy and not driven by safety concerns."
+    }
+   ],
+   "by_sponsor": [
+    [
+     "Novartis",
+     9
+    ],
+    [
+     "Merck Sharp & Dohme",
+     8
+    ],
+    [
+     "Gilead Sciences",
+     3
+    ],
+    [
+     "Alector",
+     2
+    ],
+    [
+     "Crinetics",
+     2
+    ]
+   ]
+  },
+  "obesity": {
+   "total": 93,
+   "prev": 50,
+   "participants": 108686,
+   "participants_prev": 50799,
+   "sponsors": [
+    [
+     "Novo Nordisk",
+     20,
+     5
+    ],
+    [
+     "Pfizer",
+     12,
+     0
+    ],
+    [
+     "Eli Lilly",
+     11,
+     16
+    ],
+    [
+     "Roche",
+     8,
+     0
+    ],
+    [
+     "AstraZeneca",
+     6,
+     0
+    ],
+    [
+     "Amgen",
+     4,
+     6
+    ]
+   ],
+   "largest": [
+    {
+     "title": "A Research Study to Look at How Well Zenagamtide Works Compared to Placebo in People With Established Atherosclerotic Cardiovascular Disease and Either Overweight or Obesity",
+     "url": "https://clinicaltrials.gov/study/NCT07861100",
+     "cite": "NCT07861100",
+     "facts": [
+      "Novo Nordisk A/S",
+      "8,500 participants",
+      "Cardiovascular Risk, Obesity"
+     ],
+     "key": {
+      "org": "Novo Nordisk",
+      "what": "Zenagamtide",
+      "cond": "Cardiovascular Risk",
+      "acr": "AMBIENCE"
+     },
+     "n": 8500,
+     "first": "2026-10-06",
+     "results": "",
+     "note": ""
+    },
+    {
+     "title": "A Clinical Study Testing Enicepatide in Participants Living With Overweight or Obesity and Cardiovascular Disease",
+     "url": "https://clinicaltrials.gov/study/NCT07918846",
+     "cite": "NCT07918846",
+     "facts": [
+      "Hoffmann-La Roche",
+      "8,200 participants",
+      "Overweight, Obesity"
+     ],
+     "key": {
+      "org": "Roche",
+      "what": "Enicepatide",
+      "cond": "Overweight",
+      "acr": "Enith-MACE"
+     },
+     "n": 8200,
+     "first": "2026-11-05",
+     "results": "",
+     "note": ""
+    },
+    {
+     "title": "A Research Study to Look at How Well NNC0487-0111 Works Compared to Placebo in People With Heart Failure and Obesity",
+     "url": "https://clinicaltrials.gov/study/NCT07567001",
+     "cite": "NCT07567001",
+     "facts": [
+      "Novo Nordisk A/S",
+      "5,610 participants",
+      "Obesity, Heart Failure"
+     ],
+     "key": {
+      "org": "Novo Nordisk",
+      "what": "NNC0487-0111",
+      "cond": "Obesity",
+      "acr": "HF-POLARIS"
+     },
+     "n": 5610,
+     "first": "2026-05-05",
+     "results": "",
+     "note": ""
+    },
+    {
+     "title": "A Master Protocol to Investigate Efficacy and Safety of Elecoglipron in Participants With Obesity or Overweight With or Without T2DM",
+     "url": "https://clinicaltrials.gov/study/NCT07667803",
+     "cite": "NCT07667803",
+     "facts": [
+      "AstraZeneca",
+      "4,500 participants",
+      "Weight Management"
+     ],
+     "key": {
+      "org": "AstraZeneca",
+      "what": "Elecoglipron",
+      "cond": "Weight Management",
+      "acr": "Embold"
+     },
+     "n": 4500,
+     "first": "2026-06-25",
+     "results": "",
+     "note": ""
+    },
+    {
+     "title": "A Clinical Study Testing Enicepatide in Participants Living With Overweight or Obesity and Heart Failure With Reduced Ejection Fraction",
+     "url": "https://clinicaltrials.gov/study/NCT07999927",
+     "cite": "NCT07999927",
+     "facts": [
+      "Hoffmann-La Roche",
+      "4,450 participants",
+      "Overweight, Obesity"
+     ],
+     "key": {
+      "org": "Roche",
+      "what": "Enicepatide",
+      "cond": "Overweight",
+      "acr": "Enith-rEF"
+     },
+     "n": 4450,
+     "first": "2026-12-17",
+     "results": "",
+     "note": ""
+    }
+   ]
+  }
+ },
+ "approvals": {
+  "total": 57,
+  "prev": 45,
+  "priority": 37,
+  "orphan": 31,
+  "prev_priority": 24,
+  "by_month": {
+   "2026-01": 1,
+   "2026-02": 4,
+   "2026-03": 5,
+   "2026-04": 1,
+   "2026-05": 7,
+   "2026-06": 3,
+   "2026-07": 5,
+   "2026-08": 7,
+   "2026-09": 9,
+   "2026-10": 2,
+   "2026-11": 10,
+   "2026-12": 3
+  },
+  "items": [
+   {
+    "title": "Zycubo",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=211241",
+    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA211241%22",
+    "cite": "NDA211241",
+    "facts": [
+     "Sentynl Theraps Inc",
+     "copper histidinate",
+     "priority review",
+     "orphan drug",
+     "approved 2026-01-12"
+    ],
+    "key": {
+     "org": "Sentynl",
+     "what": "Zycubo",
+     "cond": "copper histidinate"
+    },
+    "date": "2026-01-12",
+    "sponsor_apps": 4
+   },
+   {
+    "title": "Adquey",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=219474",
+    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA219474%22",
+    "cite": "NDA219474",
+    "facts": [
+     "Acrotech Biopharma",
+     "difamilast",
+     "approved 2026-02-12"
+    ],
+    "key": {
+     "org": "Acrotech",
+     "what": "Adquey",
+     "cond": "difamilast"
+    },
+    "date": "2026-02-12",
+    "sponsor_apps": 6
+   },
+   {
+    "title": "Bysanti",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220358",
+    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA220358%22",
+    "cite": "NDA220358",
+    "facts": [
+     "Vanda Pharms Inc",
+     "milsaperidone",
+     "approved 2026-02-20"
+    ],
+    "key": {
+     "org": "Vanda",
+     "what": "Bysanti",
+     "cond": "milsaperidone"
+    },
+    "date": "2026-02-20",
+    "sponsor_apps": 6
+   },
+   {
+    "title": "Loargys",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761211",
+    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22BLA761211%22",
+    "cite": "BLA761211",
+    "facts": [
+     "Immedica Pharma Ab",
+     "pegzilarginase-nbln",
+     "priority review",
+     "orphan drug",
+     "approved 2026-02-23"
+    ],
+    "key": {
+     "org": "Immedica",
+     "what": "Loargys",
+     "cond": "pegzilarginase-nbln"
+    },
+    "date": "2026-02-23",
+    "sponsor_apps": 1
+   },
+   {
+    "title": "Yuviwel",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=219164",
+    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA219164%22",
+    "cite": "NDA219164",
+    "facts": [
+     "Ascendis",
+     "navepegritide",
+     "priority review",
+     "orphan drug",
+     "approved 2026-02-27"
+    ],
+    "key": {
+     "org": "Ascendis",
+     "what": "Yuviwel",
+     "cond": "navepegritide"
+    },
+    "date": "2026-02-27",
+    "sponsor_apps": 1
+   },
+   {
+    "title": "Lynavoy",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220295",
+    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA220295%22",
+    "cite": "NDA220295",
+    "facts": [
+     "Intercept",
+     "linerixibat",
+     "orphan drug",
+     "approved 2026-03-17"
+    ],
+    "key": {
+     "org": "Intercept",
+     "what": "Lynavoy",
+     "cond": "linerixibat"
+    },
+    "date": "2026-03-17",
+    "sponsor_apps": 2
+   },
+   {
+    "title": "Icotyde",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220149",
+    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA220149%22",
+    "cite": "NDA220149",
+    "facts": [
+     "Janssen Biotech",
+     "icotrokinra",
+     "priority review",
+     "approved 2026-03-17"
+    ],
+    "key": {
+     "org": "Janssen Biotech",
+     "what": "Icotyde",
+     "cond": "icotrokinra"
+    },
+    "date": "2026-03-17",
+    "sponsor_apps": 18
+   },
+   {
+    "title": "Avlayah",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761485",
+    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22BLA761485%22",
+    "cite": "BLA761485",
+    "facts": [
+     "Denali Therapeutics Inc.",
+     "tividenofusp alfa-eknm",
+     "priority review",
+     "orphan drug",
+     "approved 2026-03-24"
+    ],
+    "key": {
+     "org": "Denali",
+     "what": "Avlayah",
+     "cond": "tividenofusp alfa-eknm"
+    },
+    "date": "2026-03-24",
+    "sponsor_apps": 1
+   },
+   {
+    "title": "Lifyorli",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220641",
+    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA220641%22",
+    "cite": "NDA220641",
+    "facts": [
+     "Corcept Therap",
+     "relacorilant",
+     "approved 2026-03-25"
+    ],
+    "key": {
+     "org": "Corcept",
+     "what": "Lifyorli",
+     "cond": "relacorilant"
+    },
+    "date": "2026-03-25",
+    "sponsor_apps": 2
+   },
+   {
+    "title": "Awiqli Flextouch",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761326",
+    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22BLA761326%22",
+    "cite": "BLA761326",
+    "facts": [
+     "Novo Nordisk Inc",
+     "insulin icodec",
+     "orphan drug",
+     "approved 2026-03-26"
+    ],
+    "key": {
+     "org": "Novo Nordisk",
+     "what": "Awiqli Flextouch",
+     "cond": "insulin icodec"
+    },
+    "date": "2026-03-26",
+    "sponsor_apps": 19
+   },
+   {
+    "title": "Foundayo",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220934",
+    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA220934%22",
+    "cite": "NDA220934",
+    "facts": [
+     "Eli Lilly And Co",
+     "orforglipron",
+     "approved 2026-04-01"
+    ],
+    "key": {
+     "org": "Eli Lilly",
+     "what": "Foundayo",
+     "cond": "orforglipron"
+    },
+    "date": "2026-04-01",
+    "sponsor_apps": 23
+   },
+   {
+    "title": "Veppanu",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=219835",
+    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA219835%22",
+    "cite": "NDA219835",
+    "facts": [
+     "Rigel Pharms",
+     "vepdegestrant",
+     "approved 2026-05-01"
+    ],
+    "key": {
+     "org": "Rigel",
+     "what": "Veppanu",
+     "cond": "vepdegestrant"
+    },
+    "date": "2026-05-01",
+    "sponsor_apps": 4
+   },
+   {
+    "title": "Beqalzi",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220711",
+    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA220711%22",
+    "cite": "NDA220711",
+    "facts": [
+     "Beone Medicines Usa",
+     "sonrotoclax",
+     "priority review",
+     "orphan drug",
+     "approved 2026-05-13"
+    ],
+    "key": {
+     "org": "BeOne Medicines",
+     "what": "Beqalzi",
+     "cond": "sonrotoclax"
+    },
+    "date": "2026-05-13",
+    "sponsor_apps": 3
+   },
+   {
+    "title": "Baxfendy",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=219878",
+    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA219878%22",
+    "cite": "NDA219878",
+    "facts": [
+     "Astrazeneca Ab",
+     "baxdrostat",
+     "priority review",
+     "approved 2026-05-15"
+    ],
+    "key": {
+     "org": "AstraZeneca",
+     "what": "Baxfendy",
+     "cond": "baxdrostat"
+    },
+    "date": "2026-05-15",
+    "sponsor_apps": 21
+   },
+   {
+    "title": "Hepcludex",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761468",
+    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22BLA761468%22",
+    "cite": "BLA761468",
+    "facts": [
+     "Gilead Sciences Inc",
+     "bulevirtide",
+     "priority review",
+     "orphan drug",
+     "approved 2026-05-22"
+    ],
+    "key": {
+     "org": "Gilead Sciences",
+     "what": "Hepcludex",
+     "cond": "bulevirtide"
+    },
+    "date": "2026-05-22",
+    "sponsor_apps": 30
+   },
+   {
+    "title": "Decnupaz",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761460",
+    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22BLA761460%22",
+    "cite": "BLA761460",
+    "facts": [
+     "Abbvie Inc",
+     "pivekimab sunirine-pvzy",
+     "priority review",
+     "orphan drug",
+     "approved 2026-05-27"
+    ],
+    "key": {
+     "org": "AbbVie",
+     "what": "Decnupaz",
+     "cond": "pivekimab sunirine-pvzy"
+    },
+    "date": "2026-05-27",
+    "sponsor_apps": 8
+   },
+   {
+    "title": "Xocova",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220442",
+    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA220442%22",
+    "cite": "NDA220442",
+    "facts": [
+     "Shionogi",
+     "ensitrelvir",
+     "approved 2026-05-29"
+    ],
+    "key": {
+     "org": "Shionogi",
+     "what": "Xocova",
+     "cond": "ensitrelvir"
+    },
+    "date": "2026-05-29",
+    "sponsor_apps": 9
+   },
+   {
+    "title": "Cypsedo",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220482",
+    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA220482%22",
+    "cite": "NDA220482",
+    "facts": [
+     "Haisco",
+     "cipepofol",
+     "approved 2026-05-29"
+    ],
+    "key": {
+     "org": "Haisco",
+     "what": "Cypsedo",
+     "cond": "cipepofol"
+    },
+    "date": "2026-05-29",
+    "sponsor_apps": 1
+   },
+   {
+    "title": "Ambelvist",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=219627",
+    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA219627%22",
+    "cite": "NDA219627",
+    "facts": [
+     "Bayer Healthcare",
+     "gadoquatrane",
+     "orphan drug",
+     "approved 2026-06-12"
+    ],
+    "key": {
+     "org": "Bayer",
+     "what": "Ambelvist",
+     "cond": "gadoquatrane"
+    },
+    "date": "2026-06-12",
+    "sponsor_apps": 7
+   },
+   {
+    "title": "Utebzi",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215960",
+    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA215960%22",
+    "cite": "NDA215960",
+    "facts": [
+     "Glaxosmithkline",
+     "tebipenem pivoxil",
+     "priority review",
+     "approved 2026-06-17"
+    ],
+    "key": {
+     "org": "GlaxoSmithKline",
+     "what": "Utebzi",
+     "cond": "tebipenem pivoxil"
+    },
+    "date": "2026-06-17",
+    "sponsor_apps": 139
+   },
+   {
+    "title": "Lumvoa",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761530",
+    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22BLA761530%22",
+    "cite": "BLA761530",
+    "facts": [
+     "Viridian Therapeutics Inc",
+     "veligrotug",
+     "priority review",
+     "approved 2026-06-26"
+    ],
+    "key": {
+     "org": "Viridian",
+     "what": "Lumvoa",
+     "cond": "veligrotug"
+    },
+    "date": "2026-06-26",
+    "sponsor_apps": 1
+   },
+   {
+    "title": "Trutakna",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761486",
+    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22BLA761486%22",
+    "cite": "BLA761486",
+    "facts": [
+     "Vera Therapeutics Inc.",
+     "atacicept",
+     "priority review",
+     "approved 2026-07-07"
+    ],
+    "key": {
+     "org": "Vera",
+     "what": "Trutakna",
+     "cond": "atacicept"
+    },
+    "date": "2026-07-07",
+    "sponsor_apps": 1
+   },
+   {
+    "title": "Revtorpyk",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=219908",
+    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA219908%22",
+    "cite": "NDA219908",
+    "facts": [
+     "Celcuity",
+     "gedatolisib",
+     "priority review",
+     "approved 2026-07-14"
+    ],
+    "key": {
+     "org": "Celcuity",
+     "what": "Revtorpyk",
+     "cond": "gedatolisib"
+    },
+    "date": "2026-07-14",
+    "sponsor_apps": 1
+   },
+   {
+    "title": "Lipfendra",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220848",
+    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA220848%22",
+    "cite": "NDA220848",
+    "facts": [
+     "Msd",
+     "lipfendra",
+     "priority review",
+     "approved 2026-07-15"
+    ],
+    "key": {
+     "org": "MSD",
+     "what": "Lipfendra",
+     "cond": "lipfendra"
+    },
+    "date": "2026-07-15",
+    "sponsor_apps": 7
+   },
+   {
+    "title": "Jideytro",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220185",
+    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA220185%22",
+    "cite": "NDA220185",
+    "facts": [
+     "Nuvalent",
+     "zidesamtinib",
+     "orphan drug",
+     "approved 2026-07-22"
+    ],
+    "key": {
+     "org": "Nuvalent",
+     "what": "Jideytro",
+     "cond": "zidesamtinib"
+    },
+    "date": "2026-07-22",
+    "sponsor_apps": 2
+   },
+   {
+    "title": "Simtriyo",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=218145",
+    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA218145%22",
+    "cite": "NDA218145",
+    "facts": [
+     "Otsuka",
+     "centanafadine hydrochloride",
+     "priority review",
+     "approved 2026-07-24"
+    ],
+    "key": {
+     "org": "Otsuka",
+     "what": "Simtriyo",
+     "cond": "centanafadine hydrochloride"
+    },
+    "date": "2026-07-24",
+    "sponsor_apps": 14
+   },
+   {
+    "title": "Orzeyful",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220860",
+    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA220860%22",
+    "cite": "NDA220860",
+    "facts": [
+     "Takeda Pharms Usa",
+     "oveporexton",
+     "priority review",
+     "orphan drug",
+     "approved 2026-08-05"
+    ],
+    "key": {
+     "org": "Takeda",
+     "what": "Orzeyful",
+     "cond": "oveporexton"
+    },
+    "date": "2026-08-05",
+    "sponsor_apps": 44
+   },
+   {
+    "title": "Tauklarify",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220496",
+    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA220496%22",
+    "cite": "NDA220496",
+    "facts": [
+     "Cerveau Lantheus",
+     "florquinitau f-18",
+     "approved 2026-08-13"
+    ],
+    "key": {
+     "org": "Cerveau Lantheus",
+     "what": "Tauklarify",
+     "cond": "florquinitau f-18"
+    },
+    "date": "2026-08-13",
+    "sponsor_apps": 1
+   },
+   {
+    "title": "Zenbexus",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=221075",
+    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA221075%22",
+    "cite": "NDA221075",
+    "facts": [
+     "Bristol Myers Squibb",
+     "iberdomide",
+     "priority review",
+     "orphan drug",
+     "approved 2026-08-13"
+    ],
+    "key": {
+     "org": "Bristol Myers Squibb",
+     "what": "Zenbexus",
+     "cond": "iberdomide"
+    },
+    "date": "2026-08-13",
+    "sponsor_apps": 79
+   },
+   {
+    "title": "Pasatru",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761508",
+    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22BLA761508%22",
+    "cite": "BLA761508",
+    "facts": [
+     "Regeneron Pharmaceuticals, Inc",
+     "garetosmab-grts",
+     "priority review",
+     "orphan drug",
+     "approved 2026-08-19"
+    ],
+    "key": {
+     "org": "Regeneron",
+     "what": "Pasatru",
+     "cond": "garetosmab-grts"
+    },
+    "date": "2026-08-19",
+    "sponsor_apps": 1
+   },
+   {
+    "title": "Rasonque",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220910",
+    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA220910%22",
+    "cite": "NDA220910",
+    "facts": [
+     "Revolution Medicines",
+     "daraxonrasib",
+     "priority review",
+     "orphan drug",
+     "approved 2026-08-26"
+    ],
+    "key": {
+     "org": "Revolution Medicines",
+     "what": "Rasonque",
+     "cond": "daraxonrasib"
+    },
+    "date": "2026-08-26",
+    "sponsor_apps": 1
+   },
+   {
+    "title": "Lisraya",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220106",
+    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA220106%22",
+    "cite": "NDA220106",
+    "facts": [
+     "Priovant Therap",
+     "brepocitinib",
+     "priority review",
+     "orphan drug",
+     "approved 2026-08-27"
+    ],
+    "key": {
+     "org": "Priovant",
+     "what": "Lisraya",
+     "cond": "brepocitinib"
+    },
+    "date": "2026-08-27",
+    "sponsor_apps": 1
+   },
+   {
+    "title": "Mimrylo",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220605",
+    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA220605%22",
+    "cite": "NDA220605",
+    "facts": [
+     "Takeda Pharms Am",
+     "rusfertide",
+     "priority review",
+     "orphan drug",
+     "approved 2026-08-28"
+    ],
+    "key": {
+     "org": "Takeda Am",
+     "what": "Mimrylo",
+     "cond": "rusfertide"
+    },
+    "date": "2026-08-28",
+    "sponsor_apps": 1
+   },
+   {
+    "title": "Zanvastro",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220210",
+    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA220210%22",
+    "cite": "NDA220210",
+    "facts": [
+     "Ionis Pharms Inc",
+     "zilganersen",
+     "priority review",
+     "orphan drug",
+     "approved 2026-09-03"
+    ],
+    "key": {
+     "org": "Ionis",
+     "what": "Zanvastro",
+     "cond": "zilganersen"
+    },
+    "date": "2026-09-03",
+    "sponsor_apps": 3
+   },
+   {
+    "title": "Etcamah",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220359",
+    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA220359%22",
+    "cite": "NDA220359",
+    "facts": [
+     "Astrazeneca",
+     "camizestrant",
+     "approved 2026-09-04"
+    ],
+    "key": {
+     "org": "AstraZeneca",
+     "what": "Etcamah",
+     "cond": "camizestrant"
+    },
+    "date": "2026-09-04",
+    "sponsor_apps": 81
+   },
+   {
+    "title": "Isembyld",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761463",
+    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22BLA761463%22",
+    "cite": "BLA761463",
+    "facts": [
+     "Scholar Rock Inc",
+     "apitegromab-mstn",
+     "priority review",
+     "orphan drug",
+     "approved 2026-09-11"
+    ],
+    "key": {
+     "org": "Scholar Rock",
+     "what": "Isembyld",
+     "cond": "apitegromab-mstn"
+    },
+    "date": "2026-09-11",
+    "sponsor_apps": 1
+   },
+   {
+    "title": "Pixclara",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=218592",
+    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA218592%22",
+    "cite": "NDA218592",
+    "facts": [
+     "Telix",
+     "floretyrosine f18",
+     "priority review",
+     "orphan drug",
+     "approved 2026-09-11"
+    ],
+    "key": {
+     "org": "Telix",
+     "what": "Pixclara",
+     "cond": "floretyrosine f18"
+    },
+    "date": "2026-09-11",
+    "sponsor_apps": 2
+   },
+   {
+    "title": "Lyrfigtu",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220425",
+    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA220425%22",
+    "cite": "NDA220425",
+    "facts": [
+     "Elevar",
+     "lirafugratinib",
+     "priority review",
+     "orphan drug",
+     "approved 2026-09-23"
+    ],
+    "key": {
+     "org": "Elevar",
+     "what": "Lyrfigtu",
+     "cond": "lirafugratinib"
+    },
+    "date": "2026-09-23",
+    "sponsor_apps": 1
+   },
+   {
+    "title": "Onswik Kwikpen",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761408",
+    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22BLA761408%22",
+    "cite": "BLA761408",
+    "facts": [
+     "Eli Lilly And Co",
+     "insulin efsitora alfa-gobe",
+     "approved 2026-09-23"
+    ],
+    "key": {
+     "org": "Eli Lilly",
+     "what": "Onswik Kwikpen",
+     "cond": "insulin efsitora alfa-gobe"
+    },
+    "date": "2026-09-23",
+    "sponsor_apps": 23
+   },
+   {
+    "title": "Juvmo",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220415",
+    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA220415%22",
+    "cite": "NDA220415",
+    "facts": [
+     "Abbvie",
+     "tavapadon",
+     "approved 2026-09-25"
+    ],
+    "key": {
+     "org": "AbbVie",
+     "what": "Juvmo",
+     "cond": "tavapadon"
+    },
+    "date": "2026-09-25",
+    "sponsor_apps": 145
+   },
+   {
+    "title": "Atebrioz",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=221198",
+    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA221198%22",
+    "cite": "NDA221198",
+    "facts": [
+     "Mirum",
+     "zilurgisertib",
+     "priority review",
+     "orphan drug",
+     "approved 2026-09-25"
+    ],
+    "key": {
+     "org": "Mirum",
+     "what": "Atebrioz",
+     "cond": "zilurgisertib"
+    },
+    "date": "2026-09-25",
+    "sponsor_apps": 5
+   },
+   {
+    "title": "Emcitate",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220963",
+    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA220963%22",
+    "cite": "NDA220963",
+    "facts": [
+     "Rare Thyroid",
+     "tiratricol",
+     "priority review",
+     "orphan drug",
+     "approved 2026-09-28"
+    ],
+    "key": {
+     "org": "Rare Thyroid",
+     "what": "Emcitate",
+     "cond": "tiratricol"
+    },
+    "date": "2026-09-28",
+    "sponsor_apps": 1
+   },
+   {
+    "title": "Hovilpri",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=221154",
+    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA221154%22",
+    "cite": "NDA221154",
+    "facts": [
+     "Aicuris Anti-Infect",
+     "pritelivir",
+     "priority review",
+     "approved 2026-10-09"
+    ],
+    "key": {
+     "org": "Aicuris Anti-Infect",
+     "what": "Hovilpri",
+     "cond": "pritelivir"
+    },
+    "date": "2026-10-09",
+    "sponsor_apps": 1
+   },
+   {
+    "title": "Hibsago",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=221276",
+    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA221276%22",
+    "cite": "NDA221276",
+    "facts": [
+     "Glaxosmithkline",
+     "bepirovirsen",
+     "priority review",
+     "approved 2026-10-20"
+    ],
+    "key": {
+     "org": "GlaxoSmithKline",
+     "what": "Hibsago",
+     "cond": "bepirovirsen"
+    },
+    "date": "2026-10-20",
+    "sponsor_apps": 139
+   },
+   {
+    "title": "Sunharbo",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=221291",
+    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA221291%22",
+    "cite": "NDA221291",
+    "facts": [
+     "Bayer Healthcare",
+     "asundexian",
+     "priority review",
+     "approved 2026-11-09"
+    ],
+    "key": {
+     "org": "Bayer",
+     "what": "Sunharbo",
+     "cond": "asundexian"
+    },
+    "date": "2026-11-09",
+    "sponsor_apps": 7
+   },
+   {
+    "title": "Pimjetmi",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220414",
+    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA220414%22",
+    "cite": "NDA220414",
+    "facts": [
+     "Emd Serono Inc",
+     "pimicotinib",
+     "approved 2026-11-10"
+    ],
+    "key": {
+     "org": "EMD Serono",
+     "what": "Pimjetmi",
+     "cond": "pimicotinib"
+    },
+    "date": "2026-11-10",
+    "sponsor_apps": 10
+   },
+   {
+    "title": "Klygefa",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761488",
+    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22BLA761488%22",
+    "cite": "BLA761488",
+    "facts": [
+     "Alexion Pharm",
+     "gefurulimab",
+     "orphan drug",
+     "approved 2026-11-13"
+    ],
+    "key": {
+     "org": "Alexion",
+     "what": "Klygefa",
+     "cond": "gefurulimab"
+    },
+    "date": "2026-11-13",
+    "sponsor_apps": 5
+   },
+   {
+    "title": "Wilserdly",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220791",
+    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA220791%22",
+    "cite": "NDA220791",
+    "facts": [
+     "Genentech Inc",
+     "giredestrant",
+     "approved 2026-11-16"
+    ],
+    "key": {
+     "org": "Genentech",
+     "what": "Wilserdly",
+     "cond": "giredestrant"
+    },
+    "date": "2026-11-16",
+    "sponsor_apps": 25
+   },
+   {
+    "title": "Nelkarmi",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220936",
+    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA220936%22",
+    "cite": "NDA220936",
+    "facts": [
+     "Nuvalent",
+     "neladalkib",
+     "priority review",
+     "orphan drug",
+     "approved 2026-11-17"
+    ],
+    "key": {
+     "org": "Nuvalent",
+     "what": "Nelkarmi",
+     "cond": "neladalkib"
+    },
+    "date": "2026-11-17",
+    "sponsor_apps": 2
+   },
+   {
+    "title": "Lembaz",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220996",
+    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA220996%22",
+    "cite": "NDA220996",
+    "facts": [
+     "Mandos",
+     "adrabetadex",
+     "priority review",
+     "orphan drug",
+     "approved 2026-11-17"
+    ],
+    "key": {
+     "org": "Mandos",
+     "what": "Lembaz",
+     "cond": "adrabetadex"
+    },
+    "date": "2026-11-17",
+    "sponsor_apps": 1
+   },
+   {
+    "title": "Infilbray",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=221144",
+    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA221144%22",
+    "cite": "NDA221144",
+    "facts": [
+     "Genzyme Sanofi",
+     "venglustat",
+     "priority review",
+     "orphan drug",
+     "approved 2026-11-18"
+    ],
+    "key": {
+     "org": "Genzyme Sanofi",
+     "what": "Infilbray",
+     "cond": "venglustat"
+    },
+    "date": "2026-11-18",
+    "sponsor_apps": 1
+   },
+   {
+    "title": "Livsayis",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=221251",
+    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA221251%22",
+    "cite": "NDA221251",
+    "facts": [
+     "Regeneron",
+     "cemdisiran",
+     "priority review",
+     "orphan drug",
+     "approved 2026-11-18"
+    ],
+    "key": {
+     "org": "Regeneron",
+     "what": "Livsayis",
+     "cond": "cemdisiran"
+    },
+    "date": "2026-11-18",
+    "sponsor_apps": 1
+   },
+   {
+    "title": "Welgemda",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220905",
+    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA220905%22",
+    "cite": "NDA220905",
+    "facts": [
+     "Ml Bio",
+     "ribitol",
+     "priority review",
+     "orphan drug",
+     "approved 2026-11-23"
+    ],
+    "key": {
+     "org": "ML Bio",
+     "what": "Welgemda",
+     "cond": "ribitol"
+    },
+    "date": "2026-11-23",
+    "sponsor_apps": 1
+   },
+   {
+    "title": "Ekitna",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=221283",
+    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA221283%22",
+    "cite": "NDA221283",
+    "facts": [
+     "Cogent",
+     "bezuclastinib",
+     "priority review",
+     "orphan drug",
+     "approved 2026-11-24"
+    ],
+    "key": {
+     "org": "Cogent",
+     "what": "Ekitna",
+     "cond": "bezuclastinib"
+    },
+    "date": "2026-11-24",
+    "sponsor_apps": 1
+   },
+   {
+    "title": "Velexbru",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=219758",
+    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA219758%22",
+    "cite": "NDA219758",
+    "facts": [
+     "Deciphera Pharms",
+     "tirabrutinib",
+     "orphan drug",
+     "approved 2026-12-03"
+    ],
+    "key": {
+     "org": "Deciphera",
+     "what": "Velexbru",
+     "cond": "tirabrutinib"
+    },
+    "date": "2026-12-03",
+    "sponsor_apps": 3
+   },
+   {
+    "title": "Khondaya",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761479",
+    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22BLA761479%22",
+    "cite": "BLA761479",
+    "facts": [
+     "Novartis Pharms Corp",
+     "ianalumab-bdux",
+     "priority review",
+     "approved 2026-12-14"
+    ],
+    "key": {
+     "org": "Novartis",
+     "what": "Khondaya",
+     "cond": "ianalumab-bdux"
+    },
+    "date": "2026-12-14",
+    "sponsor_apps": 7
+   },
+   {
+    "title": "Glemway",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220573",
+    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA220573%22",
+    "cite": "NDA220573",
+    "facts": [
+     "Novo Nordisk Inc",
+     "semaglutide, cagrilintide",
+     "approved 2026-12-17"
+    ],
+    "key": {
+     "org": "Novo Nordisk",
+     "what": "Glemway",
+     "cond": "semaglutide, cagrilintide"
+    },
+    "date": "2026-12-17",
+    "sponsor_apps": 19
+   }
+  ]
+ },
+ "deals": {
+  "total": 18,
+  "billion": 18,
+  "items": [
+   {
+    "org": "Insmed",
+    "by": "Sanofi",
+    "value": "$41.0B",
+    "usd": 41000000000.0,
+    "per_share": "$175.00 per share in cash",
+    "signed": "2026-11-24",
+    "url": "https://www.sec.gov/Archives/edgar/data/1104506/000114036126045364/0001140361-26-045364-index.htm",
+    "cite": "0001140361-26-045364",
+    "closed": "",
+    "closed_url": "",
+    "company": "INSMED Inc",
+    "title": "INSMED Inc: to be acquired by Sanofi",
+    "facts": [
+     "INSMED Inc"
+    ],
+    "key": {
+     "org": "Insmed",
+     "what": "Sanofi"
+    }
+   },
+   {
+    "org": "Organon",
+    "by": "Sun Pharmaceutical",
+    "value": "$11.75B (enterprise value)",
+    "usd": 11750000000.0,
+    "per_share": "$14.00 per share in cash",
+    "signed": "2026-04-27",
+    "url": "https://www.sec.gov/Archives/edgar/data/1821825/000119312526178718/0001193125-26-178718-index.htm",
+    "cite": "0001193125-26-178718",
+    "closed": "2026-12-11",
+    "closed_url": "https://www.sec.gov/Archives/edgar/data/1821825/000119312526493929/0001193125-26-493929-index.htm",
+    "company": "Organon & Co.",
+    "title": "Organon & Co.: acquired by Sun Pharmaceutical",
+    "facts": [
+     "Organon & Co."
+    ],
+    "key": {
+     "org": "Organon",
+     "what": "Sun Pharmaceutical"
+    }
+   },
+   {
+    "org": "Bio-Techne",
+    "by": "Merck KGaA, Darmstadt, Germany",
+    "value": "$11.3B",
+    "usd": 11300000000.0,
+    "per_share": "$73.00 per share in cash",
+    "signed": "2026-06-26",
+    "url": "https://www.sec.gov/Archives/edgar/data/842023/000199937126013527/0001999371-26-013527-index.htm",
+    "cite": "0001999371-26-013527",
+    "closed": "2026-12-02",
+    "closed_url": "https://www.sec.gov/Archives/edgar/data/842023/000114036126046493/0001140361-26-046493-index.htm",
+    "company": "BIO-TECHNE Corp",
+    "title": "BIO-TECHNE Corp: acquired by Merck KGaA, Darmstadt, Germany",
+    "facts": [
+     "BIO-TECHNE Corp"
+    ],
+    "key": {
+     "org": "Bio-Techne",
+     "what": "Merck KGaA, Darmstadt, Germany"
+    }
+   },
+   {
+    "org": "Apogee",
+    "by": "AbbVie",
+    "value": "$10.9B",
+    "usd": 10900000000.0,
+    "per_share": "$135.11 per share in cash",
+    "signed": "2026-06-22",
+    "url": "https://www.sec.gov/Archives/edgar/data/1974640/000114036126025844/0001140361-26-025844-index.htm",
+    "cite": "0001140361-26-025844",
+    "closed": "2026-09-03",
+    "closed_url": "https://www.sec.gov/Archives/edgar/data/1974640/000114036126035537/0001140361-26-035537-index.htm",
+    "company": "Apogee Therapeutics, Inc.",
+    "title": "Apogee Therapeutics, Inc.: acquired by AbbVie",
+    "facts": [
+     "Apogee Therapeutics, Inc."
+    ],
+    "key": {
+     "org": "Apogee",
+     "what": "AbbVie"
+    }
+   },
+   {
+    "org": "Nuvalent",
+    "by": "GSK",
+    "value": "$10.6B",
+    "usd": 10600000000.0,
+    "per_share": "$124.00 per share in cash",
+    "signed": "2026-06-09",
+    "url": "https://www.sec.gov/Archives/edgar/data/1861560/000119312526262950/0001193125-26-262950-index.htm",
+    "cite": "0001193125-26-262950",
+    "closed": "2026-07-15",
+    "closed_url": "https://www.sec.gov/Archives/edgar/data/1861560/000119312526304126/0001193125-26-304126-index.htm",
+    "company": "Nuvalent, Inc.",
+    "title": "Nuvalent, Inc.: acquired by GSK",
+    "facts": [
+     "Nuvalent, Inc."
+    ],
+    "key": {
+     "org": "Nuvalent",
+     "what": "GSK"
+    }
+   },
+   {
+    "org": "Rhythm",
+    "by": "AstraZeneca",
+    "value": "$10.1B",
+    "usd": 10100000000.0,
+    "per_share": "$128.00 per share in cash, plus a $14.00 CVR",
+    "signed": "2026-12-15",
+    "url": "https://www.sec.gov/Archives/edgar/data/1649904/000110465926137100/0001104659-26-137100-index.htm",
+    "cite": "0001104659-26-137100",
+    "closed": "",
+    "closed_url": "",
+    "company": "RHYTHM PHARMACEUTICALS, INC.",
+    "title": "RHYTHM PHARMACEUTICALS, INC.: to be acquired by AstraZeneca",
+    "facts": [
+     "RHYTHM PHARMACEUTICALS, INC."
+    ],
+    "key": {
+     "org": "Rhythm",
+     "what": "AstraZeneca"
+    }
+   },
+   {
+    "org": "Crinetics",
+    "by": "Vertex",
+    "value": "$10.0B",
+    "usd": 10000000000.0,
+    "per_share": "$85.00 per share in cash",
+    "signed": "2026-07-06",
+    "url": "https://www.sec.gov/Archives/edgar/data/1658247/000114036126027642/0001140361-26-027642-index.htm",
+    "cite": "0001140361-26-027642",
+    "closed": "2026-09-01",
+    "closed_url": "https://www.sec.gov/Archives/edgar/data/1658247/000114036126035195/0001140361-26-035195-index.htm",
+    "company": "Crinetics Pharmaceuticals, Inc.",
+    "title": "Crinetics Pharmaceuticals, Inc.: acquired by Vertex",
+    "facts": [
+     "Crinetics Pharmaceuticals, Inc."
+    ],
+    "key": {
+     "org": "Crinetics",
+     "what": "Vertex"
+    }
+   },
+   {
+    "org": "Arcellx",
+    "by": "Gilead",
+    "value": "$7.8B",
+    "usd": 7800000000.0,
+    "per_share": "$115.00 per share in cash, plus a CVR",
+    "signed": "2026-02-23",
+    "url": "https://www.sec.gov/Archives/edgar/data/1786205/000119312526063955/0001193125-26-063955-index.htm",
+    "cite": "0001193125-26-063955",
+    "closed": "2026-04-28",
+    "closed_url": "https://www.sec.gov/Archives/edgar/data/1786205/000110465926050318/0001104659-26-050318-index.htm",
+    "company": "Arcellx, Inc.",
+    "title": "Arcellx, Inc.: acquired by Gilead",
+    "facts": [
+     "Arcellx, Inc."
+    ],
+    "key": {
+     "org": "Arcellx",
+     "what": "Gilead"
+    }
+   },
+   {
+    "org": "Terns",
+    "by": "Merck & Co. (MSD)",
+    "value": "$6.7B",
+    "usd": 6700000000.0,
+    "per_share": "$53.00 per share in cash",
+    "signed": "2026-03-25",
+    "url": "https://www.sec.gov/Archives/edgar/data/1831363/000119312526122785/0001193125-26-122785-index.htm",
+    "cite": "0001193125-26-122785",
+    "closed": "2026-05-05",
+    "closed_url": "https://www.sec.gov/Archives/edgar/data/1831363/000119312526205305/0001193125-26-205305-index.htm",
+    "company": "Terns Pharmaceuticals, Inc.",
+    "title": "Terns Pharmaceuticals, Inc.: acquired by Merck & Co. (MSD)",
+    "facts": [
+     "Terns Pharmaceuticals, Inc."
+    ],
+    "key": {
+     "org": "Terns",
+     "what": "Merck & Co. (MSD)"
+    }
+   },
+   {
+    "org": "Apellis",
+    "by": "Biogen",
+    "value": "$5.6B",
+    "usd": 5600000000.0,
+    "per_share": "$41.00 per share in cash, plus a CVR",
+    "signed": "2026-03-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/1492422/000119312526134916/0001193125-26-134916-index.htm",
+    "cite": "0001193125-26-134916",
+    "closed": "2026-05-14",
+    "closed_url": "https://www.sec.gov/Archives/edgar/data/1492422/000119312526222923/0001193125-26-222923-index.htm",
+    "company": "Apellis Pharmaceuticals, Inc.",
+    "title": "Apellis Pharmaceuticals, Inc.: acquired by Biogen",
+    "facts": [
+     "Apellis Pharmaceuticals, Inc."
+    ],
+    "key": {
+     "org": "Apellis",
+     "what": "Biogen"
+    }
+   },
+   {
+    "org": "Catalyst",
+    "by": "Angelini Pharma",
+    "value": "$4.1B",
+    "usd": 4099999999.9999995,
+    "per_share": "$31.50 per share in cash",
+    "signed": "2026-05-07",
+    "url": "https://www.sec.gov/Archives/edgar/data/1369568/000119312526210518/0001193125-26-210518-index.htm",
+    "cite": "0001193125-26-210518",
+    "closed": "2026-07-16",
+    "closed_url": "https://www.sec.gov/Archives/edgar/data/1369568/000119312526304984/0001193125-26-304984-index.htm",
+    "company": "CATALYST PHARMACEUTICALS, INC.",
+    "title": "CATALYST PHARMACEUTICALS, INC.: acquired by Angelini Pharma",
+    "facts": [
+     "CATALYST PHARMACEUTICALS, INC."
+    ],
+    "key": {
+     "org": "Catalyst",
+     "what": "Angelini Pharma"
+    }
+   },
+   {
+    "org": "Soleno",
+    "by": "Neurocrine",
+    "value": "$2.9B",
+    "usd": 2900000000.0,
+    "per_share": "$53.00 per share in cash",
+    "signed": "2026-04-06",
+    "url": "https://www.sec.gov/Archives/edgar/data/1484565/000119312526142911/0001193125-26-142911-index.htm",
+    "cite": "0001193125-26-142911",
+    "closed": "2026-05-18",
+    "closed_url": "https://www.sec.gov/Archives/edgar/data/1484565/000119312526228016/0001193125-26-228016-index.htm",
+    "company": "SOLENO THERAPEUTICS INC",
+    "title": "SOLENO THERAPEUTICS INC: acquired by Neurocrine",
+    "facts": [
+     "SOLENO THERAPEUTICS INC"
+    ],
+    "key": {
+     "org": "Soleno",
+     "what": "Neurocrine"
+    }
+   },
+   {
+    "org": "AtaiBeckley",
+    "by": "Eli Lilly",
+    "value": "$2.8B",
+    "usd": 2800000000.0,
+    "per_share": "$6.75 per share in cash, plus a CVR of up to $2.50",
+    "signed": "2026-07-16",
+    "url": "https://www.sec.gov/Archives/edgar/data/2081043/000114036126028604/0001140361-26-028604-index.htm",
+    "cite": "0001140361-26-028604",
+    "closed": "2026-09-11",
+    "closed_url": "https://www.sec.gov/Archives/edgar/data/2081043/000114036126036283/0001140361-26-036283-index.htm",
+    "company": "AtaiBeckley Inc.",
+    "title": "AtaiBeckley Inc.: acquired by Eli Lilly",
+    "facts": [
+     "AtaiBeckley Inc."
+    ],
+    "key": {
+     "org": "AtaiBeckley",
+     "what": "Eli Lilly"
+    }
+   },
+   {
+    "org": "Day One",
+    "by": "Servier",
+    "value": "$2.5B",
+    "usd": 2500000000.0,
+    "per_share": "$21.50 per share in cash",
+    "signed": "2026-03-06",
+    "url": "https://www.sec.gov/Archives/edgar/data/1845337/000119312526095174/0001193125-26-095174-index.htm",
+    "cite": "0001193125-26-095174",
+    "closed": "2026-04-23",
+    "closed_url": "https://www.sec.gov/Archives/edgar/data/1845337/000119312526171997/0001193125-26-171997-index.htm",
+    "company": "Day One Biopharmaceuticals, Inc.",
+    "title": "Day One Biopharmaceuticals, Inc.: acquired by Servier",
+    "facts": [
+     "Day One Biopharmaceuticals, Inc."
+    ],
+    "key": {
+     "org": "Day One",
+     "what": "Servier"
+    }
+   },
+   {
+    "org": "RAPT",
+    "by": "GSK",
+    "value": "$2.2B",
+    "usd": 2200000000.0,
+    "per_share": "$58.00 per share in cash",
+    "signed": "2026-01-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/1673772/000119312526015882/0001193125-26-015882-index.htm",
+    "cite": "0001193125-26-015882",
+    "closed": "2026-03-03",
+    "closed_url": "https://www.sec.gov/Archives/edgar/data/1673772/000119312526086878/0001193125-26-086878-index.htm",
+    "company": "RAPT Therapeutics, Inc.",
+    "title": "RAPT Therapeutics, Inc.: acquired by GSK",
+    "facts": [
+     "RAPT Therapeutics, Inc."
+    ],
+    "key": {
+     "org": "RAPT",
+     "what": "GSK"
+    }
+   },
+   {
+    "org": "KalVista",
+    "by": "Chiesi",
+    "value": "$1.9B",
+    "usd": 1900000000.0,
+    "per_share": "$27.00 per share in cash",
+    "signed": "2026-04-29",
+    "url": "https://www.sec.gov/Archives/edgar/data/1348911/000114036126017656/0001140361-26-017656-index.htm",
+    "cite": "0001140361-26-017656",
+    "closed": "2026-06-11",
+    "closed_url": "https://www.sec.gov/Archives/edgar/data/1348911/000114036126024949/0001140361-26-024949-index.htm",
+    "company": "KalVista Pharmaceuticals, Inc.",
+    "title": "KalVista Pharmaceuticals, Inc.: acquired by Chiesi",
+    "facts": [
+     "KalVista Pharmaceuticals, Inc."
+    ],
+    "key": {
+     "org": "KalVista",
+     "what": "Chiesi"
+    }
+   },
+   {
+    "org": "Pacira",
+    "by": "Viatris",
+    "value": "$1.65B",
+    "usd": 1650000000.0,
+    "per_share": "$36.50 per share in cash",
+    "signed": "2026-10-08",
+    "url": "https://www.sec.gov/Archives/edgar/data/1396814/000110465926114571/0001104659-26-114571-index.htm",
+    "cite": "0001104659-26-114571",
+    "closed": "2026-11-17",
+    "closed_url": "https://www.sec.gov/Archives/edgar/data/1396814/000114036126044354/0001140361-26-044354-index.htm",
+    "company": "Pacira BioSciences, Inc.",
+    "title": "Pacira BioSciences, Inc.: acquired by Viatris",
+    "facts": [
+     "Pacira BioSciences, Inc."
+    ],
+    "key": {
+     "org": "Pacira",
+     "what": "Viatris"
+    }
+   },
+   {
+    "org": "Ventyx",
+    "by": "Eli Lilly",
+    "value": "$1.2B",
+    "usd": 1200000000.0,
+    "per_share": "$14.00 per share in cash",
+    "signed": "2026-01-07",
+    "url": "https://www.sec.gov/Archives/edgar/data/1851194/000119312526006520/0001193125-26-006520-index.htm",
+    "cite": "0001193125-26-006520",
+    "closed": "2026-03-04",
+    "closed_url": "https://www.sec.gov/Archives/edgar/data/1851194/000119312526090059/0001193125-26-090059-index.htm",
+    "company": "Ventyx Biosciences, Inc.",
+    "title": "Ventyx Biosciences, Inc.: acquired by Eli Lilly",
+    "facts": [
+     "Ventyx Biosciences, Inc."
+    ],
+    "key": {
+     "org": "Ventyx",
+     "what": "Eli Lilly"
+    }
+   }
+  ],
+  "unstated": [
+   {
+    "org": "Lantheus",
+    "by": "Curium",
+    "value": "",
+    "usd": 0,
+    "per_share": "$102.50 per share in cash, plus a CVR of up to $12.00",
+    "signed": "2026-08-04",
+    "url": "https://www.sec.gov/Archives/edgar/data/1521036/000119312526331138/0001193125-26-331138-index.htm",
+    "cite": "0001193125-26-331138",
+    "closed": "",
+    "closed_url": "",
+    "company": "Lantheus Holdings, Inc.",
+    "title": "Lantheus Holdings, Inc.: to be acquired by Curium",
+    "facts": [
+     "Lantheus Holdings, Inc."
+    ],
+    "key": {
+     "org": "Lantheus",
+     "what": "Curium"
+    }
+   }
+  ],
+  "closed_signed_before": [
+   {
+    "org": "Cidara",
+    "by": "Merck & Co. (MSD)",
+    "value": "$9.2B",
+    "usd": 9200000000.0,
+    "per_share": "$221.50 per share in cash",
+    "signed": "2025-11-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1610618/000119312525281676/0001193125-25-281676-index.htm",
+    "cite": "0001193125-25-281676",
+    "closed": "2026-01-07",
+    "closed_url": "https://www.sec.gov/Archives/edgar/data/1610618/000119312526005517/0001193125-26-005517-index.htm",
+    "company": "Cidara Therapeutics, Inc.",
+    "title": "Cidara Therapeutics, Inc.: acquired by Merck & Co. (MSD)",
+    "facts": [
+     "Cidara Therapeutics, Inc."
+    ],
+    "key": {
+     "org": "Cidara",
+     "what": "Merck & Co. (MSD)"
+    }
+   },
+   {
+    "org": "Amicus",
+    "by": "BioMarin",
+    "value": "$4.8B",
+    "usd": 4800000000.0,
+    "per_share": "$14.50 per share in cash",
+    "signed": "2025-12-19",
+    "url": "https://www.sec.gov/Archives/edgar/data/1178879/000114036125046134/0001140361-25-046134-index.htm",
+    "cite": "0001140361-25-046134",
+    "closed": "2026-04-27",
+    "closed_url": "https://www.sec.gov/Archives/edgar/data/1178879/000114036126016968/0001140361-26-016968-index.htm",
+    "company": "AMICUS THERAPEUTICS, INC.",
+    "title": "AMICUS THERAPEUTICS, INC.: acquired by BioMarin",
+    "facts": [
+     "AMICUS THERAPEUTICS, INC."
+    ],
+    "key": {
+     "org": "Amicus",
+     "what": "BioMarin"
+    }
+   },
+   {
+    "org": "Dynavax",
+    "by": "Sanofi",
+    "value": "$2.2B",
+    "usd": 2200000000.0,
+    "per_share": "$15.50 per share in cash",
+    "signed": "2025-12-29",
+    "url": "https://www.sec.gov/Archives/edgar/data/1029142/000119312525332264/0001193125-25-332264-index.htm",
+    "cite": "0001193125-25-332264",
+    "closed": "2026-02-10",
+    "closed_url": "https://www.sec.gov/Archives/edgar/data/1029142/000119312526043821/0001193125-26-043821-index.htm",
+    "company": "DYNAVAX TECHNOLOGIES CORP",
+    "title": "DYNAVAX TECHNOLOGIES CORP: acquired by Sanofi",
+    "facts": [
+     "DYNAVAX TECHNOLOGIES CORP"
+    ],
+    "key": {
+     "org": "Dynavax",
+     "what": "Sanofi"
+    }
+   }
+  ],
+  "note": "US-listed biopharma companies (SIC 2834-2836) that agreed to be bought, from their own 8-K merger filings; buyer, value and price as each filing or its press-release exhibit states them, checked by hand."
+ },
+ "issues": {
+  "count": 5,
+  "records": 341,
+  "weeks": [
+   {
+    "end": "2026-11-22",
+    "label": "Nov 16–22, 2026",
+    "records": 53
+   },
+   {
+    "end": "2026-11-29",
+    "label": "Nov 23–29, 2026",
+    "records": 59
+   },
+   {
+    "end": "2026-12-06",
+    "label": "Nov 30–Dec 6, 2026",
+    "records": 54
+   },
+   {
+    "end": "2026-12-13",
+    "label": "Dec 7–13, 2026",
+    "records": 86
+   },
+   {
+    "end": "2026-12-20",
+    "label": "Dec 14–20, 2026",
+    "records": 89
+   }
+  ]
+ }
+}

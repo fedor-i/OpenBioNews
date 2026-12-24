@@ -1,0 +1,473 @@
+{
+ "total": 18,
+ "billion": 18,
+ "items": [
+  {
+   "org": "Insmed",
+   "by": "Sanofi",
+   "value": "$41.0B",
+   "usd": 41000000000.0,
+   "per_share": "$175.00 per share in cash",
+   "signed": "2026-11-24",
+   "url": "https://www.sec.gov/Archives/edgar/data/1104506/000114036126045364/0001140361-26-045364-index.htm",
+   "cite": "0001140361-26-045364",
+   "closed": "",
+   "closed_url": "",
+   "company": "INSMED Inc",
+   "title": "INSMED Inc: to be acquired by Sanofi",
+   "facts": [
+    "INSMED Inc"
+   ],
+   "key": {
+    "org": "Insmed",
+    "what": "Sanofi"
+   }
+  },
+  {
+   "org": "Organon",
+   "by": "Sun Pharmaceutical",
+   "value": "$11.75B (enterprise value)",
+   "usd": 11750000000.0,
+   "per_share": "$14.00 per share in cash",
+   "signed": "2026-04-27",
+   "url": "https://www.sec.gov/Archives/edgar/data/1821825/000119312526178718/0001193125-26-178718-index.htm",
+   "cite": "0001193125-26-178718",
+   "closed": "2026-12-11",
+   "closed_url": "https://www.sec.gov/Archives/edgar/data/1821825/000119312526493929/0001193125-26-493929-index.htm",
+   "company": "Organon & Co.",
+   "title": "Organon & Co.: acquired by Sun Pharmaceutical",
+   "facts": [
+    "Organon & Co."
+   ],
+   "key": {
+    "org": "Organon",
+    "what": "Sun Pharmaceutical"
+   }
+  },
+  {
+   "org": "Bio-Techne",
+   "by": "Merck KGaA, Darmstadt, Germany",
+   "value": "$11.3B",
+   "usd": 11300000000.0,
+   "per_share": "$73.00 per share in cash",
+   "signed": "2026-06-26",
+   "url": "https://www.sec.gov/Archives/edgar/data/842023/000199937126013527/0001999371-26-013527-index.htm",
+   "cite": "0001999371-26-013527",
+   "closed": "2026-12-02",
+   "closed_url": "https://www.sec.gov/Archives/edgar/data/842023/000114036126046493/0001140361-26-046493-index.htm",
+   "company": "BIO-TECHNE Corp",
+   "title": "BIO-TECHNE Corp: acquired by Merck KGaA, Darmstadt, Germany",
+   "facts": [
+    "BIO-TECHNE Corp"
+   ],
+   "key": {
+    "org": "Bio-Techne",
+    "what": "Merck KGaA, Darmstadt, Germany"
+   }
+  },
+  {
+   "org": "Apogee",
+   "by": "AbbVie",
+   "value": "$10.9B",
+   "usd": 10900000000.0,
+   "per_share": "$135.11 per share in cash",
+   "signed": "2026-06-22",
+   "url": "https://www.sec.gov/Archives/edgar/data/1974640/000114036126025844/0001140361-26-025844-index.htm",
+   "cite": "0001140361-26-025844",
+   "closed": "2026-09-03",
+   "closed_url": "https://www.sec.gov/Archives/edgar/data/1974640/000114036126035537/0001140361-26-035537-index.htm",
+   "company": "Apogee Therapeutics, Inc.",
+   "title": "Apogee Therapeutics, Inc.: acquired by AbbVie",
+   "facts": [
+    "Apogee Therapeutics, Inc."
+   ],
+   "key": {
+    "org": "Apogee",
+    "what": "AbbVie"
+   }
+  },
+  {
+   "org": "Nuvalent",
+   "by": "GSK",
+   "value": "$10.6B",
+   "usd": 10600000000.0,
+   "per_share": "$124.00 per share in cash",
+   "signed": "2026-06-09",
+   "url": "https://www.sec.gov/Archives/edgar/data/1861560/000119312526262950/0001193125-26-262950-index.htm",
+   "cite": "0001193125-26-262950",
+   "closed": "2026-07-15",
+   "closed_url": "https://www.sec.gov/Archives/edgar/data/1861560/000119312526304126/0001193125-26-304126-index.htm",
+   "company": "Nuvalent, Inc.",
+   "title": "Nuvalent, Inc.: acquired by GSK",
+   "facts": [
+    "Nuvalent, Inc."
+   ],
+   "key": {
+    "org": "Nuvalent",
+    "what": "GSK"
+   }
+  },
+  {
+   "org": "Rhythm",
+   "by": "AstraZeneca",
+   "value": "$10.1B",
+   "usd": 10100000000.0,
+   "per_share": "$128.00 per share in cash, plus a $14.00 CVR",
+   "signed": "2026-12-15",
+   "url": "https://www.sec.gov/Archives/edgar/data/1649904/000110465926137100/0001104659-26-137100-index.htm",
+   "cite": "0001104659-26-137100",
+   "closed": "",
+   "closed_url": "",
+   "company": "RHYTHM PHARMACEUTICALS, INC.",
+   "title": "RHYTHM PHARMACEUTICALS, INC.: to be acquired by AstraZeneca",
+   "facts": [
+    "RHYTHM PHARMACEUTICALS, INC."
+   ],
+   "key": {
+    "org": "Rhythm",
+    "what": "AstraZeneca"
+   }
+  },
+  {
+   "org": "Crinetics",
+   "by": "Vertex",
+   "value": "$10.0B",
+   "usd": 10000000000.0,
+   "per_share": "$85.00 per share in cash",
+   "signed": "2026-07-06",
+   "url": "https://www.sec.gov/Archives/edgar/data/1658247/000114036126027642/0001140361-26-027642-index.htm",
+   "cite": "0001140361-26-027642",
+   "closed": "2026-09-01",
+   "closed_url": "https://www.sec.gov/Archives/edgar/data/1658247/000114036126035195/0001140361-26-035195-index.htm",
+   "company": "Crinetics Pharmaceuticals, Inc.",
+   "title": "Crinetics Pharmaceuticals, Inc.: acquired by Vertex",
+   "facts": [
+    "Crinetics Pharmaceuticals, Inc."
+   ],
+   "key": {
+    "org": "Crinetics",
+    "what": "Vertex"
+   }
+  },
+  {
+   "org": "Arcellx",
+   "by": "Gilead",
+   "value": "$7.8B",
+   "usd": 7800000000.0,
+   "per_share": "$115.00 per share in cash, plus a CVR",
+   "signed": "2026-02-23",
+   "url": "https://www.sec.gov/Archives/edgar/data/1786205/000119312526063955/0001193125-26-063955-index.htm",
+   "cite": "0001193125-26-063955",
+   "closed": "2026-04-28",
+   "closed_url": "https://www.sec.gov/Archives/edgar/data/1786205/000110465926050318/0001104659-26-050318-index.htm",
+   "company": "Arcellx, Inc.",
+   "title": "Arcellx, Inc.: acquired by Gilead",
+   "facts": [
+    "Arcellx, Inc."
+   ],
+   "key": {
+    "org": "Arcellx",
+    "what": "Gilead"
+   }
+  },
+  {
+   "org": "Terns",
+   "by": "Merck & Co. (MSD)",
+   "value": "$6.7B",
+   "usd": 6700000000.0,
+   "per_share": "$53.00 per share in cash",
+   "signed": "2026-03-25",
+   "url": "https://www.sec.gov/Archives/edgar/data/1831363/000119312526122785/0001193125-26-122785-index.htm",
+   "cite": "0001193125-26-122785",
+   "closed": "2026-05-05",
+   "closed_url": "https://www.sec.gov/Archives/edgar/data/1831363/000119312526205305/0001193125-26-205305-index.htm",
+   "company": "Terns Pharmaceuticals, Inc.",
+   "title": "Terns Pharmaceuticals, Inc.: acquired by Merck & Co. (MSD)",
+   "facts": [
+    "Terns Pharmaceuticals, Inc."
+   ],
+   "key": {
+    "org": "Terns",
+    "what": "Merck & Co. (MSD)"
+   }
+  },
+  {
+   "org": "Apellis",
+   "by": "Biogen",
+   "value": "$5.6B",
+   "usd": 5600000000.0,
+   "per_share": "$41.00 per share in cash, plus a CVR",
+   "signed": "2026-03-31",
+   "url": "https://www.sec.gov/Archives/edgar/data/1492422/000119312526134916/0001193125-26-134916-index.htm",
+   "cite": "0001193125-26-134916",
+   "closed": "2026-05-14",
+   "closed_url": "https://www.sec.gov/Archives/edgar/data/1492422/000119312526222923/0001193125-26-222923-index.htm",
+   "company": "Apellis Pharmaceuticals, Inc.",
+   "title": "Apellis Pharmaceuticals, Inc.: acquired by Biogen",
+   "facts": [
+    "Apellis Pharmaceuticals, Inc."
+   ],
+   "key": {
+    "org": "Apellis",
+    "what": "Biogen"
+   }
+  },
+  {
+   "org": "Catalyst",
+   "by": "Angelini Pharma",
+   "value": "$4.1B",
+   "usd": 4099999999.9999995,
+   "per_share": "$31.50 per share in cash",
+   "signed": "2026-05-07",
+   "url": "https://www.sec.gov/Archives/edgar/data/1369568/000119312526210518/0001193125-26-210518-index.htm",
+   "cite": "0001193125-26-210518",
+   "closed": "2026-07-16",
+   "closed_url": "https://www.sec.gov/Archives/edgar/data/1369568/000119312526304984/0001193125-26-304984-index.htm",
+   "company": "CATALYST PHARMACEUTICALS, INC.",
+   "title": "CATALYST PHARMACEUTICALS, INC.: acquired by Angelini Pharma",
+   "facts": [
+    "CATALYST PHARMACEUTICALS, INC."
+   ],
+   "key": {
+    "org": "Catalyst",
+    "what": "Angelini Pharma"
+   }
+  },
+  {
+   "org": "Soleno",
+   "by": "Neurocrine",
+   "value": "$2.9B",
+   "usd": 2900000000.0,
+   "per_share": "$53.00 per share in cash",
+   "signed": "2026-04-06",
+   "url": "https://www.sec.gov/Archives/edgar/data/1484565/000119312526142911/0001193125-26-142911-index.htm",
+   "cite": "0001193125-26-142911",
+   "closed": "2026-05-18",
+   "closed_url": "https://www.sec.gov/Archives/edgar/data/1484565/000119312526228016/0001193125-26-228016-index.htm",
+   "company": "SOLENO THERAPEUTICS INC",
+   "title": "SOLENO THERAPEUTICS INC: acquired by Neurocrine",
+   "facts": [
+    "SOLENO THERAPEUTICS INC"
+   ],
+   "key": {
+    "org": "Soleno",
+    "what": "Neurocrine"
+   }
+  },
+  {
+   "org": "AtaiBeckley",
+   "by": "Eli Lilly",
+   "value": "$2.8B",
+   "usd": 2800000000.0,
+   "per_share": "$6.75 per share in cash, plus a CVR of up to $2.50",
+   "signed": "2026-07-16",
+   "url": "https://www.sec.gov/Archives/edgar/data/2081043/000114036126028604/0001140361-26-028604-index.htm",
+   "cite": "0001140361-26-028604",
+   "closed": "2026-09-11",
+   "closed_url": "https://www.sec.gov/Archives/edgar/data/2081043/000114036126036283/0001140361-26-036283-index.htm",
+   "company": "AtaiBeckley Inc.",
+   "title": "AtaiBeckley Inc.: acquired by Eli Lilly",
+   "facts": [
+    "AtaiBeckley Inc."
+   ],
+   "key": {
+    "org": "AtaiBeckley",
+    "what": "Eli Lilly"
+   }
+  },
+  {
+   "org": "Day One",
+   "by": "Servier",
+   "value": "$2.5B",
+   "usd": 2500000000.0,
+   "per_share": "$21.50 per share in cash",
+   "signed": "2026-03-06",
+   "url": "https://www.sec.gov/Archives/edgar/data/1845337/000119312526095174/0001193125-26-095174-index.htm",
+   "cite": "0001193125-26-095174",
+   "closed": "2026-04-23",
+   "closed_url": "https://www.sec.gov/Archives/edgar/data/1845337/000119312526171997/0001193125-26-171997-index.htm",
+   "company": "Day One Biopharmaceuticals, Inc.",
+   "title": "Day One Biopharmaceuticals, Inc.: acquired by Servier",
+   "facts": [
+    "Day One Biopharmaceuticals, Inc."
+   ],
+   "key": {
+    "org": "Day One",
+    "what": "Servier"
+   }
+  },
+  {
+   "org": "RAPT",
+   "by": "GSK",
+   "value": "$2.2B",
+   "usd": 2200000000.0,
+   "per_share": "$58.00 per share in cash",
+   "signed": "2026-01-20",
+   "url": "https://www.sec.gov/Archives/edgar/data/1673772/000119312526015882/0001193125-26-015882-index.htm",
+   "cite": "0001193125-26-015882",
+   "closed": "2026-03-03",
+   "closed_url": "https://www.sec.gov/Archives/edgar/data/1673772/000119312526086878/0001193125-26-086878-index.htm",
+   "company": "RAPT Therapeutics, Inc.",
+   "title": "RAPT Therapeutics, Inc.: acquired by GSK",
+   "facts": [
+    "RAPT Therapeutics, Inc."
+   ],
+   "key": {
+    "org": "RAPT",
+    "what": "GSK"
+   }
+  },
+  {
+   "org": "KalVista",
+   "by": "Chiesi",
+   "value": "$1.9B",
+   "usd": 1900000000.0,
+   "per_share": "$27.00 per share in cash",
+   "signed": "2026-04-29",
+   "url": "https://www.sec.gov/Archives/edgar/data/1348911/000114036126017656/0001140361-26-017656-index.htm",
+   "cite": "0001140361-26-017656",
+   "closed": "2026-06-11",
+   "closed_url": "https://www.sec.gov/Archives/edgar/data/1348911/000114036126024949/0001140361-26-024949-index.htm",
+   "company": "KalVista Pharmaceuticals, Inc.",
+   "title": "KalVista Pharmaceuticals, Inc.: acquired by Chiesi",
+   "facts": [
+    "KalVista Pharmaceuticals, Inc."
+   ],
+   "key": {
+    "org": "KalVista",
+    "what": "Chiesi"
+   }
+  },
+  {
+   "org": "Pacira",
+   "by": "Viatris",
+   "value": "$1.65B",
+   "usd": 1650000000.0,
+   "per_share": "$36.50 per share in cash",
+   "signed": "2026-10-08",
+   "url": "https://www.sec.gov/Archives/edgar/data/1396814/000110465926114571/0001104659-26-114571-index.htm",
+   "cite": "0001104659-26-114571",
+   "closed": "2026-11-17",
+   "closed_url": "https://www.sec.gov/Archives/edgar/data/1396814/000114036126044354/0001140361-26-044354-index.htm",
+   "company": "Pacira BioSciences, Inc.",
+   "title": "Pacira BioSciences, Inc.: acquired by Viatris",
+   "facts": [
+    "Pacira BioSciences, Inc."
+   ],
+   "key": {
+    "org": "Pacira",
+    "what": "Viatris"
+   }
+  },
+  {
+   "org": "Ventyx",
+   "by": "Eli Lilly",
+   "value": "$1.2B",
+   "usd": 1200000000.0,
+   "per_share": "$14.00 per share in cash",
+   "signed": "2026-01-07",
+   "url": "https://www.sec.gov/Archives/edgar/data/1851194/000119312526006520/0001193125-26-006520-index.htm",
+   "cite": "0001193125-26-006520",
+   "closed": "2026-03-04",
+   "closed_url": "https://www.sec.gov/Archives/edgar/data/1851194/000119312526090059/0001193125-26-090059-index.htm",
+   "company": "Ventyx Biosciences, Inc.",
+   "title": "Ventyx Biosciences, Inc.: acquired by Eli Lilly",
+   "facts": [
+    "Ventyx Biosciences, Inc."
+   ],
+   "key": {
+    "org": "Ventyx",
+    "what": "Eli Lilly"
+   }
+  }
+ ],
+ "unstated": [
+  {
+   "org": "Lantheus",
+   "by": "Curium",
+   "value": "",
+   "usd": 0,
+   "per_share": "$102.50 per share in cash, plus a CVR of up to $12.00",
+   "signed": "2026-08-04",
+   "url": "https://www.sec.gov/Archives/edgar/data/1521036/000119312526331138/0001193125-26-331138-index.htm",
+   "cite": "0001193125-26-331138",
+   "closed": "",
+   "closed_url": "",
+   "company": "Lantheus Holdings, Inc.",
+   "title": "Lantheus Holdings, Inc.: to be acquired by Curium",
+   "facts": [
+    "Lantheus Holdings, Inc."
+   ],
+   "key": {
+    "org": "Lantheus",
+    "what": "Curium"
+   }
+  }
+ ],
+ "closed_signed_before": [
+  {
+   "org": "Cidara",
+   "by": "Merck & Co. (MSD)",
+   "value": "$9.2B",
+   "usd": 9200000000.0,
+   "per_share": "$221.50 per share in cash",
+   "signed": "2025-11-14",
+   "url": "https://www.sec.gov/Archives/edgar/data/1610618/000119312525281676/0001193125-25-281676-index.htm",
+   "cite": "0001193125-25-281676",
+   "closed": "2026-01-07",
+   "closed_url": "https://www.sec.gov/Archives/edgar/data/1610618/000119312526005517/0001193125-26-005517-index.htm",
+   "company": "Cidara Therapeutics, Inc.",
+   "title": "Cidara Therapeutics, Inc.: acquired by Merck & Co. (MSD)",
+   "facts": [
+    "Cidara Therapeutics, Inc."
+   ],
+   "key": {
+    "org": "Cidara",
+    "what": "Merck & Co. (MSD)"
+   }
+  },
+  {
+   "org": "Amicus",
+   "by": "BioMarin",
+   "value": "$4.8B",
+   "usd": 4800000000.0,
+   "per_share": "$14.50 per share in cash",
+   "signed": "2025-12-19",
+   "url": "https://www.sec.gov/Archives/edgar/data/1178879/000114036125046134/0001140361-25-046134-index.htm",
+   "cite": "0001140361-25-046134",
+   "closed": "2026-04-27",
+   "closed_url": "https://www.sec.gov/Archives/edgar/data/1178879/000114036126016968/0001140361-26-016968-index.htm",
+   "company": "AMICUS THERAPEUTICS, INC.",
+   "title": "AMICUS THERAPEUTICS, INC.: acquired by BioMarin",
+   "facts": [
+    "AMICUS THERAPEUTICS, INC."
+   ],
+   "key": {
+    "org": "Amicus",
+    "what": "BioMarin"
+   }
+  },
+  {
+   "org": "Dynavax",
+   "by": "Sanofi",
+   "value": "$2.2B",
+   "usd": 2200000000.0,
+   "per_share": "$15.50 per share in cash",
+   "signed": "2025-12-29",
+   "url": "https://www.sec.gov/Archives/edgar/data/1029142/000119312525332264/0001193125-25-332264-index.htm",
+   "cite": "0001193125-25-332264",
+   "closed": "2026-02-10",
+   "closed_url": "https://www.sec.gov/Archives/edgar/data/1029142/000119312526043821/0001193125-26-043821-index.htm",
+   "company": "DYNAVAX TECHNOLOGIES CORP",
+   "title": "DYNAVAX TECHNOLOGIES CORP: acquired by Sanofi",
+   "facts": [
+    "DYNAVAX TECHNOLOGIES CORP"
+   ],
+   "key": {
+    "org": "Dynavax",
+    "what": "Sanofi"
+   }
+  }
+ ],
+ "note": "US-listed biopharma companies (SIC 2834-2836) that agreed to be bought, from their own 8-K merger filings; buyer, value and price as each filing or its press-release exhibit states them, checked by hand."
+}
