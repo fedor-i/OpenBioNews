@@ -1082,6 +1082,19 @@ def test_year_review_counts_fdas_own_novel_list():
     assert got[0]["cite"] == "NDA216964" and got[1]["url"].endswith("novel-drug-approvals-2026")
 
 
+def test_year_stories_ipos_and_charts():
+    import year_review as yr
+    import year_stories as ys
+    now = {"ipos": [["2026-02-01", "Aktis Oncology, Inc."], ["2026-09-01", "Generate Biomedicines, Inc."]], "licensing": 197}
+    before = {"ipos": [["2025-01-10", "Maze Therapeutics, Inc."]], "licensing": 206}
+    sec = yr.also_summary(now, before)
+    assert sec["ipo"][:2] == [2, 1] and sec["ipo"][2][0] == "Generate Biomedicines, Inc."   # AI-first developers first
+    assert sec["ipo_ai_first"] == ["Generate Biomedicines, Inc."] and sec["licensing"] == [197, 206]
+    story = {"id": "x", "head": "AI", "big": "+86%", "label": "trials", "was": ""}
+    page = ys.chart_html({"kind": "diverging", "title": "t", "rows": [["Annual reports", 238, 239], ["Trials", 976, 526]]}, story)
+    assert ">0%<" in page and "+86%" in page and "-0%" not in page                     # a 0.4% dip reads as flat
+
+
 def test_every_test_runs_in_ci():
     """CI runs this file directly; a test defined below the runner block never runs there
     (30 of 40 ran until Dec 14, 2026)."""

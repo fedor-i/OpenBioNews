@@ -6,6 +6,60 @@
   "new": {
    "total": 1240,
    "prev": 1018,
+   "sites": {
+    "listed": 1032,
+    "china_only": 350,
+    "us": 515,
+    "china_sponsors": [
+     [
+      "Sichuan Baili",
+      15
+     ],
+     [
+      "Suzhou Suncadia",
+      11
+     ],
+     [
+      "RemeGen",
+      8
+     ],
+     [
+      "Sinocelltech",
+      7
+     ],
+     [
+      "Haisco Group",
+      7
+     ]
+    ]
+   },
+   "sites_prev": {
+    "listed": 964,
+    "china_only": 274,
+    "us": 525,
+    "china_sponsors": [
+     [
+      "Qilu",
+      11
+     ],
+     [
+      "Gan & Lee",
+      9
+     ],
+     [
+      "Sichuan Baili",
+      9
+     ],
+     [
+      "Suzhou Suncadia",
+      9
+     ],
+     [
+      "Jiangsu HengRui Medicine",
+      8
+     ]
+    ]
+   },
    "by_month": {
     "2026-01": 102,
     "2026-02": 101,
@@ -436,7 +490,12 @@
      "results": "2026-11-20",
      "note": ""
     }
-   ]
+   ],
+   "completed": {
+    "2023": 609,
+    "2024": 596,
+    "2025": 523
+   }
   },
   "stopped": {
    "total": 78,
@@ -815,7 +874,7 @@
     [
      "Gilead Sciences",
      3,
-     "lepetegravir",
+     "lenacapavir",
      2,
      0
     ],
@@ -3295,6 +3354,186 @@
    "base": [
     618,
     679
+   ]
+  }
+ },
+ "also": {
+  "sec": {
+   "ipo": [
+    32,
+    15,
+    [
+     "Generate Biomedicines, Inc.",
+     "Iambic Therapeutics, Inc.",
+     "Aktis Oncology, Inc.",
+     "Polaryx Therapeutics, Inc.",
+     "Veradermics, Inc",
+     "Eikon Therapeutics, Inc.",
+     "AgomAb Therapeutics NV",
+     "Kailera Therapeutics, Inc.",
+     "Lakewood-Amedex Biotherapeutics Inc.",
+     "Avalyn Pharma Inc.",
+     "Hemab Therapeutics Holdings, Inc.",
+     "Seaport Therapeutics, Inc.",
+     "Odyssey Therapeutics, Inc.",
+     "Optimi Health Corp.",
+     "Parabilis Medicines, Inc.",
+     "Kardigan, Inc.",
+     "Scribe Therapeutics, Inc.",
+     "Apnimed, Inc.",
+     "Attovia Therapeutics, Inc.",
+     "Braveheart Bio, Inc.",
+     "BlossomHill Therapeutics, Inc.",
+     "Latigo Biotherapeutics, Inc.",
+     "Vogenx, Inc.",
+     "Electra Therapeutics, Inc.",
+     "ADARx Pharmaceuticals, Inc.",
+     "Retension Pharmaceuticals, Inc.",
+     "TRex Bio, Inc.",
+     "CITY THERAPEUTICS, INC.",
+     "Lycia Therapeutics, Inc.",
+     "Aspen Neuroscience, Inc.",
+     "Bambusa Therapeutics, Inc.",
+     "WINDWARD BIO GROUP AG"
+    ]
+   ],
+   "ipo_ai_first": [
+    "Generate Biomedicines, Inc.",
+    "Iambic Therapeutics, Inc."
+   ],
+   "ipo_list": [
+    [
+     "2026-01-09",
+     "Aktis Oncology, Inc."
+    ],
+    [
+     "2026-02-02",
+     "Polaryx Therapeutics, Inc."
+    ],
+    [
+     "2026-02-04",
+     "Veradermics, Inc"
+    ],
+    [
+     "2026-02-05",
+     "Eikon Therapeutics, Inc."
+    ],
+    [
+     "2026-02-06",
+     "AgomAb Therapeutics NV"
+    ],
+    [
+     "2026-02-27",
+     "Generate Biomedicines, Inc."
+    ],
+    [
+     "2026-04-17",
+     "Kailera Therapeutics, Inc."
+    ],
+    [
+     "2026-04-23",
+     "Lakewood-Amedex Biotherapeutics Inc."
+    ],
+    [
+     "2026-04-30",
+     "Avalyn Pharma Inc."
+    ],
+    [
+     "2026-05-01",
+     "Hemab Therapeutics Holdings, Inc."
+    ],
+    [
+     "2026-05-01",
+     "Seaport Therapeutics, Inc."
+    ],
+    [
+     "2026-05-08",
+     "Odyssey Therapeutics, Inc."
+    ],
+    [
+     "2026-05-20",
+     "Optimi Health Corp."
+    ],
+    [
+     "2026-06-10",
+     "Parabilis Medicines, Inc."
+    ],
+    [
+     "2026-06-18",
+     "Kardigan, Inc."
+    ],
+    [
+     "2026-07-27",
+     "Scribe Therapeutics, Inc."
+    ],
+    [
+     "2026-07-31",
+     "Apnimed, Inc."
+    ],
+    [
+     "2026-08-05",
+     "Attovia Therapeutics, Inc."
+    ],
+    [
+     "2026-08-06",
+     "Braveheart Bio, Inc."
+    ],
+    [
+     "2026-08-07",
+     "BlossomHill Therapeutics, Inc."
+    ],
+    [
+     "2026-08-07",
+     "Latigo Biotherapeutics, Inc."
+    ],
+    [
+     "2026-08-12",
+     "Vogenx, Inc."
+    ],
+    [
+     "2026-09-18",
+     "Electra Therapeutics, Inc."
+    ],
+    [
+     "2026-09-28",
+     "ADARx Pharmaceuticals, Inc."
+    ],
+    [
+     "2026-10-09",
+     "Retension Pharmaceuticals, Inc."
+    ],
+    [
+     "2026-10-09",
+     "TRex Bio, Inc."
+    ],
+    [
+     "2026-10-15",
+     "Iambic Therapeutics, Inc."
+    ],
+    [
+     "2026-10-16",
+     "CITY THERAPEUTICS, INC."
+    ],
+    [
+     "2026-10-23",
+     "Lycia Therapeutics, Inc."
+    ],
+    [
+     "2026-10-30",
+     "Aspen Neuroscience, Inc."
+    ],
+    [
+     "2026-10-30",
+     "Bambusa Therapeutics, Inc."
+    ],
+    [
+     "2026-11-16",
+     "WINDWARD BIO GROUP AG"
+    ]
+   ],
+   "licensing": [
+    197,
+    206
    ]
   }
  }

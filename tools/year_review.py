@@ -36,7 +36,7 @@ import weekly_brief as wb  # noqa: E402
 
 OUT = Path(__file__).resolve().parent.parent / "docs" / "brief"
 CT_YEAR_FIELDS = ("NCTId,BriefTitle,LeadSponsorName,EnrollmentCount,OverallStatus,Condition,WhyStopped,"
-                  "Acronym,InterventionName,StudyFirstPostDate,ResultsFirstPostDate,CompletionDate")
+                  "Acronym,InterventionName,StudyFirstPostDate,ResultsFirstPostDate,CompletionDate,LocationCountry")
 
 # Therapy areas, by words in a trial's conditions and title; first match wins, so a
 # trial of a heart drug in diabetics counts once. Rough by design, and the same rule
@@ -140,7 +140,9 @@ def trial_record(study: dict) -> dict:
             "n": n, "area": area(conds, title), "obesity": bool(OBESITY.search(" ".join(conds) + " " + title)),
             "first": status.get("studyFirstPostDateStruct", {}).get("date", ""),
             "results": status.get("resultsFirstPostDateStruct", {}).get("date", ""),
-            "note": why, "stop": stop_bucket(why) if status.get("overallStatus") == "TERMINATED" else ""}
+            "note": why, "stop": stop_bucket(why) if status.get("overallStatus") == "TERMINATED" else "",
+            "countries": sorted({loc.get("country") for loc in ps.get("contactsLocationsModule", {}).get("locations", []) or []
+                                 if loc.get("country")})}
 
 
 def _main_drug(items: list[dict]) -> list:
@@ -159,16 +161,23 @@ def _main_drug(items: list[dict]) -> list:
 def trials_summary(new: list[dict], new_prev: list[dict], results: list[dict], results_prev_total: int,
                    stopped: list[dict], stopped_prev: list[dict], top: int = 8) -> dict:
     def biggest(items, n=top):
-        return [{k: v for k, v in it.items() if k not in ("area", "obesity", "stop")}
+        return [{k: v for k, v in it.items() if k not in ("area", "obesity", "stop", "countries")}
                 for it in sorted(items, key=lambda i: -i["n"])[:n]]
     sponsors = collections.Counter(it["key"]["org"] for it in new)
     sponsors_prev = collections.Counter(it["key"]["org"] for it in new_prev)
     areas = collections.Counter(it["area"] for it in new)
     areas_prev = collections.Counter(it["area"] for it in new_prev)
     ob, ob_prev = [i for i in new if i["obesity"]], [i for i in new_prev if i["obesity"]]
+
+    def sites(items):          # where the new trials will run, among those that list sites yet
+        listed = [i for i in items if i.get("countries")]
+        return {"listed": len(listed), "china_only": sum(set(i["countries"]) == {"China"} for i in listed),
+                "us": sum("United States" in i["countries"] for i in listed),
+                "china_sponsors": [[s, c] for s, c in collections.Counter(
+                    i["key"]["org"] for i in listed if set(i["countries"]) == {"China"}).most_common(5)]}
     ob_sponsors = collections.Counter(it["key"]["org"] for it in ob)
     return {
-        "new": {"total": len(new), "prev": len(new_prev),
+        "new": {"total": len(new), "prev": len(new_prev), "sites": sites(new), "sites_prev": sites(new_prev),
                 "by_month": dict(sorted(collections.Counter(i["first"][:7] for i in new).items())),
                 "areas": [[a, areas[a], areas_prev[a]] for a, _ in AREAS + [("Other", "")]],
                 "sponsors": [[s, c, sponsors_prev[s]] for s, c in sponsors.most_common(10)],
@@ -198,7 +207,15 @@ def collect_trials(year: int, end: date) -> dict:
     prev = wb.get_json(wb.CT_API, params={"filter.advanced": f"{p3} AND AREA[ResultsFirstPostDate]{span(year - 1)}",
                                           "fields": "NCTId", "pageSize": 1, "countTotal": "true"})
     term = lambda y: get(f"{p3} AND AREA[OverallStatus]TERMINATED AND AREA[CompletionDate]{span(y)}")  # noqa: E731
-    return trials_summary(new, new_prev, results, int(prev.get("totalCount") or 0), term(year), term(year - 1))
+    out = trials_summary(new, new_prev, results, int(prev.get("totalCount") or 0), term(year), term(year - 1))
+    # Results are due about a year after a trial's primary completion: how many completed the
+    # years before (by today's records) shows how many results there were to post.
+    count = lambda adv: int(wb.get_json(wb.CT_API, params={"filter.advanced": adv, "countTotal": "true",  # noqa: E731
+                                                            "pageSize": 1, "fields": "NCTId"}).get("totalCount") or 0)
+    out["results"]["completed"] = {str(y): count(f"{p3} AND AREA[OverallStatus]COMPLETED AND "
+                                                 f"AREA[PrimaryCompletionDate]RANGE[{y}-01-01,{y}-12-31]")
+                                   for y in (year - 3, year - 2, year - 1)}
+    return out
 
 
 # --------------------------------------------------------------------------- #
@@ -535,6 +552,59 @@ def collect_ai_nam(year: int, end: date, ua: str, sec: dict | None = None) -> di
             "sec": sec or ai_companies(year, end, ua)}
 
 
+def collect_also(year: int, end: date, ua: str) -> dict:
+    """IPOs that priced (a final 424B4 prospectus from a biopharma company with no annual or
+    quarterly report before it: follow-on offerings excluded) and companies that disclosed a
+    license agreement in an 8-K (Item 1.01), this year and last."""
+    import calendar  # noqa: PLC0415
+
+    def months(y):
+        for m in range(1, 13):
+            last = calendar.monthrange(y, m)[1]
+            e = min(last, end.day) if m == end.month else last
+            if m > end.month:
+                return
+            yield f"{y}-{m:02d}-01", f"{y}-{m:02d}-{e:02d}"
+
+    def search(q, form, s, e):
+        for attempt in range(4):
+            try:
+                return wb._efts({"q": q, "forms": form, "dateRange": "custom", "startdt": s, "enddt": e}, ua)
+            except wb.HTTPJSONError:
+                time.sleep(15 * (attempt + 1))
+        raise RuntimeError(f"EDGAR search failed: {q} {s}")
+
+    out = {}
+    for y in (year, year - 1):
+        ipo, lic = {}, set()
+        for s, e in months(y):
+            for h in search('"initial public offering"', "424B4", s, e):
+                src = h["_source"]
+                if wb.BIOPHARMA_SICS & set(map(str, src.get("sics") or [])):
+                    ipo.setdefault(src["ciks"][0], src["file_date"])
+            for h in search('"license agreement"', "8-K", s, e):
+                src = h["_source"]
+                if wb.BIOPHARMA_SICS & set(map(str, src.get("sics") or [])) and "1.01" in (src.get("items") or []):
+                    lic.add(src["ciks"][0])
+            time.sleep(0.3)
+        firsts = []
+        for cik, filed in ipo.items():
+            sub = json.loads(wb._fetch_text(f"https://data.sec.gov/submissions/CIK{int(cik):010d}.json", ua))
+            time.sleep(0.15)
+            r = sub["filings"]["recent"]
+            if not any(f in ("10-K", "10-Q", "20-F", "40-F") and d < filed for f, d in zip(r["form"], r["filingDate"])):
+                firsts.append([filed, sub["name"]])
+        out[y] = {"ipos": sorted(firsts), "licensing": len(lic)}
+    return {"sec": also_summary(out[year], out[year - 1])}
+
+
+def also_summary(now: dict, before: dict) -> dict:
+    names = [n for _, n in now["ipos"]]
+    ai_first = [n for n in names if any(a.lower() in n.lower() for a in AI_FIRST)]
+    return {"ipo": [len(now["ipos"]), len(before["ipos"]), ai_first + [n for n in names if n not in ai_first]],
+            "ipo_ai_first": ai_first, "ipo_list": now["ipos"], "licensing": [now["licensing"], before["licensing"]]}
+
+
 # --------------------------------------------------------------------------- #
 # The year's issues of the weekly brief
 # --------------------------------------------------------------------------- #
@@ -842,16 +912,24 @@ def render_page(data: dict) -> str:
     esc, y = html.escape, data["year"]
     nums = "".join(f"<li><b>{esc(n)}</b> {esc(w)}" + (f" ({esc(c)})" if c else "") + "</li>"
                    for n, w, c in headline_numbers(data))
+    import year_stories as ys  # noqa: PLC0415
+    head, lede = ys.thesis(data)
     parts = [f'<a class="brand" href="{wb.SITE}"><img src="{wb.SITE}brand/favicon.svg" alt="">OpenBioNews</a>',
-             f"<h1>{y} in biopharma records</h1>",
+             f"<h1>{y} in biopharma records: {esc(head.lower())}</h1>",
              f'<p class="sub">{esc(_span(data))}, compared with the same days of {y - 1} · every item links to its '
-             f'official record · <a href="./">the weekly brief</a></p>', f'<ul class="stats">{nums}</ul>']
+             f'official record · <a href="./">the weekly brief</a></p>', f"<p>{esc(lede)}</p>",
+             f'<ul class="stats">{nums}</ul>', ys.stories_html(data, "cards/")]
+    extra = ys.also(data)
+    if extra:
+        parts.append('<section id="also"><h2>Also in the records</h2><ul>' + "".join(f"<li>{x}</li>" for x in extra)
+                     + "</ul></section>")
     sur = surprises(data)
     if sur:
         lis = "".join(f'<li><strong>{esc(x["head"])}</strong>' + (f' <a href="{esc(x["url"])}">record</a>' if x["url"] else "")
                       + f'<div class="facts">{esc(x["detail"])}</div></li>' for x in sur)
         parts.append(f'<section id="surprises"><h2>{_n_word(len(sur))} surprises in the records</h2>'
                      f'<p class="what">What the year\'s records show that the trend lines didn\'t.</p><ol>{lis}</ol></section>')
+    parts.append('<h2 style="margin-top:2rem">The full record</h2><p class="what">Every count and list behind the stories.</p>')
     for sid, head, what, lis, _ in sections(data):
         parts.append(f'<section id="{sid}"><h2>{esc(head)}</h2><p class="what">{esc(what)}</p>'
                      f'<{"ol" if sid in ("largest", "approvals", "deals", "results") else "ul"}>{"".join(lis)}'
@@ -896,9 +974,30 @@ def share_lines(data: dict) -> list[str]:
 
 
 def render_share(data: dict) -> str:
-    y = data["year"]
-    return "\n\n".join([f"{y} in biopharma records, a holiday edition:", *share_lines(data),
-                        "Every number links to its source."])
+    """The post that shares the edition: the thesis, one line per part of it."""
+    import year_stories as ys  # noqa: PLC0415
+    t, a, d, ob, y = data["trials"], data["approvals"], data["deals"], data["trials"]["obesity"], data["year"]
+    prev = y - 1
+    eff = next(((c, p) for b, c, p in t["stopped"]["reasons"] if b == "efficacy or futility"), (0, 0))
+    top = next((r for r in d["items"] if r["usd"] >= 1e9), None)
+    prev_n = (d.get("prev") or {}).get("billion")
+    lines = [f"{y} in biopharma records: {ys.thesis(data)[0].lower()}.",
+             f"More bets: {t['new']['total']:,} new Phase 3 trials ({pct(t['new']['total'], t['new']['prev'])}), and "
+             f"obesity trials went from {ob['prev']} to {ob['total']}. FDA approved {a['total']} novel drugs ({a['prev']})."]
+    if top:
+        ipo = ((data.get("also") or {}).get("sec") or {}).get("ipo")
+        verb = "paid" if top.get("closed") else "agreed to pay"
+        lines.append(f"Bigger checks: {d['billion']} buyouts of $1B or more" + (f" ({prev_n} in {prev})" if prev_n else "")
+                     + f"; {top['by']} {verb} {top['value'].split()[0]} for {top['key']['org']}."
+                     + (f" And {ipo[0]} biopharma IPOs priced ({ipo[1]})." if ipo else ""))
+    lines.append(f"Fewer answers: Phase 3 results posted fell to {t['results']['total']} ({t['results']['prev']}), and "
+                 f"{eff[0]} trials were ended for efficacy or futility ({eff[1]}).")
+    ai = data.get("ai_nam") or {}
+    if ai.get("eo"):
+        p3 = len(ai["trials"]["ai_first"]["phase3"])
+        lines.append(f"And AI was renamed “Super Intelligence” by executive order. In the trial records, AI-first "
+                     f"developers registered {p3} Phase 3s.")
+    return "\n\n".join(lines + ["Five stories, every number linked to its source:"])
 
 
 def render_edition(data: dict, per_section: int = 5) -> str:
@@ -906,30 +1005,27 @@ def render_edition(data: dict, per_section: int = 5) -> str:
     page_url = f"{wb.SITE}brief/{y}.html"
     nums = "".join(f"<li><strong>{esc(n)}</strong> {esc(w)}" + (f" ({esc(c)})" if c else "") + "</li>"
                    for n, w, c in headline_numbers(data))
-    art = [f"<p>{esc(_span(data))} in official records, compared with the same days of {y - 1}: what was "
-           f"registered, reported, stopped, approved and bought. Every item links to the record itself.</p>",
-           f"<h2>The year in numbers</h2><ul>{nums}</ul>"]
-    sur = surprises(data)
-    if sur:
-        art.append(f"<h2>{_n_word(len(sur))} surprises in the records</h2><ol>" + "".join(
-            (f'<li><a href="{esc(x["url"])}"><strong>{esc(x["head"])}</strong></a>' if x["url"]
-             else f'<li><strong>{esc(x["head"])}</strong>') + f"<br>{esc(x['detail'])}</li>" for x in sur) + "</ol>")
-    for sid, head, what, lis, ed in sections(data):
-        more = (f'<p>More in <a href="{page_url}#{sid}">the full review</a>.</p>' if len(lis) > len(ed) else "")
-        if sid == "approvals":
-            what += " Some of them, by date:"
-        art.append(f"<h2>{esc(head)}</h2><p>{esc(what)}</p><ul>{''.join(ed)}</ul>{more}")
+    import year_stories as ys  # noqa: PLC0415
+    head, lede = ys.thesis(data)
+    art = [f"<p><strong>{esc(head)}.</strong> {esc(lede)}</p>",
+           f"<p>{esc(_span(data))} in official records, compared with the same days of {y - 1}. Every item links to "
+           f"the record itself.</p>", f"<h2>The year in numbers</h2><ul>{nums}</ul>",
+           ys.stories_html(data, f"{wb.SITE}brief/cards/").replace("<section", "<div").replace("</section>", "</div>")]
+    extra = ys.also(data)
+    if extra:
+        art.append("<h2>Also in the records</h2><ul>" + "".join(f"<li>{x}</li>" for x in extra) + "</ul>")
     sub = f'<a href="{esc(wb.NEWSLETTER)}">subscribe to the newsletter</a>' if wb.NEWSLETTER else "subscribe to the newsletter"
     art.append(f"<h2>Thank you for reading</h2><p>{data['issues']['count']} weekly issues so far, "
                f"{data['issues']['records']:,} records. A new issue every Monday, records only, each linked to its "
                f"source: {sub} to get it in your inbox.</p>")
-    art.append(f'<p>The full review, with every approval and the method: <a href="{page_url}">{page_url}</a></p>'
-               f'<p>Built from ClinicalTrials.gov, openFDA and SEC EDGAR with <a href="{wb.SITE}">OpenBioNews</a>, '
-               f"free and open source. Nothing here is made up; check the linked record before relying on an item. "
-               f"Not investment or medical advice.</p>")
+    art.append(f'<p>Every count and list behind the stories, and how each was counted: <a href="{page_url}">{page_url}</a></p>'
+               f'<p>Built from ClinicalTrials.gov, openFDA, FDA, the Federal Register and SEC EDGAR with '
+               f'<a href="{wb.SITE}">OpenBioNews</a>, free and open source. Nothing here is made up; check the linked '
+               f"record before relying on an item. Not investment or medical advice.</p>")
     titles = edition_titles(data)
     body = ('<p class="sub"><b>For the author:</b> LinkedIn → your newsletter → <b>Create new edition</b>. '
-            'Upload the cover image, paste the title, then click <b>Copy article</b> and paste into the body.</p>'
+            'Upload the cover image, paste the title, then click <b>Copy article</b> and paste into the body. If the '
+            f'five charts don\'t come across, insert cards/{y}-story-1.png to -5.png where they belong.</p>'
             '<p><b>Title</b> (pick one):</p><ol>' + "".join(f"<li>{esc(t)}</li>" for t in titles) + "</ol>"
             f'<p><b>Cover image:</b> <a href="cards/{y}.png">cards/{y}.png</a></p>'
             f'<p><b>Post text</b> (shares the edition; add your own asides):</p>'
@@ -946,12 +1042,12 @@ def render_edition(data: dict, per_section: int = 5) -> str:
 
 
 def edition_titles(data: dict) -> list[str]:
+    import year_stories as ys  # noqa: PLC0415
     t, a, ob, y = data["trials"], data["approvals"], data["trials"]["obesity"], data["year"]
-    top = next((r for r in data["deals"]["items"] if r["usd"] >= 1e9), None)
-    first = f"{y} in biopharma records: {t['new']['total']:,} Phase 3 starts, {a['total']} new drugs"
-    return [first + (f", a {top['value'].split()[0]} deal" if top else ""),
-            f"The year obesity Phase 3s went from {ob['prev']} to {ob['total']}",
-            f"{y}, by the records"]
+    return [f"{y}: {ys.thesis(data)[0].lower()}",
+            f"{y} in biopharma records: five stories",
+            f"{y} in biopharma records: {t['new']['total']:,} Phase 3 starts, {a['total']} new drugs, "
+            f"obesity trials from {ob['prev']} to {ob['total']}"]
 
 
 # --------------------------------------------------------------------------- #
@@ -1125,7 +1221,7 @@ def main(argv=None) -> int:
                 "deals": (json.loads(Path(args.deals).read_text("utf-8")) if args.deals
                           else collect_deals(args.year, end, ua)),
                 "issues": issues_summary(out / "data", args.year),
-                "ai_nam": collect_ai_nam(args.year, end, ua)}
+                "ai_nam": collect_ai_nam(args.year, end, ua), "also": collect_also(args.year, end, ua)}
         prev_deals = out / "year" / f"{args.year - 1}-deals.json"     # the year before, checked the same way
         if prev_deals.exists():
             data["deals"]["prev"] = json.loads(prev_deals.read_text("utf-8"))
@@ -1140,6 +1236,8 @@ def main(argv=None) -> int:
     print(out / f"{args.year}.html")
     if args.cards:
         render_cards(data, out / "cards")
+        import year_stories as ys  # noqa: PLC0415
+        ys.render_charts(data, out / "cards")
     return 0
 
 

@@ -33,7 +33,7 @@ import year_review as yr  # noqa: E402
 W, H = 1920, 1080
 esc = bs.esc
 OLD = "#B4A9BC"          # last year's bars, a muted lilac grey on paper
-PARTS = ["The year", "Surprises", "AI/SI & NAMs", "New trials", "Obesity", "Sponsors", "FDA approvals", "Deals", "Stopped", "Thank you"]
+PARTS = ["The year", "Obesity", "Deals", "Fewer answers", "AI/SI & NAMs", "Also", "Thank you"]
 
 # Snowflakes on the slides' aubergine panel (left, top, size, opacity), kept off the text.
 PANEL_SNOW = [(300, -170, 560, .14), (540, 470, 44, .5), (585, 300, 26, .45), (20, 210, 22, .4),
@@ -112,6 +112,7 @@ def legend(year: int) -> str:
 
 
 def opening(data: dict) -> str:
+    import year_stories as ys  # noqa: PLC0415
     cells = "".join(f"<div><b>{esc(n)}</b><span>{esc(w)}</span><em>{esc(p)}</em></div>"
                     for n, w, p in yr.card_numbers(data))
     rows = "".join(f'<li><i>{esc(t)}</i><span class="o">{esc(n)} <em>· {esc(d)}</em></span><span class="r">{esc(f)}</span></li>'
@@ -136,11 +137,12 @@ li .o{{font:600 38px/1.15 Jost;white-space:nowrap;overflow:hidden;text-overflow:
 li .o em{{font-style:normal;font-weight:500;color:{bs.LIL_TEXT}}}
 li .r{{font:500 32px 'IBM Plex Mono'}}
 .nav{{border-top-color:{bs.IVORY}}} .nav .bar i{{background:rgba(244,241,232,.25)}} .nav .bar i.done{{background:{bs.IVORY}}}
-.nav .bar i.on{{background:{yr.ICE}}} .nav .next{{color:{bs.LIL_TEXT}}} .nav .next b{{color:{bs.IVORY}}}"""
+.nav .bar i.on{{background:{yr.ICE}}} .nav .next{{color:{bs.LIL_TEXT}}} .nav .next b{{color:{bs.IVORY}}}
+.was{{font:600 40px/1.15 Jost;color:{yr.ICE};margin:22px 0 auto}}"""
     body = (f'{yr.snowfall(FULL_SNOW)}<div class="L">{bs.wordmark(42, "yr-0")}'
             f'<div class="when">{esc(yr._span(data))} · vs {data["year"] - 1}</div>'
             f'<div class="yr">{data["year"]}</div><div class="lab">in biopharma records</div>'
-            f'<div class="was">Every number from the records</div><div class="url">{bs.SITE_LABEL}</div></div>'
+            f'<div class="was">{esc(ys.thesis(data)[0])}</div><div class="url">{bs.SITE_LABEL}</div></div>'
             f'<div class="R"><div class="k">{cells}</div><ul>{rows}</ul>{_nav(0)}</div>')
     return _page(body, extra)
 
@@ -155,7 +157,7 @@ def surprises_slide(data: dict) -> str:
 .sp .h{{font:600 33px/1.1 Jost}} .sp .d{{font:400 24px/1.28 'IBM Plex Sans';color:{bs.MUTED};margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}"""
     return _page(_left(data, str(len(sur)), "surprises in the records", "what the trend lines\ndidn't show", "yr-s")
                  + f'<div class="R"><h2>The unexpected<small>each from the records</small></h2>'
-                   f'<div class="chart" style="justify-content:stretch">{rows}</div>{_nav(1)}</div>',
+                   f'<div class="chart" style="justify-content:stretch">{rows}</div>{_nav(5)}</div>',
                  ".was{white-space:pre-line}" + extra)
 
 
@@ -196,7 +198,7 @@ def ai_slide(data: dict) -> str:
 .ar .pv{{font:500 24px 'IBM Plex Mono';color:{bs.MUTED};white-space:nowrap}}"""
     return _page(_left(data, "AI/SI", "and new approach methodologies", "what the records show", "yr-ai")
                  + f'<div class="R"><h2>AI/SI & NAMs<small>FDA, ClinicalTrials.gov, SEC</small></h2>'
-                   f'<div class="chart" style="justify-content:stretch">{body}</div>{_nav(2)}</div>', extra)
+                   f'<div class="chart" style="justify-content:stretch">{body}</div>{_nav(4)}</div>', extra)
 
 
 def areas_slide(data: dict) -> str:
@@ -218,7 +220,7 @@ def obesity_slide(data: dict) -> str:
     return _page(_left(data, str(ob["total"]), "new Phase 3 obesity trials",
                        f"{ob['prev']} in {y - 1}\n{ob['participants']:,} planned participants", "yr-2")
                  + f'<div class="R"><h2>The most active sponsors<small>new obesity Phase 3s</small>{legend(y)}</h2>'
-                   f'<div class="chart">{paired_rows(rows, y - 1)}</div>{box}{_nav(4)}</div>',
+                   f'<div class="chart">{paired_rows(rows, y - 1)}</div>{box}{_nav(1)}</div>',
                  ".was{white-space:pre-line}")
 
 
@@ -278,7 +280,7 @@ def deals_slide(data: dict) -> str:
         was = "US-listed companies;\nvalues from their own 8-Ks"
     return _page(_left(data, str(d["billion"]), "biopharma buyouts of $1B or more agreed", was, "yr-5")
                  + f'<div class="R"><h2>The biggest<small>agreed in {y}, by deal value</small></h2>'
-                   f'<div class="chart">{bars}</div>{_nav(7)}</div>', ".was{white-space:pre-line}" + extra)
+                   f'<div class="chart">{bars}</div>{_nav(2)}</div>', ".was{white-space:pre-line}" + extra)
 
 
 def stopped_slide(data: dict) -> str:
@@ -303,6 +305,46 @@ def stopped_slide(data: dict) -> str:
                  ".was{white-space:pre-line;font-size:26px} .box{font-size:28px;padding:12px 0 13px}")
 
 
+def answers_slide(data: dict) -> str:
+    import year_stories as ys  # noqa: PLC0415
+    st = next(x for x in ys.stories(data) if x["id"] == "answers")
+    rows = st["chart"]["rows"]
+    ch = [(n, (c - p) / p * 100 if p else 0, c, p) for n, c, p in rows]
+    top = max([abs(x) for _, x, _, _ in ch] + [1])
+    body = "".join(
+        f'<div class="dvr"><div class="k">{esc(n)}<small>{c:,} vs {p:,}</small></div><div class="t"><div class="neg">'
+        + (f'<b style="width:{100 * -x / top:.1f}%"></b>' if x < 0 else "") + '</div><div class="pos">'
+        + (f'<b style="width:{100 * x / top:.1f}%"></b>' if x > 0 else "") + f'</div></div>'
+        f'<div class="v{" down" if x < 0 else ""}">{x:+.0f}%</div></div>' for n, x, c, p in ch)
+    facts = [re.sub(r"<[^>]+>", "", f) for f in st["facts"][1:4]]
+    extra = f""".dvr{{display:grid;grid-template-columns:420px minmax(0,1fr) 170px;align-items:center;column-gap:24px}}
+.dvr .k{{font:600 38px/1.1 Jost}} .dvr .k small{{display:block;font:400 26px 'IBM Plex Mono';color:{bs.MUTED}}}
+.dvr .t{{display:grid;grid-template-columns:1fr 1fr}} .dvr .neg{{display:flex;justify-content:flex-end;border-right:3px solid {bs.INK}}}
+.dvr .t b{{display:block;height:40px;background:{yr.BLUE}}} .dvr .neg b{{background:{OLD}}}
+.dvr .v{{font:500 44px 'IBM Plex Mono';text-align:right}} .dvr .v.down{{color:{bs.MUTED}}}
+.box{{font-size:25px;padding:10px 0 11px}}"""
+    return _page(_left(data, st["big"], st["label"], st["was"], "yr-ans")
+                 + f'<div class="R"><h2>{esc(st["head"])}<small>{esc(st["chart"]["title"])}</small></h2>'
+                   f'<div class="chart">{body}</div>' + "".join(f'<div class="box">{esc(f)}</div>' for f in facts)
+                 + f'{_nav(3)}</div>', extra)
+
+
+def also_slide(data: dict) -> str:
+    import year_stories as ys  # noqa: PLC0415
+    rows = ys.also_rows(data)
+    body = "".join(f'<div class="ar"><span class="tg2">{esc(t)}</span><b>{esc(n)}</b><div class="tx">{esc(w)}</div>'
+                   f'<span class="pv">{esc(p)}</span></div>' for t, n, w, p in rows)
+    extra = f""".ar{{flex:1;display:grid;grid-template-columns:130px 200px minmax(0,1fr) auto;column-gap:22px;align-items:center;
+  border-bottom:1.5px solid {bs.HAIR}}}
+.ar .tg2{{font:500 20px 'IBM Plex Mono';color:{bs.IVORY};background:{yr.BLUE};padding:4px 8px;justify-self:start}}
+.ar b{{font:600 70px/1 Jost;letter-spacing:-.03em;color:{yr.BLUE_TEXT}}}
+.ar .tx{{font:500 32px/1.2 'IBM Plex Sans'}} .ar .pv{{font:500 26px 'IBM Plex Mono';color:{bs.MUTED};white-space:nowrap}}"""
+    first = rows[0] if rows else ("", "", "", "")
+    return _page(_left(data, first[1], first[2], first[3], "yr-also")
+                 + f'<div class="R"><h2>Also in the records<small>trials, IPOs, licensing</small></h2>'
+                   f'<div class="chart" style="justify-content:stretch">{body}</div>{_nav(5)}</div>', extra)
+
+
 def closing(data: dict) -> str:
     iss = data["issues"]
     news = re.sub(r"^https?://(www\.)?", "", wb.NEWSLETTER or "").rstrip("/")
@@ -323,8 +365,10 @@ p.m{{font:500 34px 'IBM Plex Mono';color:{yr.ICE};margin-top:22px}}
 
 
 def slides(data: dict) -> list[str]:
-    return [opening(data), surprises_slide(data), *([ai_slide(data)] if data.get("ai_nam") else []), areas_slide(data), obesity_slide(data), sponsors_slide(data), approvals_slide(data),
-            deals_slide(data), stopped_slide(data), closing(data)]
+    """The stories, in the edition's order: the year at a glance, obesity, deals, more bets and
+    fewer answers, AI/SI and NAMs, what else the records show, a thank-you."""
+    return [opening(data), obesity_slide(data), deals_slide(data), answers_slide(data),
+            *([ai_slide(data)] if data.get("ai_nam") else []), also_slide(data), closing(data)]
 
 
 def render(data: dict, out: Path) -> list[Path]:
