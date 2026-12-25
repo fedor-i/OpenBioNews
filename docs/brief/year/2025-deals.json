@@ -1,0 +1,280 @@
+{
+ "year": 2025,
+ "end": "2025-12-20",
+ "items": [
+  {
+   "org": "Intra-Cellular",
+   "by": "Johnson & Johnson",
+   "value": "$14.6B",
+   "usd": 14600000000.0,
+   "per_share": "$132.00 per share in cash",
+   "signed": "2025-01-13",
+   "url": "https://www.sec.gov/Archives/edgar/data/1567514/000119312525004990/0001193125-25-004990-index.htm",
+   "cite": "0001193125-25-004990",
+   "closed": "2025-04-02",
+   "closed_url": "https://www.sec.gov/Archives/edgar/data/1567514/000119312525071325/0001193125-25-071325-index.htm",
+   "company": "Intra-Cellular Therapies, Inc.",
+   "note": "",
+   "title": "Intra-Cellular Therapies, Inc.: acquired by Johnson & Johnson",
+   "facts": [
+    "Intra-Cellular Therapies, Inc."
+   ],
+   "key": {
+    "org": "Intra-Cellular",
+    "what": "Johnson & Johnson"
+   }
+  },
+  {
+   "org": "Avidity",
+   "by": "Novartis",
+   "value": "$12.0B",
+   "usd": 12000000000.0,
+   "per_share": "$72.00 per share in cash",
+   "signed": "2025-10-27",
+   "url": "https://www.sec.gov/Archives/edgar/data/1599901/000119312525250696/0001193125-25-250696-index.htm",
+   "cite": "0001193125-25-250696",
+   "closed": "2026-02-27",
+   "closed_url": "https://www.sec.gov/Archives/edgar/data/1599901/000119312526079570/0001193125-26-079570-index.htm",
+   "company": "Avidity Biosciences, Inc.",
+   "note": "",
+   "title": "Avidity Biosciences, Inc.: acquired by Novartis",
+   "facts": [
+    "Avidity Biosciences, Inc."
+   ],
+   "key": {
+    "org": "Avidity",
+    "what": "Novartis"
+   }
+  },
+  {
+   "org": "Verona",
+   "by": "Merck & Co. (MSD)",
+   "value": "$10.0B",
+   "usd": 10000000000.0,
+   "per_share": "$107.00 per ADS in cash",
+   "signed": "2025-07-09",
+   "url": "https://www.sec.gov/Archives/edgar/data/1657312/000110465925066588/0001104659-25-066588-index.htm",
+   "cite": "0001104659-25-066588",
+   "closed": "2025-10-07",
+   "closed_url": "https://www.sec.gov/Archives/edgar/data/1657312/000110465925097318/0001104659-25-097318-index.htm",
+   "company": "Verona Pharma plc",
+   "note": "total transaction value, as stated",
+   "title": "Verona Pharma plc: acquired by Merck & Co. (MSD)",
+   "facts": [
+    "Verona Pharma plc"
+   ],
+   "key": {
+    "org": "Verona",
+    "what": "Merck & Co. (MSD)"
+   }
+  },
+  {
+   "org": "Cidara",
+   "by": "Merck & Co. (MSD)",
+   "value": "$9.2B",
+   "usd": 9200000000.0,
+   "per_share": "$221.50 per share in cash",
+   "signed": "2025-11-14",
+   "url": "https://www.sec.gov/Archives/edgar/data/1610618/000119312525281676/0001193125-25-281676-index.htm",
+   "cite": "0001193125-25-281676",
+   "closed": "2026-01-07",
+   "closed_url": "https://www.sec.gov/Archives/edgar/data/1610618/000119312526005517/0001193125-26-005517-index.htm",
+   "company": "Cidara Therapeutics, Inc.",
+   "note": "",
+   "title": "Cidara Therapeutics, Inc.: acquired by Merck & Co. (MSD)",
+   "facts": [
+    "Cidara Therapeutics, Inc."
+   ],
+   "key": {
+    "org": "Cidara",
+    "what": "Merck & Co. (MSD)"
+   }
+  },
+  {
+   "org": "Blueprint",
+   "by": "Sanofi",
+   "value": "$9.1B",
+   "usd": 9100000000.0,
+   "per_share": "$129.00 per share in cash, plus a CVR",
+   "signed": "2025-06-02",
+   "url": "https://www.sec.gov/Archives/edgar/data/1597264/000110465925055143/0001104659-25-055143-index.htm",
+   "cite": "0001104659-25-055143",
+   "closed": "2025-07-18",
+   "closed_url": "https://www.sec.gov/Archives/edgar/data/1597264/000119312525160804/0001193125-25-160804-index.htm",
+   "company": "Blueprint Medicines Corp",
+   "note": "",
+   "title": "Blueprint Medicines Corp: acquired by Sanofi",
+   "facts": [
+    "Blueprint Medicines Corp"
+   ],
+   "key": {
+    "org": "Blueprint",
+    "what": "Sanofi"
+   }
+  },
+  {
+   "org": "Amicus",
+   "by": "BioMarin",
+   "value": "$4.8B",
+   "usd": 4800000000.0,
+   "per_share": "$14.50 per share in cash",
+   "signed": "2025-12-19",
+   "url": "https://www.sec.gov/Archives/edgar/data/1178879/000114036125046134/0001140361-25-046134-index.htm",
+   "cite": "0001140361-25-046134",
+   "closed": "2026-04-27",
+   "closed_url": "https://www.sec.gov/Archives/edgar/data/1178879/000114036126016968/0001140361-26-016968-index.htm",
+   "company": "AMICUS THERAPEUTICS, INC.",
+   "note": "",
+   "title": "AMICUS THERAPEUTICS, INC.: acquired by BioMarin",
+   "facts": [
+    "AMICUS THERAPEUTICS, INC."
+   ],
+   "key": {
+    "org": "Amicus",
+    "what": "BioMarin"
+   }
+  },
+  {
+   "org": "Akero",
+   "by": "Novo Nordisk",
+   "value": "$4.7B",
+   "usd": 4700000000.0,
+   "per_share": "$54.00 per share in cash, plus a CVR",
+   "signed": "2025-10-09",
+   "url": "https://www.sec.gov/Archives/edgar/data/1744659/000119312525235919/0001193125-25-235919-index.htm",
+   "cite": "0001193125-25-235919",
+   "closed": "2025-12-09",
+   "closed_url": "https://www.sec.gov/Archives/edgar/data/1744659/000114036125044946/0001140361-25-044946-index.htm",
+   "company": "Akero Therapeutics, Inc.",
+   "note": "",
+   "title": "Akero Therapeutics, Inc.: acquired by Novo Nordisk",
+   "facts": [
+    "Akero Therapeutics, Inc."
+   ],
+   "key": {
+    "org": "Akero",
+    "what": "Novo Nordisk"
+   }
+  },
+  {
+   "org": "SpringWorks",
+   "by": "Merck KGaA, Darmstadt, Germany",
+   "value": "$3.9B",
+   "usd": 3900000000.0,
+   "per_share": "$47.00 per share in cash",
+   "signed": "2025-04-28",
+   "url": "https://www.sec.gov/Archives/edgar/data/1773427/000110465925039627/0001104659-25-039627-index.htm",
+   "cite": "0001104659-25-039627",
+   "closed": "2025-07-01",
+   "closed_url": "https://www.sec.gov/Archives/edgar/data/1773427/000110465925064445/0001104659-25-064445-index.htm",
+   "company": "SpringWorks Therapeutics, Inc.",
+   "note": "",
+   "title": "SpringWorks Therapeutics, Inc.: acquired by Merck KGaA, Darmstadt, Germany",
+   "facts": [
+    "SpringWorks Therapeutics, Inc."
+   ],
+   "key": {
+    "org": "SpringWorks",
+    "what": "Merck KGaA, Darmstadt, Germany"
+   }
+  },
+  {
+   "org": "89bio",
+   "by": "Roche",
+   "value": "$2.5B",
+   "usd": 2500000000.0,
+   "per_share": "$14.50 per share in cash, plus a CVR of up to $6.00",
+   "signed": "2025-09-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/1785173/000119312525206747/0001193125-25-206747-index.htm",
+   "cite": "0001193125-25-206747",
+   "closed": "2025-10-30",
+   "closed_url": "https://www.sec.gov/Archives/edgar/data/1785173/000119312525257616/0001193125-25-257616-index.htm",
+   "company": "89bio, Inc.",
+   "note": "about $2.5B upfront: the $14.50 part of the filing's up-to $3.5B at $20.50",
+   "title": "89bio, Inc.: acquired by Roche",
+   "facts": [
+    "89bio, Inc."
+   ],
+   "key": {
+    "org": "89bio",
+    "what": "Roche"
+   }
+  },
+  {
+   "org": "Avadel",
+   "by": "Alkermes",
+   "value": "$1.9B",
+   "usd": 1900000000.0,
+   "per_share": "$18.50 per share in cash, plus a CVR of up to $1.50",
+   "signed": "2025-10-22",
+   "url": "https://www.sec.gov/Archives/edgar/data/1012477/000110465925101430/0001104659-25-101430-index.htm",
+   "cite": "0001104659-25-101430",
+   "closed": "2026-02-12",
+   "closed_url": "https://www.sec.gov/Archives/edgar/data/1012477/000110465926013880/0001104659-26-013880-index.htm",
+   "company": "AVADEL PHARMACEUTICALS PLC",
+   "note": "about $1.9B upfront: the $18.50 part of the filing's up-to $2.1B at $20.00",
+   "title": "AVADEL PHARMACEUTICALS PLC: acquired by Alkermes",
+   "facts": [
+    "AVADEL PHARMACEUTICALS PLC"
+   ],
+   "key": {
+    "org": "Avadel",
+    "what": "Alkermes"
+   }
+  }
+ ],
+ "unstated": [
+  {
+   "org": "Metsera",
+   "by": "Pfizer",
+   "value": "",
+   "usd": 0.0,
+   "per_share": "$65.60 per share in cash, plus a CVR of up to $20.65 (as amended Nov 10)",
+   "signed": "2025-09-22",
+   "url": "https://www.sec.gov/Archives/edgar/data/2040807/000119312525210030/0001193125-25-210030-index.htm",
+   "cite": "0001193125-25-210030",
+   "closed": "2025-11-13",
+   "closed_url": "https://www.sec.gov/Archives/edgar/data/2040807/000119312525280387/0001193125-25-280387-index.htm",
+   "company": "Metsera, Inc.",
+   "note": "",
+   "title": "Metsera, Inc.: acquired by Pfizer",
+   "facts": [
+    "Metsera, Inc."
+   ],
+   "key": {
+    "org": "Metsera",
+    "what": "Pfizer"
+   }
+  },
+  {
+   "org": "Verve",
+   "by": "Eli Lilly",
+   "value": "",
+   "usd": 0.0,
+   "per_share": "$10.50 per share in cash, plus a CVR",
+   "signed": "2025-06-17",
+   "url": "https://www.sec.gov/Archives/edgar/data/1840574/000119312525141748/0001193125-25-141748-index.htm",
+   "cite": "0001193125-25-141748",
+   "closed": "2025-07-25",
+   "closed_url": "https://www.sec.gov/Archives/edgar/data/1840574/000119312525165462/0001193125-25-165462-index.htm",
+   "company": "Verve Therapeutics, Inc.",
+   "note": "",
+   "title": "Verve Therapeutics, Inc.: acquired by Eli Lilly",
+   "facts": [
+    "Verve Therapeutics, Inc."
+   ],
+   "key": {
+    "org": "Verve",
+    "what": "Eli Lilly"
+   }
+  }
+ ],
+ "billion": 10,
+ "excluded": [
+  {
+   "org": "Endo",
+   "why": "stock-and-cash combination with Mallinckrodt (Mar 13, 2025)"
+  }
+ ],
+ "note": "Same method as 2026: cash buyouts agreed Jan 1-Dec 20, 2025; upfront values from the filings, checked by hand."
+}

@@ -2094,8 +2094,8 @@
   ]
  },
  "deals": {
-  "total": 18,
-  "billion": 18,
+  "total": 19,
+  "billion": 19,
   "items": [
    {
     "org": "Insmed",
@@ -2284,6 +2284,28 @@
     "key": {
      "org": "Terns",
      "what": "Merck & Co. (MSD)"
+    }
+   },
+   {
+    "org": "Centessa",
+    "by": "Eli Lilly",
+    "value": "$6.3B",
+    "usd": 6300000000.0,
+    "per_share": "$38.00 per share in cash, plus a CVR of up to $9.00",
+    "signed": "2026-03-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/1847903/000119312526134656/0001193125-26-134656-index.htm",
+    "cite": "0001193125-26-134656",
+    "closed": "2026-06-24",
+    "closed_url": "https://www.sec.gov/Archives/edgar/data/1847903/000119312526280337/0001193125-26-280337-index.htm",
+    "company": "Centessa Pharmaceuticals plc",
+    "note": "",
+    "title": "Centessa Pharmaceuticals plc: acquired by Eli Lilly",
+    "facts": [
+     "Centessa Pharmaceuticals plc"
+    ],
+    "key": {
+     "org": "Centessa",
+     "what": "Eli Lilly"
     }
    },
    {
@@ -2501,6 +2523,28 @@
   ],
   "closed_signed_before": [
    {
+    "org": "Avidity",
+    "by": "Novartis",
+    "value": "$12.0B",
+    "usd": 12000000000.0,
+    "per_share": "$72.00 per share in cash",
+    "signed": "2025-10-27",
+    "url": "https://www.sec.gov/Archives/edgar/data/1599901/000119312525250696/0001193125-25-250696-index.htm",
+    "cite": "0001193125-25-250696",
+    "closed": "2026-02-27",
+    "closed_url": "https://www.sec.gov/Archives/edgar/data/1599901/000119312526079570/0001193125-26-079570-index.htm",
+    "company": "Avidity Biosciences, Inc.",
+    "note": "",
+    "title": "Avidity Biosciences, Inc.: acquired by Novartis",
+    "facts": [
+     "Avidity Biosciences, Inc."
+    ],
+    "key": {
+     "org": "Avidity",
+     "what": "Novartis"
+    }
+   },
+   {
     "org": "Cidara",
     "by": "Merck & Co. (MSD)",
     "value": "$9.2B",
@@ -2562,9 +2606,323 @@
      "org": "Dynavax",
      "what": "Sanofi"
     }
+   },
+   {
+    "org": "Avadel",
+    "by": "Alkermes",
+    "value": "$1.9B",
+    "usd": 1900000000.0,
+    "per_share": "$18.50 per share in cash, plus a CVR of up to $1.50",
+    "signed": "2025-10-22",
+    "url": "https://www.sec.gov/Archives/edgar/data/1012477/000110465925101430/0001104659-25-101430-index.htm",
+    "cite": "0001104659-25-101430",
+    "closed": "2026-02-12",
+    "closed_url": "https://www.sec.gov/Archives/edgar/data/1012477/000110465926013880/0001104659-26-013880-index.htm",
+    "company": "AVADEL PHARMACEUTICALS PLC",
+    "note": "about $1.9B upfront: the $18.50 part of the filing's up-to $2.1B at $20.00",
+    "title": "AVADEL PHARMACEUTICALS PLC: acquired by Alkermes",
+    "facts": [
+     "AVADEL PHARMACEUTICALS PLC"
+    ],
+    "key": {
+     "org": "Avadel",
+     "what": "Alkermes"
+    }
    }
   ],
-  "note": "US-listed biopharma companies (SIC 2834-2836) that agreed to be bought, from their own 8-K merger filings; buyer, value and price as each filing or its press-release exhibit states them, checked by hand."
+  "note": "US-listed biopharma companies (SIC 2834-2836) that agreed to be bought for cash, from their own 8-K filings: buyer, upfront value and price as the filing or its press release states them, checked by hand. All-stock mergers of equals are left out.",
+  "excluded": [
+   {
+    "org": "Supernus",
+    "why": "all-stock merger of equals with Indivior (Aug 1, 2026)",
+    "url": "https://www.sec.gov/Archives/edgar/data/1356576/000110465926089425/0001104659-26-089425-index.htm"
+   },
+   {
+    "org": "Esperion",
+    "why": "$1.1B is an up-to value including milestone payments; upfront $3.16 a share",
+    "url": ""
+   }
+  ],
+  "prev": {
+   "year": 2025,
+   "end": "2025-12-20",
+   "items": [
+    {
+     "org": "Intra-Cellular",
+     "by": "Johnson & Johnson",
+     "value": "$14.6B",
+     "usd": 14600000000.0,
+     "per_share": "$132.00 per share in cash",
+     "signed": "2025-01-13",
+     "url": "https://www.sec.gov/Archives/edgar/data/1567514/000119312525004990/0001193125-25-004990-index.htm",
+     "cite": "0001193125-25-004990",
+     "closed": "2025-04-02",
+     "closed_url": "https://www.sec.gov/Archives/edgar/data/1567514/000119312525071325/0001193125-25-071325-index.htm",
+     "company": "Intra-Cellular Therapies, Inc.",
+     "note": "",
+     "title": "Intra-Cellular Therapies, Inc.: acquired by Johnson & Johnson",
+     "facts": [
+      "Intra-Cellular Therapies, Inc."
+     ],
+     "key": {
+      "org": "Intra-Cellular",
+      "what": "Johnson & Johnson"
+     }
+    },
+    {
+     "org": "Avidity",
+     "by": "Novartis",
+     "value": "$12.0B",
+     "usd": 12000000000.0,
+     "per_share": "$72.00 per share in cash",
+     "signed": "2025-10-27",
+     "url": "https://www.sec.gov/Archives/edgar/data/1599901/000119312525250696/0001193125-25-250696-index.htm",
+     "cite": "0001193125-25-250696",
+     "closed": "2026-02-27",
+     "closed_url": "https://www.sec.gov/Archives/edgar/data/1599901/000119312526079570/0001193125-26-079570-index.htm",
+     "company": "Avidity Biosciences, Inc.",
+     "note": "",
+     "title": "Avidity Biosciences, Inc.: acquired by Novartis",
+     "facts": [
+      "Avidity Biosciences, Inc."
+     ],
+     "key": {
+      "org": "Avidity",
+      "what": "Novartis"
+     }
+    },
+    {
+     "org": "Verona",
+     "by": "Merck & Co. (MSD)",
+     "value": "$10.0B",
+     "usd": 10000000000.0,
+     "per_share": "$107.00 per ADS in cash",
+     "signed": "2025-07-09",
+     "url": "https://www.sec.gov/Archives/edgar/data/1657312/000110465925066588/0001104659-25-066588-index.htm",
+     "cite": "0001104659-25-066588",
+     "closed": "2025-10-07",
+     "closed_url": "https://www.sec.gov/Archives/edgar/data/1657312/000110465925097318/0001104659-25-097318-index.htm",
+     "company": "Verona Pharma plc",
+     "note": "total transaction value, as stated",
+     "title": "Verona Pharma plc: acquired by Merck & Co. (MSD)",
+     "facts": [
+      "Verona Pharma plc"
+     ],
+     "key": {
+      "org": "Verona",
+      "what": "Merck & Co. (MSD)"
+     }
+    },
+    {
+     "org": "Cidara",
+     "by": "Merck & Co. (MSD)",
+     "value": "$9.2B",
+     "usd": 9200000000.0,
+     "per_share": "$221.50 per share in cash",
+     "signed": "2025-11-14",
+     "url": "https://www.sec.gov/Archives/edgar/data/1610618/000119312525281676/0001193125-25-281676-index.htm",
+     "cite": "0001193125-25-281676",
+     "closed": "2026-01-07",
+     "closed_url": "https://www.sec.gov/Archives/edgar/data/1610618/000119312526005517/0001193125-26-005517-index.htm",
+     "company": "Cidara Therapeutics, Inc.",
+     "note": "",
+     "title": "Cidara Therapeutics, Inc.: acquired by Merck & Co. (MSD)",
+     "facts": [
+      "Cidara Therapeutics, Inc."
+     ],
+     "key": {
+      "org": "Cidara",
+      "what": "Merck & Co. (MSD)"
+     }
+    },
+    {
+     "org": "Blueprint",
+     "by": "Sanofi",
+     "value": "$9.1B",
+     "usd": 9100000000.0,
+     "per_share": "$129.00 per share in cash, plus a CVR",
+     "signed": "2025-06-02",
+     "url": "https://www.sec.gov/Archives/edgar/data/1597264/000110465925055143/0001104659-25-055143-index.htm",
+     "cite": "0001104659-25-055143",
+     "closed": "2025-07-18",
+     "closed_url": "https://www.sec.gov/Archives/edgar/data/1597264/000119312525160804/0001193125-25-160804-index.htm",
+     "company": "Blueprint Medicines Corp",
+     "note": "",
+     "title": "Blueprint Medicines Corp: acquired by Sanofi",
+     "facts": [
+      "Blueprint Medicines Corp"
+     ],
+     "key": {
+      "org": "Blueprint",
+      "what": "Sanofi"
+     }
+    },
+    {
+     "org": "Amicus",
+     "by": "BioMarin",
+     "value": "$4.8B",
+     "usd": 4800000000.0,
+     "per_share": "$14.50 per share in cash",
+     "signed": "2025-12-19",
+     "url": "https://www.sec.gov/Archives/edgar/data/1178879/000114036125046134/0001140361-25-046134-index.htm",
+     "cite": "0001140361-25-046134",
+     "closed": "2026-04-27",
+     "closed_url": "https://www.sec.gov/Archives/edgar/data/1178879/000114036126016968/0001140361-26-016968-index.htm",
+     "company": "AMICUS THERAPEUTICS, INC.",
+     "note": "",
+     "title": "AMICUS THERAPEUTICS, INC.: acquired by BioMarin",
+     "facts": [
+      "AMICUS THERAPEUTICS, INC."
+     ],
+     "key": {
+      "org": "Amicus",
+      "what": "BioMarin"
+     }
+    },
+    {
+     "org": "Akero",
+     "by": "Novo Nordisk",
+     "value": "$4.7B",
+     "usd": 4700000000.0,
+     "per_share": "$54.00 per share in cash, plus a CVR",
+     "signed": "2025-10-09",
+     "url": "https://www.sec.gov/Archives/edgar/data/1744659/000119312525235919/0001193125-25-235919-index.htm",
+     "cite": "0001193125-25-235919",
+     "closed": "2025-12-09",
+     "closed_url": "https://www.sec.gov/Archives/edgar/data/1744659/000114036125044946/0001140361-25-044946-index.htm",
+     "company": "Akero Therapeutics, Inc.",
+     "note": "",
+     "title": "Akero Therapeutics, Inc.: acquired by Novo Nordisk",
+     "facts": [
+      "Akero Therapeutics, Inc."
+     ],
+     "key": {
+      "org": "Akero",
+      "what": "Novo Nordisk"
+     }
+    },
+    {
+     "org": "SpringWorks",
+     "by": "Merck KGaA, Darmstadt, Germany",
+     "value": "$3.9B",
+     "usd": 3900000000.0,
+     "per_share": "$47.00 per share in cash",
+     "signed": "2025-04-28",
+     "url": "https://www.sec.gov/Archives/edgar/data/1773427/000110465925039627/0001104659-25-039627-index.htm",
+     "cite": "0001104659-25-039627",
+     "closed": "2025-07-01",
+     "closed_url": "https://www.sec.gov/Archives/edgar/data/1773427/000110465925064445/0001104659-25-064445-index.htm",
+     "company": "SpringWorks Therapeutics, Inc.",
+     "note": "",
+     "title": "SpringWorks Therapeutics, Inc.: acquired by Merck KGaA, Darmstadt, Germany",
+     "facts": [
+      "SpringWorks Therapeutics, Inc."
+     ],
+     "key": {
+      "org": "SpringWorks",
+      "what": "Merck KGaA, Darmstadt, Germany"
+     }
+    },
+    {
+     "org": "89bio",
+     "by": "Roche",
+     "value": "$2.5B",
+     "usd": 2500000000.0,
+     "per_share": "$14.50 per share in cash, plus a CVR of up to $6.00",
+     "signed": "2025-09-18",
+     "url": "https://www.sec.gov/Archives/edgar/data/1785173/000119312525206747/0001193125-25-206747-index.htm",
+     "cite": "0001193125-25-206747",
+     "closed": "2025-10-30",
+     "closed_url": "https://www.sec.gov/Archives/edgar/data/1785173/000119312525257616/0001193125-25-257616-index.htm",
+     "company": "89bio, Inc.",
+     "note": "about $2.5B upfront: the $14.50 part of the filing's up-to $3.5B at $20.50",
+     "title": "89bio, Inc.: acquired by Roche",
+     "facts": [
+      "89bio, Inc."
+     ],
+     "key": {
+      "org": "89bio",
+      "what": "Roche"
+     }
+    },
+    {
+     "org": "Avadel",
+     "by": "Alkermes",
+     "value": "$1.9B",
+     "usd": 1900000000.0,
+     "per_share": "$18.50 per share in cash, plus a CVR of up to $1.50",
+     "signed": "2025-10-22",
+     "url": "https://www.sec.gov/Archives/edgar/data/1012477/000110465925101430/0001104659-25-101430-index.htm",
+     "cite": "0001104659-25-101430",
+     "closed": "2026-02-12",
+     "closed_url": "https://www.sec.gov/Archives/edgar/data/1012477/000110465926013880/0001104659-26-013880-index.htm",
+     "company": "AVADEL PHARMACEUTICALS PLC",
+     "note": "about $1.9B upfront: the $18.50 part of the filing's up-to $2.1B at $20.00",
+     "title": "AVADEL PHARMACEUTICALS PLC: acquired by Alkermes",
+     "facts": [
+      "AVADEL PHARMACEUTICALS PLC"
+     ],
+     "key": {
+      "org": "Avadel",
+      "what": "Alkermes"
+     }
+    }
+   ],
+   "unstated": [
+    {
+     "org": "Metsera",
+     "by": "Pfizer",
+     "value": "",
+     "usd": 0.0,
+     "per_share": "$65.60 per share in cash, plus a CVR of up to $20.65 (as amended Nov 10)",
+     "signed": "2025-09-22",
+     "url": "https://www.sec.gov/Archives/edgar/data/2040807/000119312525210030/0001193125-25-210030-index.htm",
+     "cite": "0001193125-25-210030",
+     "closed": "2025-11-13",
+     "closed_url": "https://www.sec.gov/Archives/edgar/data/2040807/000119312525280387/0001193125-25-280387-index.htm",
+     "company": "Metsera, Inc.",
+     "note": "",
+     "title": "Metsera, Inc.: acquired by Pfizer",
+     "facts": [
+      "Metsera, Inc."
+     ],
+     "key": {
+      "org": "Metsera",
+      "what": "Pfizer"
+     }
+    },
+    {
+     "org": "Verve",
+     "by": "Eli Lilly",
+     "value": "",
+     "usd": 0.0,
+     "per_share": "$10.50 per share in cash, plus a CVR",
+     "signed": "2025-06-17",
+     "url": "https://www.sec.gov/Archives/edgar/data/1840574/000119312525141748/0001193125-25-141748-index.htm",
+     "cite": "0001193125-25-141748",
+     "closed": "2025-07-25",
+     "closed_url": "https://www.sec.gov/Archives/edgar/data/1840574/000119312525165462/0001193125-25-165462-index.htm",
+     "company": "Verve Therapeutics, Inc.",
+     "note": "",
+     "title": "Verve Therapeutics, Inc.: acquired by Eli Lilly",
+     "facts": [
+      "Verve Therapeutics, Inc."
+     ],
+     "key": {
+      "org": "Verve",
+      "what": "Eli Lilly"
+     }
+    }
+   ],
+   "billion": 10,
+   "excluded": [
+    {
+     "org": "Endo",
+     "why": "stock-and-cash combination with Mallinckrodt (Mar 13, 2025)"
+    }
+   ],
+   "note": "Same method as 2026: cash buyouts agreed Jan 1-Dec 20, 2025; upfront values from the filings, checked by hand."
+  }
  },
  "issues": {
   "count": 5,
@@ -2596,5 +2954,215 @@
     "records": 89
    }
   ]
+ },
+ "ai_nam": {
+  "fda_ai": [
+   {
+    "title": "AI-Enabled Optimization of Early-Phase Clinical Trials Pilot Program; Request for Information",
+    "type": "Notice",
+    "publication_date": "2026-04-29",
+    "html_url": "https://www.federalregister.gov/documents/2026/04/29/2026-08281/ai-enabled-optimization-of-early-phase-clinical-trials-pilot-program-request-for-information",
+    "document_number": "2026-08281"
+   },
+   {
+    "title": "AI-Enabled Optimization of Early-Phase Clinical Trials Pilot Program; Request for Information; Extension of Comment Period",
+    "type": "Notice",
+    "publication_date": "2026-05-28",
+    "html_url": "https://www.federalregister.gov/documents/2026/05/28/2026-10602/ai-enabled-optimization-of-early-phase-clinical-trials-pilot-program-request-for-information",
+    "document_number": "2026-10602"
+   },
+   {
+    "title": "Medical Devices; Radiology Devices; Classification of the Radiological Machine Learning-Based Quantitative Imaging Software With Predetermined Change Control Plan",
+    "type": "Rule",
+    "publication_date": "2026-06-17",
+    "html_url": "https://www.federalregister.gov/documents/2026/06/17/2026-12166/medical-devices-radiology-devices-classification-of-the-radiological-machine-learning-based",
+    "document_number": "2026-12166"
+   },
+   {
+    "title": "Medical Devices; Cardiovascular Devices; Classification of the Cardiovascular Machine Learning-Based Notification Software",
+    "type": "Rule",
+    "publication_date": "2026-09-11",
+    "html_url": "https://www.federalregister.gov/documents/2026/09/11/2026-18612/medical-devices-cardiovascular-devices-classification-of-the-cardiovascular-machine-learning-based",
+    "document_number": "2026-18612"
+   },
+   {
+    "title": "Medical Devices; Hematology and Pathology Devices; Classification of the Digital Cervical Cytology Slide Imaging System With Artificial Intelligence Algorithm",
+    "type": "Rule",
+    "publication_date": "2026-11-05",
+    "html_url": "https://www.federalregister.gov/documents/2026/11/05/2026-22593/medical-devices-hematology-and-pathology-devices-classification-of-the-digital-cervical-cytology",
+    "document_number": "2026-22593"
+   }
+  ],
+  "fda_nam": [
+   {
+    "title": "General Considerations for the Use of New Approach Methodologies in Drug Development; Draft Guidance for Industry; Availability",
+    "type": "Notice",
+    "publication_date": "2026-03-19",
+    "html_url": "https://www.federalregister.gov/documents/2026/03/19/2026-05390/general-considerations-for-the-use-of-new-approach-methodologies-in-drug-development-draft-guidance",
+    "document_number": "2026-05390"
+   },
+   {
+    "title": "Oncology Pharmaceuticals: Streamlined Nonclinical Safety Studies for Biologics and Conjugated Products; Draft Guidance for Industry; Availability",
+    "type": "Notice",
+    "publication_date": "2026-06-01",
+    "html_url": "https://www.federalregister.gov/documents/2026/06/01/2026-10873/oncology-pharmaceuticals-streamlined-nonclinical-safety-studies-for-biologics-and-conjugated",
+    "document_number": "2026-10873"
+   },
+   {
+    "title": "Nonclinical Testing Terminology",
+    "type": "Proposed Rule",
+    "publication_date": "2026-09-22",
+    "html_url": "https://www.federalregister.gov/documents/2026/09/22/2026-19349/nonclinical-testing-terminology",
+    "document_number": "2026-19349"
+   },
+   {
+    "title": "Nonclinical Testing Terminology",
+    "type": "Rule",
+    "publication_date": "2026-09-22",
+    "html_url": "https://www.federalregister.gov/documents/2026/09/22/2026-19350/nonclinical-testing-terminology",
+    "document_number": "2026-19350"
+   }
+  ],
+  "fda_nam_prev": [
+   {
+    "title": "Monoclonal Antibodies: Streamlined Nonclinical Safety Studies; Draft Guidance for Industry; Availability",
+    "type": "Notice",
+    "publication_date": "2025-12-03",
+    "html_url": "https://www.federalregister.gov/documents/2025/12/03/2025-21864/monoclonal-antibodies-streamlined-nonclinical-safety-studies-draft-guidance-for-industry",
+    "document_number": "2025-21864"
+   }
+  ],
+  "eo": [
+   {
+    "title": "Inaugurating the Era of Super Intelligence",
+    "signing_date": "2026-09-29",
+    "publication_date": "2026-10-02",
+    "html_url": "https://www.federalregister.gov/documents/2026/10/02/2026-20321/inaugurating-the-era-of-super-intelligence",
+    "executive_order_number": "14434",
+    "document_number": "2026-20321"
+   }
+  ],
+  "devices": {
+   "now": 276,
+   "prev": 259,
+   "prev2": 172,
+   "through": "2026-09-30",
+   "panels": [
+    [
+     "Radiology",
+     200
+    ],
+    [
+     "Cardiovascular",
+     25
+    ],
+    [
+     "Neurology",
+     11
+    ]
+   ],
+   "url": "https://www.fda.gov/medical-devices/super-intelligence-enabled-medical-devices/list-super-intelligence-enabled-medical-devices"
+  },
+  "trials": {
+   "all": [
+    976,
+    526
+   ],
+   "all_base": [
+    40195,
+    30897
+   ],
+   "industry": [
+    54,
+    32
+   ],
+   "industry_base": [
+    6824,
+    5758
+   ],
+   "ai_first": {
+    "phase3": [
+     {
+      "title": "A Study to Investigate GB-0895 Adjunctive Therapy in Adults and Adolescents With Severe Uncontrolled Asthma (SOLAIRIA-2)",
+      "url": "https://clinicaltrials.gov/study/NCT07359846",
+      "cite": "NCT07359846",
+      "facts": [
+       "Generate Biomedicines",
+       "786 participants",
+       "Severe Asthma"
+      ],
+      "key": {
+       "org": "Generate Biomedicines",
+       "what": "GB-0895",
+       "cond": "Severe Asthma",
+       "acr": ""
+      },
+      "n": 786,
+      "first": "2026-01-22",
+      "results": "",
+      "note": ""
+     },
+     {
+      "title": "Study Evaluation Rentosertib (INS018_055) Administered Orally in Patients With Idiopathic Pulmonary Fibrosis (IPF)",
+      "url": "https://clinicaltrials.gov/study/NCT07687459",
+      "cite": "NCT07687459",
+      "facts": [
+       "InSilico Medicine Hong Kong Limited",
+       "320 participants",
+       "Idiopathic Pulmonary Fibrosis"
+      ],
+      "key": {
+       "org": "InSilico Medicine Hong Kong",
+       "what": "INS018_055",
+       "cond": "Idiopathic Pulmonary Fibrosis",
+       "acr": ""
+      },
+      "n": 320,
+      "first": "2026-07-07",
+      "results": "",
+      "note": ""
+     }
+    ],
+    "trials": [
+     14,
+     8
+    ],
+    "list": [
+     "Insilico",
+     "Recursion",
+     "Isomorphic",
+     "Iambic",
+     "Schrodinger",
+     "Relay Therapeutics",
+     "BenevolentAI",
+     "XtalPi",
+     "Absci",
+     "Generate Biomedicines",
+     "insitro",
+     "Exscientia",
+     "Valo Health",
+     "Verge Genomics",
+     "Formation Bio",
+     "Enveda",
+     "BigHat",
+     "Chai Discovery",
+     "Xaira"
+    ]
+   }
+  },
+  "sec": {
+   "ai": [
+    238,
+    239
+   ],
+   "nam": [
+    36,
+    3
+   ],
+   "base": [
+    618,
+    679
+   ]
+  }
  }
 }

@@ -1,6 +1,6 @@
 {
- "total": 18,
- "billion": 18,
+ "total": 19,
+ "billion": 19,
  "items": [
   {
    "org": "Insmed",
@@ -189,6 +189,28 @@
    "key": {
     "org": "Terns",
     "what": "Merck & Co. (MSD)"
+   }
+  },
+  {
+   "org": "Centessa",
+   "by": "Eli Lilly",
+   "value": "$6.3B",
+   "usd": 6300000000.0,
+   "per_share": "$38.00 per share in cash, plus a CVR of up to $9.00",
+   "signed": "2026-03-31",
+   "url": "https://www.sec.gov/Archives/edgar/data/1847903/000119312526134656/0001193125-26-134656-index.htm",
+   "cite": "0001193125-26-134656",
+   "closed": "2026-06-24",
+   "closed_url": "https://www.sec.gov/Archives/edgar/data/1847903/000119312526280337/0001193125-26-280337-index.htm",
+   "company": "Centessa Pharmaceuticals plc",
+   "note": "",
+   "title": "Centessa Pharmaceuticals plc: acquired by Eli Lilly",
+   "facts": [
+    "Centessa Pharmaceuticals plc"
+   ],
+   "key": {
+    "org": "Centessa",
+    "what": "Eli Lilly"
    }
   },
   {
@@ -406,6 +428,28 @@
  ],
  "closed_signed_before": [
   {
+   "org": "Avidity",
+   "by": "Novartis",
+   "value": "$12.0B",
+   "usd": 12000000000.0,
+   "per_share": "$72.00 per share in cash",
+   "signed": "2025-10-27",
+   "url": "https://www.sec.gov/Archives/edgar/data/1599901/000119312525250696/0001193125-25-250696-index.htm",
+   "cite": "0001193125-25-250696",
+   "closed": "2026-02-27",
+   "closed_url": "https://www.sec.gov/Archives/edgar/data/1599901/000119312526079570/0001193125-26-079570-index.htm",
+   "company": "Avidity Biosciences, Inc.",
+   "note": "",
+   "title": "Avidity Biosciences, Inc.: acquired by Novartis",
+   "facts": [
+    "Avidity Biosciences, Inc."
+   ],
+   "key": {
+    "org": "Avidity",
+    "what": "Novartis"
+   }
+  },
+  {
    "org": "Cidara",
    "by": "Merck & Co. (MSD)",
    "value": "$9.2B",
@@ -467,7 +511,41 @@
     "org": "Dynavax",
     "what": "Sanofi"
    }
+  },
+  {
+   "org": "Avadel",
+   "by": "Alkermes",
+   "value": "$1.9B",
+   "usd": 1900000000.0,
+   "per_share": "$18.50 per share in cash, plus a CVR of up to $1.50",
+   "signed": "2025-10-22",
+   "url": "https://www.sec.gov/Archives/edgar/data/1012477/000110465925101430/0001104659-25-101430-index.htm",
+   "cite": "0001104659-25-101430",
+   "closed": "2026-02-12",
+   "closed_url": "https://www.sec.gov/Archives/edgar/data/1012477/000110465926013880/0001104659-26-013880-index.htm",
+   "company": "AVADEL PHARMACEUTICALS PLC",
+   "note": "about $1.9B upfront: the $18.50 part of the filing's up-to $2.1B at $20.00",
+   "title": "AVADEL PHARMACEUTICALS PLC: acquired by Alkermes",
+   "facts": [
+    "AVADEL PHARMACEUTICALS PLC"
+   ],
+   "key": {
+    "org": "Avadel",
+    "what": "Alkermes"
+   }
   }
  ],
- "note": "US-listed biopharma companies (SIC 2834-2836) that agreed to be bought, from their own 8-K merger filings; buyer, value and price as each filing or its press-release exhibit states them, checked by hand."
+ "note": "US-listed biopharma companies (SIC 2834-2836) that agreed to be bought for cash, from their own 8-K filings: buyer, upfront value and price as the filing or its press release states them, checked by hand. All-stock mergers of equals are left out.",
+ "excluded": [
+  {
+   "org": "Supernus",
+   "why": "all-stock merger of equals with Indivior (Aug 1, 2026)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1356576/000110465926089425/0001104659-26-089425-index.htm"
+  },
+  {
+   "org": "Esperion",
+   "why": "$1.1B is an up-to value including milestone payments; upfront $3.16 a share",
+   "url": ""
+  }
+ ]
 }
