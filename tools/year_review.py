@@ -725,7 +725,8 @@ def surprises(data: dict) -> list[dict]:
     if nam and nam[1] and nam[0] >= 5 * nam[1]:
         out.append({"head": f"Annual reports citing NAMs went from {nam[1]} to {nam[0]}",
                     "detail": "Biopharma 10-Ks that mention new approach methodologies, the non-animal methods FDA "
-                              "set out in a draft guidance in March and wrote into its rules in September.", "url": ""})
+                              "set out in a draft guidance in March; in September its rules swapped “animal” tests "
+                              "for “nonclinical” ones.", "url": ""})
     deals = [r for r in d["items"] if r["usd"] >= 1e9]
     if len(deals) > 1 and deals[0]["usd"] >= 2.5 * deals[1]["usd"]:
         a, b = deals[0], deals[1]
