@@ -33,7 +33,7 @@ import year_review as yr  # noqa: E402
 W, H = 1920, 1080
 esc = bs.esc
 OLD = "#B4A9BC"          # last year's bars, a muted lilac grey on paper
-PARTS = ["The year", "Surprises", "New trials", "Obesity", "Sponsors", "FDA approvals", "Deals", "Stopped", "Thank you"]
+PARTS = ["The year", "Surprises", "AI/SI & NAMs", "New trials", "Obesity", "Sponsors", "FDA approvals", "Deals", "Stopped", "Thank you"]
 
 # Snowflakes on the slides' aubergine panel (left, top, size, opacity), kept off the text.
 PANEL_SNOW = [(300, -170, 560, .14), (540, 470, 44, .5), (585, 300, 26, .45), (20, 210, 22, .4),
@@ -152,11 +152,51 @@ def surprises_slide(data: dict) -> str:
     extra = f""".sp{{flex:1;display:grid;grid-template-columns:70px minmax(0,1fr);column-gap:22px;align-items:center;
   border-bottom:1.5px solid {bs.HAIR}}}
 .sp .n{{font:600 56px/1 Jost;color:{yr.BLUE_TEXT}}}
-.sp .h{{font:600 37px/1.12 Jost}} .sp .d{{font:400 27px/1.3 'IBM Plex Sans';color:{bs.MUTED};margin-top:6px}}"""
+.sp .h{{font:600 33px/1.1 Jost}} .sp .d{{font:400 24px/1.28 'IBM Plex Sans';color:{bs.MUTED};margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}"""
     return _page(_left(data, str(len(sur)), "surprises in the records", "what the trend lines\ndidn't show", "yr-s")
                  + f'<div class="R"><h2>The unexpected<small>each from the records</small></h2>'
                    f'<div class="chart" style="justify-content:stretch">{rows}</div>{_nav(1)}</div>',
                  ".was{white-space:pre-line}" + extra)
+
+
+def ai_slide(data: dict) -> str:
+    ai, y = data.get("ai_nam") or {}, data["year"]
+    dev, tr, sec = ai["devices"], ai["trials"], ai.get("sec") or {}
+    eo = (ai.get("eo") or [{}])[0]
+    nam_docs = yr._first_of_each(ai.get("fda_nam", []))
+    rows = []
+    if eo:
+        rows.append(("EO", f"{eo.get('executive_order_number', '')}", "AI is now “Super Intelligence” (SI) for federal agencies",
+                     f"signed {wb._md(eo['signing_date'])}"))
+    rows.append(("AI/SI", f"{dev['now']}", "AI/SI-enabled medical devices authorized by FDA",
+                 f"Jan–{date.fromisoformat(dev['through']):%b} · {dev['prev']} in {y - 1}"))
+    rows.append(("AI/SI", f"{tr['all'][0]:,}", "trials using AI/SI or machine learning registered", f"{tr['all'][1]:,} in {y - 1}"))
+    p3 = tr["ai_first"]["phase3"]
+    if p3:
+        rows.append(("AI/SI", str(len(p3)), "first Phase 3s from AI-first developers: "
+                     + ", ".join(f"{it['key']['org'].split()[0]} {it['key']['what']}" for it in p3), f"{p3[0]['first'][:4]}"))
+    if sec.get("nam"):
+        rows.append(("NAMs", str(sec["nam"][0]), "biopharma annual reports citing new approach methodologies",
+                     f"{sec['nam'][1]} in {y - 1}"))
+    if nam_docs:
+        def short(d):
+            t = yr.fr_title(d)
+            return ("NAM guidance" if "New Approach" in t else
+                    "“animal” → “nonclinical” in its rules" if "Terminology" in t else
+                    "fewer animal studies, cancer biologics" if "Oncology" in t else t.split(":")[0])
+        rows.append(("NAMs", str(len(nam_docs)), "FDA: " + " · ".join(
+            f"{short(d)}, {wb._md(d['publication_date'])}" for d in nam_docs[:3]), ""))
+    body = "".join(f'<div class="ar"><span class="tg2">{esc(t)}</span><b>{esc(n)}</b><div class="tx">{esc(w)}</div>'
+                   f'<span class="pv">{esc(p)}</span></div>' for t, n, w, p in rows)
+    extra = f""".ar{{flex:1;display:grid;grid-template-columns:110px 200px minmax(0,1fr) auto;column-gap:22px;align-items:center;
+  border-bottom:1.5px solid {bs.HAIR}}}
+.ar .tg2{{font:500 20px 'IBM Plex Mono';color:{bs.IVORY};background:{yr.BLUE};padding:4px 8px;justify-self:start}}
+.ar b{{font:600 66px/1 Jost;letter-spacing:-.03em;color:{yr.BLUE_TEXT}}}
+.ar .tx{{font:500 29px/1.2 'IBM Plex Sans';display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}}
+.ar .pv{{font:500 24px 'IBM Plex Mono';color:{bs.MUTED};white-space:nowrap}}"""
+    return _page(_left(data, "AI/SI", "and new approach methodologies", "what the records show", "yr-ai")
+                 + f'<div class="R"><h2>AI/SI & NAMs<small>FDA, ClinicalTrials.gov, SEC</small></h2>'
+                   f'<div class="chart" style="justify-content:stretch">{body}</div>{_nav(2)}</div>', extra)
 
 
 def areas_slide(data: dict) -> str:
@@ -166,7 +206,7 @@ def areas_slide(data: dict) -> str:
     return _page(_left(data, f"{t['total']:,}", "new industry Phase 3 trials",
                        f"{t['prev']:,} in {y - 1} · {yr.pct(t['total'], t['prev'])}", "yr-1")
                  + f'<div class="R"><h2>By therapy area<small>first registered, ClinicalTrials.gov</small>{legend(y)}</h2>'
-                   f'<div class="chart">{paired_rows(rows, y - 1)}</div>{_nav(2)}</div>')
+                   f'<div class="chart">{paired_rows(rows, y - 1)}</div>{_nav(3)}</div>')
 
 
 def obesity_slide(data: dict) -> str:
@@ -178,7 +218,7 @@ def obesity_slide(data: dict) -> str:
     return _page(_left(data, str(ob["total"]), "new Phase 3 obesity trials",
                        f"{ob['prev']} in {y - 1}\n{ob['participants']:,} planned participants", "yr-2")
                  + f'<div class="R"><h2>The most active sponsors<small>new obesity Phase 3s</small>{legend(y)}</h2>'
-                   f'<div class="chart">{paired_rows(rows, y - 1)}</div>{box}{_nav(3)}</div>',
+                   f'<div class="chart">{paired_rows(rows, y - 1)}</div>{box}{_nav(4)}</div>',
                  ".was{white-space:pre-line}")
 
 
@@ -188,7 +228,7 @@ def sponsors_slide(data: dict) -> str:
     rows = [(n, c2, p2) for n, c2, p2 in t["sponsors"][:8]]
     return _page(_left(data, str(c), f"new Phase 3s from {s}, the busiest sponsor", f"{p} in {y - 1}", "yr-3")
                  + f'<div class="R"><h2>Busiest Phase 3 sponsors<small>new industry trials</small>{legend(y)}</h2>'
-                   f'<div class="chart" style="gap:4px">{paired_rows(rows, y - 1)}</div>{_nav(4)}</div>',
+                   f'<div class="chart" style="gap:4px">{paired_rows(rows, y - 1)}</div>{_nav(5)}</div>',
                  ".pr .t b{height:24px} .pr .t i{height:11px} .pr .k{font-size:32px} .pr .v{font-size:32px}")
 
 
@@ -210,7 +250,7 @@ def approvals_slide(data: dict) -> str:
     return _page(_left(data, str(a["total"]), "novel drugs approved by FDA",
                        f"{a['prev']} in {y - 1}\n{a['priority']} priority review · {a['orphan']} orphan", "yr-4")
                  + f'<div class="R"><h2>By month<small>new molecules and biologics, CDER</small></h2>'
-                   f'<div class="cols">{cols}</div><div class="box">Among them: {names}</div>{_nav(5)}</div>',
+                   f'<div class="cols">{cols}</div><div class="box">Among them: {names}</div>{_nav(6)}</div>',
                  ".was{white-space:pre-line}" + extra)
 
 
@@ -228,10 +268,17 @@ def deals_slide(data: dict) -> str:
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 .dl .t b{{display:block;height:34px;background:{yr.BLUE}}}
 .dl .v{{font:500 38px 'IBM Plex Mono';text-align:right}} .dl .v small{{display:block;font:500 20px 'IBM Plex Mono';color:{bs.MUTED}}}"""
-    return _page(_left(data, str(d["billion"]), "biopharma buyouts of $1B or more agreed",
-                       "US-listed companies;\nvalues from their own 8-Ks", "yr-5")
+    prev = d.get("prev")
+    if prev:
+        a, b = yr.deal_sizes(d["items"]), yr.deal_sizes(prev["items"])
+        m = lambda v: wb.money(v).replace(".0B", "B")  # noqa: E731
+        was = (f"{b['billion']} in {y - 1}\n$10B+: {a['ten']} ({b['ten']})\nmedian {m(a['median'])} ({m(b['median'])})\n"
+               f"together {m(a['total'])} ({m(b['total'])})")
+    else:
+        was = "US-listed companies;\nvalues from their own 8-Ks"
+    return _page(_left(data, str(d["billion"]), "biopharma buyouts of $1B or more agreed", was, "yr-5")
                  + f'<div class="R"><h2>The biggest<small>agreed in {y}, by deal value</small></h2>'
-                   f'<div class="chart">{bars}</div>{_nav(6)}</div>', ".was{white-space:pre-line}" + extra)
+                   f'<div class="chart">{bars}</div>{_nav(7)}</div>', ".was{white-space:pre-line}" + extra)
 
 
 def stopped_slide(data: dict) -> str:
@@ -252,7 +299,7 @@ def stopped_slide(data: dict) -> str:
                  + f'<div class="R"><h2>Why trials were terminated<small>as stated</small>{legend(y)}</h2>'
                    f'<div class="chart">{paired_rows(rows, y - 1)}</div>'
                    f'<div style="font:500 24px IBM Plex Mono;color:{bs.MUTED};padding:4px 0 8px">The largest:</div>'
-                   f'{"".join(fails)}{_nav(7)}</div>',
+                   f'{"".join(fails)}{_nav(8)}</div>',
                  ".was{white-space:pre-line;font-size:26px} .box{font-size:28px;padding:12px 0 13px}")
 
 
@@ -276,7 +323,7 @@ p.m{{font:500 34px 'IBM Plex Mono';color:{yr.ICE};margin-top:22px}}
 
 
 def slides(data: dict) -> list[str]:
-    return [opening(data), surprises_slide(data), areas_slide(data), obesity_slide(data), sponsors_slide(data), approvals_slide(data),
+    return [opening(data), surprises_slide(data), *([ai_slide(data)] if data.get("ai_nam") else []), areas_slide(data), obesity_slide(data), sponsors_slide(data), approvals_slide(data),
             deals_slide(data), stopped_slide(data), closing(data)]
 
 

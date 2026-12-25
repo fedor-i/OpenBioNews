@@ -27,6 +27,7 @@ import os
 import re
 import sys
 import time
+import urllib.parse
 from datetime import date, datetime, timezone
 from pathlib import Path
 
@@ -96,7 +97,7 @@ def stop_bucket(why: str) -> str:
 
 
 def _n_word(n: int) -> str:
-    return ["No", "One", "Two", "Three", "Four", "Five", "Six"][n] if n < 7 else str(n)
+    return ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven"][n] if n < 8 else str(n)
 
 
 def pct(now: int, before: int) -> str:
@@ -347,6 +348,151 @@ def collect_deals(year: int, end: date, ua: str) -> dict:
 
 
 # --------------------------------------------------------------------------- #
+# AI and new approach methodologies (NAMs): what the records show
+# --------------------------------------------------------------------------- #
+FR_API = "https://www.federalregister.gov/api/v1/documents.json"
+AI_TERMS = ['"artificial intelligence"', '"machine learning"', '"super intelligence"']
+NAM_TERMS = ['"new approach methodologies"', '"nonclinical testing terminology"', '"streamlined nonclinical"']
+# FDA documents that are about AI or NAMs (not ones that only mention them in passing,
+# such as a device classification listing animal testing among its special controls).
+AI_TITLE = re.compile(r"\bAI\b|AI-Enabled|Artificial Intelligence|Machine Learning|Super Intelligence|\bSI\b", re.I)
+NAM_TITLE = re.compile(r"New Approach Methodolog|Nonclinical Testing Terminology|Streamlined Nonclinical", re.I)
+# Drug developers built on AI as their core platform, as they describe themselves: the
+# list is ours and is stated on the page.
+AI_FIRST = ["Insilico", "Recursion", "Isomorphic", "Iambic", "Schrodinger", "Relay Therapeutics", "BenevolentAI",
+            "XtalPi", "Absci", "Generate Biomedicines", "insitro", "Exscientia", "Valo Health", "Verge Genomics",
+            "Formation Bio", "Enveda", "BigHat", "Chai Discovery", "Xaira"]
+AI_DEVICES = "https://www.fda.gov/media/178541/download?attachment"     # FDA's AI (now "SI")-enabled device list, CSV
+AI_DEVICES_PAGE = ("https://www.fda.gov/medical-devices/super-intelligence-enabled-medical-devices/"
+                   "list-super-intelligence-enabled-medical-devices")
+
+
+def _fr(params: list[tuple[str, str]]) -> dict:
+    return wb.get_json(FR_API, raw_query=urllib.parse.urlencode(params))
+
+
+def fda_documents(terms: list[str], year: int, end: date, title: re.Pattern | None = None) -> list[dict]:
+    """FDA's Federal Register documents in the span that mention any of ``terms``; with
+    ``title``, only those whose title is about it. One row per document."""
+    seen: dict[str, dict] = {}
+    for term in terms:
+        page = _fr([("conditions[agencies][]", "food-and-drug-administration"), ("conditions[term]", term),
+                    ("conditions[publication_date][gte]", f"{year}-01-01"),
+                    ("conditions[publication_date][lte]", f"{year}-{end:%m-%d}"), ("per_page", "200"),
+                    ("order", "oldest"), *[("fields[]", f) for f in ("title", "type", "publication_date",
+                                                                       "html_url", "document_number")]])
+        for r in page.get("results", []) or []:
+            seen.setdefault(r["document_number"], r)
+        time.sleep(0.3)
+    rows = sorted(seen.values(), key=lambda r: r["publication_date"])
+    return [r for r in rows if not title or title.search(r["title"])]
+
+
+def executive_orders(term: str, year: int) -> list[dict]:
+    page = _fr([("conditions[presidential_document_type]", "executive_order"), ("conditions[term]", term),
+                ("conditions[signing_date][gte]", f"{year}-01-01"), ("conditions[signing_date][lte]", f"{year}-12-31"),
+                *[("fields[]", f) for f in ("title", "signing_date", "publication_date", "html_url",
+                                              "executive_order_number", "document_number")]])
+    return [r for r in page.get("results", []) or [] if re.search(term.strip('"'), r["title"], re.I)]
+
+
+def ai_devices(year: int, end: date) -> dict:
+    """FDA's list of AI-enabled devices, by final-decision date: this year to the list's
+    latest decision, against the same months of the two years before."""
+    import csv  # noqa: PLC0415
+    import io  # noqa: PLC0415
+    import urllib.request  # noqa: PLC0415
+    req = urllib.request.Request(AI_DEVICES, headers={"User-Agent": "Mozilla/5.0 OpenBioNews"})
+    text = urllib.request.urlopen(req, timeout=60).read().decode("utf-8-sig")
+    rows = list(csv.reader(io.StringIO(text)))[1:]
+    def iso(d):  # noqa: E306 - "09/30/2026" -> "2026-09-30"
+        m, dd, yy = d.split("/")
+        return f"{yy}-{int(m):02d}-{int(dd):02d}"
+    dates = [(iso(r[0]), r[4] if len(r) > 4 else "") for r in rows if r and "/" in r[0]]
+    latest = min(max(d for d, _ in dates), f"{year}-{end:%m-%d}")
+    mmdd = latest[5:]
+    count = lambda y: sum(1 for d, _ in dates if d[:4] == str(y) and d[5:] <= mmdd)  # noqa: E731
+    panels = collections.Counter(p for d, p in dates if d[:4] == str(year) and d[5:] <= mmdd)
+    return {"now": count(year), "prev": count(year - 1), "prev2": count(year - 2), "through": latest,
+            "panels": panels.most_common(3), "url": AI_DEVICES_PAGE}
+
+
+def _ct_count(adv: str, term: str | None = None) -> int:
+    params = {"filter.advanced": adv, "countTotal": "true", "pageSize": 1, "fields": "NCTId"}
+    if term:
+        params["query.term"] = term
+    return int(wb.get_json(wb.CT_API, params=params).get("totalCount") or 0)
+
+
+def ai_trials(year: int, end: date) -> dict:
+    span = lambda y: f"AREA[StudyFirstPostDate]RANGE[{y}-01-01,{y}-{end:%m-%d}]"  # noqa: E731
+    term = '"artificial intelligence" OR "super intelligence" OR "machine learning" OR "deep learning"'
+    out = {}
+    for key, adv in (("all", "AREA[StudyType]INTERVENTIONAL"),
+                     ("industry", "AREA[StudyType]INTERVENTIONAL AND AREA[LeadSponsorClass]INDUSTRY")):
+        out[key] = [_ct_count(f"{adv} AND {span(year)}", term), _ct_count(f"{adv} AND {span(year - 1)}", term)]
+        out[key + "_base"] = [_ct_count(f"{adv} AND {span(year)}"), _ct_count(f"{adv} AND {span(year - 1)}")]
+    # Phase 3s from AI-first developers registered in the year, and all their new trials
+    phase3, trials = [], {year: set(), year - 1: set()}
+    for name in AI_FIRST:
+        page = wb.get_json(wb.CT_API, params={"query.lead": name, "pageSize": 200, "fields": CT_YEAR_FIELDS + ",Phase",
+                                              "filter.advanced": f"AREA[StudyFirstPostDate]RANGE[{year - 1}-01-01,"
+                                                                 f"{year}-{end:%m-%d}]"})
+        for st in page.get("studies", []) or []:
+            rec = trial_record(st)
+            y = int(rec["first"][:4])
+            if rec["first"][5:] <= f"{end:%m-%d}":
+                trials[y].add(rec["cite"])
+            phases = st.get("protocolSection", {}).get("designModule", {}).get("phases") or []
+            if "PHASE3" in phases and rec["first"][:4] == str(year) and rec["cite"] not in {p["cite"] for p in phase3}:
+                phase3.append({k: v for k, v in rec.items() if k not in ("area", "obesity", "stop")})
+        time.sleep(0.3)
+    out["ai_first"] = {"phase3": sorted(phase3, key=lambda r: r["first"]),
+                       "trials": [len(trials[year]), len(trials[year - 1])], "list": AI_FIRST}
+    return out
+
+
+def ai_companies(year: int, end: date, ua: str) -> dict:
+    """Biopharma companies (SIC 2834-2836) whose 10-K mentions each phrase, this year and last."""
+    def cos(q, y):
+        out = set()
+        for m in range(1, 13):
+            s, e = f"{y}-{m:02d}-01", (date(y, m + 1, 1) if m < 12 else date(y + 1, 1, 1)).toordinal() - 1
+            e = min(date.fromordinal(e), date(y, end.month, end.day))
+            if date.fromisoformat(s) > e:
+                break
+            hits = None
+            for attempt in range(3):          # EDGAR's search answers a heavy query with a 500 now and then
+                try:
+                    hits = wb._efts({"q": q, "forms": "10-K", "dateRange": "custom", "startdt": s, "enddt": str(e)}, ua)
+                    break
+                except wb.HTTPJSONError:
+                    time.sleep(10 * (attempt + 1))
+            if hits is None:
+                raise RuntimeError(f"EDGAR search failed for {q} {s}")
+            for h in hits:
+                src = h.get("_source") or {}
+                if wb.BIOPHARMA_SICS & set(map(str, src.get("sics") or [])):
+                    out.add((src.get("ciks") or [""])[0])
+            time.sleep(0.3)
+        return out
+    res = {}
+    for key, qs in (("ai", ('"artificial intelligence"', '"super intelligence"')),   # AI/SI: both names count
+                    ("nam", ('"new approach methodologies"',)), ("base", ('"clinical trials"',))):
+        res[key] = [len(set().union(*(cos(q, y) for q in qs))) for y in (year, year - 1)]
+    return res
+
+
+def collect_ai_nam(year: int, end: date, ua: str, sec: dict | None = None) -> dict:
+    eo = executive_orders('"Super Intelligence"', year)
+    return {"fda_ai": fda_documents(AI_TERMS, year, end, AI_TITLE),
+            "fda_nam": fda_documents(NAM_TERMS, year, end, NAM_TITLE),
+            "fda_nam_prev": fda_documents(NAM_TERMS, year - 1, date(year - 1, 12, 31), NAM_TITLE),
+            "eo": eo, "devices": ai_devices(year, end), "trials": ai_trials(year, end),
+            "sec": sec or ai_companies(year, end, ua)}
+
+
+# --------------------------------------------------------------------------- #
 # The year's issues of the weekly brief
 # --------------------------------------------------------------------------- #
 def issues_summary(data_dir: Path, year: int) -> dict:
@@ -371,7 +517,8 @@ def headline_numbers(data: dict) -> list[tuple[str, str, str]]:
             (f"{t['results']['total']:,}", "Phase 3 trials posted results", f"{t['results']['prev']:,} in {prev}"),
             (f"{a['total']}", "novel drugs approved by FDA", f"{a['prev']} in {prev}"),
             (f"{t['stopped']['total']}", "Phase 3 trials terminated", f"{t['stopped']['prev']} in {prev}"),
-            (f"{d['billion']}", "biopharma companies agreed to be bought for $1B or more", "")]
+            (f"{d['billion']}", "biopharma companies agreed to be bought for $1B or more",
+             f"{d['prev']['billion']} in {prev}" if d.get("prev") else "")]
 
 
 def _trial_li(it: dict, extra: str = "") -> str:
@@ -430,7 +577,8 @@ def sections(data: dict) -> list[tuple[str, str, str, list[str], list[str]]]:
                 f"{d['billion']}, by the value their own 8-K filings state"
                 + (f", plus {len(d.get('unstated', []))} whose filings state no total" if d.get("unstated") else "")
                 + (f". Closed in {y} but agreed in {prev}: "
-                   + "; ".join(f"{r['org']} ({r['by']}, {r['value']})" for r in before) if before else "") + ".",
+                   + "; ".join(f"{r['org']} ({r['by']}, {r['value']})" for r in before) if before else "") + "."
+                + (f" Deal sizes, {deal_size_line(data)}" if deal_size_line(data) else ""),
                 deals))
     reasons = [f"<li><strong>{esc(b)}</strong>: {c} ({p} in {prev})</li>" for b, c, p in t["stopped"]["reasons"] if c or p]
     out.append(("stopped", "Phase 3 trials terminated",
@@ -444,6 +592,10 @@ def sections(data: dict) -> list[tuple[str, str, str, list[str], list[str]]]:
     out.append(("results", "Largest Phase 3 results posted", f"{t['results']['total']} industry Phase 3 trials posted "
                 f"results ({t['results']['prev']} in {prev}). The largest:",
                 [_trial_li(it) for it in t["results"]["largest"][:6]]))
+    a_items, n_items, a_what, n_what = ai_nam_lines(data)
+    if a_items:
+        out.insert(2, ("ai", "AI/SI", a_what, a_items))
+        out.insert(3, ("nams", "New approach methodologies", n_what, n_items))
     pick = {"largest": 5, "deals": 8, "results": 4}
     full = []
     for sid, head, what, lis in out:
@@ -457,11 +609,123 @@ def sections(data: dict) -> list[tuple[str, str, str, list[str], list[str]]]:
     return full
 
 
+def fr_title(doc: dict) -> str:
+    """A Federal Register title, short: the notice's subject ("...; Draft Guidance for Industry;
+    Availability" -> the guidance's name), or a device rule's last part ("Medical Devices;
+    Radiology Devices; Classification of the ..." -> "Classification of the ...")."""
+    parts = [p.strip() for p in doc["title"].split(";")]
+    if parts[0] == "Medical Devices" or parts[0].endswith(" Devices"):
+        return parts[-1]
+    return parts[0]
+
+
+def _fr_li(doc: dict, note: str = "") -> str:
+    esc = html.escape
+    if doc.get("executive_order_number"):
+        meta = (f"Executive Order {doc['executive_order_number']}, signed {wb._md(doc['signing_date'])} · "
+                f"Federal Register, {wb._md(doc['publication_date'])}")
+    else:
+        meta = f"{doc.get('type', '')} · Federal Register, {wb._md(doc['publication_date'])}{note}"
+    return (f'<li><a href="{esc(doc["html_url"])}"><strong>{esc(fr_title(doc))}</strong></a>'
+            f'<div class="facts">{esc(meta)} · {esc(doc["document_number"])}</div></li>')
+
+
+def _first_of_each(docs: list[dict]) -> list[dict]:
+    """One row per subject: a comment-period extension, or a direct final rule's companion
+    proposed rule, is the same item (the final rule is kept)."""
+    order = sorted(docs, key=lambda d: (d["publication_date"], d.get("type") != "Rule"))
+    seen, out = set(), []
+    for d in order:
+        k = fr_title(d)
+        if k not in seen:
+            seen.add(k)
+            out.append(d)
+    return out
+
+
+def ai_nam_lines(data: dict) -> tuple[list[str], list[str], str, str]:
+    """(AI/SI items, NAM items, AI explanation, NAM explanation) as HTML list items."""
+    esc, ai, prev = html.escape, data.get("ai_nam") or {}, data["year"] - 1
+    if not ai:
+        return [], [], "", ""
+    dev, tr, sec = ai["devices"], ai["trials"], ai.get("sec") or {}
+    a_items = [_fr_li(e) for e in ai.get("eo", [])]
+    a_items.append(f'<li><a href="{esc(dev["url"])}"><strong>{dev["now"]} AI/SI-enabled medical devices authorized</strong></a>'
+                   f'<div class="facts">Jan 1–{esc(wb._md(dev["through"]))}, FDA\'s list ({dev["prev"]} in the same months of '
+                   f'{prev}, {dev["prev2"]} in {prev - 1}); {dev["panels"][0][1]} in {esc(dev["panels"][0][0].lower())}</div></li>')
+    a_items += [_fr_li(d) for d in _first_of_each(ai.get("fda_ai", []))]
+    share = lambda n, base: f"{100 * n / base:.1f}%" if base else ""  # noqa: E731
+    a_items.append(f'<li><strong>{tr["all"][0]:,} trials using AI/SI or machine learning registered</strong>'
+                   f'<div class="facts">Interventional trials whose record mentions it: {share(tr["all"][0], tr["all_base"][0])} of all '
+                   f'({tr["all"][1]:,}, {share(tr["all"][1], tr["all_base"][1])}, in {prev}); industry-sponsored '
+                   f'{tr["industry"][0]} ({tr["industry"][1]})</div></li>')
+    af = tr["ai_first"]
+    a_items += [_trial_li(it, f" · registered {wb._md(it['first'])}") for it in af["phase3"]]
+    if sec.get("ai") and sec.get("base"):
+        a_items.append(f'<li><strong>{sec["ai"][0]} biopharma companies mention AI/SI in their annual report</strong>'
+                       f'<div class="facts">{share(sec["ai"][0], sec["base"][0])} of those whose 10-K mentions clinical trials '
+                       f'({sec["ai"][1]}, {share(sec["ai"][1], sec["base"][1])}, in {prev}); SEC EDGAR full-text search</div></li>')
+    n_items = [_fr_li(d, " · direct final rule, with a proposed rule" if "Terminology" in d["title"] else "")
+               for d in _first_of_each(ai.get("fda_nam", []))]
+    if sec.get("nam"):
+        n_items.append(f'<li><strong>{sec["nam"][0]} biopharma annual reports mention new approach methodologies</strong>'
+                       f'<div class="facts">{sec["nam"][1]} in {prev}; 10-Ks, SEC EDGAR full-text search</div></li>')
+    n_items += [_fr_li(d, " · the year before") for d in ai.get("fda_nam_prev", [])]
+    a_what = (f"What the records show about AI, which the executive branch now calls Super Intelligence (SI), "
+              f"{_span(data)}. First Phase 3s from AI-first developers ({len(af['list'])} companies built on AI, our list: "
+              f"{', '.join(af['list'])}): "
+              f"{len(af['phase3'])}; their new trials of any phase: {af['trials'][0]} ({af['trials'][1]} in {prev}).")
+    n_what = ("New approach methodologies (NAMs): non-animal methods such as cell and organ models and computer "
+              "models. FDA's documents on them, and how many companies now mention them.")
+    return a_items, n_items, a_what, n_what
+
+
+def deal_sizes(items: list[dict]) -> dict:
+    """How big the year's $1B+ buyouts were: how many, how many of $10B or more, the
+    median and the total, by the value each filing states (Organon's is an enterprise
+    value; the rest are equity values)."""
+    usd = sorted((r["usd"] for r in items if r["usd"] >= 1e9), reverse=True)
+    if not usd:
+        return {"billion": 0}
+    mid = len(usd) // 2
+    median = usd[mid] if len(usd) % 2 else (usd[mid - 1] + usd[mid]) / 2
+    return {"billion": len(usd), "ten": sum(u >= 10e9 for u in usd), "five": sum(u >= 5e9 for u in usd),
+            "median": median, "total": sum(usd), "largest": usd[0]}
+
+
+def deal_size_line(data: dict) -> str:
+    d, y = data["deals"], data["year"]
+    prev = d.get("prev")
+    if not prev:
+        return ""
+    a, b = deal_sizes(d["items"]), deal_sizes(prev["items"])
+    if not (a["billion"] and b["billion"]):
+        return ""
+    m = lambda v: wb.money(v).replace(".0B", "B")  # noqa: E731
+    return (f"{y}: {a['billion']} deals of $1B or more, {a['ten']} of them $10B or more, median {m(a['median'])}, "
+            f"together {m(a['total'])}. {y - 1}: {b['billion']}, {b['ten']} of $10B or more, median {m(b['median'])}, "
+            f"together {m(b['total'])}; the largest was {prev['items'][0]['org']} ({prev['items'][0]['by']}, "
+            f"{prev['items'][0]['value']}).")
+
+
 def surprises(data: dict) -> list[dict]:
     """The year's least expected turns, each a fact from the data with its record:
     {"head", "detail", "url"}. Only the ones the data supports are returned."""
     t, d, prev = data["trials"], data["deals"], data["year"] - 1
     out = []
+    ai = data.get("ai_nam") or {}
+    for e in ai.get("eo", [])[:1]:
+        dev = ai.get("devices") or {}
+        out.append({"head": "The government renamed AI: it's “Super Intelligence” now",
+                    "detail": f"Executive Order {e.get('executive_order_number', '')} ({wb._md(e['signing_date'])}) tells "
+                              "federal agencies to use “Super Intelligence” and “SI” in place of “AI”"
+                              + ("; FDA's AI-enabled device list is now the “List of Super Intelligence-Enabled "
+                                 "Medical Devices”." if dev else "."), "url": e["html_url"]})
+    nam = (ai.get("sec") or {}).get("nam")
+    if nam and nam[1] and nam[0] >= 5 * nam[1]:
+        out.append({"head": f"Annual reports citing NAMs went from {nam[1]} to {nam[0]}",
+                    "detail": "Biopharma 10-Ks that mention new approach methodologies, the non-animal methods FDA "
+                              "set out in a draft guidance in March and wrote into its rules in September.", "url": ""})
     deals = [r for r in d["items"] if r["usd"] >= 1e9]
     if len(deals) > 1 and deals[0]["usd"] >= 2.5 * deals[1]["usd"]:
         a, b = deals[0], deals[1]
@@ -513,16 +777,21 @@ def surprises(data: dict) -> list[dict]:
         out.append({"head": f"{a} was the only area with fewer new Phase 3s",
                     "detail": f"{c}, from {p} in {prev}, while new Phase 3s overall rose {pct(t['new']['total'], t['new']['prev']).lstrip('+')}.",
                     "url": ""})
-    return out[:5]
+    return out[:6]
 
 
 def _method() -> str:
     return ("<p class=\"what\">How these were counted: ClinicalTrials.gov industry-sponsored Phase 3 (Phase 2/3 "
             "included) by first-posted date, results first-posted date, and terminated trials by their recorded "
             "end date; openFDA original NDAs and BLAs that FDA classed Type 1, one per active ingredient; SEC "
-            "EDGAR full-text search of 8-K merger filings by pharmaceutical, biological and diagnostic companies "
-            "(SIC 2834-2836), with the buyer and value read from each filing. Each count uses the same rule "
-            "for both years. Records change: a trial can be registered late or its status updated.</p>")
+            "EDGAR full-text search of 8-K merger and scheme-of-arrangement filings by pharmaceutical, biological "
+            "and diagnostic companies (SIC 2834-2836): cash buyouts only (all-stock mergers of equals left out), "
+            "upfront value as the filing states it, the buyer and dates read from each filing and checked by hand, "
+            "the year before the same way. AI/SI: FDA documents in the Federal Register about it, FDA's list of "
+            "AI-enabled (now SI-enabled) devices by decision date, trial records that mention artificial or super "
+            "intelligence or machine learning, and 10-Ks that mention either name; AI-first developers are our list, "
+            "named on the page. NAMs: FDA documents about them and 10-Ks that mention them. Each count uses the same "
+            "rule for both years. Records change: a trial can be registered late or its status updated.</p>")
 
 
 def render_page(data: dict) -> str:
@@ -563,9 +832,18 @@ def share_lines(data: dict) -> list[str]:
     lines = [f"Companies registered {t['new']['total']:,} new Phase 3 trials, {pct(t['new']['total'], t['new']['prev'])} "
              f"on {prev}. Obesity trials went from {ob['prev']} to {ob['total']}."]
     lines.append(f"FDA approved {a['total']} novel drugs ({a['prev']} in {prev}).")
+    ai = data.get("ai_nam") or {}
+    if ai.get("eo"):
+        nam = (ai.get("sec") or {}).get("nam")
+        lines.append("AI got a new official name, “Super Intelligence” (Executive Order "
+                     f"{ai['eo'][0].get('executive_order_number', '')})"
+                     + (f"; annual reports citing NAMs, the non-animal methods FDA backed this year, went from "
+                        f"{nam[1]} to {nam[0]}." if nam else "."))
     top = next((r for r in d["items"] if r["usd"] >= 1e9), None)
     if top:
-        lines.append(f"{d['billion']} biopharma companies agreed to be bought for $1B or more; the biggest, "
+        prev_n = (d.get("prev") or {}).get("billion")
+        lines.append(f"{d['billion']} biopharma companies agreed to be bought for $1B or more"
+                     + (f" ({prev_n} in {prev})" if prev_n else "") + f"; the biggest, "
                      f"{top['key']['org']}, by {wb._buyer(top['by'])} ({top['value']}).")
     eff = next((c for b, c, _ in t["stopped"]["reasons"] if b == "efficacy or futility"), 0)
     eff_prev = next((p for b, _, p in t["stopped"]["reasons"] if b == "efficacy or futility"), 0)
@@ -688,7 +966,8 @@ def card_numbers(data: dict) -> list[tuple[str, str, str]]:
             (f"{a['total']}", "Novel FDA approvals", f"{a['prev']} in {prev}"),
             (f"{t['results']['total']}", "Phase 3 results posted", f"{t['results']['prev']} in {prev}"),
             (f"{eff[0]}", "Phase 3s ended for efficacy or futility", f"{eff[1]} in {prev}"),
-            (f"{d['billion']}", "$1B+ biopharma buyouts agreed", "SEC filings")]
+            (f"{d['billion']}", "$1B+ biopharma buyouts agreed",
+             f"{d['prev']['billion']} in {prev}" if d.get("prev") else "SEC filings")]
 
 
 def card_rows(data: dict) -> list[tuple[str, str, str, str]]:
@@ -801,7 +1080,11 @@ def main(argv=None) -> int:
                 "trials": collect_trials(args.year, end), "approvals": collect_approvals(args.year, end),
                 "deals": (json.loads(Path(args.deals).read_text("utf-8")) if args.deals
                           else collect_deals(args.year, end, ua)),
-                "issues": issues_summary(out / "data", args.year)}
+                "issues": issues_summary(out / "data", args.year),
+                "ai_nam": collect_ai_nam(args.year, end, ua)}
+        prev_deals = out / "year" / f"{args.year - 1}-deals.json"     # the year before, checked the same way
+        if prev_deals.exists():
+            data["deals"]["prev"] = json.loads(prev_deals.read_text("utf-8"))
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(data, indent=1, ensure_ascii=False), "utf-8")
     data = json.loads(path.read_text("utf-8"))

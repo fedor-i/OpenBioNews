@@ -1048,6 +1048,28 @@ def test_year_review_surprises_state_only_what_the_records_show():
     assert heads[4] == "Brain & nerves was the only area with fewer new Phase 3s" and "rose 22%" in details
 
 
+def test_year_review_ai_nam_and_deal_sizes():
+    import year_review as yr
+    rule = {"title": "Medical Devices; Radiology Devices; Classification of the Radiological Machine Learning-Based "
+                     "Quantitative Imaging Software", "publication_date": "2026-06-17", "type": "Rule",
+            "document_number": "2026-12166", "html_url": "u"}
+    assert yr.fr_title(rule).startswith("Classification of the Radiological Machine Learning")
+    guide = {"title": "General Considerations for the Use of New Approach Methodologies in Drug Development; Draft "
+                      "Guidance for Industry; Availability", "publication_date": "2026-03-19", "type": "Notice",
+             "document_number": "a", "html_url": "u"}
+    assert yr.fr_title(guide) == "General Considerations for the Use of New Approach Methodologies in Drug Development"
+    # A direct final rule and its companion proposal are one item; the final rule is kept.
+    prop = {"title": "Nonclinical Testing Terminology", "publication_date": "2026-09-22", "type": "Proposed Rule",
+            "document_number": "p", "html_url": "u"}
+    final = {**prop, "type": "Rule", "document_number": "f"}
+    assert [d["document_number"] for d in yr._first_of_each([prop, final, guide])] == ["a", "f"]
+    assert yr.AI_TITLE.search("AI-Enabled Optimization of Early-Phase Clinical Trials Pilot Program")
+    assert not yr.NAM_TITLE.search("Medical Devices; Orthopedic Devices; Classification of the Bone Void Filler")
+    d = lambda v: {"usd": yr.deal_value(v)}  # noqa: E731
+    sizes = yr.deal_sizes([d("$41.0B"), d("$10.1B"), d("$2.2B"), d("$929M")])
+    assert sizes["billion"] == 3 and sizes["ten"] == 2 and sizes["median"] == 10.1e9 and round(sizes["total"] / 1e9, 1) == 53.3
+
+
 def test_every_test_runs_in_ci():
     """CI runs this file directly; a test defined below the runner block never runs there
     (30 of 40 ran until Dec 14, 2026)."""
