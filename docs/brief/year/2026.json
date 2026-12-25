@@ -800,23 +800,38 @@
    "by_sponsor": [
     [
      "Novartis",
-     9
+     9,
+     "pelacarsen",
+     4,
+     4
     ],
     [
      "Merck Sharp & Dohme",
-     8
+     8,
+     "pembrolizumab",
+     8,
+     4
     ],
     [
      "Gilead Sciences",
-     3
+     3,
+     "lepetegravir",
+     2,
+     0
     ],
     [
      "Alector",
-     2
+     2,
+     "latozinemab",
+     1,
+     1
     ],
     [
      "Crinetics",
-     2
+     2,
+     "paltusotine",
+     2,
+     0
     ]
    ]
   },
