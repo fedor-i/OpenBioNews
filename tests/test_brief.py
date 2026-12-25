@@ -1020,6 +1020,34 @@ def test_year_review_is_linked_from_the_brief():
     assert "in review" not in wb.render_index([brief])
 
 
+def test_year_review_surprises_state_only_what_the_records_show():
+    import year_review as yr
+    deal = lambda org, by, value, closed="": {"key": {"org": org}, "by": by, "value": value,  # noqa: E731
+                                              "usd": yr.deal_value(value), "signed": "2026-11-24", "closed": closed, "url": "u"}
+    data = {"year": 2026, "deals": {"items": [deal("Insmed", "Sanofi", "$41.0B"),
+                                              deal("Organon", "Sun", "$11.75B (enterprise value)", "2026-12-11")]},
+            "trials": {"new": {"total": 1240, "prev": 1018, "areas": [["Cancer", 317, 248], ["Brain & nerves", 98, 115]]},
+                       "obesity": {"total": 93, "prev": 50, "sponsors": [["Novo Nordisk", 20, 5], ["Pfizer", 12, 0],
+                                                                          ["Eli Lilly", 11, 16]]},
+                       "stopped": {"by_sponsor": [["Novartis", 9, "pelacarsen", 4, 4], ["Merck Sharp & Dohme", 8, "pembrolizumab", 8, 4]],
+                                   "largest_failed": [
+                                       {"key": {"org": "Novo Nordisk", "what": "Ziltivekimab", "cond": "Heart Failure"}, "n": 4874,
+                                        "note": "No longer looking for participants.", "url": "z"},
+                                       {"key": {"org": "Novartis", "what": "Pelacarsen", "cond": "Lp(a)"}, "n": 4309, "url": "p",
+                                        "note": "Study terminated following the outcome of the Lp(a)HORIZON study, which did not meet "
+                                                "its primary endpoint"}]}}}
+    heads = [x["head"] for x in yr.surprises(data)]
+    details = " ".join(x["detail"] for x in yr.surprises(data))
+    assert heads[0] == "One deal dwarfed the rest: Sanofi agreed to pay $41.0B for Insmed"     # not closed: agreed
+    assert "3.5 times" in details and "Organon, $11.75B enterprise value" in details
+    assert heads[1] == "Pfizer went from no obesity Phase 3s to 12" and "Eli Lilly, the 2025 leader" in details
+    assert heads[2] == "Novo Nordisk ended a 4,874-patient Phase 3 of ziltivekimab without saying why"
+    # Merck's 8 stops all involve pembrolizumab, but only 4 were for futility: say so, not "all 8 failed".
+    assert "Novartis ended 4 pelacarsen Phase 3s, all after Lp(a)HORIZON missed its primary endpoint" in details
+    assert "Merck Sharp & Dohme ended 8 Phase 3s, every one with pembrolizumab, 4 of them for efficacy or futility" in details
+    assert heads[4] == "Brain & nerves was the only area with fewer new Phase 3s" and "rose 22%" in details
+
+
 def test_every_test_runs_in_ci():
     """CI runs this file directly; a test defined below the runner block never runs there
     (30 of 40 ran until Dec 14, 2026)."""

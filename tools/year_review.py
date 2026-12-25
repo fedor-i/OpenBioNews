@@ -95,6 +95,10 @@ def stop_bucket(why: str) -> str:
     return "other"
 
 
+def _n_word(n: int) -> str:
+    return ["No", "One", "Two", "Three", "Four", "Five", "Six"][n] if n < 7 else str(n)
+
+
 def pct(now: int, before: int) -> str:
     """+22%, -19%; "" when there's nothing to compare with."""
     if not before:
@@ -138,6 +142,19 @@ def trial_record(study: dict) -> dict:
             "note": why, "stop": stop_bucket(why) if status.get("overallStatus") == "TERMINATED" else ""}
 
 
+def _main_drug(items: list[dict]) -> list:
+    """[drug, how many of the items name it, how many of those were stopped for efficacy
+    or futility]: the drug a sponsor's records share most (Novartis's terminated
+    trials: pelacarsen, 4 of 9, all 4 for efficacy)."""
+    words = collections.Counter(w for i in items for w in {x.lower() for x in re.findall(r"[A-Za-z][\w-]{4,}",
+                                                                                          i["key"]["what"])})
+    if not words:
+        return ["", 0, 0]
+    drug, n = words.most_common(1)[0]
+    eff = sum(1 for i in items if drug in i["key"]["what"].lower() and i.get("stop") == "efficacy or futility")
+    return [drug, n, eff]
+
+
 def trials_summary(new: list[dict], new_prev: list[dict], results: list[dict], results_prev_total: int,
                    stopped: list[dict], stopped_prev: list[dict], top: int = 8) -> dict:
     def biggest(items, n=top):
@@ -162,7 +179,8 @@ def trials_summary(new: list[dict], new_prev: list[dict], results: list[dict], r
                     "largest": biggest(stopped),
                     # the failures, not the paperwork: a study closed because its question was answered elsewhere
                     "largest_failed": biggest([i for i in stopped if i["stop"] in ("efficacy or futility", "no reason given")]),
-                    "by_sponsor": [[s, c] for s, c in collections.Counter(i["key"]["org"] for i in stopped).most_common(5)]},
+                    "by_sponsor": [[s, c, *_main_drug([i for i in stopped if i["key"]["org"] == s])]
+                                   for s, c in collections.Counter(i["key"]["org"] for i in stopped).most_common(5)]},
         "obesity": {"total": len(ob), "prev": len(ob_prev),
                     "participants": sum(i["n"] for i in ob), "participants_prev": sum(i["n"] for i in ob_prev),
                     "sponsors": [[s, c, collections.Counter(i["key"]["org"] for i in ob_prev)[s]]
@@ -439,6 +457,65 @@ def sections(data: dict) -> list[tuple[str, str, str, list[str], list[str]]]:
     return full
 
 
+def surprises(data: dict) -> list[dict]:
+    """The year's least expected turns, each a fact from the data with its record:
+    {"head", "detail", "url"}. Only the ones the data supports are returned."""
+    t, d, prev = data["trials"], data["deals"], data["year"] - 1
+    out = []
+    deals = [r for r in d["items"] if r["usd"] >= 1e9]
+    if len(deals) > 1 and deals[0]["usd"] >= 2.5 * deals[1]["usd"]:
+        a, b = deals[0], deals[1]
+        verb = "paid" if a.get("closed") else "agreed to pay"
+        out.append({"head": f"One deal dwarfed the rest: {a['by']} {verb} {a['value'].split()[0]} for {a['key']['org']}",
+                    "detail": f"{a['usd'] / b['usd']:.1f} times the year's next-biggest ({b['key']['org']}, "
+                              f"{b['value'].replace(' (', ' ').rstrip(')')}); announced {wb._md(a['signed'])}.",
+                    "url": a["url"]})
+    ob = t["obesity"]
+    new = [(s, c) for s, c, p in ob["sponsors"] if not p and c]
+    down = [(s, c, p) for s, c, p in ob["sponsors"] if p and c < p]
+    if new:
+        names = ", ".join(s for s, _ in new[:-1]) + (" and " if len(new) > 1 else "") + new[-1][0]
+        counts = ", ".join(str(c) for _, c in new[:-1]) + (" and " if len(new) > 1 else "") + str(new[-1][1])
+        out.append({"head": f"{names} went from no obesity Phase 3s to {counts}",
+                    "detail": (f"{down[0][0]}, the {prev} leader, registered fewer: {down[0][1]}, from {down[0][2]}."
+                               if down and down[0][2] == max(p for _, _, p in ob["sponsors"]) else
+                               f"{down[0][0]} registered fewer than in {prev}: {down[0][1]}, from {down[0][2]}."
+                               if down else f"Obesity Phase 3s overall: {ob['total']}, from {ob['prev']}."),
+                    "url": ""})
+    quiet = next((it for it in t["stopped"].get("largest_failed", [])
+                  if stop_bucket(it.get("note", "")) == "no reason given"), None)
+    if quiet:
+        out.append({"head": f"{quiet['key']['org']} ended a {quiet['n']:,}-patient Phase 3 of {quiet['key']['what'].lower()} "
+                            f"without saying why",
+                    "detail": f"In {quiet['key']['cond'].lower()}. The reason in the registry, in full: "
+                              f"“{quiet['note'].strip() or 'none'}”",
+                    "url": quiet["url"]})
+    many = [row for row in t["stopped"].get("by_sponsor", []) if len(row) >= 5 and row[2] and row[3] >= 4]
+    if many:
+        import brief_slides as bs  # noqa: PLC0415
+        parts = []
+        for s, c, drug, n, eff in many[:2]:
+            hit = next((it for it in t["stopped"].get("largest_failed", []) if drug in it["key"]["what"].lower()), None)
+            if n == eff and hit and hit.get("note"):
+                why = f", all {bs.short_reason('x: ' + hit['note'])}"
+            elif eff:
+                why = f", {eff} of them for efficacy or futility"
+            else:
+                why = ""
+            lead = f"{n} {drug} Phase 3s" if n < c else f"{c} Phase 3s, every one with {drug}"
+            parts.append(f"{s} ended {lead}{why}")
+        names = " and ".join(row[0] for row in many[:2])
+        out.append({"head": f"{names} ended the most Phase 3s, around one drug each" if len(parts) > 1
+                    else parts[0], "detail": "; ".join(parts) + ".", "url": ""})
+    fell = [(a, c, p) for a, c, p in t["new"]["areas"] if a != "Other" and c < p]
+    if len(fell) == 1:
+        a, c, p = fell[0]
+        out.append({"head": f"{a} was the only area with fewer new Phase 3s",
+                    "detail": f"{c}, from {p} in {prev}, while new Phase 3s overall rose {pct(t['new']['total'], t['new']['prev']).lstrip('+')}.",
+                    "url": ""})
+    return out[:5]
+
+
 def _method() -> str:
     return ("<p class=\"what\">How these were counted: ClinicalTrials.gov industry-sponsored Phase 3 (Phase 2/3 "
             "included) by first-posted date, results first-posted date, and terminated trials by their recorded "
@@ -456,6 +533,12 @@ def render_page(data: dict) -> str:
              f"<h1>{y} in biopharma records</h1>",
              f'<p class="sub">{esc(_span(data))}, compared with the same days of {y - 1} · every item links to its '
              f'official record · <a href="./">the weekly brief</a></p>', f'<ul class="stats">{nums}</ul>']
+    sur = surprises(data)
+    if sur:
+        lis = "".join(f'<li><strong>{esc(x["head"])}</strong>' + (f' <a href="{esc(x["url"])}">record</a>' if x["url"] else "")
+                      + f'<div class="facts">{esc(x["detail"])}</div></li>' for x in sur)
+        parts.append(f'<section id="surprises"><h2>{_n_word(len(sur))} surprises in the records</h2>'
+                     f'<p class="what">What the year\'s records show that the trend lines didn\'t.</p><ol>{lis}</ol></section>')
     for sid, head, what, lis, _ in sections(data):
         parts.append(f'<section id="{sid}"><h2>{esc(head)}</h2><p class="what">{esc(what)}</p>'
                      f'<{"ol" if sid in ("largest", "approvals", "deals", "results") else "ul"}>{"".join(lis)}'
@@ -504,6 +587,11 @@ def render_edition(data: dict, per_section: int = 5) -> str:
     art = [f"<p>{esc(_span(data))} in official records, compared with the same days of {y - 1}: what was "
            f"registered, reported, stopped, approved and bought. Every item links to the record itself.</p>",
            f"<h2>The year in numbers</h2><ul>{nums}</ul>"]
+    sur = surprises(data)
+    if sur:
+        art.append(f"<h2>{_n_word(len(sur))} surprises in the records</h2><ol>" + "".join(
+            (f'<li><a href="{esc(x["url"])}"><strong>{esc(x["head"])}</strong></a>' if x["url"]
+             else f'<li><strong>{esc(x["head"])}</strong>') + f"<br>{esc(x['detail'])}</li>" for x in sur) + "</ol>")
     for sid, head, what, lis, ed in sections(data):
         more = (f'<p>More in <a href="{page_url}#{sid}">the full review</a>.</p>' if len(lis) > len(ed) else "")
         if sid == "approvals":
@@ -547,6 +635,50 @@ def edition_titles(data: dict) -> list[str]:
 # --------------------------------------------------------------------------- #
 # Share images: the edition's cover (1200x630) and a portrait post image (1080x1350)
 # --------------------------------------------------------------------------- #
+# The holiday edition's look: the brand's aubergine and paper, with snowflakes on the
+# aubergine and an icy blue where the weekly brief uses vermilion.
+BLUE = "#3A78B5"        # rules, bars and tags
+BLUE_TEXT = "#2B5F94"   # blue text on paper (about 6:1)
+ICE = "#BFDDF5"         # blue on aubergine
+
+
+def snowflake_svg(size: int, color: str = ICE, opacity: float = 1.0, stroke: float = 3.2) -> str:
+    """A six-armed snowflake: each arm with two pairs of branches and a forked tip."""
+    import math  # noqa: PLC0415
+    r, parts = 50.0, []
+    for k in range(6):
+        a = math.radians(60 * k - 90)
+        dx, dy = math.cos(a), math.sin(a)
+        parts.append(f"M0 0L{r * dx:.2f} {r * dy:.2f}")
+        for d, ln in ((0.38, 0.22), (0.64, 0.17), (0.86, 0.09)):
+            px, py = d * r * dx, d * r * dy
+            for side in (-1, 1):
+                b = a + side * math.radians(48)
+                parts.append(f"M{px:.2f} {py:.2f}L{px + ln * r * math.cos(b):.2f} {py + ln * r * math.sin(b):.2f}")
+    hexagon = " ".join(f"{9 * math.cos(math.radians(60 * k)):.2f},{9 * math.sin(math.radians(60 * k)):.2f}"
+                       for k in range(6))
+    return (f'<svg width="{size}" height="{size}" viewBox="-56 -56 112 112" style="opacity:{opacity}">'
+            f'<path d="{"".join(parts)}" fill="none" stroke="{color}" stroke-width="{stroke}" '
+            f'stroke-linecap="round"/><polygon points="{hexagon}" fill="none" stroke="{color}" '
+            f'stroke-width="{stroke * 0.8}"/></svg>')
+
+
+def snowfall(flakes: list[tuple[int, int, int, float]], color: str = ICE) -> str:
+    """Absolutely placed snowflakes, (left, top, size, opacity) each, behind the content
+    of a ``position:relative`` box."""
+    return ('<div class="snow" aria-hidden="true">' + "".join(
+        f'<span style="left:{x}px;top:{y}px">{snowflake_svg(sz, color, op, 3.2 if sz > 120 else 4.5)}</span>'
+        for x, y, sz, op in flakes) + "</div>")
+
+
+SNOW_CSS = (".snow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}"
+            ".snow span{position:absolute;display:block;line-height:0}")
+
+
+def paper_rule(cell: int) -> str:
+    """The paper's squared background with a blue margin rule."""
+    import brief_slides as bs  # noqa: PLC0415
+    return bs._grid(cell, "rgba(43,95,148,.06)", "rgba(43,95,148,.12)", (cell, BLUE))
 def card_numbers(data: dict) -> list[tuple[str, str, str]]:
     """(number, what, last year) for the six cells of the images."""
     t, a, d, ob, prev = data["trials"], data["approvals"], data["deals"], data["trials"]["obesity"], data["year"] - 1
@@ -587,18 +719,22 @@ def card_html(data: dict, kind: str = "card") -> str:
           f"OpenBioNews</div>")
     head = (f'{wm}<div class="yr">{data["year"]}</div><div class="in">in biopharma records</div>'
             f'<div class="when">{esc(_span(data))} · vs {data["year"] - 1}</div>')
+    snow = snowfall([(640, -110, 520, .18), (640, 330, 64, .5), (430, 40, 42, .45), (980, 420, 34, .4),
+                     (600, 150, 26, .5), (890, 380, 50, .45), (760, 440, 22, .45)] if post else
+                    [(170, 150, 330, .15), (300, 40, 46, .5), (40, 300, 28, .4), (250, 330, 22, .45),
+                     (330, 250, 30, .35)])
     layout = (f"""body{{display:flex;flex-direction:column}}
 .L{{background-color:{bs.AUB};{bs.grid_aubergine(24)}color:{bs.IVORY};padding:56px 64px 44px;height:500px;display:flex;flex-direction:column}}
 .wm{{font-size:40px}} .yr{{margin-top:auto;font:600 210px/.8 Jost;letter-spacing:-.04em}}
 .in{{margin-top:22px;font:600 56px/1 Jost;letter-spacing:-.02em}} .when{{margin-top:18px;font:500 24px 'IBM Plex Mono';color:{bs.LIL_TEXT}}}
-.R{{{bs.grid_paper(24)}flex:1;padding:40px 64px 34px;display:flex;flex-direction:column}}
+.R{{{paper_rule(24)}flex:1;padding:40px 64px 34px;display:flex;flex-direction:column}}
 .g b{{font-size:84px}} .g span{{font-size:22px}} .g em{{font-size:18px}} .g div{{padding:14px 10px 16px 0}}
 li{{grid-template-columns:200px minmax(0,1fr) auto}} li .t{{font-size:16px}} li .o{{font-size:28px}} li .o i{{font-size:22px}} li .r{{font-size:22px}}
 .foot{{font-size:18px}}""" if post else f"""body{{display:grid;grid-template-columns:400px 1fr}}
 .L{{background-color:{bs.AUB};{bs.grid_aubergine(22)}color:{bs.IVORY};padding:40px 36px 34px;display:flex;flex-direction:column}}
 .wm{{font-size:32px}} .yr{{margin-top:auto;font:600 150px/.8 Jost;letter-spacing:-.04em}}
 .in{{margin-top:16px;font:600 40px/1.02 Jost;letter-spacing:-.02em}} .when{{margin-top:16px;font:500 18px 'IBM Plex Mono';color:{bs.LIL_TEXT}}}
-.R{{{bs.grid_paper(22)}padding:30px 36px 22px 40px;display:flex;flex-direction:column;min-width:0}}
+.R{{{paper_rule(22)}padding:30px 36px 22px 40px;display:flex;flex-direction:column;min-width:0}}
 .g b{{font-size:56px}} .g span{{font-size:16px}} .g em{{font-size:14px}} .g div{{padding:9px 8px 10px 0}}
 li{{grid-template-columns:150px minmax(0,1fr) auto}} li .t{{font-size:13px}} li .o{{font-size:21px}} li .o i{{font-size:17px}} li .r{{font-size:17px}}
 .foot{{font-size:14px;white-space:nowrap}}""")
@@ -614,15 +750,17 @@ body{{font-family:"IBM Plex Sans",sans-serif;color:{bs.INK};background:{bs.PAPER
 .g em{{display:block;font-family:'IBM Plex Mono';font-style:normal;color:{bs.MUTED};margin-top:3px}}
 ul{{list-style:none;flex:1;display:flex;flex-direction:column}}
 li{{flex:1;display:grid;column-gap:12px;align-items:center;border-bottom:1.5px solid {bs.HAIR}}}
-li .t{{font-family:'IBM Plex Mono';font-weight:500;color:{bs.VER_TEXT};text-transform:uppercase}}
+li .t{{font-family:'IBM Plex Mono';font-weight:500;color:{BLUE_TEXT};text-transform:uppercase}}
 li .o{{font-family:Jost;font-weight:600;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}}
+.L{{position:relative;overflow:hidden}} .L > *:not(.snow){{position:relative;z-index:1}} {SNOW_CSS}
+.g b{{color:{bs.INK}}} .g div:first-child b,.g div:nth-child(2) b{{color:{BLUE_TEXT}}}
 li .o i{{font-family:'IBM Plex Sans';font-weight:400;font-style:normal;color:{bs.MUTED}}}
 li .r{{font-family:'IBM Plex Mono';font-weight:500;white-space:nowrap}}
 .foot{{margin-top:12px;font-family:'IBM Plex Mono';font-weight:500;color:{bs.MUTED};line-height:1.45}}
 .foot b{{color:{bs.INK};font-weight:500}}
 {layout}
 </style></head><body>
-<div class="L">{head}</div>
+<div class="L">{snow}{head}</div>
 <div class="R"><div class="g">{cells}</div><ul>{rows}</ul>
 <div class="foot">{"Every number from the records: ClinicalTrials.gov · openFDA · SEC EDGAR<br>" if post
 else "Records: ClinicalTrials.gov · openFDA · SEC EDGAR · "}<b>{bs.SITE_LABEL}</b></div></div>
