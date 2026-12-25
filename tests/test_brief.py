@@ -1070,6 +1070,18 @@ def test_year_review_ai_nam_and_deal_sizes():
     assert sizes["billion"] == 3 and sizes["ten"] == 2 and sizes["median"] == 10.1e9 and round(sizes["total"] / 1e9, 1) == 53.3
 
 
+def test_year_review_counts_fdas_own_novel_list():
+    import year_review as yr
+    official = [{"brand": "Idvynso", "ingredient": "doravirine and islatravir", "date": "2026-04-20", "use": "HIV"},
+                {"brand": "Lohypto", "ingredient": "lorundrostat", "date": "2026-12-18", "use": "hypertension"}]
+    rows = [{"title": "Idvynso", "url": "u", "source_url": "s", "cite": "NDA216964", "date": "2026-04-20",
+             "facts": ["Msd", "doravirine, islatravir", "approved 2026-04-20"], "key": {"org": "MSD", "what": "Idvynso"}}]
+    got = yr.merge_official(official, rows, 2026)
+    # openFDA coded Idvynso "Type 1/4", yet FDA lists it as novel; Lohypto isn't in openFDA yet.
+    assert [g["title"] for g in got] == ["Idvynso", "Lohypto"]
+    assert got[0]["cite"] == "NDA216964" and got[1]["url"].endswith("novel-drug-approvals-2026")
+
+
 def test_every_test_runs_in_ci():
     """CI runs this file directly; a test defined below the runner block never runs there
     (30 of 40 ran until Dec 14, 2026)."""

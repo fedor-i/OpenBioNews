@@ -219,7 +219,7 @@ def _fda_all(year: int, end: date) -> list[dict]:
         time.sleep(0.5)
 
 
-def novel_approvals(apps: list[dict], year: int, end: date) -> list[dict]:
+def novel_approvals(apps: list[dict], year: int, end: date, type1_only: bool = True) -> list[dict]:
     """Original NDAs and BLAs FDA classed "Type 1" (a new molecular entity), approved in
     the span; one per active ingredient (giredestrant came as two NDAs, two salts)."""
     s8, e8 = f"{year}0101", f"{year}{end:%m%d}"
@@ -230,7 +230,7 @@ def novel_approvals(apps: list[dict], year: int, end: date) -> list[dict]:
             continue
         orig = [s for s in app.get("submissions", []) or [] if s.get("submission_type") == "ORIG"
                 and s.get("submission_status") == "AP" and s8 <= s.get("submission_status_date", "") <= e8]
-        if not orig or (orig[0].get("submission_class_code") or "").upper() != "TYPE 1":
+        if not orig or (type1_only and (orig[0].get("submission_class_code") or "").upper() != "TYPE 1"):
             continue
         sub, of = orig[0], app.get("openfda", {}) or {}
         product = (app.get("products") or [{}])[0]
@@ -258,14 +258,57 @@ def novel_approvals(apps: list[dict], year: int, end: date) -> list[dict]:
     return out
 
 
+NOVEL_PAGE = "https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-{year}"
+
+
+def official_novel(year: int, end: date) -> list[dict]:
+    """FDA's own list of the year's novel drug approvals (CDER), to the given day:
+    [{"brand", "ingredient", "date", "use"}]. FDA decides what counts as novel; openFDA's
+    "Type 1" code misses some (a new molecule approved in a combination, Idvynso)."""
+    import urllib.request  # noqa: PLC0415
+    req = urllib.request.Request(NOVEL_PAGE.format(year=year), headers={"User-Agent": "Mozilla/5.0 OpenBioNews"})
+    page = urllib.request.urlopen(req, timeout=60).read().decode("utf-8", "ignore")
+    out = []
+    for row in re.findall(r"<tr>(.*?)</tr>", page, re.S):
+        cells = [re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", c))).strip()
+                 for c in re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)]
+        m = re.search(r"(\d{1,2})/(\d{1,2})/(\d{4})", " ".join(cells))
+        if len(cells) >= 4 and m:
+            d = f"{m.group(3)}-{int(m.group(1)):02d}-{int(m.group(2)):02d}"
+            if d[:4] == str(year) and d[5:] <= f"{end:%m-%d}":
+                out.append({"brand": cells[1], "ingredient": cells[2], "date": d, "use": cells[4] if len(cells) > 4 else ""})
+    return sorted(out, key=lambda r: r["date"])
+
+
+def merge_official(official: list[dict], rows: list[dict], year: int) -> list[dict]:
+    """FDA's list, each drug with its openFDA record (sponsor, review, links) where
+    openFDA has it yet; otherwise linked to FDA's list."""
+    by_brand = {}
+    for r in rows:
+        by_brand.setdefault(r["title"].upper().split()[0] if r["title"] else "", r)
+    out = []
+    for o in official:
+        r = by_brand.get(o["brand"].upper().split()[0])
+        if r:
+            out.append({**r, "use": o["use"]})
+        else:
+            out.append({"title": o["brand"], "url": NOVEL_PAGE.format(year=year), "cite": "FDA novel approvals",
+                        "facts": [o["ingredient"], f"approved {o['date']}"], "date": o["date"], "use": o["use"],
+                        "key": {"org": "", "what": o["brand"], "cond": o["ingredient"].lower()}})
+    return out
+
+
 def collect_approvals(year: int, end: date) -> dict:
-    now, prev = novel_approvals(_fda_all(year, end), year, end), novel_approvals(_fda_all(year - 1, end), year - 1, end)
+    apps = _fda_all(year, end)
+    now = merge_official(official_novel(year, end), novel_approvals(apps, year, end, type1_only=False), year)
+    prev = official_novel(year - 1, end)
     for r in now:            # how established the sponsor is (applications at FDA): the edition leads with known names
-        r["sponsor_apps"] = wb._sponsor_apps(r["facts"][0].upper())
-    return {"total": len(now), "prev": len(prev),
-            "priority": sum("priority review" in r["facts"] for r in now),
-            "orphan": sum("orphan drug" in r["facts"] for r in now),
-            "prev_priority": sum("priority review" in r["facts"] for r in prev),
+        r["sponsor_apps"] = wb._sponsor_apps(r["facts"][0].upper()) if r.get("source_url") else 0
+    known = [r for r in now if r.get("source_url")]
+    return {"total": len(now), "prev": len(prev), "source": NOVEL_PAGE.format(year=year),
+            "in_openfda": len(known),
+            "priority": sum("priority review" in r["facts"] for r in known),
+            "orphan": sum("orphan drug" in r["facts"] for r in known),
             "by_month": dict(sorted(collections.Counter(r["date"][:7] for r in now).items())),
             "items": now}
 
@@ -565,9 +608,9 @@ def sections(data: dict) -> list[tuple[str, str, str, list[str], list[str]]]:
     out.append(("largest", "Largest new Phase 3 trials", "By planned enrolment.",
                 [_trial_li(it) for it in t["new"]["largest"]]))
     out.append(("approvals", "FDA's novel approvals",
-                f"{a['total']} new molecular entities and new biologics ({a['prev']} in {prev}); {a['priority']} had "
-                f"priority review and {a['orphan']} an orphan designation. CDER approvals as published in openFDA "
-                f"by {data['generated_at'][:10]}; vaccines and gene therapies (CBER) aren't included.",
+                f"{a['total']} novel drugs on FDA's own list ({a['prev']} in {prev}, same days); of the "
+                f"{a.get('in_openfda', a['total'])} already in openFDA's records, {a['priority']} had priority review and "
+                f"{a['orphan']} an orphan designation. CDER's list: vaccines and gene therapies (CBER) aren't on it.",
                 [_trial_li(it) for it in a["items"]]))
     deals = [_deal_li(r) for r in d["items"] if r["usd"] >= 1e9]
     deals += [_deal_li(r) + "" for r in d.get("unstated", [])]
@@ -672,9 +715,9 @@ def ai_nam_lines(data: dict) -> tuple[list[str], list[str], str, str]:
                        f'<div class="facts">{sec["nam"][1]} in {prev}; 10-Ks, SEC EDGAR full-text search</div></li>')
     n_items += [_fr_li(d, " · the year before") for d in ai.get("fda_nam_prev", [])]
     a_what = (f"What the records show about AI, which the executive branch now calls Super Intelligence (SI), "
-              f"{_span(data)}. First Phase 3s from AI-first developers ({len(af['list'])} companies built on AI, our list: "
-              f"{', '.join(af['list'])}): "
-              f"{len(af['phase3'])}; their new trials of any phase: {af['trials'][0]} ({af['trials'][1]} in {prev}).")
+              f"{_span(data)}. Phase 3s registered in {data['year']} by AI-first developers ({len(af['list'])} companies built on AI, our list: "
+              f"{', '.join(af['list'])}): {len(af['phase3'])}; their new trials of any phase: {af['trials'][0]} "
+              f"({af['trials'][1]} in {prev}).")
     n_what = ("New approach methodologies (NAMs): non-animal methods such as cell and organ models and computer "
               "models. FDA's documents on them, and how many companies now mention them.")
     return a_items, n_items, a_what, n_what
@@ -784,7 +827,7 @@ def surprises(data: dict) -> list[dict]:
 def _method() -> str:
     return ("<p class=\"what\">How these were counted: ClinicalTrials.gov industry-sponsored Phase 3 (Phase 2/3 "
             "included) by first-posted date, results first-posted date, and terminated trials by their recorded "
-            "end date; openFDA original NDAs and BLAs that FDA classed Type 1, one per active ingredient; SEC "
+            "end date; FDA's own list of novel drug approvals (CDER), with each drug's openFDA record; SEC "
             "EDGAR full-text search of 8-K merger and scheme-of-arrangement filings by pharmaceutical, biological "
             "and diagnostic companies (SIC 2834-2836): cash buyouts only (all-stock mergers of equals left out), "
             "upfront value as the filing states it, the buyer and dates read from each filing and checked by hand, "

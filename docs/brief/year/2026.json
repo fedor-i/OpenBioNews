@@ -977,24 +977,25 @@
   }
  },
  "approvals": {
-  "total": 57,
-  "prev": 45,
-  "priority": 37,
+  "total": 61,
+  "prev": 44,
+  "source": "https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-2026",
+  "in_openfda": 60,
+  "priority": 38,
   "orphan": 31,
-  "prev_priority": 24,
   "by_month": {
    "2026-01": 1,
    "2026-02": 4,
    "2026-03": 5,
-   "2026-04": 1,
-   "2026-05": 7,
+   "2026-04": 2,
+   "2026-05": 8,
    "2026-06": 3,
-   "2026-07": 5,
+   "2026-07": 6,
    "2026-08": 7,
    "2026-09": 9,
    "2026-10": 2,
    "2026-11": 10,
-   "2026-12": 3
+   "2026-12": 4
   },
   "items": [
    {
@@ -1015,6 +1016,7 @@
      "cond": "copper histidinate"
     },
     "date": "2026-01-12",
+    "use": "To treat Menkes disease Drug Trials Snapshot",
     "sponsor_apps": 4
    },
    {
@@ -1033,6 +1035,7 @@
      "cond": "difamilast"
     },
     "date": "2026-02-12",
+    "use": "To treat mild to moderate atopic dermatitis",
     "sponsor_apps": 6
    },
    {
@@ -1051,6 +1054,7 @@
      "cond": "milsaperidone"
     },
     "date": "2026-02-20",
+    "use": "To treat schizophrenia and to treat manic or mixed episodes associated with bipolar I disorder",
     "sponsor_apps": 6
    },
    {
@@ -1071,6 +1075,7 @@
      "cond": "pegzilarginase-nbln"
     },
     "date": "2026-02-23",
+    "use": "To treat hyperarginemia in adults and pediatric patients two years and older with Arginase 1 Deficiency, in conjunction with dietary protein restriction",
     "sponsor_apps": 1
    },
    {
@@ -1091,26 +1096,8 @@
      "cond": "navepegritide"
     },
     "date": "2026-02-27",
+    "use": "To increase linear growth in pediatric patients 2 years and older with achondroplasia with open epiphyses",
     "sponsor_apps": 1
-   },
-   {
-    "title": "Lynavoy",
-    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220295",
-    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA220295%22",
-    "cite": "NDA220295",
-    "facts": [
-     "Intercept",
-     "linerixibat",
-     "orphan drug",
-     "approved 2026-03-17"
-    ],
-    "key": {
-     "org": "Intercept",
-     "what": "Lynavoy",
-     "cond": "linerixibat"
-    },
-    "date": "2026-03-17",
-    "sponsor_apps": 2
    },
    {
     "title": "Icotyde",
@@ -1129,7 +1116,28 @@
      "cond": "icotrokinra"
     },
     "date": "2026-03-17",
+    "use": "To treat moderate-to-severe plaque psoriasis in patients 12 years and older who weigh at least 40 kg and who are candidates for systemic therapy or phototherapy Drug Trials Snapshot",
     "sponsor_apps": 18
+   },
+   {
+    "title": "Lynavoy",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220295",
+    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA220295%22",
+    "cite": "NDA220295",
+    "facts": [
+     "Intercept",
+     "linerixibat",
+     "orphan drug",
+     "approved 2026-03-17"
+    ],
+    "key": {
+     "org": "Intercept",
+     "what": "Lynavoy",
+     "cond": "linerixibat"
+    },
+    "date": "2026-03-17",
+    "use": "To treat cholestatic pruritus associated with primary biliary cholangitis",
+    "sponsor_apps": 2
    },
    {
     "title": "Avlayah",
@@ -1149,6 +1157,7 @@
      "cond": "tividenofusp alfa-eknm"
     },
     "date": "2026-03-24",
+    "use": "To treat certain individuals with Hunter syndrome (Mucopolysaccharidosis type II or MPS II)",
     "sponsor_apps": 1
    },
    {
@@ -1167,6 +1176,7 @@
      "cond": "relacorilant"
     },
     "date": "2026-03-25",
+    "use": "To treat platinum-resistant epithelial ovarian, fallopian tube, or primary peritoneal cancer after one to three prior systemic treatment regimens, at least one of which included bevacizumab",
     "sponsor_apps": 2
    },
    {
@@ -1186,6 +1196,7 @@
      "cond": "insulin icodec"
     },
     "date": "2026-03-26",
+    "use": "To improve glycemic control in adults with type 2 diabetes mellitus",
     "sponsor_apps": 19
    },
    {
@@ -1204,7 +1215,27 @@
      "cond": "orforglipron"
     },
     "date": "2026-04-01",
+    "use": "To reduce excess body weight and maintain weight reduction long term in adults with obesity or adults with overweight in the presence of at least one weight-related comorbid condition, in combination with a reduced-calorie diet and increased physical activity",
     "sponsor_apps": 23
+   },
+   {
+    "title": "Idvynso",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=216964",
+    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA216964%22",
+    "cite": "NDA216964",
+    "facts": [
+     "Msd",
+     "doravirine, islatravir",
+     "approved 2026-04-20"
+    ],
+    "key": {
+     "org": "MSD",
+     "what": "Idvynso",
+     "cond": "doravirine, islatravir"
+    },
+    "date": "2026-04-20",
+    "use": "To treat HIV-1 infection (as a complete regimen) in adults to replace the current antiretroviral regimen in those who are virologically-suppressed on a stable antiretroviral regimen with no history of virologic treatment failure and no known substitutions associated with resistance to doravirine",
+    "sponsor_apps": 7
    },
    {
     "title": "Veppanu",
@@ -1222,6 +1253,7 @@
      "cond": "vepdegestrant"
     },
     "date": "2026-05-01",
+    "use": "To treat estrogen receptor-positive, human epidermal growth factor receptor 2-negative, ESR1-mutated advanced or metastatic breast cancer with disease progression following at least one line of endocrine therapy",
     "sponsor_apps": 4
    },
    {
@@ -1242,6 +1274,7 @@
      "cond": "sonrotoclax"
     },
     "date": "2026-05-13",
+    "use": "To treat adults with relapsed or refractory mantle cell lymphoma after at least two lines of systemic therapy, including a Bruton’s tyrosine kinase inhibitor",
     "sponsor_apps": 3
    },
    {
@@ -1261,6 +1294,7 @@
      "cond": "baxdrostat"
     },
     "date": "2026-05-15",
+    "use": "To treat hypertension in combination with other antihypertensive drugs",
     "sponsor_apps": 21
    },
    {
@@ -1281,6 +1315,7 @@
      "cond": "bulevirtide"
     },
     "date": "2026-05-22",
+    "use": "To treat chronic hepatitis delta virus infection in adults without cirrhosis or with compensated cirrhosis",
     "sponsor_apps": 30
    },
    {
@@ -1301,25 +1336,8 @@
      "cond": "pivekimab sunirine-pvzy"
     },
     "date": "2026-05-27",
+    "use": "To treat adults with blastic plasmacytoid dendritic cell neoplasm Drug Trials Snapshot",
     "sponsor_apps": 8
-   },
-   {
-    "title": "Xocova",
-    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220442",
-    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA220442%22",
-    "cite": "NDA220442",
-    "facts": [
-     "Shionogi",
-     "ensitrelvir",
-     "approved 2026-05-29"
-    ],
-    "key": {
-     "org": "Shionogi",
-     "what": "Xocova",
-     "cond": "ensitrelvir"
-    },
-    "date": "2026-05-29",
-    "sponsor_apps": 9
    },
    {
     "title": "Cypsedo",
@@ -1337,7 +1355,47 @@
      "cond": "cipepofol"
     },
     "date": "2026-05-29",
+    "use": "To induce general anesthesia in adults undergoing surgery",
     "sponsor_apps": 1
+   },
+   {
+    "title": "Xocova",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220442",
+    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA220442%22",
+    "cite": "NDA220442",
+    "facts": [
+     "Shionogi",
+     "ensitrelvir",
+     "approved 2026-05-29"
+    ],
+    "key": {
+     "org": "Shionogi",
+     "what": "Xocova",
+     "cond": "ensitrelvir"
+    },
+    "date": "2026-05-29",
+    "use": "To use as post-exposure prophylaxis of coronavirus disease 2019 (COVID-19) following contact with an individual who has COVID-19",
+    "sponsor_apps": 9
+   },
+   {
+    "title": "Zaynich",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220787",
+    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA220787%22",
+    "cite": "NDA220787",
+    "facts": [
+     "Wockhardt Bio Ag",
+     "zidebactam dihydrate and cefepime hydrochloride",
+     "priority review",
+     "approved 2026-05-29"
+    ],
+    "key": {
+     "org": "Wockhardt Bio",
+     "what": "Zaynich",
+     "cond": "zidebactam dihydrate and cefepime hydrochloride"
+    },
+    "date": "2026-05-29",
+    "use": "To treat complicated urinary tract infections, including pyelonephritis, caused by designated susceptible microorganisms",
+    "sponsor_apps": 28
    },
    {
     "title": "Ambelvist",
@@ -1356,6 +1414,7 @@
      "cond": "gadoquatrane"
     },
     "date": "2026-06-12",
+    "use": "To detect and visualize lesions with abnormal vascularity, in conjunction with MRI",
     "sponsor_apps": 7
    },
    {
@@ -1375,6 +1434,7 @@
      "cond": "tebipenem pivoxil"
     },
     "date": "2026-06-17",
+    "use": "To treat complicated urinary tract infections, including pyelonephritis, caused by several susceptible microorganisms in adults who have limited or no alternative oral treatment options",
     "sponsor_apps": 139
    },
    {
@@ -1394,6 +1454,7 @@
      "cond": "veligrotug"
     },
     "date": "2026-06-26",
+    "use": "To treat thyroid eye disease",
     "sponsor_apps": 1
    },
    {
@@ -1413,6 +1474,7 @@
      "cond": "atacicept"
     },
     "date": "2026-07-07",
+    "use": "To reduce proteinuria in adults with primary immunoglobulin A nephropathy at risk for disease progression",
     "sponsor_apps": 1
    },
    {
@@ -1432,6 +1494,7 @@
      "cond": "gedatolisib"
     },
     "date": "2026-07-14",
+    "use": "In combination with fulvestran, to treat hormone receptor-positive, human epidermal growth factor receptor 2-negative, locally advanced or metastatic breast cancer without a PIK3CA mutation detected following progression on or after treatment with at least one line of endocrine therapy in the metastatic setting",
     "sponsor_apps": 1
    },
    {
@@ -1451,6 +1514,7 @@
      "cond": "lipfendra"
     },
     "date": "2026-07-15",
+    "use": "To reduce low-density lipoprotein cholesterol",
     "sponsor_apps": 7
    },
    {
@@ -1470,6 +1534,7 @@
      "cond": "zidesamtinib"
     },
     "date": "2026-07-22",
+    "use": "To treat adults with locally advanced or metastatic ROS1-positive non-small cell lung cancer after receiving a ROS1 kinase inhibitor",
     "sponsor_apps": 2
    },
    {
@@ -1489,7 +1554,27 @@
      "cond": "centanafadine hydrochloride"
     },
     "date": "2026-07-24",
+    "use": "To treat attention-deficit hyperactivity disorder",
     "sponsor_apps": 14
+   },
+   {
+    "title": "Lytenava",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761320",
+    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22BLA761320%22",
+    "cite": "BLA761320",
+    "facts": [
+     "Outlook Therapeutics, Inc.",
+     "bevacizumab-vikg",
+     "approved 2026-07-24"
+    ],
+    "key": {
+     "org": "Outlook",
+     "what": "Lytenava",
+     "cond": "bevacizumab-vikg"
+    },
+    "date": "2026-07-24",
+    "use": "To treat patients with neovascular (wet) age-related macular degeneration",
+    "sponsor_apps": 1
    },
    {
     "title": "Orzeyful",
@@ -1509,25 +1594,8 @@
      "cond": "oveporexton"
     },
     "date": "2026-08-05",
+    "use": "To treat narcolepsy type 1",
     "sponsor_apps": 44
-   },
-   {
-    "title": "Tauklarify",
-    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220496",
-    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA220496%22",
-    "cite": "NDA220496",
-    "facts": [
-     "Cerveau Lantheus",
-     "florquinitau f-18",
-     "approved 2026-08-13"
-    ],
-    "key": {
-     "org": "Cerveau Lantheus",
-     "what": "Tauklarify",
-     "cond": "florquinitau f-18"
-    },
-    "date": "2026-08-13",
-    "sponsor_apps": 1
    },
    {
     "title": "Zenbexus",
@@ -1547,7 +1615,27 @@
      "cond": "iberdomide"
     },
     "date": "2026-08-13",
+    "use": "To be used in combination with daratumumab and hyaluronidase-fihj and dexamethasone for adults with multiple myeloma who have received at least one prior line of therapy, including a proteasome inhibitor and an immunomodulatory agent",
     "sponsor_apps": 79
+   },
+   {
+    "title": "Tauklarify",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220496",
+    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA220496%22",
+    "cite": "NDA220496",
+    "facts": [
+     "Cerveau Lantheus",
+     "florquinitau f-18",
+     "approved 2026-08-13"
+    ],
+    "key": {
+     "org": "Cerveau Lantheus",
+     "what": "Tauklarify",
+     "cond": "florquinitau f-18"
+    },
+    "date": "2026-08-13",
+    "use": "To be used for positron emission tomography of the brain in adults with cognitive impairment who are being evaluated for Alzheimer disease to identify patients with tau neurofibrillary tangle pathology",
+    "sponsor_apps": 1
    },
    {
     "title": "Pasatru",
@@ -1567,6 +1655,7 @@
      "cond": "garetosmab-grts"
     },
     "date": "2026-08-19",
+    "use": "To reduce new heterotopic ossification and clinician-assessed disease flare-ups in adults with fibrodysplasia ossificans progressiva",
     "sponsor_apps": 1
    },
    {
@@ -1587,6 +1676,7 @@
      "cond": "daraxonrasib"
     },
     "date": "2026-08-26",
+    "use": "To treat metastatic pancreatic cancer",
     "sponsor_apps": 1
    },
    {
@@ -1607,6 +1697,7 @@
      "cond": "brepocitinib"
     },
     "date": "2026-08-27",
+    "use": "To treat dermatomyositis in adults",
     "sponsor_apps": 1
    },
    {
@@ -1627,6 +1718,7 @@
      "cond": "rusfertide"
     },
     "date": "2026-08-28",
+    "use": "To treat erythrocytosis in adults with polycythemia vera",
     "sponsor_apps": 1
    },
    {
@@ -1647,6 +1739,7 @@
      "cond": "zilganersen"
     },
     "date": "2026-09-03",
+    "use": "To treat Alexander disease in pediatric and adult patients",
     "sponsor_apps": 3
    },
    {
@@ -1665,27 +1758,8 @@
      "cond": "camizestrant"
     },
     "date": "2026-09-04",
+    "use": "To treat hormone receptor-positive, human epidermal growth factor receptor 2-negative, locally advanced or metastatic breast cancer upon detection of ESR1 mutation during aromatase inhibitor and CDK4/6 inhibitor therapy",
     "sponsor_apps": 81
-   },
-   {
-    "title": "Isembyld",
-    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761463",
-    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22BLA761463%22",
-    "cite": "BLA761463",
-    "facts": [
-     "Scholar Rock Inc",
-     "apitegromab-mstn",
-     "priority review",
-     "orphan drug",
-     "approved 2026-09-11"
-    ],
-    "key": {
-     "org": "Scholar Rock",
-     "what": "Isembyld",
-     "cond": "apitegromab-mstn"
-    },
-    "date": "2026-09-11",
-    "sponsor_apps": 1
    },
    {
     "title": "Pixclara",
@@ -1705,7 +1779,29 @@
      "cond": "floretyrosine f18"
     },
     "date": "2026-09-11",
+    "use": "To use with positron emission tomography to differentiate recurrent or progressive glioma from treatment-related change in conjunction with other diagnostic evaluations",
     "sponsor_apps": 2
+   },
+   {
+    "title": "Isembyld",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761463",
+    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22BLA761463%22",
+    "cite": "BLA761463",
+    "facts": [
+     "Scholar Rock Inc",
+     "apitegromab-mstn",
+     "priority review",
+     "orphan drug",
+     "approved 2026-09-11"
+    ],
+    "key": {
+     "org": "Scholar Rock",
+     "what": "Isembyld",
+     "cond": "apitegromab-mstn"
+    },
+    "date": "2026-09-11",
+    "use": "To treat spinal muscular atrophy in adults and pediatric patients 2 years of age and older who are currently receiving an SMN2-targeted treatment",
+    "sponsor_apps": 1
    },
    {
     "title": "Lyrfigtu",
@@ -1725,6 +1821,7 @@
      "cond": "lirafugratinib"
     },
     "date": "2026-09-23",
+    "use": "To adults with previously treated unresectable, locally advanced or metastatic cholangiocarcinoma harboring a fibroblast growth factor receptor 2 gene fusion or other rearrangement",
     "sponsor_apps": 1
    },
    {
@@ -1743,25 +1840,8 @@
      "cond": "insulin efsitora alfa-gobe"
     },
     "date": "2026-09-23",
+    "use": "To improve glycemic control in adults with type 2 diabetes mellitus, as an adjunct to diet and exercise",
     "sponsor_apps": 23
-   },
-   {
-    "title": "Juvmo",
-    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220415",
-    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA220415%22",
-    "cite": "NDA220415",
-    "facts": [
-     "Abbvie",
-     "tavapadon",
-     "approved 2026-09-25"
-    ],
-    "key": {
-     "org": "AbbVie",
-     "what": "Juvmo",
-     "cond": "tavapadon"
-    },
-    "date": "2026-09-25",
-    "sponsor_apps": 145
    },
    {
     "title": "Atebrioz",
@@ -1781,7 +1861,27 @@
      "cond": "zilurgisertib"
     },
     "date": "2026-09-25",
+    "use": "To reduce the volume of total new heterotopic ossification in adults and pediatric patients 12 years and older with fibrodysplasia ossificans progressiva",
     "sponsor_apps": 5
+   },
+   {
+    "title": "Juvmo",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220415",
+    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA220415%22",
+    "cite": "NDA220415",
+    "facts": [
+     "Abbvie",
+     "tavapadon",
+     "approved 2026-09-25"
+    ],
+    "key": {
+     "org": "AbbVie",
+     "what": "Juvmo",
+     "cond": "tavapadon"
+    },
+    "date": "2026-09-25",
+    "use": "To treat Parkinson’s disease in adults",
+    "sponsor_apps": 145
    },
    {
     "title": "Emcitate",
@@ -1801,6 +1901,7 @@
      "cond": "tiratricol"
     },
     "date": "2026-09-28",
+    "use": "To treat peripheral thyrotoxicosis in patients with MCT8 deficiency",
     "sponsor_apps": 1
    },
    {
@@ -1820,6 +1921,7 @@
      "cond": "pritelivir"
     },
     "date": "2026-10-09",
+    "use": "To treat adults with weakened immune systems who have mucocutaneous lesions caused by herpes simplex virus infection and have not responded to other therapies",
     "sponsor_apps": 1
    },
    {
@@ -1839,6 +1941,7 @@
      "cond": "bepirovirsen"
     },
     "date": "2026-10-20",
+    "use": "To treat chronic hepatitis B virus infection in certain adults without cirrhosis, in combination with existing antiviral therapy",
     "sponsor_apps": 139
    },
    {
@@ -1858,25 +1961,8 @@
      "cond": "asundexian"
     },
     "date": "2026-11-09",
+    "use": "To reduce the risk of stroke in adults following a recent mild-to-moderate non-cardioembolic ischemic stroke or a high-risk transient ischemic attack",
     "sponsor_apps": 7
-   },
-   {
-    "title": "Pimjetmi",
-    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220414",
-    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA220414%22",
-    "cite": "NDA220414",
-    "facts": [
-     "Emd Serono Inc",
-     "pimicotinib",
-     "approved 2026-11-10"
-    ],
-    "key": {
-     "org": "EMD Serono",
-     "what": "Pimjetmi",
-     "cond": "pimicotinib"
-    },
-    "date": "2026-11-10",
-    "sponsor_apps": 10
    },
    {
     "title": "Klygefa",
@@ -1895,7 +1981,27 @@
      "cond": "gefurulimab"
     },
     "date": "2026-11-13",
+    "use": "To treat anti-acetylcholine receptor antibody-positive generalized myasthenia gravis",
     "sponsor_apps": 5
+   },
+   {
+    "title": "Pimjetmi",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220414",
+    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA220414%22",
+    "cite": "NDA220414",
+    "facts": [
+     "Emd Serono Inc",
+     "pimicotinib",
+     "approved 2026-11-10"
+    ],
+    "key": {
+     "org": "EMD Serono",
+     "what": "Pimjetmi",
+     "cond": "pimicotinib"
+    },
+    "date": "2026-11-10",
+    "use": "To treat adults with symptomatic tenosynovial giant cell tumors in whom surgical resection may cause worsening functional limitation or severe morbidity",
+    "sponsor_apps": 10
    },
    {
     "title": "Wilserdly",
@@ -1913,27 +2019,8 @@
      "cond": "giredestrant"
     },
     "date": "2026-11-16",
+    "use": "To treat adults with estrogen receptor-positive, human epidermal growth factor receptor 2-negative, estrogen receptor 1-mutated locally advanced or metastatic breast cancer whose disease has recurred during or after endocrine-based adjuvant therapy, or has progressed on at least one endocrine-based regimen in the metastatic setting",
     "sponsor_apps": 25
-   },
-   {
-    "title": "Nelkarmi",
-    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220936",
-    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA220936%22",
-    "cite": "NDA220936",
-    "facts": [
-     "Nuvalent",
-     "neladalkib",
-     "priority review",
-     "orphan drug",
-     "approved 2026-11-17"
-    ],
-    "key": {
-     "org": "Nuvalent",
-     "what": "Nelkarmi",
-     "cond": "neladalkib"
-    },
-    "date": "2026-11-17",
-    "sponsor_apps": 2
    },
    {
     "title": "Lembaz",
@@ -1953,6 +2040,49 @@
      "cond": "adrabetadex"
     },
     "date": "2026-11-17",
+    "use": "To treat a severe form of Niemann-Pick disease type C",
+    "sponsor_apps": 1
+   },
+   {
+    "title": "Nelkarmi",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220936",
+    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA220936%22",
+    "cite": "NDA220936",
+    "facts": [
+     "Nuvalent",
+     "neladalkib",
+     "priority review",
+     "orphan drug",
+     "approved 2026-11-17"
+    ],
+    "key": {
+     "org": "Nuvalent",
+     "what": "Nelkarmi",
+     "cond": "neladalkib"
+    },
+    "date": "2026-11-17",
+    "use": "To treat locally advanced or metastatic anaplastic lymphoma kinase-positive non-small cell lung cancer after certain previous therapies",
+    "sponsor_apps": 2
+   },
+   {
+    "title": "Livsayis",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=221251",
+    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA221251%22",
+    "cite": "NDA221251",
+    "facts": [
+     "Regeneron",
+     "cemdisiran",
+     "priority review",
+     "orphan drug",
+     "approved 2026-11-18"
+    ],
+    "key": {
+     "org": "Regeneron",
+     "what": "Livsayis",
+     "cond": "cemdisiran"
+    },
+    "date": "2026-11-18",
+    "use": "To treat anti-acetylcholine receptor antibody-positive generalized myasthenia gravis",
     "sponsor_apps": 1
    },
    {
@@ -1973,26 +2103,7 @@
      "cond": "venglustat"
     },
     "date": "2026-11-18",
-    "sponsor_apps": 1
-   },
-   {
-    "title": "Livsayis",
-    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=221251",
-    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA221251%22",
-    "cite": "NDA221251",
-    "facts": [
-     "Regeneron",
-     "cemdisiran",
-     "priority review",
-     "orphan drug",
-     "approved 2026-11-18"
-    ],
-    "key": {
-     "org": "Regeneron",
-     "what": "Livsayis",
-     "cond": "cemdisiran"
-    },
-    "date": "2026-11-18",
+    "use": "To treat the neurological symptoms of Type 3 Gaucher disease",
     "sponsor_apps": 1
    },
    {
@@ -2013,6 +2124,7 @@
      "cond": "ribitol"
     },
     "date": "2026-11-23",
+    "use": "To treat limb-girdle muscular dystrophy type 2I/R9",
     "sponsor_apps": 1
    },
    {
@@ -2033,6 +2145,7 @@
      "cond": "bezuclastinib"
     },
     "date": "2026-11-24",
+    "use": "To treat advanced gastrointestinal stromal tumors, in combination with sunitinib, in adults who have received prior treatment with imatinib",
     "sponsor_apps": 1
    },
    {
@@ -2052,6 +2165,7 @@
      "cond": "tirabrutinib"
     },
     "date": "2026-12-03",
+    "use": "To treat adults with primary central nervous system lymphoma",
     "sponsor_apps": 3
    },
    {
@@ -2071,6 +2185,7 @@
      "cond": "ianalumab-bdux"
     },
     "date": "2026-12-14",
+    "use": "To treat adults with severe Sjögren’s disease",
     "sponsor_apps": 7
    },
    {
@@ -2089,7 +2204,25 @@
      "cond": "semaglutide, cagrilintide"
     },
     "date": "2026-12-17",
+    "use": "To use in weight reduction and long-term maintenance in adults with obesity or adults with overweight with at least one weight-related comorbid condition, in conjunction with a reduced-calorie diet and increased physical activity",
     "sponsor_apps": 19
+   },
+   {
+    "title": "Lohypto",
+    "url": "https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-2026",
+    "cite": "FDA novel approvals",
+    "facts": [
+     "lorundrostat",
+     "approved 2026-12-18"
+    ],
+    "date": "2026-12-18",
+    "use": "To treat hypertension in combination with other antihypertensive drugs in adults who are not adequately controlled on other drugs",
+    "key": {
+     "org": "",
+     "what": "Lohypto",
+     "cond": "lorundrostat"
+    },
+    "sponsor_apps": 0
    }
   ]
  },

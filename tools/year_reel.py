@@ -173,7 +173,7 @@ def ai_slide(data: dict) -> str:
     rows.append(("AI/SI", f"{tr['all'][0]:,}", "trials using AI/SI or machine learning registered", f"{tr['all'][1]:,} in {y - 1}"))
     p3 = tr["ai_first"]["phase3"]
     if p3:
-        rows.append(("AI/SI", str(len(p3)), "first Phase 3s from AI-first developers: "
+        rows.append(("AI/SI", str(len(p3)), "Phase 3s registered by AI-first developers: "
                      + ", ".join(f"{it['key']['org'].split()[0]} {it['key']['what']}" for it in p3), f"{p3[0]['first'][:4]}"))
     if sec.get("nam"):
         rows.append(("NAMs", str(sec["nam"][0]), "biopharma annual reports citing new approach methodologies",
