@@ -1,7 +1,7 @@
 {
  "start": "2026-12-21",
  "end": "2026-12-27",
- "generated_at": "2026-12-28T08:18:50Z",
+ "generated_at": "2026-12-28T10:32:26Z",
  "sections": {
   "new_trials": {
    "total": 8,
@@ -27,7 +27,7 @@
      "title": "Phase 3 Study of Once-Weekly Insulin Ludefen Versus Once-Daily Insulin Glargine in Insulin-Naïve Adults With Type 2 Diabetes.",
      "key": {
       "org": "Gan and Lee",
-      "what": "Insulin Ludefen + Insulin Glargine U100",
+      "what": "Insulin Ludefen vs Insulin Glargine U100",
       "cond": "Type 2 Diabetes Mellitus (T2DM)",
       "acr": ""
      },
@@ -78,7 +78,7 @@
      "title": "GB268 Combined With Chemotherapy as First-Line Treatment for Unresectable Locally Advanced or Metastatic Biliary Tract Cancer",
      "key": {
       "org": "Eddingpharm (Zhuhai)",
-      "what": "GB268 + durvalumab",
+      "what": "GB268 vs durvalumab",
       "cond": "Biliary Tract Cancer (BTC)",
       "acr": ""
      },
@@ -165,7 +165,7 @@
      "title": "A Study of Teclistamab in Combination With Daratumumab Subcutaneously (SC) (Tec-Dara) Versus Daratumumab SC, Pomalidomide, and Dexamethasone (DPd) or Daratumumab SC, Bortezomib, and Dexamethasone (DVd) in Participants With Relapsed or Refractory Multiple Myeloma",
      "key": {
       "org": "Janssen",
-      "what": "Daratumumab vs Pomalidomide",
+      "what": "Teclistamab + Daratumumab",
       "cond": "Multiple Myeloma",
       "acr": "MajesTEC-3"
      },
@@ -201,7 +201,7 @@
     {
      "title": "A Trial of Centanafadine Efficacy and Safety in Adolescents With Attention- Deficit/Hyperactivity Disorder",
      "key": {
-      "org": "Otsuka Development & Commercialization",
+      "org": "Otsuka",
       "what": "Centanafadine Hydrochloride",
       "cond": "Attention-Deficit/Hyperactivity Disorder",
       "acr": ""
@@ -213,17 +213,13 @@
       "459 participants",
       "Attention-Deficit/Hyperactivity Disorder"
      ],
-     "note": "",
-     "thread": {
-      "n": 2,
-      "since": "2026-12-14"
-     }
+     "note": ""
     },
     {
      "title": "Efficacy and Safety of Seralutinib in Adult Subjects With PAH (PROSERA)",
      "key": {
       "org": "Gossamer Bio",
-      "what": "Seralutinib + Generic Dry Powder Inhaler",
+      "what": "Seralutinib",
       "cond": "Pulmonary Arterial Hypertension",
       "acr": ""
      },
@@ -240,7 +236,7 @@
      "title": "Double-Blind, Randomized, Placebo-Controlled, Multi-Center Phase 3 Study to Evaluate the Efficacy and Safety of Fostamatinib in COVID-19 Subjects",
      "key": {
       "org": "Rigel",
-      "what": "",
+      "what": "Fostamatinib",
       "cond": "Covid19",
       "acr": ""
      },
@@ -302,7 +298,7 @@
      "title": "Integrated Pharmacokinetics (PK)/Efficacy, Safety, and Immunogenicity Study to Demonstrate Similarity of JPB898, a Proposed Biosimilar to Nivolumab, to Opdivo® in Combination With Yervoy®",
      "key": {
       "org": "Sandoz",
-      "what": "JPB898 + Opdivo-EU",
+      "what": "JPB898 vs Opdivo",
       "cond": "Melanoma",
       "acr": ""
      },
@@ -339,7 +335,7 @@
      "title": "A Phase III Study to Evaluate the Efficacy and Safety of Penpulimab in the Relapsed and Refractory Classical Hodgkin's Lymphoma",
      "key": {
       "org": "Akeso",
-      "what": "Penpulimab + Investigator's choice of Chemotherapy",
+      "what": "Penpulimab vs Chemotherapy",
       "cond": "Hodgkin Disease Lymphoma",
       "acr": ""
      },
@@ -380,19 +376,21 @@
      "sponsor_apps": 19
     },
     {
-     "title": "NDA218328",
+     "title": "Sehippy",
      "key": {
       "org": "Seasons Biotechnology (Taizhou)",
-      "what": "NDA218328",
-      "cond": "",
+      "what": "Sehippy",
+      "cond": "vortioxetine",
       "extra": "",
-      "kind": ""
+      "kind": "new active ingredient"
      },
      "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=218328",
      "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA218328%22",
      "cite": "NDA218328",
      "facts": [
       "Seasons Biotechnology (Taizhou) Co Ltd",
+      "vortioxetine",
+      "new active ingredient",
       "approved 2026-12-18"
      ],
      "note": "Approved before this week; reached FDA's records after the last issue.",
@@ -406,10 +404,10 @@
    "total": 27,
    "items": [
     {
-     "title": "Amgen Inc: signed a licensing or collaboration agreement",
+     "title": "Amgen Inc: licensing with Soufflé, $500M upfront",
      "key": {
       "org": "Amgen",
-      "what": "licensing",
+      "what": "licensing with Soufflé, $500M upfront",
       "acr": "AMGN",
       "extra": "licensing",
       "cond": "$150.1B float"
@@ -444,10 +442,33 @@
      "size": 5275488712.0
     },
     {
+     "title": "Ani Pharmaceuticals Inc: acquired Egetis",
+     "key": {
+      "org": "ANI",
+      "what": "acquired Egetis",
+      "acr": "ANIP",
+      "extra": "M&A",
+      "cond": "$1.3B float"
+     },
+     "url": "https://www.sec.gov/Archives/edgar/data/1023024/000102302426000086/0001023024-26-000086-index.htm",
+     "cite": "0001023024-26-000086",
+     "facts": [
+      "Ani Pharmaceuticals Inc",
+      "8-K Item 2.01",
+      "filed 2026-12-21"
+     ],
+     "note": "",
+     "size": 1300000000.0,
+     "thread": {
+      "n": 2,
+      "since": "2026-12-14"
+     }
+    },
+    {
      "title": "Aquestive Therapeutics, Inc.: ended a licensing or collaboration agreement",
      "key": {
       "org": "Aquestive",
-      "what": "licensing",
+      "what": "ended a licensing agreement",
       "acr": "AQST",
       "extra": "licensing",
       "cond": "$0.29B float"
@@ -463,33 +484,10 @@
      "size": 291600000.0
     },
     {
-     "title": "Eledon Pharmaceuticals, Inc.: signed a licensing or collaboration agreement",
-     "key": {
-      "org": "Eledon",
-      "what": "licensing",
-      "acr": "ELDN",
-      "extra": "licensing",
-      "cond": "$0.15B float"
-     },
-     "url": "https://www.sec.gov/Archives/edgar/data/1404281/000119312526503799/0001193125-26-503799-index.htm",
-     "cite": "0001193125-26-503799",
-     "facts": [
-      "Eledon Pharmaceuticals, Inc.",
-      "8-K Item 1.01",
-      "filed 2026-12-21"
-     ],
-     "note": "",
-     "size": 145168781.0,
-     "thread": {
-      "n": 3,
-      "since": "2026-12-14"
-     }
-    },
-    {
-     "title": "Champions Oncology, Inc.: signed a licensing or collaboration agreement",
+     "title": "Champions Oncology, Inc.: licensing with Ipsen",
      "key": {
       "org": "Champions Oncology",
-      "what": "licensing",
+      "what": "licensing with Ipsen",
       "acr": "CSBR",
       "extra": "licensing",
       "cond": "$29M float"
@@ -505,10 +503,10 @@
      "size": 28600000.0
     },
     {
-     "title": "Estrella Immunopharma, Inc.: signed a licensing or collaboration agreement",
+     "title": "Estrella Immunopharma, Inc.: licensing with Eureka",
      "key": {
       "org": "Estrella Immunopharma",
-      "what": "licensing",
+      "what": "licensing with Eureka",
       "acr": "ESLA",
       "extra": "licensing",
       "cond": "$20M float"
@@ -551,44 +549,6 @@
        "drug": "SERP-01"
       }
      ]
-    },
-    {
-     "title": "Calidi Biotherapeutics, Inc.: signed a licensing or collaboration agreement",
-     "key": {
-      "org": "Calidi",
-      "what": "licensing",
-      "acr": "CLDI",
-      "extra": "licensing",
-      "cond": "$8M float"
-     },
-     "url": "https://www.sec.gov/Archives/edgar/data/1855485/000119312526508758/0001193125-26-508758-index.htm",
-     "cite": "0001193125-26-508758",
-     "facts": [
-      "Calidi Biotherapeutics, Inc.",
-      "8-K Item 1.01",
-      "filed 2026-12-23"
-     ],
-     "note": "",
-     "size": 8000000.0
-    },
-    {
-     "title": "Transcode Therapeutics, Inc.: signed a merger or acquisition agreement",
-     "key": {
-      "org": "Transcode",
-      "what": "M&A",
-      "acr": "RNAZ",
-      "extra": "M&A",
-      "cond": "$6M float"
-     },
-     "url": "https://www.sec.gov/Archives/edgar/data/1829635/000110465926139365/0001104659-26-139365-index.htm",
-     "cite": "0001104659-26-139365",
-     "facts": [
-      "Transcode Therapeutics, Inc.",
-      "8-K Item 1.01",
-      "filed 2026-12-21"
-     ],
-     "note": "",
-     "size": 6500000.0
     },
     {
      "title": "CNS Pharmaceuticals, Inc.: signed a merger or acquisition agreement",
@@ -671,29 +631,6 @@
      }
     },
     {
-     "title": "Ani Pharmaceuticals Inc: completed an acquisition or sale",
-     "key": {
-      "org": "Ani",
-      "what": "completed an acquisition or sale",
-      "acr": "ANIP",
-      "extra": "",
-      "cond": "$1.3B float"
-     },
-     "url": "https://www.sec.gov/Archives/edgar/data/1023024/000102302426000086/0001023024-26-000086-index.htm",
-     "cite": "0001023024-26-000086",
-     "facts": [
-      "Ani Pharmaceuticals Inc",
-      "8-K Item 2.01",
-      "filed 2026-12-21"
-     ],
-     "note": "",
-     "size": 1300000000.0,
-     "thread": {
-      "n": 2,
-      "since": "2026-12-14"
-     }
-    },
-    {
      "title": "Bicara Therapeutics Inc.: entered a material agreement",
      "key": {
       "org": "Bicara",
@@ -749,6 +686,29 @@
      ],
      "note": "",
      "size": 295100000.0
+    },
+    {
+     "title": "Eledon Pharmaceuticals, Inc.: signed a financing agreement",
+     "key": {
+      "org": "Eledon",
+      "what": "financing",
+      "acr": "ELDN",
+      "extra": "financing",
+      "cond": "$0.15B float"
+     },
+     "url": "https://www.sec.gov/Archives/edgar/data/1404281/000119312526503799/0001193125-26-503799-index.htm",
+     "cite": "0001193125-26-503799",
+     "facts": [
+      "Eledon Pharmaceuticals, Inc.",
+      "8-K Item 1.01",
+      "filed 2026-12-21"
+     ],
+     "note": "",
+     "size": 145168781.0,
+     "thread": {
+      "n": 3,
+      "since": "2026-12-14"
+     }
     },
     {
      "title": "Greenwich LifeSciences, Inc.: signed a financing agreement",
@@ -829,6 +789,44 @@
      ],
      "note": "",
      "size": 9900000.0
+    },
+    {
+     "title": "Calidi Biotherapeutics, Inc.: signed a financing agreement",
+     "key": {
+      "org": "Calidi",
+      "what": "financing",
+      "acr": "CLDI",
+      "extra": "financing",
+      "cond": "$8M float"
+     },
+     "url": "https://www.sec.gov/Archives/edgar/data/1855485/000119312526508758/0001193125-26-508758-index.htm",
+     "cite": "0001193125-26-508758",
+     "facts": [
+      "Calidi Biotherapeutics, Inc.",
+      "8-K Item 1.01",
+      "filed 2026-12-23"
+     ],
+     "note": "",
+     "size": 8000000.0
+    },
+    {
+     "title": "Transcode Therapeutics, Inc.: signed a financing agreement",
+     "key": {
+      "org": "Transcode",
+      "what": "financing",
+      "acr": "RNAZ",
+      "extra": "financing",
+      "cond": "$6M float"
+     },
+     "url": "https://www.sec.gov/Archives/edgar/data/1829635/000110465926139365/0001104659-26-139365-index.htm",
+     "cite": "0001104659-26-139365",
+     "facts": [
+      "Transcode Therapeutics, Inc.",
+      "8-K Item 1.01",
+      "filed 2026-12-21"
+     ],
+     "note": "",
+     "size": 6500000.0
     },
     {
      "title": "Matinas BioPharma Holdings, Inc.: signed a financing agreement; ended an agreement",

@@ -24,13 +24,13 @@
   {
    "lead": "New Phase 3",
    "org": "Gan and Lee",
-   "what": "Insulin Ludefen + Insulin Glargine U100",
+   "what": "Insulin Ludefen vs Insulin Glargine U100",
    "cond": "Type 2 Diabetes Mellitus (T2DM)"
   },
   {
    "lead": "Results",
    "org": "Janssen",
-   "what": "Daratumumab vs Pomalidomide",
+   "what": "Teclistamab + Daratumumab",
    "cond": "Multiple Myeloma",
    "acr": "MajesTEC-3"
   },
@@ -51,7 +51,9 @@
   {
    "lead": "Approved",
    "org": "Seasons Biotechnology (Taizhou)",
-   "what": "NDA218328"
+   "what": "Sehippy",
+   "cond": "vortioxetine",
+   "kind": "new active ingredient"
   },
   {
    "lead": "Stopped",
@@ -63,13 +65,13 @@
   {
    "lead": "Stopped",
    "org": "Sandoz",
-   "what": "JPB898 + Opdivo-EU",
+   "what": "JPB898 vs Opdivo",
    "cond": "Melanoma"
   },
   {
    "lead": "SEC",
    "org": "Amgen",
-   "what": "licensing",
+   "what": "licensing with Soufflé, $500M upfront",
    "acr": "AMGN",
    "extra": "licensing",
    "cond": "$150.1B float"
