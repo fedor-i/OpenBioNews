@@ -1917,10 +1917,31 @@ def render_share(brief: dict, issue: int | None = None) -> str:
     facts with room for the author's asides, and where the records are."""
     head = f"New issue #{issue} is here:" if issue else "New issue is here:"
     lines = [head, ""]
-    for h in share_highlights(brief):
+    highs = share_highlights(brief)
+    for h in highs:
         lines += [h, ""]
-    lines.append(f"All {distinct_records(brief)} records, each linked to its source.")
+    lines += [f"All {distinct_records(brief)} records, each linked to its source.", "", share_hashtags(highs)]
     return "\n".join(lines)
+
+
+def share_hashtags(highs: list[str]) -> str:
+    """Five hashtags for the share post, from what its lines are about: the two broad
+    ones, then deals, FDA, trials, and the area of a named obesity or RNA story."""
+    text = " ".join(highs).lower()
+    tags = ["#biotech", "#pharma"]
+    if re.search(r"\b(?:agreed to buy|paid|acquisition of)\b", text):
+        tags.append("#mergersandacquisitions")
+    if "licensing deal" in text:
+        tags.append("#licensing")
+    if "fda approved" in text:
+        tags.append("#FDA")
+    for pat, tag in ((r"semaglutide|tirzepatide|obesity|glp-1|cagrilintide", "#obesity"),
+                     (r"\bsirna\b|\brna\b", "#RNA")):
+        if re.search(pat, text):
+            tags.append(tag)
+    if re.search(r"\btrial\b|phase 3", text):
+        tags.append("#clinicaltrials")
+    return " ".join(tags[:5])
 
 
 def render_edition(brief: dict, per_section: int = 3, issue: int | None = None) -> str:
@@ -1967,15 +1988,7 @@ def render_edition(brief: dict, per_section: int = 3, issue: int | None = None) 
     art.insert(len(art) - 1, f"<h2>Get it every Monday</h2><p>A new issue every Monday, records "
                              f"only, each linked to its source: {sub} to get it in your inbox.</p>")
     title = f"This week in biopharma records: {label}"
-    titles = edition_titles(brief)
-    body = (f'<p class="sub"><b>For the author:</b> LinkedIn → your newsletter → <b>Create new edition</b>. '
-            f'Upload the cover image, paste the title, then click <b>Copy article</b> and paste into the '
-            f'body. Attach the video or PDF from the weekly run in the post that shares it.</p>'
-            f'<p><b>Title</b> (pick one):</p><ol>' + "".join(f"<li>{esc(t)}</li>" for t in titles) + "</ol>"
-            f'<p><b>Cover image:</b> <a href="cards/{brief["end"]}.png">cards/{brief["end"]}.png</a></p>'
-            f'<p><b>Post text</b> (shares the edition; add your own asides):</p>'
-            f'<pre id="share" style="white-space:pre-wrap">{esc(render_share(brief, issue))}</pre>'
-            f'<p><button id="copy" type="button">Copy article</button> <span id="ok"></span></p>'
+    body = (f'<p><button id="copy" type="button">Copy article</button> <span id="ok"></span></p>'
             f'<section id="article">{"".join(art)}</section>'
             "<script>document.getElementById('copy').onclick=async()=>{const a=document.getElementById('article');"
             "try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([a.innerHTML],{type:'text/html'}),"
@@ -1984,6 +1997,18 @@ def render_edition(brief: dict, per_section: int = 3, issue: int | None = None) 
             "s.addRange(r);document.getElementById('ok').textContent='Selected: press Ctrl/Cmd+C.'}}</script>")
     page = _page(title, body, _description(brief))
     return page.replace("<head>", '<head><meta name="robots" content="noindex">', 1)
+
+
+def render_author_notes(brief: dict, issue: int | None = None) -> str:
+    """What only the author needs, kept off the public site: how to post the edition,
+    the title options, the cover image and the share post (Markdown, for the weekly kit)."""
+    end = brief["end"]
+    titles = "\n".join(f"{n}. {t}" for n, t in enumerate(edition_titles(brief), 1))
+    return (f"## Posting the edition\n\nLinkedIn → your newsletter → Create new edition. Upload the cover image, "
+            f"paste the title, then open {SITE}brief/{end}-edition.html, click Copy article and paste into the body. "
+            f"Attach the video or PDF from the weekly run in the post that shares it.\n\n"
+            f"Cover image: docs/brief/cards/{end}.png ({SITE}brief/cards/{end}.png)\n\n"
+            f"## Title options\n\n{titles}\n\n## Post that shares the edition\n\n{render_share(brief, issue)}\n")
 
 
 def latest_summary(brief: dict) -> dict:
@@ -2044,7 +2069,8 @@ def write_site(out: Path, sitemap: Path | None = None) -> list[dict]:
         "utf-8")
     (out / "feed.xml").write_text(render_feed(briefs, cards), "utf-8")
     if briefs:   # the newest week as a LinkedIn newsletter edition, ready to paste
-        (out / f"{briefs[0]['end']}-edition.html").write_text(render_edition(briefs[0], issue=len(briefs)), "utf-8")
+        for n, b in enumerate(briefs):          # every edition, so none keeps old author notes
+            (out / f"{b['end']}-edition.html").write_text(render_edition(b, issue=len(briefs) - n), "utf-8")
     if sitemap:
         sitemap.write_text(render_sitemap(briefs, years), "utf-8")
     if briefs:
@@ -2060,9 +2086,15 @@ def main(argv=None) -> int:
     ap.add_argument("--out", default=str(OUT))
     ap.add_argument("--share", action="store_true",
                     help="print the post that shares the newest edition, and stop")
+    ap.add_argument("--kit", action="store_true",
+                    help="print the author's notes for the newest edition (posting steps, titles, cover, share post)")
     args = ap.parse_args(argv)
     out = Path(args.out)
     (out / "data").mkdir(parents=True, exist_ok=True)
+    if args.kit:
+        weeks = sorted((out / "data").glob("*.json"))
+        print(render_author_notes(with_all_sections(json.loads(weeks[-1].read_text("utf-8"))), len(weeks)))
+        return 0
     if args.share:
         weeks = sorted((out / "data").glob("*.json"))
         print(render_share(with_all_sections(json.loads(weeks[-1].read_text("utf-8"))), len(weeks)))

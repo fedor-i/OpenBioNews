@@ -1013,7 +1013,8 @@ def render_share(data: dict) -> str:
         p3 = len(ai["trials"]["ai_first"]["phase3"])
         lines.append(f"And AI was renamed “Super Intelligence” by executive order. In the trial records, AI-first "
                      f"developers registered {p3} Phase 3s.")
-    return "\n\n".join(lines + ["Five stories, every number linked to its source:"])
+    return "\n\n".join(lines + ["Five stories, every number linked to its source:",
+                                 "#biotech #pharma #FDA #clinicaltrials #yearinreview"])
 
 
 def render_edition(data: dict, per_section: int = 5) -> str:
@@ -1038,15 +1039,7 @@ def render_edition(data: dict, per_section: int = 5) -> str:
                f'<p>Built from ClinicalTrials.gov, openFDA, FDA, the Federal Register and SEC EDGAR with '
                f'<a href="{wb.SITE}">OpenBioNews</a>, free and open source. Nothing here is made up; check the linked '
                f"record before relying on an item. Not investment or medical advice.</p>")
-    titles = edition_titles(data)
-    body = ('<p class="sub"><b>For the author:</b> LinkedIn → your newsletter → <b>Create new edition</b>. '
-            'Upload the cover image, paste the title, then click <b>Copy article</b> and paste into the body. If the '
-            f'five charts don\'t come across, insert cards/{y}-story-1.png to -5.png where they belong.</p>'
-            '<p><b>Title</b> (pick one):</p><ol>' + "".join(f"<li>{esc(t)}</li>" for t in titles) + "</ol>"
-            f'<p><b>Cover image:</b> <a href="cards/{y}.png">cards/{y}.png</a></p>'
-            f'<p><b>Post text</b> (shares the edition; add your own asides):</p>'
-            f'<pre id="share" style="white-space:pre-wrap">{esc(render_share(data))}</pre>'
-            f'<p><button id="copy" type="button">Copy article</button> <span id="ok"></span></p>'
+    body = (f'<p><button id="copy" type="button">Copy article</button> <span id="ok"></span></p>'
             f'<section id="article">{"".join(art)}</section>'
             "<script>document.getElementById('copy').onclick=async()=>{const a=document.getElementById('article');"
             "try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([a.innerHTML],{type:'text/html'}),"
@@ -1055,6 +1048,17 @@ def render_edition(data: dict, per_section: int = 5) -> str:
             "s.addRange(r);document.getElementById('ok').textContent='Selected: press Ctrl/Cmd+C.'}}</script>")
     page = wb._page(f"{y} in biopharma records", body, f"{_span(data)} in official records.")
     return page.replace("<head>", '<head><meta name="robots" content="noindex">', 1)
+
+
+def render_author_notes(data: dict) -> str:
+    """The author's notes for the year edition, kept off the public site (Markdown)."""
+    y = data["year"]
+    titles = "\n".join(f"{n}. {t}" for n, t in enumerate(edition_titles(data), 1))
+    return (f"## Posting the edition\n\nLinkedIn → your newsletter → Create new edition. Upload the cover image, paste "
+            f"the title, then open {wb.SITE}brief/{y}-edition.html, click Copy article and paste into the body. If the "
+            f"five charts don't come across, insert docs/brief/cards/{y}-story-1.png to -5.png where they belong.\n\n"
+            f"Cover image: docs/brief/cards/{y}.png ({wb.SITE}brief/cards/{y}.png)\n\n"
+            f"## Title options\n\n{titles}\n\n## Post that shares the edition\n\n{render_share(data)}\n")
 
 
 def edition_titles(data: dict) -> list[str]:
@@ -1220,12 +1224,13 @@ def main(argv=None) -> int:
     ap.add_argument("--render-only", action="store_true", help="pages from docs/brief/year/<year>.json")
     ap.add_argument("--deals", help="read the deals from this JSON instead of searching EDGAR")
     ap.add_argument("--share", action="store_true", help="print the post that shares the edition")
+    ap.add_argument("--kit", action="store_true", help="print the author's notes for the edition (steps, titles, share post)")
     ap.add_argument("--cards", action="store_true", help="also render the share images (needs Playwright)")
     ap.add_argument("--out", default=str(OUT))
     args = ap.parse_args(argv)
     out = Path(args.out)
     path = out / "year" / f"{args.year}.json"
-    if not args.render_only and not args.share:
+    if not args.render_only and not args.share and not args.kit:
         end = date.fromisoformat(args.end) if args.end else date(args.year, 12, 31)
         ua = os.environ.get("OPENBIONEWS_EDGAR_UA", "")
         if not args.deals and "@" not in ua:
@@ -1246,6 +1251,9 @@ def main(argv=None) -> int:
     data = json.loads(path.read_text("utf-8"))
     if args.share:
         print(render_share(data))
+        return 0
+    if args.kit:
+        print(render_author_notes(data))
         return 0
     (out / f"{args.year}.html").write_text(render_page(data), "utf-8")
     (out / f"{args.year}-edition.html").write_text(render_edition(data), "utf-8")

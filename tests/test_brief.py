@@ -441,7 +441,7 @@ def test_newsletter_edition_is_paste_ready_and_not_indexed():
     titles = wb.edition_titles(_collect())
     assert titles[0].startswith("2 new Phase 3 trials, 1 stopped, 2 FDA approvals: the week of Nov 16")
     assert titles[-1] == "This week in biopharma records: Nov 16–22, 2026"
-    assert all(t in page for t in titles[:1])
+    assert titles[0] not in page and titles[0] in wb.render_author_notes(_collect())   # titles go to the kit, not the site
 
 
 def test_sec_section_keeps_biopharma_deals_and_ipos_once_each():
@@ -699,10 +699,13 @@ def test_share_post_for_the_newsletter_edition():
             "registered a new treprostinil palmitil Phase 3.") in text
     brief["sections"]["new_trials"]["items"][0]["title"] = "An Open-Label Extension (OLE) Study of TPIP for PAH"
     assert "registered a long-term extension of its treprostinil palmitil Phase 3." in wb.render_share(brief, 4)
-    assert text.endswith("records, each linked to its source.") and "—" not in text
+    assert "records, each linked to its source.\n\n#biotech #pharma #mergersandacquisitions" in text and "—" not in text
     brief["sections"]["stopped"]["items"][0]["note"] = "Terminated: The study was terminated early for futility"
     assert "Novo Nordisk ended its 4,874-patient ziltivekimab trial (futility)." in wb.render_share(brief, 4)
-    assert '<pre id="share"' in wb.render_edition(wb.with_all_sections(brief), issue=4)
+    edition = wb.render_edition(wb.with_all_sections(brief), issue=4)
+    assert '<pre id="share"' not in edition and "For the author" not in edition and "pick one" not in edition
+    notes = wb.render_author_notes(wb.with_all_sections(brief), issue=4)
+    assert "## Title options" in notes and "New issue #4 is here:" in notes and "Copy article" in notes
     brief["sections"]["sec"]["items"].append(
         {"cite": "S2", "url": "u4", "title": "Rhythm: signed a merger or acquisition agreement", "size": 3.8e9,
          "facts": ["Rhythm", "8-K Item 1.01"], "key": {"org": "Rhythm", "what": "M&A", "extra": "M&A"},
