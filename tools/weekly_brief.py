@@ -1869,7 +1869,8 @@ def share_highlights(brief: dict) -> list[str]:
         drug = _drug(it) or (it.get("key") or {}).get("cond", "")
         words = [w for w in drug.split() if w.lower() not in _DRUG_NOISE]
         drug = " ".join(w.lower() if w.isalpha() and w.istitle() else w for w in words) or drug
-        ext = re.search(r"\bextension\b|\bOLE\b|roll-?over", it.get("title", ""), re.I)
+        ext = re.search(r"\bextension\b|\bOLE\b|roll-?over|\blong-term\b.*\bpreviously (?:completed|participated|enrolled)\b|"
+                        r"\bwho (?:have )?(?:previously )?completed (?:a|an|the)\b", it.get("title", ""), re.I)   # Sanofi's venglustat LTE
         did = {"new_trials": (f"registered a long-term extension of its {drug} Phase 3" if ext
                               else f"registered a new {drug} Phase 3"),
                "results": f"posted Phase 3 results for {drug}",

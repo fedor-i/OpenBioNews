@@ -1168,6 +1168,17 @@ def test_completed_tender_offer_names_the_target():
             "Therapeutics AB (publ) (“Egetis”), a total of 428,169,149 Egetis shares")
     assert wb.deal_kind(text, "Ani") == ("acquire", "acquired Egetis")
 
+def test_share_calls_a_rollover_study_an_extension():
+    """Sanofi's "Long-term Study of Venglustat ... Who Previously Completed a Venglustat
+    Study" is an extension, not a new Phase 3 (issue #6)."""
+    title = ("Long-term Study of Venglustat in Adults and Children With Gaucher Disease Type 3 or Fabry Disease "
+             "Who Previously Completed a Venglustat Study")
+    brief = {"start": "2026-12-21", "end": "2026-12-27", "sections": {
+        "new_trials": {"total": 1, "items": [{"title": title, "key": {"org": "Sanofi", "what": "Venglustat", "cond": "Fabry's Disease"},
+                       "cite": "NCT08007818", "facts": ["Sanofi", "85 participants"], "note": "",
+                       "related": [{"kind": "approvals", "week": "2026-11-16", "cite": "NDA221144", "brand": "Infilbray", "date": "2026-11-18"}]}]}}}
+    assert "long-term extension of its venglustat Phase 3" in wb.render_share(brief, 6)
+
 def test_every_test_runs_in_ci():
     """CI runs this file directly; a test defined below the runner block never runs there
     (30 of 40 ran until Dec 14, 2026)."""
