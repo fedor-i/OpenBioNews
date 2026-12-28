@@ -87,7 +87,7 @@ NOT_BIOPHARMA = re.compile(r"\b(mines?|mining|minerals|cannabis|hemp|cbd|nutriti
 FLOAT_API = "https://data.sec.gov/api/xbrl/companyconcept/CIK{cik}/dei/EntityPublicFloat.json"
 MAX_ITEMS = 50
 CT_FIELDS = ("NCTId,BriefTitle,LeadSponsorName,EnrollmentCount,OverallStatus,Condition,"
-             "WhyStopped,Phase,Acronym,InterventionName")
+             "WhyStopped,Phase,Acronym,InterventionName,ArmGroupType,ArmGroupInterventionName")
 INDUSTRY_P3 = "AREA[Phase]PHASE3 AND AREA[LeadSponsorClass]INDUSTRY"
 # Routine Paperwork Reduction Act notices: real records, but noise for this reader.
 FEDREG_SKIP = ("Agency Information Collection Activities",)
@@ -132,16 +132,24 @@ def last_full_week(today: date) -> tuple[date, date]:
 _ORG_NOISE = re.compile(
     r"\b(Inc|Incorporated|LLC|L\.L\.C|Ltd|Limited|Co|Corp|Corporation|Holdings?|GmbH|AG|A/S|S\.A\.S|SAS|SA|S\.A|plc|Pharmaceuticals?|Pharms|"
     r"Pharma|Pharm|Theraps?|Therap|AB|Healthcare|Biosciences|Biotherapeutics|Therapeutics|Biopharma(ceuticals)?|"
-    r"Research (&|and) Development|USA)\b\.?", re.I)
+    r"Research (&|and) Development|Development (&|and) Commercialization|USA)\b\.?", re.I)
 _NOT_A_DRUG = re.compile(r"placebo|sham|vehicle|standard of care|usual care|best supportive|"
                          r"\bcontrol\b|^intervention\s*\d|^arm\b", re.I)
+# Not a drug when it is the whole name: the trial's inhaler device (Gossamer's PROSERA), or
+# saline given as the placebo (TLC599's knee osteoarthritis trial).
+_DEVICE_ONLY = re.compile(r"^(?:generic\s+)?(?:dry[- ]powder\s+|metered[- ]dose\s+)?inhaler(?:\s+device)?$|"
+                          r"^(?:normal\s+|physiological\s+)?saline(?:\s+solution)?$|^0\.9\s*%\s*(?:sodium chloride|nacl|saline)", re.I)
+# "Fostamatinib and Standard of care may consist of ..." is fostamatinib (Rigel).
+_PLUS_SOC = re.compile(r"\s+(?:and|\+|plus|with)\s+(?:the\s+)?standard[- ]of[- ]care\b.*$", re.I)
+# "Investigator's choice of Chemotherapy" is chemotherapy.
+_CHOICE = re.compile(r"^(?:treatment of\s+)?(?:investigator|physician|doctor)[’']?s?[’']?\s+choice(?:\s+of)?\s+", re.I)
 _DOSE_FORM = re.compile(r"\s+(oral|tablets?|capsules?|injection|injectable|solution|"
                         r"suspension|usp|for)$", re.I)
 
 
 # openFDA spells sponsors in capitals, and title case undoes their own spelling.
 _ORG_CASE = {"glaxosmithkline": "GlaxoSmithKline", "abbvie": "AbbVie", "emd serono": "EMD Serono", "ml bio": "ML Bio",
-             "beone medicines": "BeOne Medicines", "beone": "BeOne", "biontech": "BioNTech", "ucb": "UCB", "msd": "MSD", "astrazeneca": "AstraZeneca"}
+             "beone medicines": "BeOne Medicines", "beone": "BeOne", "biontech": "BioNTech", "ucb": "UCB", "msd": "MSD", "astrazeneca": "AstraZeneca", "ani": "ANI"}
 
 
 def short_org(name: str) -> str:
@@ -156,20 +164,84 @@ def short_org(name: str) -> str:
     return short or full
 
 
-def key_drug(names) -> str:
-    """The investigational products, without placebo/control arms or dosage-form words."""
+def _clean_names(names) -> list:
+    """Intervention names as drugs: no placebo/control arms, devices, dosage-form words,
+    regional sourcing ("Opdivo-EU") or "Drug:" prefixes; each once, in order."""
     out = []
     for n in names or []:
+        n = _PLUS_SOC.sub("", n or "")
         if not n or _NOT_A_DRUG.search(n):
             continue
         n = re.sub(r"\([^)]*\)", "", n).strip()
         n = re.sub(r"^(?:treatment\s+)?arm\s*\w{1,3}\s*:\s*", "", n, flags=re.I)   # "Treatment arm 2: OXY/APAP"
         n = re.sub(r"^(?:Drug|Biological|Device|Other|Combination Product)\s*:\s*", "", n)   # "Drug: KVD900 300 mg"
+        n = re.sub(r"[-\s](?:EU|US|EU-sourced|US-sourced)$", "", n)          # a biosimilar's reference, by region
+        if _CHOICE.search(n):
+            n = _CHOICE.sub("", n)
+            n = n[:1].upper() + n[1:]
         while _DOSE_FORM.search(n):
             n = _DOSE_FORM.sub("", n).strip()
-        if n and n.lower() not in (o.lower() for o in out):
+        if n and not _DEVICE_ONLY.match(n) and n.lower() not in (o.lower() for o in out):
             out.append(n)
-    return " + ".join(_one_drug(_no_vaccine_substudy(out))[:2])
+    return out
+
+
+def key_drug(names) -> str:
+    """The investigational products, without placebo/control arms or dosage-form words."""
+    return " + ".join(_one_drug(_no_vaccine_substudy(_clean_names(names)))[:2])
+
+
+def _title_first(names: list, title: str) -> list:
+    """Put the drug the title names first at the front when the registry lists it after
+    the comparators: MajesTEC-3 lists daratumumab, pomalidomide, dexamethasone and
+    bortezomib before teclistamab, the drug it tests ("A Study of Teclistamab in
+    Combination With Daratumumab ... Versus ...")."""
+    clean = _clean_names(names)
+    low = (title or "").lower()
+
+    def pos(n):
+        words = re.findall(r"[a-z0-9][a-z0-9-]{2,}", n.lower())
+        i = low.find(words[0]) if words else -1
+        return i if i >= 0 else len(low) + 1
+    if len(clean) < 3:
+        return clean
+    lead = min(clean, key=pos)
+    top = key_drug(clean).lower().split(" + ")
+    vs = _VERSUS.search(low)
+    if pos(lead) > (vs.start() if vs else len(low)) or lead.lower() in top:     # named before any "versus"
+        return clean
+    return sorted(clean, key=pos)
+
+
+_COMPARATOR_ARMS = ("ACTIVE_COMPARATOR", "PLACEBO_COMPARATOR", "SHAM_COMPARATOR")
+
+
+def arm_versus(what: str, arms) -> str:
+    """Mark a comparator from the trial's arms when the title doesn't say "versus": a drug
+    given only in the comparator arms (Eddingpharm's GB268 trial gives durvalumab only in
+    its control arm) reads "GB268 vs Durvalumab"."""
+    parts = what.split(" + ")
+    exp, comp = set(), set()
+    for arm in arms or []:
+        names = {n.lower() for n in _clean_names(arm.get("interventionNames") or [])}
+        if arm.get("type") == "EXPERIMENTAL":
+            exp |= names
+        elif arm.get("type") in _COMPARATOR_ARMS:
+            comp |= names
+    only = comp - exp
+    if len(parts) < 2 or not exp or not only:
+        return what
+    for k in range(1, len(parts)):
+        if parts[k].lower() in only and not any(p.lower() in only for p in parts[:k]):
+            return " + ".join(parts[:k]) + " vs " + " + ".join(parts[k:])
+    return what
+
+
+def trial_what(drugs, title: str, arms=None) -> str:
+    """A trial's drugs in a few words, comparators marked: "Teclistamab + Daratumumab",
+    "Insulin Ludefen vs Insulin Glargine U100", "JPB898 vs Opdivo"."""
+    what = versus(key_drug(_title_first(drugs, title)), title)
+    return what if " vs " in what else arm_versus(what, arms)
 
 
 def _one_drug(names: list) -> list:
@@ -212,7 +284,8 @@ def versus(what: str, title: str) -> str:
         return what
     before, after = title[:m.start()].lower(), title[m.end():].lower()
     for k in range(1, len(parts)):
-        words = re.findall(r"[a-z0-9][a-z0-9-]{2,}", parts[k].lower())
+        seen = set(re.findall(r"[a-z0-9][a-z0-9-]{2,}", " ".join(parts[:k]).lower()))
+        words = [w for w in re.findall(r"[a-z0-9][a-z0-9-]{2,}", parts[k].lower()) if w not in seen]   # "Insulin Glargine": glargine
         if words and words[0] in after and words[0] not in before:
             return " + ".join(parts[:k]) + " vs " + " + ".join(parts[k:])
     return what
@@ -247,10 +320,11 @@ def _ct(adv: str) -> tuple[int, list[dict]]:
         overall = (status.get("overallStatus") or "").replace("_", " ").capitalize()
         drugs = [i.get("name", "") for i in
                  ps.get("armsInterventionsModule", {}).get("interventions", []) or []]
+        arms = ps.get("armsInterventionsModule", {}).get("armGroups", []) or []
         items.append({
             "title": ident.get("briefTitle", nct),
             "key": {"org": short_org(facts[0]),
-                    "what": versus(key_drug(drugs), ident.get("briefTitle", "")) or ident.get("acronym", ""),
+                    "what": trial_what(drugs, ident.get("briefTitle", ""), arms) or ident.get("acronym", ""),
                     "cond": key_cond(conditions[0]) if conditions else "",
                     "acr": ident.get("acronym", "")},
             "url": f"https://clinicaltrials.gov/study/{nct}",
@@ -290,6 +364,18 @@ def daf_url(appno: str) -> str:
     digits = re.sub(r"\D", "", appno or "")
     return (f"https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo={digits}"
             if digits else _appl_url(appno))
+
+
+def daf_product(appno: str) -> tuple[str, str, str]:
+    """(brand, active ingredient, dosage form) from the application's Drugs@FDA page,
+    for an approval openFDA lists with no products yet (Seasons Biotechnology's Sehippy,
+    Dec 2026, read "NDA218328"). Empty strings when the page can't be read."""
+    try:
+        page = _fetch_text(daf_url(appno), "Mozilla/5.0 (compatible; OpenBioNews)")
+    except (urllib.error.URLError, OSError, ValueError):
+        return "", "", ""
+    m = re.search(r'<tr class="prodBoldText">\s*<td>([^<]+)</td>\s*<td>([^<]+)</td>\s*<td>[^<]*</td>\s*<td>([^<]+)</td>', page)
+    return tuple(html.unescape(g).strip() for g in m.groups()) if m else ("", "", "")
 
 
 def _sponsor_apps(sponsor: str) -> int:
@@ -349,11 +435,14 @@ def collect_approvals(start: date, end: date) -> dict:
         generic = (of.get("generic_name") or [""])[0]
         if not generic:
             generic = ", ".join(a.get("name", "") for a in products[0].get("active_ingredients", []) or [])
+        if not brand and not generic:
+            brand, generic, _form = daf_product(appno)
         sub = orig[0]
         late = sub["submission_status_date"] < week8
         # FDA's chemical types describe NDAs; on a BLA openFDA's code is often blank or
         # wrong (a biosimilar read as "new active ingredient"), so BLAs get no type.
-        kind = "" if appno.startswith("BLA") else APPROVAL_TYPES.get((sub.get("submission_class_code") or "").upper(), "")
+        code = (sub.get("submission_class_code") or "").upper().split("/")[0]       # "TYPE 2/3": new active ingredient
+        kind = "" if appno.startswith("BLA") else APPROVAL_TYPES.get(code, "")
         facts = [app.get("sponsor_name", "").title(),
                  generic.lower() if generic else "",
                  kind,
@@ -619,6 +708,12 @@ _ACQUIREE = re.compile(r"Merger Sub(?: I)?[”\"]?\s*\)?\s*(will merge|shall mer
                        r"([A-Z][^,(“\"]{1,80}?)\s*(?:,|\(|\bwith\b)")
 
 
+# A completed tender offer: ANI's "public cash offer ... to acquire all outstanding
+# shares ... of Egetis Therapeutics AB (publ)" (Dec 2026).
+_OFFER = re.compile(r"\b(?:tender|exchange|public|cash)\s+(?:cash\s+)?offer\b[^.]{0,80}?\bto acquire all\b[^.]{0,160}?\bof\s+"
+                    r"([A-Z][^(“\"]{1,60}?)\s*\(", re.I)
+
+
 def deal_kind(text: str, company: str) -> tuple[str, str]:
     """What a deal 8-K's Item 1.01 does when the phrase search can't tell: ("voucher",
     "sold a priority review voucher for $210M") for Arrowhead's sale of its PRV, or
@@ -631,12 +726,64 @@ def deal_kind(text: str, company: str) -> tuple[str, str]:
         m = _MONEY.search(head)
         price = f" for ${float(m.group(1).replace(',', '')):g}{'B' if m.group(2).lower() == 'billion' else 'M'}" if m else ""
         return "voucher", f"{verb} a priority review voucher{price}"
+    m = _OFFER.search(head)
+    if m and company and not m.group(1).lower().startswith(company.lower()):
+        # The defined short name ("Egetis") when the filing gives one: its text can split
+        # words ("Eg etis Therapeutics AB").
+        term = re.match(r"(?:\([^)]*\)\s*)*\(\s*[“\"]([^”\"]{2,40})[”\"]\s*\)", head[m.end() - 1:])
+        return "acquire", f"acquired {term.group(1) if term else short_org(m.group(1))}"
     m = _ACQUIREE.search(head)
     if m:
         target = m.group(2).strip()
         if company and not target.lower().startswith(company.lower()) and target.lower() not in ("the company", "company"):
             return "acquire", (f"acquired {target}" if m.group(1) == "merged" else f"agreed to acquire {target}")
     return "", ""
+
+
+_OPENING_TYPES = [
+    ("M&A", r"agreement and plan of merger|merger agreement|asset purchase agreement|share purchase agreement|"
+            r"business combination agreement|scheme of arrangement"),
+    ("licensing", r"licen[cs]e agreement|collaboration agreement|collaboration and licen[cs]e|licen[cs]e and collaboration"),
+    ("financing", r"underwriting agreement|securities purchase agreement|(?:standby )?(?:equity|stock) purchase agreement|"
+                  r"sales agreement|equity distribution agreement|placement agency agreement|loan agreement|"
+                  r"credit agreement|loan and security agreement|royalty purchase agreement|"
+                  r"convertible (?:promissory )?notes?\b"),
+]
+
+
+def opening_type(text: str) -> str:
+    """The kind of agreement Item 1.01 opens with, the earliest named: Eledon's 8-K
+    opens with an underwriting agreement (financing) though its exhibits mention a
+    license; "" when the opening names none of them."""
+    i = text.find("Item 1.01")
+    head = text[i:i + 700] if i >= 0 else ""
+    found = [(m.start(), kind) for kind, pat in _OPENING_TYPES for m in [re.search(pat, head, re.I)] if m]
+    return min(found)[1] if found else ""
+
+
+_PARTNER = re.compile(r"\bwith\s+([A-Z](?:[^()“”\"]|\([^()“”\"]{1,20}\)){2,120}?)\s*\([^()“”\"]{0,20}[“\"]")
+_UPFRONT = re.compile(r"\$\s?([\d.,]+)\s*(million|billion)[^.;]{0,60}?\bup-?front\b|"
+                      r"\bup-?front (?:cash )?payments? of \$\s?([\d.,]+)\s*(million|billion)", re.I)
+
+
+def licensing_terms(text: str) -> str:
+    """A licensing deal's partner and upfront payment, from Item 1.01: "licensing with
+    Soufflé Therapeutics, $500M upfront" (Amgen). "" when the partner isn't named."""
+    i = text.find("Item 1.01")
+    if i < 0:
+        return ""
+    m = _PARTNER.search(text[i:i + 700])
+    if not m:
+        return ""
+    partner = re.split(r"\s+and\s+(?=[A-Z])", m.group(1))[0]               # "Innovent Biologics (Suzhou) Co., Ltd. and ..."
+    partner = short_org(re.sub(r"\s*\([^)]*\)", "", partner))
+    out = f"licensing with {partner}"
+    u = _UPFRONT.search(text[i:i + 8000])
+    if u:
+        amount, unit = (u.group(1), u.group(2)) if u.group(1) else (u.group(3), u.group(4))
+        usd = float(amount.replace(",", "")) * (1e9 if unit.lower() == "billion" else 1e6)
+        out += f", ${usd / 1e9:g}B upfront" if usd >= 1e9 else f", ${usd / 1e6:.3g}M upfront"
+    return out
 
 
 def credit_amendment(text: str) -> bool:
@@ -667,6 +814,16 @@ def refine_deal(item: dict, ua: str) -> None:
             k["what"], k["extra"] = label, "M&A"
         if kind:
             item["title"] = f"{item['facts'][0]}: {label}"
+            return
+        opening = opening_type(text)
+        if opening and opening != k.get("extra"):        # Eledon's offering, TransCode's notes
+            k["what"] = k["extra"] = opening
+            item["title"] = f"{item['facts'][0]}: signed a {dict((t, n) for t, n, _ in DEAL_TYPES)[opening]}"
+        if k.get("extra") == "licensing":
+            terms = licensing_terms(text)
+            if terms:
+                k["what"] = terms
+                item["title"] = f"{item['facts'][0]}: {terms}"
         return
     noun = {"M&A": "M&A", "licensing": "licensing", "financing": "financing"}.get(k.get("extra", ""), "material")
     if nature == "amendment" and credit_amendment(text):
@@ -856,10 +1013,10 @@ def sec_label(item: dict) -> str:
     if "2.01" in nums and "1.01" not in nums:
         return "completed an acquisition or sale"
     if (k.get("what") or "").startswith(("amended", "settlement", "sold a priority", "bought a priority",
-                                         "agreed to acquire", "acquired ")):
+                                         "agreed to acquire", "acquired ", "licensing with")):
         return k["what"]
     if k.get("extra") in ("M&A", "licensing", "financing"):
-        return k["extra"]
+        return f"ended a {k['extra']} agreement" if nums == ["1.02"] else k["extra"]    # Aquestive's film license
     return "ended an agreement" if nums == ["1.02"] else "material agreement"
 
 

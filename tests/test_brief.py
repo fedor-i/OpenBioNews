@@ -1095,6 +1095,79 @@ def test_year_stories_ipos_and_charts():
     assert ">0%<" in page and "+86%" in page and "-0%" not in page                     # a 0.4% dip reads as flat
 
 
+def test_trial_labels_from_title_order_and_arms():
+    """Week of Dec 21-27: MajesTEC-3 read "Daratumumab vs Pomalidomide" (teclistamab is
+    listed last), Sandoz's biosimilar trial "JPB898 + Opdivo-EU", Gossamer's PROSERA
+    "Seralutinib + Generic Dry Powder Inhaler" and Rigel's COVID-19 trial had no drug."""
+    title = ("A Study of Teclistamab in Combination With Daratumumab Subcutaneously (SC) (Tec-Dara) Versus "
+             "Daratumumab SC, Pomalidomide, and Dexamethasone (DPd) or Daratumumab SC, Bortezomib, and Dexamethasone (DVd)")
+    drugs = ["Daratumumab", "Pomalidomide", "Dexamethasone", "Bortezomib", "Teclistamab"]
+    assert wb.trial_what(drugs, title) == "Teclistamab + Daratumumab"
+    assert wb.trial_what(["Insulin Ludefen", "Insulin Glargine U100"],
+                         "Once-Weekly Insulin Ludefen Versus Once-Daily Insulin Glargine") == "Insulin Ludefen vs Insulin Glargine U100"
+    arms = [{"type": "EXPERIMENTAL", "interventionNames": ["Drug: JPB898 (Induction and Maintenance)", "Drug: Yervoy-EU (Induction)"]},
+            {"type": "ACTIVE_COMPARATOR", "interventionNames": ["Drug: Opdivo-EU (Induction)", "Drug: Yervoy-EU (Induction)"]}]
+    assert wb.trial_what(["JPB898 (Induction and Maintenance)", "Opdivo-EU (Induction)", "Opdivo-US (Induction)",
+                          "Yervoy-EU (Induction)"], "Similarity of JPB898 to Opdivo in Combination With Yervoy", arms) == "JPB898 vs Opdivo"
+    arms = [{"type": "EXPERIMENTAL", "interventionNames": ["Drug: GB268", "Drug: Cisplatin Injection"]},
+            {"type": "ACTIVE_COMPARATOR", "interventionNames": ["Drug: durvalumab", "Drug: Cisplatin Injection"]}]
+    assert wb.trial_what(["GB268", "durvalumab", "Cisplatin Injection"], "GB268 Combined With Chemotherapy", arms) == "GB268 vs durvalumab"
+    assert wb.key_drug(["Placebo", "Seralutinib", "Generic Dry Powder Inhaler"]) == "Seralutinib"
+    assert wb.key_drug(["Fostamatinib and Standard of care may consist of antibiotics", "Placebo and Standard of care"]) == "Fostamatinib"
+    assert wb.key_drug(["TLC599", "Normal saline"]) == "TLC599"
+    assert wb.key_drug(["Penpulimab", "Investigator's choice of Chemotherapy"]) == "Penpulimab + Chemotherapy"
+    # A drug named only after the title's "Compared With" doesn't move to the front (Hexaxim).
+    assert wb.trial_what(["DTaP-IPV-HB-PRP~T combined vaccine", "DTaP-IPV//PRP~T combined vaccine", "monovalent Hep B vaccine"],
+                         "Study of Hexaxim Compared With Pentaxim Administered With a Monovalent Hepatitis B Vaccine").startswith("DTaP-IPV-HB")
+
+
+def test_deal_filings_read_by_their_opening():
+    """Eledon's underwriting agreement was labelled licensing and TransCode's convertible
+    notes M&A, from words in their exhibits; Amgen's siRNA deal read only "licensing"."""
+    assert wb.opening_type("Item 1.01 Entry into a Material Definitive Agreement. On December 18, 2026, Eledon "
+                           "entered into an underwriting agreement (the “Underwriting Agreement”) with Leerink") == "financing"
+    assert wb.opening_type("Item 1.01 As previously disclosed, the Company entered into a Standby Equity Purchase "
+                           "Agreement (the “SEPA”) with YA II PN, Ltd.") == "financing"
+    assert wb.opening_type("Item 1.01 On December 18, 2026, the Company entered into an Asset Purchase Agreement") == "M&A"
+    assert wb.opening_type("Item 1.01 Ipsen entered into a collaboration agreement and a loan agreement") == "licensing"
+    amgen = ("Item 1.01 Entry into a Material Definitive Agreement. On December 19, 2026, Amgen Inc. (“Amgen”) entered into "
+             "definitive agreements with Soufflé Therapeutics, Inc. (“Soufflé”) providing for a broad strategic collaboration. "
+             "Amgen will make a $500 million one-time upfront payment within 30 days")
+    assert wb.licensing_terms(amgen) == "licensing with Soufflé, $500M upfront"
+    rani = ("Item 1.01 License Agreement On December 10, 2026, Rani Therapeutics, LLC (“Rani LLC”) entered into a License "
+            "Agreement (the “Agreement”) with Innovent Biologics (Suzhou) Co., Ltd. and Innovent Biopharmaceutical Technology "
+            "(Hangzhou) Co., Ltd. (together, “Innovent”)")
+    assert wb.licensing_terms(rani) == "licensing with Innovent Biologics"
+    item = {"key": {"what": "licensing with Soufflé, $500M upfront", "extra": "licensing"}, "facts": ["Amgen Inc", "8-K Item 1.01"]}
+    assert wb.sec_label(item) == "licensing with Soufflé, $500M upfront"
+
+def test_approval_named_from_drugs_at_fda_when_openfda_has_no_products():
+    """openFDA listed Seasons Biotechnology's Dec 18 approval with no products or type
+    ("TYPE 2/3"), so the brief showed "NDA218328"; Drugs@FDA names it Sehippy."""
+    page = ('<tbody>\n<tr class="prodBoldText">\n    <td>SEHIPPY</td>\n    <td>VORTIOXETINE</td>\n    <td>5MG</td>\n'
+            '\t<td>TABLET; ORALLY DISINTEGRATING</td>\n    <td>None (Tentative Approval)</td>')
+    real = wb._fetch_text
+    wb._fetch_text = lambda url, ua, tries=3: page
+    try:
+        assert wb.daf_product("NDA218328") == ("SEHIPPY", "VORTIOXETINE", "TABLET; ORALLY DISINTEGRATING")
+    finally:
+        wb._fetch_text = real
+    assert wb.APPROVAL_TYPES.get("TYPE 2/3".split("/")[0]) == "new active ingredient"
+
+def test_short_names_and_ended_deals():
+    assert wb.short_org("Otsuka Pharmaceutical Development & Commercialization, Inc.") == "Otsuka"
+    item = {"key": {"what": "licensing", "extra": "licensing"}, "facts": ["Aquestive Therapeutics, Inc.", "8-K Item 1.02"]}
+    assert wb.sec_label(item) == "ended a licensing agreement"
+    item = {"key": {"what": "licensing", "extra": "licensing"}, "facts": ["Foghorn", "8-K Item 1.01, 1.02"]}
+    assert wb.sec_label(item) == "licensing"
+
+def test_completed_tender_offer_names_the_target():
+    text = ("Item 2.01 Completion of Acquisition or Disposition of Assets On Decem ber 21, 2026, ANI Pharmaceuticals, Inc. "
+            "(the “Company”) announced that, pursuant to its public cash offer ( the “Offer”) to acquire all outstanding shares, "
+            "the convertible note 2023:1 (the “Conv ertible”) and the warrants 20 23/2033:1 (the “Warrants”) of Eg etis "
+            "Therapeutics AB (publ) (“Egetis”), a total of 428,169,149 Egetis shares")
+    assert wb.deal_kind(text, "Ani") == ("acquire", "acquired Egetis")
+
 def test_every_test_runs_in_ci():
     """CI runs this file directly; a test defined below the runner block never runs there
     (30 of 40 ran until Dec 14, 2026)."""

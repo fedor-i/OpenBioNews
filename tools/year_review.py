@@ -135,7 +135,7 @@ def trial_record(study: dict) -> dict:
     why = status.get("whyStopped") or ""
     facts = [sponsor] + ([f"{n:,} participants"] if n else []) + ([", ".join(conds[:2])] if conds else [])
     return {"title": title, "url": f"https://clinicaltrials.gov/study/{nct}", "cite": nct, "facts": facts,
-            "key": {"org": wb.short_org(sponsor), "what": wb.versus(wb.key_drug(drugs), title) or ident.get("acronym", ""),
+            "key": {"org": wb.short_org(sponsor), "what": wb.trial_what(drugs, title) or ident.get("acronym", ""),
                     "cond": wb.key_cond(conds[0]) if conds else "", "acr": ident.get("acronym", "")},
             "n": n, "area": area(conds, title), "obesity": bool(OBESITY.search(" ".join(conds) + " " + title)),
             "first": status.get("studyFirstPostDateStruct", {}).get("date", ""),
