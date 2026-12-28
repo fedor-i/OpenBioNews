@@ -1058,10 +1058,10 @@
      "size": 1322400000.0
     },
     {
-     "title": "Erasca, Inc.: signed a licensing or collaboration agreement",
+     "title": "Erasca, Inc.: licensing with Apeiron",
      "key": {
       "org": "Erasca",
-      "what": "licensing",
+      "what": "licensing with Apeiron",
       "acr": "ERAS",
       "extra": "licensing",
       "cond": "$0.32B float"
@@ -1077,10 +1077,10 @@
      "size": 316400000.0
     },
     {
-     "title": "Erasca, Inc.: signed a licensing or collaboration agreement",
+     "title": "Erasca, Inc.: licensing with Apeiron, $46.3M upfront",
      "key": {
       "org": "Erasca",
-      "what": "licensing",
+      "what": "licensing with Apeiron, $46.3M upfront",
       "acr": "ERAS",
       "extra": "licensing",
       "cond": "$0.32B float"
@@ -1123,7 +1123,7 @@
      "title": "Silence Therapeutics plc: ended a licensing or collaboration agreement",
      "key": {
       "org": "Silence",
-      "what": "licensing",
+      "what": "ended a licensing agreement",
       "acr": "SLN",
       "extra": "licensing",
       "cond": "$0.21B float"
@@ -1142,7 +1142,7 @@
      "title": "Foghorn Therapeutics Inc.: ended a licensing or collaboration agreement",
      "key": {
       "org": "Foghorn",
-      "what": "licensing",
+      "what": "ended a licensing agreement",
       "acr": "FHTX",
       "extra": "licensing",
       "cond": "$0.17B float"
@@ -1158,10 +1158,10 @@
      "size": 172300000.0
     },
     {
-     "title": "Vaxart, Inc.: signed a licensing or collaboration agreement",
+     "title": "Vaxart, Inc.: licensing with Medigen Vaccine Biologics",
      "key": {
       "org": "Vaxart",
-      "what": "licensing",
+      "what": "licensing with Medigen Vaccine Biologics",
       "acr": "VXRT",
       "extra": "licensing",
       "cond": "$0.10B float"
@@ -1269,12 +1269,12 @@
      "size": 12600000.0
     },
     {
-     "title": "Damora Therapeutics, Inc.: signed a licensing or collaboration agreement",
+     "title": "Damora Therapeutics, Inc.: signed a financing agreement",
      "key": {
       "org": "Damora",
-      "what": "licensing",
+      "what": "financing",
       "acr": "DMRA",
-      "extra": "licensing",
+      "extra": "financing",
       "cond": "$4M float"
      },
      "url": "https://www.sec.gov/Archives/edgar/data/1800315/000119312526502133/0001193125-26-502133-index.htm",
@@ -1288,12 +1288,12 @@
      "size": 4400000.0
     },
     {
-     "title": "Valion Bio, Inc.: signed a licensing or collaboration agreement",
+     "title": "Valion Bio, Inc.: signed a financing agreement",
      "key": {
       "org": "Valion Bio",
-      "what": "licensing",
+      "what": "financing",
       "acr": "VBIO",
-      "extra": "licensing",
+      "extra": "financing",
       "cond": "$4M float"
      },
      "url": "https://www.sec.gov/Archives/edgar/data/1787740/000168316826009536/0001683168-26-009536-index.htm",

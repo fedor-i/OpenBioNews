@@ -1050,10 +1050,10 @@
      }
     },
     {
-     "title": "Cytokinetics Inc: signed a licensing or collaboration agreement",
+     "title": "Cytokinetics Inc: licensing with Medison Trading, $100M upfront",
      "key": {
       "org": "Cytokinetics",
-      "what": "licensing",
+      "what": "licensing with Medison Trading, $100M upfront",
       "acr": "CYTK",
       "extra": "licensing",
       "cond": "$2.5B float"
@@ -1088,12 +1088,12 @@
      "size": 290900000.0
     },
     {
-     "title": "Lyell Immunopharma, Inc.: signed a licensing or collaboration agreement",
+     "title": "Lyell Immunopharma, Inc.: signed a financing agreement",
      "key": {
       "org": "Lyell Immunopharma",
-      "what": "licensing",
+      "what": "financing",
       "acr": "LYEL",
-      "extra": "licensing",
+      "extra": "financing",
       "cond": "$0.13B float"
      },
      "url": "https://www.sec.gov/Archives/edgar/data/1806952/000119312526492746/0001193125-26-492746-index.htm",
@@ -1107,10 +1107,10 @@
      "size": 129000000.0
     },
     {
-     "title": "Rani Therapeutics Holdings, Inc.: signed a licensing or collaboration agreement",
+     "title": "Rani Therapeutics Holdings, Inc.: licensing with Innovent Biologics",
      "key": {
       "org": "Rani",
-      "what": "licensing",
+      "what": "licensing with Innovent Biologics",
       "acr": "RANI",
       "extra": "licensing",
       "cond": "$65M float"
@@ -1126,12 +1126,12 @@
      "size": 65000000.0
     },
     {
-     "title": "Prokidney Corp.: signed a licensing or collaboration agreement",
+     "title": "Prokidney Corp.: signed a financing agreement",
      "key": {
       "org": "Prokidney",
-      "what": "licensing",
+      "what": "financing",
       "acr": "PROK",
-      "extra": "licensing",
+      "extra": "financing",
       "cond": "$59M float"
      },
      "url": "https://www.sec.gov/Archives/edgar/data/1850270/000119312526493840/0001193125-26-493840-index.htm",
@@ -1145,12 +1145,12 @@
      "size": 58869984.0
     },
     {
-     "title": "Alx Oncology Holdings Inc: signed a licensing or collaboration agreement",
+     "title": "Alx Oncology Holdings Inc: signed a financing agreement",
      "key": {
       "org": "Alx Oncology",
-      "what": "licensing",
+      "what": "financing",
       "acr": "ALXO",
-      "extra": "licensing",
+      "extra": "financing",
       "cond": "$18M float"
      },
      "url": "https://www.sec.gov/Archives/edgar/data/1810182/000119312526491031/0001193125-26-491031-index.htm",
@@ -1183,12 +1183,12 @@
      "size": 15000000.0
     },
     {
-     "title": "GeoVax Labs, Inc.: signed a licensing or collaboration agreement",
+     "title": "GeoVax Labs, Inc.: signed a financing agreement",
      "key": {
       "org": "GeoVax Labs",
-      "what": "licensing",
+      "what": "financing",
       "acr": "GOVX",
-      "extra": "licensing",
+      "extra": "financing",
       "cond": "$14M float"
      },
      "url": "https://www.sec.gov/Archives/edgar/data/832489/000118518526005942/0001185185-26-005942-index.htm",
@@ -1202,12 +1202,12 @@
      "size": 13723592.0
     },
     {
-     "title": "MetaVia Inc.: signed a licensing or collaboration agreement",
+     "title": "MetaVia Inc.: signed a financing agreement",
      "key": {
       "org": "MetaVia",
-      "what": "licensing",
+      "what": "financing",
       "acr": "MTVA",
-      "extra": "licensing",
+      "extra": "financing",
       "cond": "$3M float"
      },
      "url": "https://www.sec.gov/Archives/edgar/data/1638287/000110465926136435/0001104659-26-136435-index.htm",
@@ -1224,7 +1224,7 @@
      "title": "Hepion Pharmaceuticals, Inc.: ended a licensing or collaboration agreement",
      "key": {
       "org": "Hepion",
-      "what": "licensing",
+      "what": "ended a licensing agreement",
       "acr": "HEPA",
       "extra": "licensing",
       "cond": "$1M float"
