@@ -1182,6 +1182,24 @@ def test_share_calls_a_rollover_study_an_extension():
                        "related": [{"kind": "approvals", "week": "2026-11-16", "cite": "NDA221144", "brand": "Infilbray", "date": "2026-11-18"}]}]}}}
     assert "long-term extension of its venglustat Phase 3" in wb.render_share(brief, 6)
 
+def test_share_names_the_licensing_deal_and_a_new_medicine():
+    """Issue #6's share post left out Amgen's $500M Soufflé deal and Glemway's approval."""
+    brief = {"start": "2026-12-21", "end": "2026-12-27", "sections": {
+        "sec": {"total": 2, "items": [
+            {"title": "Ionis: amended a licensing agreement", "key": {"org": "Ionis", "what": "amended a licensing agreement",
+             "extra": "licensing"}, "facts": ["Ionis", "8-K Item 1.01"], "size": 5.3e9, "cite": "a"},
+            {"title": "Amgen Inc: licensing with Soufflé, $500M upfront", "key": {"org": "Amgen",
+             "what": "licensing with Soufflé, $500M upfront", "extra": "licensing"}, "facts": ["Amgen Inc", "8-K Item 1.01"],
+             "size": 150e9, "cite": "b"}]},
+        "approvals": {"total": 1, "items": [{"title": "Glemway", "key": {"org": "Novo Nordisk", "what": "Glemway",
+             "cond": "semaglutide and cagrilintide", "kind": "new molecular entity"}, "cite": "NDA220573", "late": True,
+             "facts": ["Novo Nordisk Inc", "new molecular entity", "approved 2026-12-17"]}]}}}
+    post = wb.render_share(brief, 6)
+    assert "Amgen signed a licensing deal with Soufflé, $500M upfront." in post
+    assert ("FDA approved Novo Nordisk's Glemway (semaglutide and cagrilintide) on Dec 17. "
+            "It reached FDA's records after last week's issue.") in post
+    assert "Ionis" not in post
+
 def test_every_test_runs_in_ci():
     """CI runs this file directly; a test defined below the runner block never runs there
     (30 of 40 ran until Dec 14, 2026)."""

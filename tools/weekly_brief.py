@@ -1812,10 +1812,11 @@ def _buyer(name: str) -> str:
 
 
 def share_highlights(brief: dict) -> list[str]:
-    """Up to three facts for the short post that shares a newsletter edition, in the
-    order a reader cares about: the week's completed acquisition, the largest stopped
-    trial (saying so when the record gives no reason), and the strongest follow-up from
-    an earlier issue. Facts only; the author adds the asides."""
+    """A few facts for the short post that shares a newsletter edition, in the order a
+    reader cares about: the week's biggest acquisition, its biggest licensing deal with
+    an upfront payment, a new medicine approved, the largest stopped trial (saying so
+    when the record gives no reason), and the strongest follow-up from an earlier issue.
+    Facts only; the author adds the asides."""
     secs = with_all_sections(brief)["sections"]
     items = lambda k: [] if "error" in secs[k] else secs[k].get("items") or []  # noqa: E731
     out = []
@@ -1833,6 +1834,25 @@ def share_highlights(brief: dict) -> list[str]:
                        else f"{_buyer(d['by'])} completed its {d.get('value', '')} acquisition of {org}.".replace("  ", " "))
         else:
             out.append(f"{_buyer(d['by'])} agreed to buy {org}" + (f" for {price}" if price else "") + value)
+    # The biggest licensing deal with a stated upfront payment, by the licensee's size
+    # (Amgen and Soufflé, $500M upfront, Dec 2026).
+    lic = sorted((i for i in items("sec") if re.match(r"licensing with .+, \$[\d.]+[MB] upfront$", (i.get("key") or {}).get("what") or "")),
+                 key=lambda i: -(i.get("size") or 0))
+    if lic:
+        m = re.match(r"licensing with (.+), (\$[\d.]+[MB]) upfront$", lic[0]["key"]["what"])
+        org = (lic[0].get("key") or {}).get("org") or lic[0]["facts"][0]
+        out.append(f"{org} signed a licensing deal with {m.group(1)}, {m.group(2)} upfront.")
+    # A new medicine approved: the first new molecular entity (priority reviews sort
+    # first), saying so when it reached FDA's records after the last issue (Glemway).
+    nme = next((i for i in items("approvals") if (i.get("key") or {}).get("kind") == "new molecular entity"), None)
+    if nme:
+        k = nme.get("key") or {}
+        org = k.get("org") or nme["facts"][0]
+        when = next((f[9:] for f in nme.get("facts", []) if f.startswith("approved ")), "")
+        generic = f" ({k['cond']})" if k.get("cond") else ""
+        on = f" on {_md(when)}" if when else ""
+        out.append(f"FDA approved {org}{chr(39) if org.endswith('s') else chr(39) + 's'} {k.get('what') or nme['title']}{generic}{on}."
+                   + (" It reached FDA's records after last week's issue." if nme.get("late") else ""))
     stopped = items("stopped")
     if stopped:
         it = stopped[0]                                   # largest by enrolment
