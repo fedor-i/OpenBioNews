@@ -218,8 +218,8 @@ def also(data: dict) -> list[str]:
                    + (f", among them {esc(_names(short))}" if short else "") + ".")
     if sec.get("licensing"):
         now, before = sec["licensing"]
-        out.append(f"<strong>Licensing:</strong> {now} biopharma companies reported a license agreement in an 8-K "
-                   f"({before} in {prev}).")
+        out.append(f"<strong>Licensing:</strong> {now} biopharma companies reported a new license or collaboration "
+                   f"deal in an 8-K ({before} in {prev}).")
     return out
 
 
@@ -236,7 +236,7 @@ def also_rows(data: dict) -> list[tuple[str, str, str, str]]:
     if sec.get("ipo"):
         rows.append(("IPOs", str(sec["ipo"][0]), "biopharma IPOs priced", f"{sec['ipo'][1]} in {prev}"))
     if sec.get("licensing"):
-        rows.append(("Deals", str(sec["licensing"][0]), "companies reporting a license agreement", f"{sec['licensing'][1]} in {prev}"))
+        rows.append(("Deals", str(sec["licensing"][0]), "companies reporting a licensing deal", f"{sec['licensing'][1]} in {prev}"))
     comp = t["results"].get("completed") or {}
     if comp:
         rows.append(("Results", str(comp[str(prev)]), f"Phase 3s completed in {prev}, so fewer results to post",

@@ -552,10 +552,25 @@ def collect_ai_nam(year: int, end: date, ua: str, sec: dict | None = None) -> di
             "sec": sec or ai_companies(year, end, ua)}
 
 
+def _opens_with_licensing(adsh: str, cik: str, ua: str) -> bool:
+    """The 8-K's Item 1.01 opens with a license or collaboration agreement (not an
+    underwriting agreement or a loan whose exhibits mention one)."""
+    idx = f"https://www.sec.gov/Archives/edgar/data/{int(cik)}/{adsh.replace('-', '')}/{adsh}-index.htm"
+    try:
+        docs = wb.filing_docs(wb._fetch_text(idx, ua))
+        time.sleep(0.12)
+        text = wb._text(wb._fetch_text("https://www.sec.gov" + docs[0], ua)) if docs else ""
+    except (OSError, ValueError):
+        return False
+    return wb.opening_type(text) == "licensing"
+
+
 def collect_also(year: int, end: date, ua: str) -> dict:
     """IPOs that priced (a final 424B4 prospectus from a biopharma company with no annual or
-    quarterly report before it: follow-on offerings excluded) and companies that disclosed a
-    license agreement in an 8-K (Item 1.01), this year and last."""
+    quarterly report before it: follow-on offerings excluded) and companies whose 8-K (Item
+    1.01) opens with a license or collaboration deal, this year and last. The phrase search
+    alone also counts offerings and loans whose exhibits mention a license (Dec 2026: 279
+    filings matched, 93 opened with a licensing deal)."""
     import calendar  # noqa: PLC0415
 
     def months(y):
@@ -584,7 +599,8 @@ def collect_also(year: int, end: date, ua: str) -> dict:
                     ipo.setdefault(src["ciks"][0], src["file_date"])
             for h in search('"license agreement"', "8-K", s, e):
                 src = h["_source"]
-                if wb.BIOPHARMA_SICS & set(map(str, src.get("sics") or [])) and "1.01" in (src.get("items") or []):
+                if (wb.BIOPHARMA_SICS & set(map(str, src.get("sics") or [])) and "1.01" in (src.get("items") or [])
+                        and src["ciks"][0] not in lic and _opens_with_licensing(src["adsh"], src["ciks"][0], ua)):
                     lic.add(src["ciks"][0])
             time.sleep(0.3)
         firsts = []
