@@ -747,7 +747,7 @@ _OPENING_TYPES = [
     ("financing", r"underwriting agreement|securities purchase agreement|(?:standby )?(?:equity|stock) purchase agreement|"
                   r"sales agreement|equity distribution agreement|placement agency agreement|loan agreement|"
                   r"credit agreement|loan and security agreement|royalty purchase agreement|"
-                  r"convertible (?:promissory )?notes?\b"),
+                  r"(?:convertible |unsecured |secured )?promissory notes?\b|convertible notes?\b|note purchase agreement"),
 ]
 
 
@@ -819,7 +819,7 @@ def refine_deal(item: dict, ua: str) -> None:
         if opening and opening != k.get("extra"):        # Eledon's offering, TransCode's notes
             k["what"] = k["extra"] = opening
             item["title"] = f"{item['facts'][0]}: signed a {dict((t, n) for t, n, _ in DEAL_TYPES)[opening]}"
-        if k.get("extra") == "licensing":
+        if opening == "licensing" == k.get("extra"):      # only when Item 1.01 opens with the deal
             terms = licensing_terms(text)
             if terms:
                 k["what"] = terms

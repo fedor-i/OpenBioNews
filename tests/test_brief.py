@@ -1130,6 +1130,9 @@ def test_deal_filings_read_by_their_opening():
                            "Agreement (the “SEPA”) with YA II PN, Ltd.") == "financing"
     assert wb.opening_type("Item 1.01 On December 18, 2026, the Company entered into an Asset Purchase Agreement") == "M&A"
     assert wb.opening_type("Item 1.01 Ipsen entered into a collaboration agreement and a loan agreement") == "licensing"
+    # Estrella's "licensing with Eureka" was a loan from Eureka (issue #6).
+    assert wb.opening_type("Item 1.01 On December 16, 2026, Estrella Immunopharma, Inc. (the “Company”) entered into an "
+                           "Unsecured Promissory Note (the “Note”) with Eureka Therapeutics, Inc.") == "financing"
     amgen = ("Item 1.01 Entry into a Material Definitive Agreement. On December 19, 2026, Amgen Inc. (“Amgen”) entered into "
              "definitive agreements with Soufflé Therapeutics, Inc. (“Soufflé”) providing for a broad strategic collaboration. "
              "Amgen will make a $500 million one-time upfront payment within 30 days")
