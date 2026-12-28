@@ -1,7 +1,7 @@
 {
  "start": "2026-12-21",
  "end": "2026-12-27",
- "generated_at": "2026-12-28T10:32:26Z",
+ "generated_at": "2026-12-28T10:45:57Z",
  "sections": {
   "new_trials": {
    "total": 8,
@@ -503,25 +503,6 @@
      "size": 28600000.0
     },
     {
-     "title": "Estrella Immunopharma, Inc.: signed a financing agreement",
-     "key": {
-      "org": "Estrella Immunopharma",
-      "what": "financing",
-      "acr": "ESLA",
-      "extra": "financing",
-      "cond": "$20M float"
-     },
-     "url": "https://www.sec.gov/Archives/edgar/data/1844417/000121390026131998/0001213900-26-131998-index.htm",
-     "cite": "0001213900-26-131998",
-     "facts": [
-      "Estrella Immunopharma, Inc.",
-      "8-K Item 1.01",
-      "filed 2026-12-22"
-     ],
-     "note": "",
-     "size": 20496203.0
-    },
-    {
      "title": "Serapha Bio, Inc.: completed a reverse merger, renamed Serapha Bio",
      "key": {
       "org": "Serapha Bio",
@@ -747,6 +728,25 @@
      ],
      "note": "",
      "size": 40400000.0
+    },
+    {
+     "title": "Estrella Immunopharma, Inc.: signed a financing agreement",
+     "key": {
+      "org": "Estrella Immunopharma",
+      "what": "financing",
+      "acr": "ESLA",
+      "extra": "financing",
+      "cond": "$20M float"
+     },
+     "url": "https://www.sec.gov/Archives/edgar/data/1844417/000121390026131998/0001213900-26-131998-index.htm",
+     "cite": "0001213900-26-131998",
+     "facts": [
+      "Estrella Immunopharma, Inc.",
+      "8-K Item 1.01",
+      "filed 2026-12-22"
+     ],
+     "note": "",
+     "size": 20496203.0
     },
     {
      "title": "IGC Pharma, Inc.: signed a financing agreement",
