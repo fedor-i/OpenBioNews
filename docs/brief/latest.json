@@ -1,96 +1,86 @@
 {
- "end": "2026-12-20",
- "label": "Dec 14–20, 2026",
- "url": "2026-12-20.html",
+ "end": "2026-12-27",
+ "label": "Dec 21–27, 2026",
+ "url": "2026-12-27.html",
  "slides": [
   {
-   "text": "29 new Phase 3 trials"
+   "text": "8 new Phase 3 trials"
   },
   {
-   "text": "18 Phase 3 trials with results"
+   "text": "6 Phase 3 trials with results"
   },
   {
-   "text": "3 FDA approvals"
+   "text": "2 FDA approvals"
   },
   {
    "text": "0 Class I recalls"
   },
   {
    "lead": "New Phase 3",
-   "org": "Roche",
-   "what": "Enicepatide",
-   "cond": "Overweight",
-   "acr": "Enith-rEF"
+   "org": "Sinocelltech",
+   "what": "SCTV04C",
+   "cond": "Herpes Zoster"
   },
   {
    "lead": "New Phase 3",
-   "org": "Xeris",
-   "what": "XP-8121 + Synthroid",
-   "cond": "Hypothyroidism Primary",
-   "acr": "Cornerstone"
+   "org": "Gan and Lee",
+   "what": "Insulin Ludefen + Insulin Glargine U100",
+   "cond": "Type 2 Diabetes Mellitus (T2DM)"
   },
   {
    "lead": "Results",
-   "org": "Roche",
-   "what": "Lebrikizumab",
-   "cond": "Asthma"
+   "org": "Janssen",
+   "what": "Daratumumab vs Pomalidomide",
+   "cond": "Multiple Myeloma",
+   "acr": "MajesTEC-3"
   },
   {
    "lead": "Results",
-   "org": "Sanofi",
-   "what": "Tolebrutinib",
-   "cond": "Primary Progressive Multiple Sclerosis",
-   "acr": "PERSEUS"
+   "org": "Amgen",
+   "what": "Bemarituzumab + Nivolumab",
+   "cond": "Gastric Cancer",
+   "acr": "FORTITUDE-102"
   },
   {
    "lead": "Approved",
-   "org": "Novartis",
-   "what": "Khondaya",
-   "cond": "ianalumab-bdux",
-   "extra": "priority review"
+   "org": "Novo Nordisk",
+   "what": "Glemway",
+   "cond": "semaglutide and cagrilintide",
+   "kind": "new molecular entity"
   },
   {
    "lead": "Approved",
-   "org": "Saol International Development",
-   "what": "Kindosys",
-   "cond": "sodium dichloroacetate",
-   "extra": "priority review",
-   "kind": "new formulation or manufacturer"
-  },
-  {
-   "lead": "Approved",
-   "org": "Qilu",
-   "what": "Nylaspeg",
-   "cond": "pegfilgrastim"
+   "org": "Seasons Biotechnology (Taizhou)",
+   "what": "NDA218328"
   },
   {
    "lead": "Stopped",
-   "org": "Immutep",
-   "what": "eftilagimod alfa + carboplatin plus paclitaxel",
-   "cond": "Advanced/Metastatic Non-Small Cell Lung Cancer (NSCLC)"
+   "org": "Amgen",
+   "what": "Bemarituzumab + Nivolumab",
+   "cond": "Gastric Cancer",
+   "acr": "FORTITUDE-102"
   },
   {
    "lead": "Stopped",
-   "org": "Sanofi Pasteur",
-   "what": "RSVt vaccine + Diphtheria, tetanus, pertussis, poliomyelitis , Haemophilus influenzae type b, and hepatitis B vaccine",
-   "cond": "RSV Immunization",
-   "acr": "CORAL"
+   "org": "Sandoz",
+   "what": "JPB898 + Opdivo-EU",
+   "cond": "Melanoma"
   },
   {
    "lead": "SEC",
-   "org": "Rhythm",
-   "what": "to be acquired for $10.1B",
-   "acr": "RYTM",
-   "extra": "M&A",
-   "cond": "by AstraZeneca"
+   "org": "Amgen",
+   "what": "licensing",
+   "acr": "AMGN",
+   "extra": "licensing",
+   "cond": "$150.1B float"
   },
   {
    "lead": "SEC",
-   "org": "Harmony",
-   "what": "agreed to acquire Neurelis",
-   "acr": "HRMY",
-   "extra": "M&A",
-   "cond": "$1.3B float"
+   "org": "Ionis",
+   "what": "amended a licensing agreement",
+   "acr": "IONS",
+   "extra": "licensing",
+   "cond": "$5.3B float"
   }
  ],
  "newsletter": "https://www.linkedin.com/newsletters/this-week-in-biopharma-records-7531562838427885568/"
