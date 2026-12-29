@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import html
 import re
+from datetime import date
 
 import weekly_brief as wb
 import year_review as yr
@@ -46,6 +47,12 @@ def thesis(data: dict) -> tuple[str, str]:
             f"results ({t['results']['total']}, from {t['results']['prev']}), and more were ended because the drug didn't "
             f"work ({eff[0]}, from {eff[1]}).")
     return "More bets, bigger checks, fewer answers", lede
+
+
+def ai_drug(it: dict) -> str:
+    """"Rentosertib (INS018_055)" in the title reads better than the code."""
+    m = re.search(r"\b([A-Z][a-z]{5,})\s*\(" + re.escape(it["key"]["what"]), it.get("title", ""))
+    return m.group(1).lower() if m else it["key"]["what"]
 
 
 def stories(data: dict) -> list[dict]:
@@ -95,6 +102,13 @@ def stories(data: dict) -> list[dict]:
         if second:
             facts.append(f"{_a(top['by'] + ' agreed to pay ' + top['value'].split()[0] + ' for ' + top['key']['org'], top['url'])}"
                          f", {top['usd'] / second['usd']:.1f} times the next-biggest.")
+        px = top.get("proxy")
+        if px and px.get("bids"):          # the merger proxy's background: how the price got there
+            md = lambda iso: f"{date.fromisoformat(iso):%b} {date.fromisoformat(iso).day}"  # noqa: E731
+            vote = f"; shareholders vote {md(px['vote'])}, {px['vote'][:4]}" if px.get("vote") else ""
+            facts.append(_a(f"Its merger proxy ({md(px['filed'])})", px["url"])
+                         + f": {esc(top['by'])} opened at {px['bids'][0]} a share on {md(px['first_date'])} and raised "
+                         f"{len(px['bids']) - 1} times, to {px['bids'][-1]}{vote}.")
         buyers: dict[str, list] = {}
         for r in big_deals:
             buyers.setdefault(wb._buyer(r["by"]), []).append(r)
@@ -159,9 +173,7 @@ def stories(data: dict) -> list[dict]:
         facts.append(f"{_a(str(dev['now']) + ' AI/SI-enabled devices', dev['url'])} authorized Jan–"
                      f"{wb._md(dev['through']).split()[0]} ({dev['prev']} in the same months of {prev}).")
         if af["phase3"]:
-            def drug(it):           # "Rentosertib (INS018_055)" in the title reads better than the code
-                m = re.search(r"\b([A-Z][a-z]{5,})\s*\(" + re.escape(it["key"]["what"]), it.get("title", ""))
-                return m.group(1).lower() if m else it["key"]["what"]
+            drug = ai_drug
             facts.append(f"AI-first developers registered {len(af['phase3'])} Phase 3s this year: " + _names(
                 [_a(f"{it['key']['org'].split()[0].capitalize()}'s {drug(it)} ({it['key']['cond'].lower()})", it["url"])
                  for it in af["phase3"]]) + ".")

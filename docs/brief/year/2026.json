@@ -1,15 +1,15 @@
 {
  "year": 2026,
- "end": "2026-12-20",
- "generated_at": "2026-12-24T19:30:24Z",
+ "end": "2026-12-27",
+ "generated_at": "2026-12-29T16:57:16Z",
  "trials": {
   "new": {
-   "total": 1240,
-   "prev": 1018,
+   "total": 1248,
+   "prev": 1032,
    "sites": {
-    "listed": 1032,
-    "china_only": 350,
-    "us": 515,
+    "listed": 1045,
+    "china_only": 356,
+    "us": 519,
     "china_sponsors": [
      [
       "Sichuan Baili",
@@ -25,26 +25,22 @@
      ],
      [
       "Sinocelltech",
-      7
+      8
      ],
      [
-      "Haisco Group",
+      "Sinovac Biotech",
       7
      ]
     ]
    },
    "sites_prev": {
-    "listed": 964,
-    "china_only": 274,
-    "us": 525,
+    "listed": 974,
+    "china_only": 276,
+    "us": 531,
     "china_sponsors": [
      [
       "Qilu",
       11
-     ],
-     [
-      "Gan & Lee",
-      9
      ],
      [
       "Sichuan Baili",
@@ -52,6 +48,10 @@
      ],
      [
       "Suzhou Suncadia",
+      9
+     ],
+     [
+      "Gan & Lee",
       9
      ],
      [
@@ -72,43 +72,43 @@
     "2026-09": 108,
     "2026-10": 97,
     "2026-11": 104,
-    "2026-12": 71
+    "2026-12": 79
    },
    "areas": [
     [
      "Obesity & metabolic",
-     178,
+     179,
      114
     ],
     [
      "Cancer",
-     317,
-     248
+     320,
+     250
     ],
     [
      "Immunology & skin",
-     132,
-     122
+     133,
+     125
     ],
     [
      "Heart & kidney",
      105,
-     82
+     84
     ],
     [
      "Brain & nerves",
      98,
-     115
+     116
     ],
     [
      "Infection & vaccines",
-     93,
-     78
+     94,
+     82
     ],
     [
      "Other",
-     317,
-     259
+     319,
+     261
     ]
    ],
    "sponsors": [
@@ -130,12 +130,12 @@
     [
      "Novo Nordisk",
      30,
-     9
+     10
     ],
     [
      "Roche",
      23,
-     12
+     13
     ],
     [
      "Merck Sharp & Dohme",
@@ -155,7 +155,7 @@
     [
      "Qilu",
      17,
-     16
+     18
     ],
     [
      "AbbVie",
@@ -285,6 +285,26 @@
      "note": ""
     },
     {
+     "title": "Efficacy of a Recombinant Herpes Zoster Vaccine in Adults Aged 40 Years and Older",
+     "url": "https://clinicaltrials.gov/study/NCT08006297",
+     "cite": "NCT08006297",
+     "facts": [
+      "Sinocelltech Ltd.",
+      "10,000 participants",
+      "Herpes Zoster, Postherpetic Neuralgia ( PHN )"
+     ],
+     "key": {
+      "org": "Sinocelltech",
+      "what": "SCTV04C",
+      "cond": "Herpes Zoster",
+      "acr": ""
+     },
+     "n": 10000,
+     "first": "2026-12-21",
+     "results": "",
+     "note": ""
+    },
+    {
      "title": "Study to Assess the Effect of Fixed Dose Combination (FDC) Laroprovstat/Rosuvastatin on Major Adverse Cardiovascular Events in Patients Hospitalised With Acute Myocardial Infarction (reAZURE-AMI)",
      "url": "https://clinicaltrials.gov/study/NCT07956039",
      "cite": "NCT07956039",
@@ -303,32 +323,12 @@
      "first": "2026-11-24",
      "results": "",
      "note": ""
-    },
-    {
-     "title": "A Phase III Study To Evaluate the Efficacy And Safety Of HRS9531 In Participants With Atherosclerotic Cardiovascular Disease",
-     "url": "https://clinicaltrials.gov/study/NCT07551492",
-     "cite": "NCT07551492",
-     "facts": [
-      "Fujian Shengdi Pharmaceutical Co., Ltd.",
-      "9,262 participants",
-      "Atherosclerotic Cardiovascular Disease"
-     ],
-     "key": {
-      "org": "Fujian Shengdi",
-      "what": "HRS9531",
-      "cond": "Atherosclerotic Cardiovascular Disease",
-      "acr": ""
-     },
-     "n": 9262,
-     "first": "2026-04-24",
-     "results": "",
-     "note": ""
     }
    ]
   },
   "results": {
-   "total": 536,
-   "prev": 665,
+   "total": 542,
+   "prev": 676,
    "largest": [
     {
      "title": "Study to Describe the Safety, Tolerability, Immunogenicity, and Efficacy of RNA Vaccine Candidates Against COVID-19 in Healthy Individuals",
@@ -492,14 +492,14 @@
     }
    ],
    "completed": {
-    "2023": 609,
-    "2024": 596,
-    "2025": 523
+    "2023": 610,
+    "2024": 598,
+    "2025": 524
    }
   },
   "stopped": {
-   "total": 78,
-   "prev": 98,
+   "total": 79,
+   "prev": 100,
    "reasons": [
     [
      "efficacy or futility",
@@ -509,7 +509,7 @@
     [
      "business or sponsor decision",
      39,
-     45
+     46
     ],
     [
      "safety",
@@ -523,8 +523,8 @@
     ],
     [
      "other",
-     5,
-     16
+     6,
+     17
     ],
     [
      "no reason given",
@@ -879,18 +879,18 @@
      0
     ],
     [
+     "Ultragenyx",
+     2,
+     "gtx-102",
+     2,
+     2
+    ],
+    [
      "Alector",
      2,
      "latozinemab",
      1,
      1
-    ],
-    [
-     "Crinetics",
-     2,
-     "paltusotine",
-     2,
-     0
     ]
    ]
   },
@@ -1037,9 +1037,9 @@
  },
  "approvals": {
   "total": 61,
-  "prev": 44,
+  "prev": 45,
   "source": "https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-2026",
-  "in_openfda": 60,
+  "in_openfda": 61,
   "priority": 38,
   "orphan": 31,
   "by_month": {
@@ -1265,13 +1265,13 @@
     "cite": "NDA220934",
     "facts": [
      "Eli Lilly And Co",
-     "orforglipron",
+     "orforglipron calcium",
      "approved 2026-04-01"
     ],
     "key": {
      "org": "Eli Lilly",
      "what": "Foundayo",
-     "cond": "orforglipron"
+     "cond": "orforglipron calcium"
     },
     "date": "2026-04-01",
     "use": "To reduce excess body weight and maintain weight reduction long term in adults with obesity or adults with overweight in the presence of at least one weight-related comorbid condition, in combination with a reduced-calorie diet and increased physical activity",
@@ -2254,13 +2254,13 @@
     "cite": "NDA220573",
     "facts": [
      "Novo Nordisk Inc",
-     "semaglutide, cagrilintide",
+     "semaglutide and cagrilintide",
      "approved 2026-12-17"
     ],
     "key": {
      "org": "Novo Nordisk",
      "what": "Glemway",
-     "cond": "semaglutide, cagrilintide"
+     "cond": "semaglutide and cagrilintide"
     },
     "date": "2026-12-17",
     "use": "To use in weight reduction and long-term maintenance in adults with obesity or adults with overweight with at least one weight-related comorbid condition, in conjunction with a reduced-calorie diet and increased physical activity",
@@ -2268,20 +2268,22 @@
    },
    {
     "title": "Lohypto",
-    "url": "https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-2026",
-    "cite": "FDA novel approvals",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=221027",
+    "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA221027%22",
+    "cite": "NDA221027",
     "facts": [
+     "Mineralys Therapeutics Inc",
      "lorundrostat",
      "approved 2026-12-18"
     ],
-    "date": "2026-12-18",
-    "use": "To treat hypertension in combination with other antihypertensive drugs in adults who are not adequately controlled on other drugs",
     "key": {
-     "org": "",
+     "org": "Mineralys",
      "what": "Lohypto",
      "cond": "lorundrostat"
     },
-    "sponsor_apps": 0
+    "date": "2026-12-18",
+    "use": "To treat hypertension in combination with other antihypertensive drugs in adults who are not adequately controlled on other drugs",
+    "sponsor_apps": 1
    }
   ]
  },
@@ -2308,6 +2310,19 @@
     "key": {
      "org": "Insmed",
      "what": "Sanofi"
+    },
+    "proxy": {
+     "url": "https://www.sec.gov/Archives/edgar/data/1104506/000114036126049559/0001140361-26-049559-index.htm",
+     "filed": "2026-12-28",
+     "first_date": "2026-11-04",
+     "bids": [
+      "$155",
+      "$165",
+      "$172",
+      "$175"
+     ],
+     "vote": "2027-02-09",
+     "source": "DEFM14A, Background of the Merger: Nov 4 $155, Nov 9 $165, Nov 19 $172, then $175 best and final; signed and announced Nov 24; special meeting Feb 9, 2027"
     }
    },
    {
@@ -2822,7 +2837,7 @@
     }
    }
   ],
-  "note": "US-listed biopharma companies (SIC 2834-2836) that agreed to be bought for cash, from their own 8-K filings: buyer, upfront value and price as the filing or its press release states them, checked by hand. All-stock mergers of equals are left out.",
+  "note": "US-listed biopharma companies (SIC 2834-2836) that agreed to be bought for cash, from their own 8-K filings: buyer, upfront value and price as the filing or its press release states them, checked by hand. All-stock mergers of equals are left out. Covers Jan 1-Dec 27, 2026; Dec 21-27 rechecked Dec 29, 2026: no new $1B+ cash buyouts (Lifecore, signed Sep 27 at $6.28 a share, is under $1B).",
   "excluded": [
    {
     "org": "Supernus",
@@ -2835,9 +2850,10 @@
     "url": ""
    }
   ],
+  "end": "2026-12-27",
   "prev": {
    "year": 2025,
-   "end": "2025-12-20",
+   "end": "2025-12-27",
    "items": [
     {
      "org": "Intra-Cellular",
@@ -3113,7 +3129,7 @@
      "why": "stock-and-cash combination with Mallinckrodt (Mar 13, 2025)"
     }
    ],
-   "note": "Same method as 2026: cash buyouts agreed Jan 1-Dec 20, 2025; upfront values from the filings, checked by hand."
+   "note": "Same method as 2026: cash buyouts agreed Jan 1-Dec 27, 2025; upfront values from the filings, checked by hand. Dec 21-27 rechecked Dec 29, 2026: no new $1B+ cash buyouts."
   }
  },
  "issues": {
@@ -3262,20 +3278,20 @@
   },
   "trials": {
    "all": [
-    976,
-    526
+    986,
+    543
    ],
    "all_base": [
-    40195,
-    30897
+    40481,
+    31484
    ],
    "industry": [
-    54,
+    55,
     32
    ],
    "industry_base": [
-    6824,
-    5758
+    6870,
+    5880
    ],
    "ai_first": {
     "phase3": [
@@ -3297,7 +3313,29 @@
       "n": 786,
       "first": "2026-01-22",
       "results": "",
-      "note": ""
+      "note": "",
+      "countries": [
+       "Argentina",
+       "Australia",
+       "Belgium",
+       "Estonia",
+       "France",
+       "Georgia",
+       "India",
+       "Ireland",
+       "Italy",
+       "Japan",
+       "Malaysia",
+       "New Zealand",
+       "Puerto Rico",
+       "Serbia",
+       "Slovakia",
+       "Spain",
+       "Turkey (Türkiye)",
+       "Ukraine",
+       "United Kingdom",
+       "United States"
+      ]
      },
      {
       "title": "Study Evaluation Rentosertib (INS018_055) Administered Orally in Patients With Idiopathic Pulmonary Fibrosis (IPF)",
@@ -3317,12 +3355,15 @@
       "n": 320,
       "first": "2026-07-07",
       "results": "",
-      "note": ""
+      "note": "",
+      "countries": [
+       "China"
+      ]
      }
     ],
     "trials": [
      14,
-     8
+     10
     ],
     "list": [
      "Insilico",
@@ -3357,8 +3398,8 @@
     3
    ],
    "base": [
-    618,
-    679
+    620,
+    681
    ]
   }
  },
@@ -3538,7 +3579,7 @@
    ],
    "licensing": [
     72,
-    80
+    79
    ]
   }
  }

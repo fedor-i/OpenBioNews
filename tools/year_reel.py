@@ -162,6 +162,7 @@ def surprises_slide(data: dict) -> str:
 
 
 def ai_slide(data: dict) -> str:
+    import year_stories as ys  # noqa: PLC0415
     ai, y = data.get("ai_nam") or {}, data["year"]
     dev, tr, sec = ai["devices"], ai["trials"], ai.get("sec") or {}
     eo = (ai.get("eo") or [{}])[0]
@@ -176,7 +177,7 @@ def ai_slide(data: dict) -> str:
     p3 = tr["ai_first"]["phase3"]
     if p3:
         rows.append(("AI/SI", str(len(p3)), "Phase 3s registered by AI-first developers: "
-                     + ", ".join(f"{it['key']['org'].split()[0]} {it['key']['what']}" for it in p3), f"{p3[0]['first'][:4]}"))
+                     + ", ".join(f"{it['key']['org'].split()[0].capitalize()} {ys.ai_drug(it)}" for it in p3), f"{p3[0]['first'][:4]}"))
     if sec.get("nam"):
         rows.append(("NAMs", str(sec["nam"][0]), "biopharma annual reports citing new approach methodologies",
                      f"{sec['nam'][1]} in {y - 1}"))

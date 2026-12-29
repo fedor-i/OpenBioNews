@@ -21,6 +21,19 @@
    "key": {
     "org": "Insmed",
     "what": "Sanofi"
+   },
+   "proxy": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1104506/000114036126049559/0001140361-26-049559-index.htm",
+    "filed": "2026-12-28",
+    "first_date": "2026-11-04",
+    "bids": [
+     "$155",
+     "$165",
+     "$172",
+     "$175"
+    ],
+    "vote": "2027-02-09",
+    "source": "DEFM14A, Background of the Merger: Nov 4 $155, Nov 9 $165, Nov 19 $172, then $175 best and final; signed and announced Nov 24; special meeting Feb 9, 2027"
    }
   },
   {
@@ -535,7 +548,7 @@
    }
   }
  ],
- "note": "US-listed biopharma companies (SIC 2834-2836) that agreed to be bought for cash, from their own 8-K filings: buyer, upfront value and price as the filing or its press release states them, checked by hand. All-stock mergers of equals are left out.",
+ "note": "US-listed biopharma companies (SIC 2834-2836) that agreed to be bought for cash, from their own 8-K filings: buyer, upfront value and price as the filing or its press release states them, checked by hand. All-stock mergers of equals are left out. Covers Jan 1-Dec 27, 2026; Dec 21-27 rechecked Dec 29, 2026: no new $1B+ cash buyouts (Lifecore, signed Sep 27 at $6.28 a share, is under $1B).",
  "excluded": [
   {
    "org": "Supernus",
@@ -547,5 +560,6 @@
    "why": "$1.1B is an up-to value including milestone payments; upfront $3.16 a share",
    "url": ""
   }
- ]
+ ],
+ "end": "2026-12-27"
 }

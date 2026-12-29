@@ -1,6 +1,6 @@
 {
  "year": 2025,
- "end": "2025-12-20",
+ "end": "2025-12-27",
  "items": [
   {
    "org": "Intra-Cellular",
@@ -276,5 +276,5 @@
    "why": "stock-and-cash combination with Mallinckrodt (Mar 13, 2025)"
   }
  ],
- "note": "Same method as 2026: cash buyouts agreed Jan 1-Dec 20, 2025; upfront values from the filings, checked by hand."
+ "note": "Same method as 2026: cash buyouts agreed Jan 1-Dec 27, 2025; upfront values from the filings, checked by hand. Dec 21-27 rechecked Dec 29, 2026: no new $1B+ cash buyouts."
 }

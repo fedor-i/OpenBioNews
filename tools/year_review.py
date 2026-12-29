@@ -11,7 +11,7 @@ days of the year before, from the same public records as the weekly brief:
 * SEC EDGAR: biopharma companies that agreed to be bought, with the buyer and the
   deal's value as their own 8-Ks state them.
 
-    python tools/year_review.py --year 2026 --end 2026-12-20           # collect, then render
+    python tools/year_review.py --year 2026 --end 2026-12-27           # collect, then render
     python tools/year_review.py --year 2026 --render-only              # pages from docs/brief/year/2026.json
 
 Writes docs/brief/year/<year>.json, docs/brief/<year>.html (the review) and
