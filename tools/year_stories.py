@@ -170,6 +170,12 @@ def stories(data: dict) -> list[dict]:
         for e in ai.get("eo", [])[:1]:
             facts.append(f"{_a('Executive Order ' + str(e.get('executive_order_number', '')), e['html_url'])} "
                          f"({wb._md(e['signing_date'])}) renamed it: federal agencies now say “Super Intelligence” (SI).")
+        if tr.get("all_base") and all(tr["all_base"]):
+            sh = [a / b * 100 for a, b in zip(tr["all"], tr["all_base"])]
+            grew = tr["all_base"][0] / tr["all_base"][1] * 100 - 100
+            facts.append(f"Trials mentioning AI/SI: {tr['all'][0]:,} ({tr['all'][1]:,}). All new trials grew too "
+                         f"({grew:+.0f}%), so the share rose less: {sh[0]:.1f}% of new interventional trials, "
+                         f"from {sh[1]:.1f}%.")
         facts.append(f"{_a(str(dev['now']) + ' AI/SI-enabled devices', dev['url'])} authorized Jan–"
                      f"{wb._md(dev['through']).split()[0]} ({dev['prev']} in the same months of {prev}).")
         if af["phase3"]:
